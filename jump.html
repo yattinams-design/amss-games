@@ -31,6 +31,15 @@
     return false;
   }
 
+  function holeOf(p, holes) {
+    var L = p.x + 3, R = p.x + p.w - 3;
+    for (var i = 0; i < holes.length; i++) {
+      var h = holes[i];
+      if (L >= h.x && R <= h.x + h.w) return h;
+    }
+    return null;
+  }
+
   function drawChara(ctx, p, t) {
     var x = p.x, y = p.y;
     ctx.fillStyle = '#1d6f66';
@@ -68,13 +77,20 @@
       if (g.isDown('LEFT')) p.vx -= RUN;
       if (g.isDown('RIGHT')) p.vx += RUN;
       if (p.on && g.pressed('A')) { p.vy = JUMP; p.on = false; g.sfx('pip'); }
+      var wasBelow = p.y + p.h > GY + 0.5, inH = holeOf(p, g.holes);
       p.vy += GRAV * dt;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       if (p.x < 0) p.x = 0;
       if (p.x > WW - p.w) p.x = WW - p.w;
+      /* 穴の中（地面より下）にいるときは穴の壁から出られない（崖のぼり防止） */
+      if (wasBelow && inH) {
+        if (p.x + 3 < inH.x) p.x = inH.x - 3;
+        if (p.x + p.w - 3 > inH.x + inH.w) p.x = inH.x + inH.w - p.w + 3;
+      }
       var hole = inHole(p, g.holes);
-      if (p.y + p.h >= GY && !hole) { p.y = GY - p.h; p.vy = 0; p.on = true; }
+      /* 着地は「上から地面に届いたとき」だけ。下からは地面の上へ戻さない */
+      if (p.y + p.h >= GY && !hole && !wasBelow) { p.y = GY - p.h; p.vy = 0; p.on = true; }
       else { p.on = false; }
       if (p.y > 260) { g.sfx('bon'); reset(g); g.goto('play'); return; }
       if (p.x > g.bestX) { g.addScore(Math.floor(p.x - g.bestX)); g.bestX = p.x; }
