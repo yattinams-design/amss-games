@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>ひとっとび</title>
+</head>
+<body>
+<script src="pad.js"></script>
+<script src="engine.js"></script>
+<script>
+/* ゲーム本体。土台の部品を使って短く書く例（この script は 150 行以内）。 */
+(function () {
+  var GY = 200, WW = 800, RUN = 86, JUMP = -216, GRAV = 560;
+
+  function reset(g) {
+    g.player = { x: 20, y: GY - 16, w: 12, h: 16, vx: 0, vy: 0, on: true };
+    g.cam = 0;
+    g.bestX = 20;
+    g.holes = [{ x: 150, w: 36 }, { x: 260, w: 42 }, { x: 400, w: 40 }, { x: 540, w: 46 }];
+    g.flag = { x: 720, y: GY - 64, w: 24, h: 64 };
+    g.resetScore();
+  }
+
+  function inHole(p, holes) {
+    var L = p.x + 3, R = p.x + p.w - 3;
+    for (var i = 0; i < holes.length; i++) {
+      var h = holes[i];
+      if (L >= h.x && R <= h.x + h.w) return true;
+    }
+    return false;
+  }
+
+  function drawChara(ctx, p, t) {
+    var x = p.x, y = p.y;
+    ctx.fillStyle = '#1d6f66';
+    ctx.fillRect(x + 2, y + 10, 3, p.on ? 6 : 5);
+    ctx.fillRect(x + 7, y + 10, 3, p.on ? 6 : 5);
+    ctx.fillStyle = '#2A9D8F';
+    ctx.fillRect(x + 1, y + 5, 10, 8);
+    ctx.fillStyle = '#E9F5C8';
+    ctx.fillRect(x + 2, y + 1, 8, 7);
+    ctx.fillStyle = '#14322e';
+    ctx.fillRect(x + 3, y + 3, 2, 2);
+    ctx.fillRect(x + 7, y + 3, 2, 2);
+    ctx.fillStyle = '#e76f51';
+    ctx.fillRect(x + 5, y - 2, 2, 3);
+    ctx.fillRect(x + 7, y - 3, 3, 2);
+  }
+
+  function scaleOpt() {
+    var q = '';
+    try { q = (location.search.match(/[?&]scale=(pixel|fit)/) || [])[1] || ''; } catch (e) {}
+    return q || undefined;
+  }
+
+  Amss.game({
+    width: 256, height: 240, storageKey: 'amss-hitottobi-hi', title: 'ひとっとび',
+    scale: scaleOpt(),
+    init: function (g) { reset(g); g.goto('title'); },
+    update: function (dt, g) {
+      if (g.scene !== 'play') {
+        if (g.pressed('START') || g.pressed('A')) { reset(g); g.goto('play'); g.sfx('pip'); }
+        return;
+      }
+      var p = g.player;
+      p.vx = 0;
+      if (g.isDown('LEFT')) p.vx -= RUN;
+      if (g.isDown('RIGHT')) p.vx += RUN;
+      if (p.on && g.pressed('A')) { p.vy = JUMP; p.on = false; g.sfx('pip'); }
+      p.vy += GRAV * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.x < 0) p.x = 0;
+      if (p.x > WW - p.w) p.x = WW - p.w;
+      var hole = inHole(p, g.holes);
+      if (p.y + p.h >= GY && !hole) { p.y = GY - p.h; p.vy = 0; p.on = true; }
+      else { p.on = false; }
+      if (p.y > 260) { g.sfx('bon'); reset(g); g.goto('play'); return; }
+      if (p.x > g.bestX) { g.addScore(Math.floor(p.x - g.bestX)); g.bestX = p.x; }
+      g.cam = Math.max(0, Math.min(WW - g.width, p.x - 80));
+      if (g.hit(p, g.flag)) { g.addScore(100); g.goto('clear'); g.sfx('paa'); }
+    },
+    draw: function (ctx, g) {
+      var cam = g.cam || 0;
+      ctx.fillStyle = '#7BA3C9';
+      ctx.fillRect(0, 0, 256, 240);
+      ctx.fillStyle = '#f4f0e0';
+      ctx.fillRect(180 - cam * 0.15, 24, 28, 18);
+      ctx.fillRect(186 - cam * 0.15, 30, 28, 14);
+      ctx.save();
+      ctx.translate(-cam, 0);
+      ctx.fillStyle = '#4A8F4A';
+      ctx.fillRect(0, GY, WW, 8);
+      ctx.fillStyle = '#6B4A2B';
+      ctx.fillRect(0, GY + 8, WW, 240 - GY);
+      g.holes.forEach(function (h) {
+        ctx.fillStyle = '#1A1A2E';
+        ctx.fillRect(h.x, GY, h.w, 240 - GY);
+      });
+      var f = g.flag;
+      ctx.fillStyle = '#5c4030';
+      ctx.fillRect(f.x + 1, f.y, 3, f.h);
+      ctx.fillStyle = '#E76F51';
+      ctx.beginPath();
+      ctx.moveTo(f.x + 4, f.y + 2);
+      ctx.lineTo(f.x + 28, f.y + 12);
+      ctx.lineTo(f.x + 4, f.y + 22);
+      ctx.fill();
+      drawChara(ctx, g.player, g.time);
+      ctx.restore();
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fillRect(0, 0, 256, 16);
+      ctx.fillStyle = '#fff';
+      ctx.font = '8px sans-serif';
+      ctx.fillText('点数 ' + g.score + '  最高 ' + g.hiScore, 4, 11);
+      if (g.scene === 'title') {
+        ctx.fillStyle = 'rgba(20,20,30,0.55)';
+        ctx.fillRect(0, 0, 256, 240);
+        ctx.fillStyle = '#fff';
+        ctx.font = '16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ひとっとび', 128, 100);
+        ctx.font = '8px sans-serif';
+        ctx.fillText('穴をとびこえて、はたへ', 128, 118);
+        ctx.fillText('スタート または A ではじめる', 128, 150);
+        ctx.textAlign = 'left';
+      }
+      if (g.scene === 'clear') {
+        ctx.fillStyle = 'rgba(20,20,30,0.55)';
+        ctx.fillRect(0, 0, 256, 240);
+        ctx.fillStyle = '#fff';
+        ctx.font = '16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('クリア！', 128, 100);
+        ctx.font = '8px sans-serif';
+        ctx.fillText('点数 ' + g.score + '  最高 ' + g.hiScore, 128, 120);
+        ctx.fillText('スタート または A でもういちど', 128, 150);
+        ctx.textAlign = 'left';
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

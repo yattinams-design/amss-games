@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>もぐたた</title>
+</head>
+<body>
+<script src="pad.js"></script>
+<script src="engine.js"></script>
+<script>
+/* もぐたた。土台の部品を使って短く書く例（この script は 150 行以内）。 */
+(function () {
+  var COLS = 3, ROWS = 3, LIMIT = 30, OX = 52, OY = 52, GX = 76, GY = 64, R = 20;
+
+  function scaleOpt() {
+    var q = '';
+    try { q = (location.search.match(/[?&]scale=(pixel|fit)/) || [])[1] || ''; } catch (e) {}
+    return q || undefined;
+  }
+
+  function makeHoles() {
+    var a = [];
+    for (var j = 0; j < ROWS; j++) {
+      for (var i = 0; i < COLS; i++) a.push({ x: OX + i * GX, y: OY + j * GY, r: R, up: 0, life: 0 });
+    }
+    return a;
+  }
+
+  function reset(g) {
+    g.holes = makeHoles();
+    g.aim = 4;
+    g.left = LIMIT;
+    g.spawn = 0.35;
+    g.resetScore();
+  }
+
+  function hitHole(g, i) {
+    if (i < 0 || i > 8) return;
+    g.aim = i;
+    var h = g.holes[i];
+    if (h.up) { h.up = 0; h.life = 0; g.addScore(1); g.sfx('pip'); }
+    else g.sfx('bon');
+  }
+
+  function drawMogu(ctx, h) {
+    var x = h.x, y = h.y;
+    ctx.fillStyle = '#5c3a22';
+    ctx.beginPath(); ctx.arc(x, y + 2, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e8a060';
+    ctx.beginPath(); ctx.arc(x, y - 2, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f3d5a8';
+    ctx.beginPath(); ctx.arc(x, y + 1, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2a1a10';
+    ctx.fillRect(x - 4, y - 5, 2, 2);
+    ctx.fillRect(x + 2, y - 5, 2, 2);
+    ctx.fillStyle = '#d07040';
+    ctx.fillRect(x - 1, y - 12, 2, 4);
+    ctx.fillRect(x + 1, y - 13, 4, 2);
+  }
+
+  Amss.game({
+    width: 256, height: 240, storageKey: 'amss-mogutata-hi', title: 'もぐたた',
+    scale: scaleOpt(),
+    init: function (g) { reset(g); g.goto('title'); },
+    update: function (dt, g) {
+      if (g.scene !== 'play') {
+        if (g.pressed('START') || g.pressed('A')) { reset(g); g.goto('play'); g.sfx('pip'); }
+        return;
+      }
+      var ax = g.aim % 3, ay = (g.aim / 3) | 0;
+      if (g.pressed('LEFT') && ax > 0) g.aim--;
+      if (g.pressed('RIGHT') && ax < 2) g.aim++;
+      if (g.pressed('UP') && ay > 0) g.aim -= 3;
+      if (g.pressed('DOWN') && ay < 2) g.aim += 3;
+      if (g.pressed('A')) hitHole(g, g.aim);
+      (g.taps || []).forEach(function (t) {
+        var best = -1, bd = 1e9;
+        g.holes.forEach(function (h, i) {
+          var dx = t.x - h.x, dy = t.y - h.y, d = dx * dx + dy * dy;
+          if (d < bd && d < (h.r + 14) * (h.r + 14)) { bd = d; best = i; }
+        });
+        if (best >= 0) hitHole(g, best);
+      });
+      var elapsed = LIMIT - g.left;
+      var interval = Math.max(0.32, 1.05 - elapsed * 0.028);
+      var stay = Math.max(0.36, 0.95 - elapsed * 0.02);
+      var maxUp = elapsed > 12 ? 2 : 1;
+      g.spawn -= dt;
+      if (g.spawn <= 0) {
+        g.spawn = interval;
+        var down = [], upN = 0;
+        g.holes.forEach(function (h, i) { if (h.up) upN++; else down.push(i); });
+        if (down.length && upN < maxUp) {
+          var i = down[(Math.random() * down.length) | 0];
+          g.holes[i].up = 1;
+          g.holes[i].life = stay;
+        }
+      }
+      g.holes.forEach(function (h) {
+        if (h.up) { h.life -= dt; if (h.life <= 0) h.up = 0; }
+      });
+      g.left -= dt;
+      if (g.left <= 0) { g.left = 0; g.goto('over'); g.sfx('paa'); }
+    },
+    draw: function (ctx, g) {
+      ctx.fillStyle = '#6aa84f';
+      ctx.fillRect(0, 0, 256, 240);
+      ctx.fillStyle = '#4e7d3a';
+      ctx.fillRect(0, 200, 256, 40);
+      g.holes.forEach(function (h, i) {
+        ctx.fillStyle = '#2a2218';
+        ctx.beginPath(); ctx.ellipse(h.x, h.y + 8, 22, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1a140e';
+        ctx.beginPath(); ctx.ellipse(h.x, h.y + 8, 16, 7, 0, 0, Math.PI * 2); ctx.fill();
+        if (h.up) drawMogu(ctx, h);
+        if (i === g.aim) {
+          ctx.strokeStyle = '#fff4a0';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(h.x, h.y, 26, 0, Math.PI * 2); ctx.stroke();
+        }
+      });
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fillRect(0, 0, 256, 16);
+      ctx.fillStyle = '#fff';
+      ctx.font = '8px sans-serif';
+      ctx.fillText('点数 ' + g.score + '  最高 ' + g.hiScore + '  残り ' + Math.ceil(g.left) + '秒', 4, 11);
+      if (g.scene === 'title' || g.scene === 'over') {
+        ctx.fillStyle = 'rgba(20,30,16,0.55)';
+        ctx.fillRect(0, 0, 256, 240);
+        ctx.fillStyle = '#fff';
+        ctx.font = '16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(g.scene === 'over' ? '時間切れ！' : 'もぐたた', 128, 100);
+        ctx.font = '8px sans-serif';
+        if (g.scene === 'over') ctx.fillText('点数 ' + g.score + '  最高 ' + g.hiScore, 128, 120);
+        else ctx.fillText('十字で狙って、A か穴をタップ', 128, 118);
+        ctx.fillText('スタート または A ではじめる', 128, 150);
+        ctx.textAlign = 'left';
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
