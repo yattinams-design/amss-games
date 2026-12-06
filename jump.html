@@ -22,20 +22,12 @@
     g.resetScore();
   }
 
-  function inHole(p, holes) {
-    var L = p.x + 3, R = p.x + p.w - 3;
-    for (var i = 0; i < holes.length; i++) {
-      var h = holes[i];
-      if (L >= h.x && R <= h.x + h.w) return true;
-    }
-    return false;
-  }
-
+  /* 足元の真ん中が穴の上なら、その穴を返す（半分以上はみ出したら落ちる） */
   function holeOf(p, holes) {
-    var L = p.x + 3, R = p.x + p.w - 3;
+    var c = p.x + p.w / 2;
     for (var i = 0; i < holes.length; i++) {
       var h = holes[i];
-      if (L >= h.x && R <= h.x + h.w) return h;
+      if (c > h.x && c < h.x + h.w) return h;
     }
     return null;
   }
@@ -77,21 +69,22 @@
       if (g.isDown('LEFT')) p.vx -= RUN;
       if (g.isDown('RIGHT')) p.vx += RUN;
       if (p.on && g.pressed('A')) { p.vy = JUMP; p.on = false; g.sfx('pip'); }
-      var wasBelow = p.y + p.h > GY + 0.5, inH = holeOf(p, g.holes);
+      var wasBelow = p.y + p.h > GY + 0.5, prevHole = holeOf(p, g.holes);
       p.vy += GRAV * dt;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       if (p.x < 0) p.x = 0;
       if (p.x > WW - p.w) p.x = WW - p.w;
-      /* 穴の中（地面より下）にいるときは穴の壁から出られない（崖のぼり防止） */
-      if (wasBelow && inH) {
-        if (p.x + 3 < inH.x) p.x = inH.x - 3;
-        if (p.x + p.w - 3 > inH.x + inH.w) p.x = inH.x + inH.w - p.w + 3;
-      }
-      var hole = inHole(p, g.holes);
-      /* 着地は「上から地面に届いたとき」だけ。下からは地面の上へ戻さない */
-      if (p.y + p.h >= GY && !hole && !wasBelow) { p.y = GY - p.h; p.vy = 0; p.on = true; }
-      else { p.on = false; }
+      /* 地面より下に入ったら、その穴の左右の壁から出られない（崖のぼり防止） */
+      var hole = wasBelow ? prevHole : holeOf(p, g.holes);
+      if (p.y + p.h > GY && hole) {
+        if (p.x < hole.x) p.x = hole.x;
+        if (p.x + p.w > hole.x + hole.w) p.x = hole.x + hole.w - p.w;
+        p.on = false;
+      } else if (p.y + p.h >= GY && !wasBelow) {
+        /* 着地は上から地面に届いたときだけ */
+        p.y = GY - p.h; p.vy = 0; p.on = true;
+      } else { p.on = false; }
       if (p.y > 260) { g.sfx('bon'); reset(g); g.goto('play'); return; }
       if (p.x > g.bestX) { g.addScore(Math.floor(p.x - g.bestX)); g.bestX = p.x; }
       g.cam = Math.max(0, Math.min(WW - g.width, p.x - 80));
