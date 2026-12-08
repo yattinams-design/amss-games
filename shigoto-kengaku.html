@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タドコロさん向け AIチームのしごと見学</title>
+<style>
+:root{
+  --gold:#d9a400; --gold-d:#7a5a00; --blue:#2f6fdb; --blue-d:#1d4aa0; --green:#2e9e5b; --green-d:#1d6e3e;
+  --red:#d64545; --black:#262626; --bg:#f6f4ee; --ink:#222; --line:#ddd6c6; --card:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(16px,1.15vw,26px);-webkit-text-size-adjust:100%}
+html,body{min-height:100%}
+body{font-family:Meiryo,"Hiragino Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;overflow-x:hidden}
+button{font-family:inherit;font-size:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #f0d77a;outline-offset:2px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+
+/* ---------- ヘッダー ---------- */
+.top{display:flex;align-items:center;gap:.8rem;padding:.55rem 1.2rem;background:#fff;border-bottom:3px solid var(--gold);flex:none}
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0}
+.logo{width:2.4rem;height:2.4rem;border-radius:.6rem;background:var(--gold);color:#fff;font-weight:800;font-size:1.3rem;display:flex;align-items:center;justify-content:center;flex:none}
+.brand h1{font-size:1.35rem;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps{display:flex;gap:.35rem;margin:0 auto;list-style:none;align-items:center}
+.steps li{display:flex;align-items:center;gap:.4rem;padding:.2rem .7rem .2rem .25rem;border-radius:2rem;background:#eee9da;color:#6b6450;font-weight:700;font-size:.95rem;white-space:nowrap}
+.steps li .n{width:1.7rem;height:1.7rem;border-radius:50%;background:#c9c2b0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex:none}
+.steps li.now{background:#fff3cf;color:var(--gold-d);box-shadow:0 0 0 2px var(--gold)}
+.steps li.now .n{background:var(--gold)}
+.steps li.done{background:#e3f5ea;color:var(--green-d)}
+.steps li.done .n{background:var(--green)}
+.reset{margin-left:auto;flex:none;min-height:2.8rem;padding:.3rem 1.1rem;border:2px solid #888;border-radius:.7rem;background:#fff;color:#333;font-weight:700}
+.steps+.reset{margin-left:0}
+.reset:hover{background:#f1efe6}
+
+/* ---------- 画面共通 ---------- */
+.screen{flex:1;display:none;flex-direction:column;min-height:0;animation:fade .4s}
+.screen.on{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{min-height:3.4rem;padding:.5rem 2rem;border:none;border-radius:.9rem;font-weight:800;font-size:1.3rem}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue-d)}
+.btn.primary:hover:not(:disabled){background:#2a63c6}
+.btn.primary:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 var(--blue-d)}
+.btn.primary:disabled{background:#9aa9c4;box-shadow:none}
+.btn.sub{background:#fff;border:2px solid #888;color:#333;font-size:1.1rem;padding:.4rem 1.4rem}
+.btn.sub:hover:not(:disabled){background:#f1efe6}
+.btn.sub.on{background:#333;color:#fff}
+.btn.ok{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d)}
+.btn.ok:disabled{opacity:.4;box-shadow:none}
+.btn.ng{background:#fff;color:var(--red);border:2px solid var(--red);font-size:1.15rem}
+.btn.ng:disabled{opacity:.4}
+.note{font-size:.9rem;color:#555}
+
+/* ---------- 1. スタート ---------- */
+#s-start{align-items:center;justify-content:center;text-align:center;padding:2rem 1.2rem;gap:1.2rem}
+.hero-tag{font-size:1rem;font-weight:700;background:#fff3cf;color:var(--gold-d);border:2px solid var(--gold);border-radius:2rem;padding:.1rem 1rem}
+#s-start h2{font-size:clamp(2rem,4.2vw,4.4rem);letter-spacing:.05em;line-height:1.25}
+#s-start .lead{font-size:clamp(1.1rem,1.7vw,1.9rem);max-width:40em;color:#444}
+.team{display:flex;gap:.9rem;flex-wrap:wrap;justify-content:center;margin:.4rem 0}
+.mini{display:flex;flex-direction:column;align-items:center;gap:.25rem;min-width:5.6rem}
+.mini .face{width:3.6rem;height:3.6rem;font-size:1.5rem}
+.mini b{font-size:1rem}
+.mini span{font-size:.8rem;color:#555}
+.face{border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+#s-start .btn{font-size:clamp(1.4rem,2vw,2.2rem);padding:.7rem 3.4rem;min-height:4rem}
+
+/* ---------- 2. お題を選ぶ ---------- */
+#s-pick{padding:1.4rem 1.4rem 1rem;gap:1rem;max-width:68rem;width:100%;margin:0 auto;justify-content:center}
+#s-pick h2{font-size:clamp(1.5rem,2.4vw,2.6rem)}
+#s-pick .hint{color:#555;font-size:1.05rem}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.topic{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.3rem;text-align:left;min-height:7.5rem;padding:1rem 1.1rem;background:#fffaf0;border:3px solid var(--gold);border-radius:1rem;color:#4a3800}
+.topic .no{font-size:.85rem;font-weight:800;background:var(--gold);color:#fff;border-radius:1rem;padding:0 .7rem}
+.topic .tx{font-size:1.25rem;font-weight:800;line-height:1.35}
+.topic:hover:not(:disabled){background:#ffeebb}
+.topic.on{background:var(--gold);color:#fff;box-shadow:0 0 0 4px rgba(217,164,0,.35)}
+.topic.on .no{background:#fff;color:var(--gold-d)}
+.free-row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.free-row label{font-weight:700}
+#free{flex:1;min-width:14rem;font-family:inherit;font-size:1.15rem;min-height:3.4rem;padding:.4rem 1rem;border:2px solid #bbb;border-radius:.8rem;background:#fff}
+#free:focus{border-color:var(--gold)}
+.go-row{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.3rem}
+.go-row .msg-hint{font-size:1rem;color:#555}
+
+/* ---------- 3. 作業中 ---------- */
+#s-work{padding:.7rem 1.2rem .6rem;gap:.7rem}
+.ball{background:#222;color:#fff;border-radius:1rem;padding:.6rem 1rem;display:flex;flex-direction:column;gap:.45rem;flex:none}
+.ball-row{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.ball .q{font-weight:700;color:#ffd75e;white-space:nowrap}
+.ball .who{font-size:1.3rem;font-weight:800;padding:.05rem 1rem;border-radius:2rem;background:#666;white-space:nowrap;transition:background .3s}
+.ball .what{font-size:1.1rem;flex:1;min-width:12rem}
+.ball .ff{min-height:2.8rem;font-size:1rem;padding:.2rem 1rem;margin-left:auto}
+.bar{height:.7rem;background:#444;border-radius:1rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd75e,#7ddc9a);border-radius:1rem;transition:width .8s ease}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none}
+.chips li{font-size:.85rem;font-weight:700;padding:.05rem .75rem;border-radius:2rem;background:#3a3a3a;color:#aaa;transition:all .3s}
+.chips li.now{background:#ffd75e;color:#222;animation:blink 1.1s infinite}
+.chips li.done{background:#2e7d4e;color:#fff}
+@keyframes blink{50%{box-shadow:0 0 0 4px rgba(255,215,94,.45)}}
+
+.work-main{flex:1;display:grid;grid-template-columns:14.5rem minmax(22rem,1.15fr) minmax(0,1fr);gap:.9rem;min-height:0}
+.cast{display:flex;flex-direction:column;gap:.55rem;padding:.4rem .4rem .2rem .2rem}
+.pcard{position:relative;display:flex;align-items:center;gap:.6rem;padding:.4rem .7rem;background:#fff;border:3px solid var(--c);border-radius:.9rem;flex:1;min-height:3.6rem;transition:transform .3s,box-shadow .3s,opacity .3s}
+.pcard .face{width:2.7rem;height:2.7rem;font-size:1.2rem}
+.pcard .nm{font-size:1.1rem;font-weight:800;line-height:1.2}
+.pcard .role{font-size:.8rem;color:#444;line-height:1.3}
+.pcard.active{transform:scale(1.04);box-shadow:0 0 0 4px var(--c),0 6px 16px rgba(0,0,0,.25)}
+.pcard.active::after{content:"作業中";position:absolute;right:-.4rem;top:-.7rem;background:#ffd75e;color:#222;font-size:.8rem;font-weight:800;border-radius:1rem;padding:0 .6rem;border:2px solid #222}
+.pcard.idle{opacity:.78}
+
+.board{display:flex;flex-direction:column;gap:.4rem;min-height:0}
+.board h3,.talk h3{font-size:1.05rem}
+.board h3 small{font-weight:400;font-size:.85rem;color:#555}
+.mandala{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:.4rem;min-height:0}
+.cell{background:#fff;border:2px dashed #c9c2b0;border-radius:.7rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:.35rem;font-size:1rem;font-weight:700;line-height:1.3;position:relative;transition:all .35s;color:#aaa;overflow:hidden;min-height:3.4rem}
+.cell.filled{border:3px solid var(--green);background:#eefaf2;color:#143d24;animation:pop .45s}
+.cell.center{border-color:var(--gold);background:#fff6d8;color:#5a4300}
+.cell.center.filled{border:3px solid var(--gold)}
+.cell.chk{border-color:var(--red);background:#fdeeee;color:#5a1414}
+.cell.cmt{border-color:var(--black);background:#eee;color:#000}
+.cell.fixed{border-color:var(--green);background:#d8f5e2;animation:pop .5s}
+.cell .tag{position:absolute;top:2px;left:4px;font-size:.7rem;font-weight:800;color:#fff;padding:0 .4rem;border-radius:.5rem}
+.tag.r{background:var(--red)}.tag.k{background:var(--black)}.tag.g{background:var(--green)}
+@keyframes pop{0%{transform:scale(.7);opacity:.2}70%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
+
+.talk{display:flex;flex-direction:column;gap:.4rem;min-height:0}
+.log{flex:1;min-height:10rem;overflow-y:auto;background:#fff;border:2px solid var(--line);border-radius:.9rem;padding:.6rem .7rem;display:flex;flex-direction:column;gap:.55rem}
+.msg{display:flex;gap:.5rem;align-items:flex-start;animation:slide .35s}
+.msg .b{flex:none;font-size:.8rem;font-weight:800;color:#fff;background:var(--c);border-radius:1rem;padding:0 .7rem;margin-top:.25rem}
+.msg .t{font-size:1.05rem;line-height:1.45}
+.empty{color:#888;margin:auto;text-align:center}
+@keyframes slide{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- 4. 結果 ---------- */
+#s-result{padding:.9rem 1.2rem 1rem;gap:.8rem}
+.res-head{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.res-head h2{font-size:clamp(1.5rem,2.3vw,2.4rem);color:var(--blue)}
+.res-head .req{font-size:1.05rem;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:2rem;padding:.1rem 1rem}
+.res-grid{flex:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1rem;min-height:0}
+.panel{background:#fff;border:3px solid var(--blue);border-radius:1.1rem;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.panel.plain{border-color:var(--line);border-width:2px}
+.panel h3{font-size:1.15rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.deliv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.8rem;align-items:stretch;flex:1;min-height:0}
+.deliv .mandala{min-height:12rem}
+.deliv .cell{font-size:.85rem;min-height:2.6rem}
+.sum{margin-left:1.2rem;font-size:1rem}
+.sum li{margin:.15rem 0}
+.who-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.who-list li{display:grid;grid-template-columns:2.4rem 1fr auto;gap:.6rem;align-items:center;padding:.3rem .5rem;border:2px solid var(--c);border-radius:.8rem;background:#fff}
+.who-list .face{width:2.4rem;height:2.4rem;font-size:1.05rem}
+.who-list .nm{font-weight:800;font-size:1rem;line-height:1.25}
+.who-list .do{font-size:.88rem;color:#444;line-height:1.3}
+.who-list .tm{font-weight:800;font-size:1rem;white-space:nowrap;color:#333}
+.total{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3rem;padding:.4rem .8rem;background:#eef3fd;border-radius:.8rem;font-weight:800}
+.total small{font-weight:700;color:#555;font-size:.8rem}
+.human-box{border:3px solid var(--gold);background:#fffaf0;border-radius:1rem;padding:.6rem .9rem;display:flex;flex-direction:column;gap:.5rem}
+.human{display:inline-block;font-size:.95rem;font-weight:800;background:var(--gold);color:#fff;border-radius:1rem;padding:.05rem .9rem}
+.human-line{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.human-note{font-weight:700;color:var(--gold-d);font-size:1rem}
+.dec{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.dec .btn{font-size:1.2rem;padding:.4rem 1.5rem}
+.thanks{display:none;font-weight:800;color:var(--green)}
+.thanks.show{display:block}
+.res-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;flex:none}
+.res-actions .btn{min-width:11rem}
+
+footer{text-align:center;font-size:.85rem;color:#555;padding:.35rem .6rem;background:#fff;border-top:1px solid var(--line);flex:none}
+
+/* ---------- 画面サイズ ---------- */
+@media (max-width:1100px){
+  .work-main{grid-template-columns:13rem minmax(0,1fr)}
+  .talk{grid-column:1/-1;min-height:13rem}
+  .res-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  html{font-size:16px}
+  .top{flex-wrap:wrap;padding:.5rem .8rem;gap:.4rem}
+  .brand h1{font-size:1.1rem}
+  .steps{order:3;width:100%;margin:0;justify-content:space-between}
+  .steps li{padding:.15rem .3rem;flex:1;justify-content:center}
+  .steps li .t{display:none}
+  .steps li.now .t{display:inline}
+  .steps li.now{flex:2.2}
+  .topics{grid-template-columns:1fr}
+  .topic{min-height:4.6rem}
+  #s-pick{padding:1rem .9rem}
+  .btn.primary{width:100%}
+  #s-work{padding:.5rem .7rem}
+  .work-main{display:flex;flex-direction:column;gap:.7rem}
+  .cast{flex-direction:row;overflow-x:auto;padding:.7rem .2rem .4rem}
+  .pcard{flex:none;min-width:11.5rem}
+  .pcard .role{display:none}
+  .board{min-height:21rem}
+  .talk{min-height:14rem}
+  .cell{font-size:.85rem}
+  .ball .ff{margin-left:0}
+  .deliv{grid-template-columns:1fr}
+  .deliv .mandala{min-height:14rem}
+  .who-list li{grid-template-columns:2.4rem 1fr}
+  .who-list .tm{grid-column:2}
+  .res-actions .btn{flex:1;min-width:9rem}
+  #s-result{padding:.7rem .8rem}
+}
+@media (max-width:760px) and (orientation:portrait){ .reset{padding:.3rem .8rem} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">AI</span><h1>AIチームのしごと見学</h1></div>
+  <ol class="steps" id="steps" aria-label="いまの段階"></ol>
+  <button class="reset" id="reset" type="button">最初に戻る</button>
+</header>
+
+<!-- 1 スタート -->
+<section class="screen on" id="s-start" aria-labelledby="t-start">
+  <span class="hero-tag">デモ用の画面です</span>
+  <h2 id="t-start">はじめてのIT、いっしょに見てみましょう</h2>
+  <p class="lead">頼みごとを1つ選ぶと、タドコロさんが頼み、アムス・サムス・ミオが役割を分けて進める様子を、順番に見られます。最後に、タドコロさんが承認します。</p>
+  <div class="team" id="team"></div>
+  <button class="btn primary" id="begin" type="button">はじめる</button>
+  <p class="note">所要時間は約2分です。ボタンを押すだけで、すべて自動で進みます。</p>
+</section>
+
+<!-- 2 お題を選ぶ -->
+<section class="screen" id="s-pick" aria-labelledby="t-pick">
+  <h2 id="t-pick">頼みたいお題を選んでください</h2>
+  <p class="hint">下の3つから選ぶか、自分の言葉で入力して、「頼む」を押します。お題は見本です。</p>
+  <div class="topics" id="topics"></div>
+  <div class="free-row">
+    <label for="free">自由に入力：</label>
+    <input id="free" type="text" maxlength="40" placeholder="例：サーバーって何？" autocomplete="off">
+  </div>
+  <p class="note" id="free-note">自由入力は、内容に近い型を選んで分けます（デモ用の例です）。</p>
+  <div class="go-row">
+    <button class="btn primary" id="go" type="button" disabled>頼む</button>
+    <span class="msg-hint" id="gohint">お題を選ぶか、入力してください。</span>
+  </div>
+</section>
+
+<!-- 3 作業中 -->
+<section class="screen" id="s-work" aria-label="チームの作業">
+  <div class="ball" aria-live="polite">
+    <div class="ball-row">
+      <span class="q">いま作業しているのは：</span>
+      <span class="who" id="who">まだ誰も始めていません</span>
+      <span class="what" id="what"></span>
+      <button class="btn sub ff" id="ff" type="button">早送り</button>
+    </div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barwrap"><i id="barfill"></i></div>
+    <ul class="chips" id="chips"></ul>
+  </div>
+  <div class="work-main">
+    <div class="cast" id="cast"></div>
+    <div class="board">
+      <h3>説明の分け方（9マス） <small>真ん中がお題、まわりの8つが説明の部品</small></h3>
+      <div class="mandala" id="mandala"></div>
+    </div>
+    <div class="talk">
+      <h3>チームのやりとり</h3>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 結果 -->
+<section class="screen" id="s-result" aria-labelledby="t-res">
+  <div class="res-head">
+    <h2 id="t-res">できました！</h2>
+    <span class="req" id="res-req"></span>
+  </div>
+  <div class="res-grid">
+    <div class="panel">
+      <h3>できあがったもの <span class="note">（デモ用の例）</span></h3>
+      <div class="deliv">
+        <div class="mandala" id="rmandala"></div>
+        <ul class="sum" id="sumList"></ul>
+      </div>
+    </div>
+    <div class="panel plain">
+      <h3>だれが、何をしたか</h3>
+      <ul class="who-list" id="wholist"></ul>
+      <div class="total"><span>合計：約2分30秒</span><small>かかった時間は、すべてデモ用の例です</small></div>
+      <div class="human-box">
+        <div class="human-line"><span class="human">タドコロさんが決めます</span><span class="human-note">頼んだ人が、最後に承認します</span></div>
+        <div class="dec">
+          <button class="btn ok" id="approve" type="button">承認する</button>
+          <button class="btn ng" id="redo" type="button">直してもらう</button>
+          <span class="thanks" id="thanks">承認ありがとうございます。これで完成です。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="res-actions">
+    <button class="btn primary" id="again" type="button">もう一度</button>
+    <button class="btn sub" id="another" type="button">別のお題</button>
+  </div>
+</section>
+
+<footer>デモ用の画面です。動きと数字は見本（デモ用の例）で、実際の仕事の内容とは異なります。</footer>
+
+<script>
+(function(){
+"use strict";
+
+var CAST = {
+  tad:{n:"タドコロさん",s:"タドコロ",c:"#d9a400",r:"頼む人・最後に決める人",f:"タ"},
+  ams:{n:"アムス",s:"アムス",c:"#2e9e5b",r:"作るAI：仕事を分けて、説明の下書きを作る",f:"ア"},
+  sam:{n:"サムス",s:"サムス",c:"#d64545",r:"確かめるAI：下書きを見て、直す点を伝える",f:"サ"},
+  mio:{n:"ミオ",s:"ミオ",c:"#262626",r:"使う人目線のAI：初めての人として試す",f:"ミ"}
+};
+var STEP_NAMES = ["頼みを出す","仕事の分け方","確認","試し読み","直し","報告"];
+var SCREENS = ["start","pick","work","result"];
+var SCREEN_NAMES = ["はじめる","頼みを選ぶ","役割が順に動く","結果と人の承認"];
+var WHO_DID = [
+  {k:"tad",d:"頼みを出して、最後に承認する",t:"約20秒"},
+  {k:"ams",d:"説明を8つに分け、直しも行った",t:"約1分10秒"},
+  {k:"sam",d:"下書きを確かめ、直す点を3つ伝えた",t:"約30秒"},
+  {k:"mio",d:"初めて聞く人として、気になる点を2つ伝えた",t:"約30秒"}
+];
+
+var SAMPLES = [
+ { req:"クラウドって何？",
+   cells:["ひとことで言うと","建物でたとえると","自分のパソコンとの違い","会社の中にあるものとの違い","何が置いてあるか","だれが管理するか","いいところと気をつけるところ","次に覚える一言"],
+   checks:[[0,"「ひとこと」が少し長くて、記憶に残りにくいです。短くしましょう。"],[3,"会社の中との違いが、まだぼんやりしています。"],[7,"次に覚える一言が決まっていません。"]],
+   comments:[[1,"たとえの「貸し倉庫」は分かりやすいです。最初のほうに出してほしいです。"],[0,"むずかしい言葉が残っていると、初めての人はそこで止まってしまいます。"]],
+   fixes:[[0,"ひとこと：会社の外で借りているパソコンや棚"],[3,"会社の中との違い：場所が社外、管理も借り先"],[7,"次に覚える一言：外の貸し倉庫"]],
+   sum:["「クラウド」を、会社の外で借りているパソコンや棚、とひとことにしました。","建物のたとえは「外の貸し倉庫」です。","会社の中にあるものとの違いと、次に覚える一言もそろえました。"]},
+ { req:"パスワードの安全な決め方",
+   cells:["なぜ大切か","弱い例と強い例","決め方のコツ","覚えておく方法","やってはいけないこと","使い回しについて","忘れたときの手順","今日からできる一歩"],
+   checks:[[1,"弱い例と強い例が、対になっていません。並べて比べられるようにしましょう。"],[4,"やってはいけないことが多すぎます。大事な3つに絞りましょう。"],[7,"今日からできる一歩が、まだ具体的ではありません。"]],
+   comments:[[2,"「文字種を混ぜる」だけでは、初めての人は作り方がイメージしにくいです。"],[5,"使い回しの話は、なぜだめなのかが先にあると納得しやすいです。"]],
+   fixes:[[1,"弱い例と強い例（並べて見比べ）"],[4,"やってはいけないこと：大事な3つ"],[7,"今日からできる一歩：新しいパスワードを1つ決める"]],
+   sum:["パスワードは、自分だけが知る合言葉、と説明しました。","弱い例と強い例を並べ、やってはいけないことは3つに絞りました。","今日からできる一歩は、新しいパスワードを1つ決めることです。"]},
+ { req:"AIに頼むときのコツ",
+   cells:["ふだんの言葉で頼む","相手の前提を伝える","たとえを頼む","ひとつずつ聞く","答えが難しかったときの合図","短く言い直してもらう","大事な一言を聞く","今日の頼み方の型"],
+   checks:[[1,"「前提を伝える」の例文がありません。そのまま使える文を入れましょう。"],[4,"合図の言葉が散らばっています。3つにまとめましょう。"],[7,"頼み方の型が長いです。1行に収めましょう。"]],
+   comments:[[0,"最初に「ふだんの言葉で大丈夫」と書いてあると、安心して頼めます。"],[3,"ひとつずつ聞く理由が短いと、ついまとめて聞きたくなります。"]],
+   fixes:[[1,"前提の伝え方：初めての人向けに、たとえて、ひとつずつ"],[4,"合図は3つ：短く／別のたとえ／大事な一言"],[7,"頼み方の型：初めての人に、たとえて、ひとつずつ教えて"]],
+   sum:["頼むときは、ふだんの言葉で大丈夫、と最初に伝えます。","前提の伝え方と、答えが難しかったときの合図（3つ）をそろえました。","今日の頼み方の型は、「初めての人に、たとえて、ひとつずつ教えて」です。"]}
+];
+
+function shortReq(t){
+  return t.length>14 ? t.slice(0,14)+"…" : t;
+}
+function hasAny(t, words){
+  for(var i=0;i<words.length;i++) if(t.indexOf(words[i])!==-1) return true;
+  return false;
+}
+function scOf(t, cells, checks, comments, fixes, sum){
+  return {req:t, cells:cells, checks:checks, comments:comments, fixes:fixes, sum:sum};
+}
+function freeWord(t){
+  var s=shortReq(t);
+  return scOf(t,
+    ["ひとことで言うと","建物でたとえると","似ている言葉との違い","どこにあるか","何のために使うか","いいところ","気をつけるところ","次に覚える一言"],
+    [[0,"「ひとこと」が少し長くて、記憶に残りにくいです。短くしましょう。"],[2,"似ている言葉との違いが、まだぼんやりしています。"],[7,"次に覚える一言が決まっていません。"]],
+    [[1,"たとえが先にあると、初めての人もイメージしやすいです。"],[0,"むずかしい言葉が残っていると、そこで止まってしまいます。"]],
+    [[0,"ひとこと：短い言葉で言い切った"],[2,"似ている言葉との違い：対にして整理"],[7,"次に覚える一言：たとえの言葉"]],
+    ["「"+s+"」を、短いひとことと、建物のたとえで説明しました。","似ている言葉との違いも、対にして整理しました。","次に覚える一言もそろえました。"]
+  );
+}
+function freePass(t){
+  var s=shortReq(t);
+  return scOf(t,
+    ["なぜ大切か","弱い例と強い例","決め方のコツ","覚えておく方法","やってはいけないこと","使い回しについて","忘れたときの手順","今日からできる一歩"],
+    [[1,"弱い例と強い例が、対になっていません。並べて比べられるようにしましょう。"],[4,"やってはいけないことが多すぎます。大事な3つに絞りましょう。"],[7,"今日からできる一歩が、まだ具体的ではありません。"]],
+    [[2,"決め方のコツが、初めての人には少し抽象的です。"],[5,"使い回しの話は、なぜだめなのかが先にあると納得しやすいです。"]],
+    [[1,"弱い例と強い例（並べて見比べ）"],[4,"やってはいけないこと：大事な3つ"],[7,"今日からできる一歩：今日できることを1つ"]],
+    ["「"+s+"」について、大切さ・決め方・やってはいけないことを整理しました。","弱い例と強い例を並べ、注意点は3つに絞りました。","今日からできる一歩も入れました。"]
+  );
+}
+function freeAsk(t){
+  var s=shortReq(t);
+  return scOf(t,
+    ["ふだんの言葉で頼む","相手の前提を伝える","たとえを頼む","ひとつずつ聞く","答えが難しかったときの合図","短く言い直してもらう","大事な一言を聞く","今日の頼み方の型"],
+    [[1,"「前提を伝える」の例文がありません。そのまま使える文を入れましょう。"],[4,"合図の言葉が散らばっています。3つにまとめましょう。"],[7,"頼み方の型が長いです。1行に収めましょう。"]],
+    [[0,"最初に「ふだんの言葉で大丈夫」と書いてあると、安心して頼めます。"],[3,"ひとつずつ聞く理由が短いと、ついまとめて聞きたくなります。"]],
+    [[1,"前提の伝え方：初めての人向けに、たとえて、ひとつずつ"],[4,"合図は3つ：短く／別のたとえ／大事な一言"],[7,"頼み方の型：初めての人に、たとえて、ひとつずつ教えて"]],
+    ["「"+s+"」について、ふだんの言葉で頼んでよいことを最初に伝えます。","前提の伝え方と、答えが難しかったときの合図をそろえました。","今日の頼み方の型も、1行にまとめました。"]
+  );
+}
+function freeGeneric(t){
+  var s=shortReq(t);
+  return scOf(t,
+    ["ひとことで言うと","やさしいたとえ","分けると何があるか","順番に見ると","気をつける点","よくあるつまずき","確かめ方","次に覚える一言"],
+    [[0,"「ひとこと」が広すぎます。何が分かればよいか、1つに絞りましょう。"],[2,"分ける内容が大づかみです。小さな段に分けましょう。"],[7,"次に覚える一言が決まっていません。"]],
+    [[1,"たとえが先にあると、初めての人もイメージしやすいです。"],[4,"気をつける点が、初めての人には少し分かりにくいです。"]],
+    [[0,"ひとこと：1つに絞った"],[2,"分けると何があるか（小さな段に分けた）"],[7,"次に覚える一言：短い言葉"]],
+    ["「"+s+"」を、短いひとことと、やさしいたとえで整理しました。","中身を小さな段に分け、気をつける点も入れました。","次に覚える一言もそろえました。"]
+  );
+}
+function freeScenario(t){
+  if(hasAny(t,["パスワード","合言葉","ログイン","暗証"])) return freePass(t);
+  if(hasAny(t,["頼む","コツ","聞き方","質問の仕方","頼み方"])) return freeAsk(t);
+  if(hasAny(t,["クラウド","サーバー","データベース","ネットワーク","コード","プログラム","システム","クライアント","コマンド","クエリ","スクリプト","プラットフォーム"])) return freeWord(t);
+  if(hasAny(t,["って何","とは","意味","教えて","説明"])) return freeWord(t);
+  return freeGeneric(t);
+}
+
+/* ---- DOM ---- */
+function $(id){return document.getElementById(id);}
+var screenEls={}; SCREENS.forEach(function(n){screenEls[n]=$("s-"+n);});
+var stepsEl=$("steps"), teamEl=$("team"), topicsEl=$("topics"), freeEl=$("free"), goBtn=$("go"), goHint=$("gohint");
+var castEl=$("cast"), mandalaEl=$("mandala"), rmandalaEl=$("rmandala"), logEl=$("log"), chipsEl=$("chips");
+var whoEl=$("who"), whatEl=$("what"), barFill=$("barfill"), barWrap=$("barwrap"), ffBtn=$("ff");
+var sumList=$("sumList"), wholistEl=$("wholist"), resReq=$("res-req");
+var approveBtn=$("approve"), redoBtn=$("redo"), thanksEl=$("thanks");
+
+var stepLis=[], cardEls={}, cells=[], rcells=[], chipEls=[], topicBtns=[];
+var token=0, fast=false, running=false, cur=null, selected=-1, redoCount=0, mainLen=0, redoLi=null, curScreen="start";
+
+function face(k,cls){
+  var f=document.createElement("div"); f.className="face "+(cls||""); f.style.setProperty("--c",CAST[k].c); f.textContent=CAST[k].f; return f;
+}
+
+function buildStatic(){
+  SCREEN_NAMES.forEach(function(n,i){
+    var li=document.createElement("li");
+    li.innerHTML='<span class="n"></span><span class="t"></span>';
+    li.querySelector(".n").textContent=String(i+1); li.querySelector(".t").textContent=n;
+    stepsEl.appendChild(li); stepLis.push(li);
+  });
+  ["tad","ams","sam","mio"].forEach(function(k){
+    var m=document.createElement("div"); m.className="mini"; m.appendChild(face(k));
+    var b=document.createElement("b"); b.textContent=CAST[k].n; m.appendChild(b);
+    var sp=document.createElement("span");
+    var short=CAST[k].r.indexOf("：")>=0 ? CAST[k].r.split("：")[0] : CAST[k].r;
+    sp.textContent=short; m.appendChild(sp);
+    teamEl.appendChild(m);
+  });
+  SAMPLES.forEach(function(sc,i){
+    var b=document.createElement("button"); b.type="button"; b.className="topic"; b.setAttribute("data-i",String(i));
+    b.innerHTML='<span class="no"></span><span class="tx"></span>';
+    b.querySelector(".no").textContent="お題 "+(i+1); b.querySelector(".tx").textContent=sc.req;
+    topicsEl.appendChild(b); topicBtns.push(b);
+  });
+  ["tad","ams","sam","mio"].forEach(function(k){
+    var d=document.createElement("div"); d.className="pcard idle"; d.style.setProperty("--c",CAST[k].c);
+    d.appendChild(face(k));
+    var w=document.createElement("div"); w.innerHTML='<div class="nm"></div><div class="role"></div>';
+    w.querySelector(".nm").textContent=CAST[k].n; w.querySelector(".role").textContent=CAST[k].r;
+    d.appendChild(w); castEl.appendChild(d); cardEls[k]=d;
+  });
+  for(var i=0;i<9;i++){
+    var c=document.createElement("div"); c.className="cell"+(i===4?" center":""); mandalaEl.appendChild(c); cells.push(c);
+    var r=document.createElement("div"); r.className="cell filled"+(i===4?" center":""); rmandalaEl.appendChild(r); rcells.push(r);
+  }
+  STEP_NAMES.forEach(function(n){var li=document.createElement("li"); li.textContent=n; chipsEl.appendChild(li); chipEls.push(li);});
+  WHO_DID.forEach(function(w){
+    var li=document.createElement("li"); li.style.setProperty("--c",CAST[w.k].c);
+    li.appendChild(face(w.k));
+    var m=document.createElement("div"); m.innerHTML='<div class="nm"></div><div class="do"></div>';
+    m.querySelector(".nm").textContent=CAST[w.k].n; m.querySelector(".do").textContent=w.d; li.appendChild(m);
+    var t=document.createElement("div"); t.className="tm"; t.textContent=w.t; li.appendChild(t);
+    wholistEl.appendChild(li);
+  });
+}
+function cellIndex(k){ return k<4?k:k+1; }
+
+function show(name){
+  curScreen=name;
+  SCREENS.forEach(function(n){ screenEls[n].classList.toggle("on",n===name); });
+  var idx=SCREENS.indexOf(name);
+  stepLis.forEach(function(li,i){ li.className = i<idx?"done":(i===idx?"now":""); li.setAttribute("aria-current", i===idx?"step":"false"); });
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+
+function sleep(ms){
+  var my=token;
+  return new Promise(function(res,rej){
+    setTimeout(function(){ if(my!==token) rej("cancel"); else res(); }, fast?ms*0.12:ms);
+  });
+}
+function holder(k,text,step){
+  Object.keys(cardEls).forEach(function(x){cardEls[x].classList.remove("active");cardEls[x].classList.add("idle");});
+  if(k){cardEls[k].classList.add("active");cardEls[k].classList.remove("idle");}
+  if(k){whoEl.textContent=CAST[k].s;whoEl.style.background=CAST[k].c;}
+  else {whoEl.textContent="まだ誰も始めていません";whoEl.style.background="#666";}
+  whatEl.textContent=text;
+  chipEls.forEach(function(d,i){d.className=(i<step?"done":(i===step?"now":""));});
+  var pct = step<0 ? 0 : Math.round(Math.min(step+1,6)/6*100);
+  if(step>=5 && k==="tad") pct=100;
+  barFill.style.width=pct+"%"; barWrap.setAttribute("aria-valuenow",String(pct));
+}
+function say(k,text){
+  var e=logEl.querySelector(".empty"); if(e) e.remove();
+  var m=document.createElement("div"); m.className="msg"; m.style.setProperty("--c",CAST[k].c);
+  var b=document.createElement("span"); b.className="b"; b.textContent=CAST[k].s;
+  var t=document.createElement("span"); t.className="t"; t.textContent=text;
+  m.appendChild(b); m.appendChild(t); logEl.appendChild(m); logEl.scrollTop=logEl.scrollHeight;
+}
+function tag(cell,cls,txt){
+  var g=document.createElement("span"); g.className="tag "+cls; g.textContent=txt; cell.appendChild(g);
+}
+function resetBoard(){
+  cells.forEach(function(c,i){c.className="cell"+(i===4?" center":""); c.textContent=i===4?"お題":"　";});
+  logEl.innerHTML='<div class="empty">ここに、チームのやりとりが出てきます。</div>';
+  approveBtn.disabled=false; redoBtn.disabled=false; thanksEl.classList.remove("show");
+  sumList.innerHTML=""; redoCount=0; redoLi=null; mainLen=0;
+  holder(null,"「頼む」を受けて、まもなく始まります。",-1);
+}
+function setBusy(b){ running=b; }
+
+async function runMain(sc){
+  var c=cells[4];
+  holder("tad","頼みごとを出しています。",0);
+  say("tad","「"+sc.req+"」を、やさしく教えてほしいです。");
+  await sleep(2200);
+  say("tad","アムスさん、お願いします。");
+  await sleep(1600);
+
+  holder("ams","説明の分け方（9マス）を作っています。",1);
+  say("ams","分かりました。お題を真ん中に置いて、まわりの8つに分けますね。");
+  c.textContent=sc.req; c.classList.add("filled");
+  await sleep(900);
+  for(var i=0;i<8;i++){
+    var el=cells[cellIndex(i)]; el.textContent=sc.cells[i]; el.classList.add("filled");
+    await sleep(430);
+  }
+  say("ams","8つの部分に分けられました（真ん中はお題）。サムスにお渡しします。");
+  await sleep(1200);
+
+  holder("sam","下書きを確かめて、直す点を3つ見つけます。",2);
+  say("sam","確認しました。直す点は3つです。");
+  await sleep(900);
+  for(i=0;i<3;i++){
+    var ck=sc.checks[i], ce=cells[cellIndex(ck[0])];
+    ce.classList.add("chk"); tag(ce,"r","直す"+(i+1));
+    say("sam",(i+1)+"つ目："+ck[1]);
+    await sleep(1150);
+  }
+  await sleep(500);
+
+  holder("mio","初めて聞く人として試して、分かりにくい所を伝えます。",3);
+  say("mio","初めての人の目で見ました。気になった点は2つです。");
+  await sleep(1100);
+  for(i=0;i<2;i++){
+    var cm=sc.comments[i], me=cells[cellIndex(cm[0])];
+    me.classList.add("cmt"); tag(me,"k","感想"+(i+1));
+    say("mio",(i+1)+"つ目："+cm[1]);
+    await sleep(1400);
+  }
+  await sleep(400);
+
+  holder("ams","指摘をもとに、直しています。",4);
+  await sleep(1000);
+  for(i=0;i<3;i++){
+    var fx=sc.fixes[i], fe=cells[cellIndex(fx[0])];
+    fe.textContent=fx[1]; fe.classList.remove("chk"); fe.classList.add("fixed"); tag(fe,"g","直した");
+    await sleep(750);
+  }
+  cells.forEach(function(x){x.classList.remove("chk","cmt");});
+  say("ams","3か所を直し、分かりにくい言葉も言い換えました。");
+  await sleep(1200);
+
+  holder("ams","結果をまとめて、タドコロさんに報告します。",5);
+  say("ams","できました。ご確認ください。");
+  mainLen=logEl.children.length;
+  await sleep(1400);
+  holder("tad","ここから先は、タドコロさんが決めます。",5);
+  chipEls.forEach(function(d){d.className="done";});
+  await sleep(1000);
+  showResult(sc);
+}
+
+function syncResultBoard(){
+  cells.forEach(function(c,i){
+    var r=rcells[i]; r.textContent=c.firstChild?c.firstChild.textContent:"";
+    r.className="cell filled"+(i===4?" center":"");
+  });
+}
+function showResult(sc){
+  syncResultBoard();
+  sumList.innerHTML="";
+  sc.sum.forEach(function(s){var li=document.createElement("li"); li.textContent=s; sumList.appendChild(li);});
+  if(redoCount>0){
+    redoLi=document.createElement("li");
+    redoLi.textContent="見直し済み：言葉をさらにやさしくしました（"+(redoCount+1)+"回目）。";
+    sumList.appendChild(redoLi);
+  }
+  resReq.textContent="お題：「"+sc.req+"」";
+  thanksEl.classList.remove("show"); approveBtn.disabled=false; redoBtn.disabled=false;
+  show("result");
+}
+
+async function runRedo(sc){
+  while(logEl.children.length>mainLen && mainLen>0){ logEl.removeChild(logEl.lastChild); }
+  show("work");
+  holder("sam","直したところを、もう一度確かめています。",2);
+  say("sam","もう一度見直します。さきほどの3点を確かめますね。");
+  var marks=sc.fixes.map(function(f){return cells[cellIndex(f[0])];});
+  for(var i=0;i<marks.length;i++){
+    marks[i].classList.remove("fixed"); marks[i].classList.add("chk"); await sleep(700);
+  }
+  say("sam","3点とも直っていました。言葉をもう少しやさしくしましょう。");
+  await sleep(1500);
+  holder("ams","やさしい言葉に直しています。",4);
+  say("ams","分かりました。やさしい言い方に直しました。");
+  marks.forEach(function(m){m.classList.remove("chk"); m.classList.add("fixed");});
+  redoCount++;
+  await sleep(1800);
+  holder("ams","見直した結果を、タドコロさんに報告します。",5);
+  say("ams","見直しが終わりました。ご確認ください。");
+  await sleep(1400);
+  holder("tad","ここから先は、タドコロさんが決めます。",5);
+  chipEls.forEach(function(d){d.className="done";});
+  await sleep(1000);
+  showResult(sc);
+}
+
+async function guard(fn){
+  var my=++token; setBusy(true);
+  try{ await fn(); }
+  catch(e){ if(e!=="cancel") { if(window.console) console.error(e); } }
+  if(my===token) setBusy(false);
+}
+
+buildStatic();
+
+function pick(){
+  var t=freeEl.value.replace(/^\s+|\s+$/g,"");
+  if(t) return freeScenario(t);
+  if(selected>=0) return SAMPLES[selected];
+  return null;
+}
+function refreshGo(){
+  var ok=!!pick(); goBtn.disabled=!ok;
+  goHint.textContent = ok ? "準備ができました。「頼む」を押してください。" : "お題を選ぶか、入力してください。";
+}
+function startRun(){
+  var sc=cur; if(!sc) return;
+  token++; resetBoard(); show("work");
+  guard(function(){return runMain(sc);});
+}
+topicBtns.forEach(function(b){
+  b.addEventListener("click",function(){
+    selected=parseInt(b.getAttribute("data-i"),10);
+    topicBtns.forEach(function(x){x.classList.remove("on");}); b.classList.add("on");
+    freeEl.value=""; refreshGo();
+  });
+});
+freeEl.addEventListener("input",function(){
+  if(freeEl.value){ selected=-1; topicBtns.forEach(function(x){x.classList.remove("on");}); }
+  refreshGo();
+});
+freeEl.addEventListener("keydown",function(e){ if(e.key==="Enter"&&!e.isComposing&&!goBtn.disabled){goBtn.click();} });
+goBtn.addEventListener("click",function(){ var sc=pick(); if(!sc) return; cur=sc; startRun(); });
+$("begin").addEventListener("click",function(){ show("pick"); });
+ffBtn.addEventListener("click",function(){
+  fast=!fast; ffBtn.classList.toggle("on",fast);
+  ffBtn.textContent=fast?"標準の速さに戻す":"早送り";
+});
+$("again").addEventListener("click",function(){ if(cur) startRun(); });
+$("another").addEventListener("click",function(){
+  token++; setBusy(false); selected=-1; freeEl.value=""; cur=null;
+  topicBtns.forEach(function(x){x.classList.remove("on");}); refreshGo(); show("pick");
+});
+$("reset").addEventListener("click",function(){
+  token++; setBusy(false); selected=-1; freeEl.value=""; cur=null; fast=false;
+  ffBtn.classList.remove("on"); ffBtn.textContent="早送り";
+  topicBtns.forEach(function(x){x.classList.remove("on");}); refreshGo(); resetBoard(); show("start");
+});
+approveBtn.addEventListener("click",function(){
+  approveBtn.disabled=true; redoBtn.disabled=true; thanksEl.classList.add("show");
+});
+redoBtn.addEventListener("click",function(){
+  if(running||!cur) return;
+  approveBtn.disabled=true; redoBtn.disabled=true;
+  guard(function(){return runRedo(cur);});
+});
+
+resetBoard();
+refreshGo();
+show("start");
+window.__demo={fast:function(v){fast=v;},freeScenario:freeScenario,hasAny:hasAny};
+})();
+</script>
+</body>
+</html>
