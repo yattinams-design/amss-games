@@ -104,6 +104,16 @@ main{padding:10px 12px 8px}
 .decide{flex-wrap:wrap}.decide button{font-size:16px;padding:10px 18px}
 .quote{font-size:16px}
 footer{padding:8px 12px 10px}footer button{padding:10px 18px}
+.stage{flex:0 0 auto}.panel{flex:0 0 auto;overflow:visible}
+.phone{height:auto;min-height:0;max-width:300px}.phone.notab{height:auto;min-height:0}
+.srcall{margin-top:6px}
+.phone .inputrow{position:static;margin:14px 0 0}
+.tabs div{font-size:11px;word-break:keep-all}
+body{word-break:auto-phrase;line-break:strict}
+.gloss{font-size:13px;color:var(--sub);line-height:1.55;margin:-4px 0 8px}
+}
+@media (max-width:600px) and (max-height:900px){
+.grid{grid-template-columns:1fr;gap:8px}.stat{padding:10px 14px}.stat .big{font-size:28px;white-space:nowrap}
 }
 </style>
 </head>
@@ -175,7 +185,7 @@ function phone(c,which,small){
     if(!after){
       h='<div class="chips">'+["献立・買い物","洗濯","こどもの予定","レシート・履歴","健康","持ち物","移動の余裕","置き場所メモ"].map((t,i)=>'<span class="'+(i?'':'on')+'">'+t+'</span>').join('')+'<div class="fade"></div></div>'
        +'<div style="font-weight:700;margin:4px 0 6px">🍽 今日の献立</div>'+["材料を出す","提案を更新","追加","共有する","買った物を片付ける"].map(t=>'<span class="pbtn">'+t+'</span>').join('');
-      return wrap(cap,'<div class="phone"><div class="body">'+h+'</div>'+tabs(TAB5,3)+'</div>','<span class="opcount">押せる操作 <em>'+c.opB+'</em></span><br>横8ボタンのうち、一部を省略した図です');
+      return wrap(cap,'<div class="phone"><div class="body">'+h+'</div>'+tabs(TAB5,3)+'</div>','<span class="opcount">押せる操作 <em>'+c.opB+'</em></span><br>横8ボタン（画面の上に横一列に並ぶ8つの切り替えボタン）のうち、一部を省略した図です');
     }
     h='<div style="font-size:12px;color:var(--sub);margin-bottom:6px">見たいものを選んでください（設定で隠せます）。</div>'
      +[["置き場所メモ"],["持ち物"],["献立・買い物"],["⏰ 時計"],["▦ やること整理"]].map(r=>'<div class="row">'+r[0]+'<i>›</i></div>').join('')
@@ -187,7 +197,7 @@ function phone(c,which,small){
     h='<div style="font-size:11px;color:var(--sub);margin-bottom:4px">下のタブ</div><div class="row"><span>▦ やること整理</span></div>'
      +'<div style="font-size:11px;color:var(--sub);margin:8px 0 4px">設定の「画面に出すもの」の行</div><div class="row"><span>やること整理（8マス）</span></div>'
      +'<div style="font-size:11px;color:var(--sub);margin:8px 0 4px">「画面の言語」の注記</div><div class="row"><span>…<span class="hl">'+n+'</span>の8マス…</span></div>';
-    return wrap(cap,'<div class="phone notab"><div class="body">'+h+'</div></div>',"（呼び名の3か所を並べた図）");
+    return wrap(cap,'<div class="phone notab"><div class="body">'+h+'</div></div>',"（呼び名の3か所を並べた図）"+(after?'':'<br>マンダラ＝「やること整理」と同じ機能の、もう一つの呼び名'));
   }
   if(c.id===4){
     if(after)return wrap("直した後",'<div class="phone notab"><div class="body nochange" style="height:100%">変更なし<br>（見送り）</div></div>',"");
@@ -200,7 +210,7 @@ function wrap(cap,inner,foot){return '<div class="phonewrap"><div class="cap">'+
 const phoneOne=(c,w)=>phone(c,w);
 
 /* ===== 画面 ===== */
-function casebar(){return '<div class="casebar"><span class="lbl">例を選ぶ（記録にある7件のうち4件）：</span>'+CASES.map((c,i)=>'<button data-c="'+i+'" class="'+(i===cs?'on':'')+'">'+c.short+'</button>').join('')+'</div>';}
+function casebar(){return '<div class="casebar"><span class="lbl">例を選ぶ（記録にある7件のうち4件）：</span>'+CASES.map((c,i)=>'<button data-c="'+i+'" class="'+(i===cs?'on':'')+'">'+c.short+'</button>').join('')+'</div>'+(st===1?'<div class="gloss">「くらし」＝アプリの下のタブの一つで、献立や持ち物など毎日の生活に使う機能をまとめた画面です。</div>':'');}
 function view(){
   const c=CASES[cs];let h="";
   if(st===0){
@@ -245,10 +255,11 @@ function view(){
   else{
     h='<div class="h2">⑤ まとめ</div><p class="lead" style="margin-bottom:6px">この記録で、実際にあったこと（数字はすべて記録にあるもの）</p>'
      +'<div class="grid">'
-     +'<div class="stat"><div class="big">7<small> 件</small></div><div class="t">AI が見つけた分かりにくさ（重い3・中くらい4）</div><div class="s">出所：記録A「文言の直し」の件数</div></div>'
-     +'<div class="stat"><div class="big">6<small> 件を反映</small></div><div class="t">1件は見送り。人が案を承認（05:07）</div><div class="s">出所：記録B「言葉の直し」「残り」7番</div></div>'
-     +'<div class="stat"><div class="big">5→3</div><div class="t">下のタブの数。くらしを開いた直後の操作は 18→9</div><div class="s">出所：記録B「前後の数」（画面を書き出して機械で数えた）</div></div>'
-     +'<div class="stat"><div class="big">約30<small> 分</small></div><div class="t">指摘（04:56）から前後の比較（05:25）まで</div><div class="s">出所：記録A・Bの時刻の差。05:25 はまとめた時刻（目安）</div></div>'
+     +'<div class="stat"><div class="big">7<small> 件</small></div><div class="t">AI が見つけた分かりにくさ（重い3・中くらい4）</div></div>'
+     +'<div class="stat"><div class="big">6<small> 件を反映</small></div><div class="t">1件は見送り。人が案を承認（05:07）</div></div>'
+     +'<div class="stat"><div class="big">5→3</div><div class="t">下のタブの数。くらしを開いた直後の操作は 18→9</div></div>'
+     +'<div class="stat"><div class="big">約30<small> 分</small></div><div class="t">指摘（04:56）から前後の比較（05:25）まで</div></div>'
+     +'<div class="src srcall">出所（記録A＝画面レビューの記録、記録B＝直した前後の比較の記録）：7件は記録A「文言の直し」の件数／6件は記録B「言葉の直し」「残り」7番／5→3・18→9は記録B「前後の数」（画面を書き出して機械で数えた）／約30分は記録A・Bの時刻の差（05:25 はまとめた時刻・目安）</div>'
      +'</div><div class="two"><div class="box prop"><h3>今回のトライアルでお約束すること（これは提案です。記録の実績ではありません）</h3><ul><li>現場の皆さんは、今のレビューを普段どおり続けていただきます。</li><li>AI の実行、人の指摘との比較、集計は、すべて開発側が引き受けます。</li><li>採用か見送りかを決めるのは、人です。</li></ul></div>'
      +'<div class="box"><h3>この記録では、まだ確かめていないこと</h3><ul><li>AI の指摘が、人のレビューの指摘と何割合うか（トライアルで測ります）</li><li>スマートフォンの実機での、見え方と押しやすさ</li><li>費用の扱い・データを外に出さない守り方は、別紙でお渡しします</li></ul></div></div>';
   }
