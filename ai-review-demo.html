@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIレビュー支援デモ（実際の記録の再生）v0.2</title>
+<style>
+:root{--ink:#1c2733;--sub:#5a6877;--line:#d5dce4;--bg:#f2f5f8;--navy:#16365c;--teal:#0b7a75;--red:#b3261e;--amber:#a15c00;--ok:#1b6e3a;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Meiryo,"Yu Gothic UI","Yu Gothic","Hiragino Sans","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--navy);color:#fff;padding:8px 22px;display:flex;align-items:center;gap:18px;flex:0 0 auto}
+header h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.badge{background:#ffd966;color:#3b2a00;font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.stepper{display:flex;gap:6px;margin-left:auto}
+.stepper button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#cfd9e6;font:inherit;font-size:13px;padding:4px 11px;border-radius:6px;cursor:pointer}
+.stepper button.on{background:#fff;color:var(--navy);font-weight:700;border-color:#fff}
+.stepper button.done{color:#fff;border-color:rgba(255,255,255,.7)}
+main{flex:1 1 auto;min-height:0;padding:14px 26px 8px;overflow:auto;display:flex;flex-direction:column}
+.casebar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex:0 0 auto}
+.casebar span.lbl{font-size:13px;color:var(--sub);margin-right:4px}
+.casebar button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 12px;border-radius:999px;cursor:pointer}
+.casebar button.on{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+.stage{flex:1 1 auto;min-height:0;display:flex;gap:26px;align-items:stretch}
+.h2{font-size:28px;font-weight:700;margin:0 0 4px;color:var(--navy)}
+.lead{font-size:18px;color:var(--sub);margin:0 0 10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 26px;flex:1 1 0;min-width:0;overflow:auto}
+.panel h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.panel p{margin:8px 0;font-size:18px;line-height:1.65}
+.src{font-size:13px;color:var(--sub);margin-top:10px}
+/* phone */
+.phonewrap{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto}
+.phonewrap .cap{font-size:13px;font-weight:700;color:var(--sub)}
+.phone{width:270px;height:440px;background:#fff;border:6px solid #2b3a4b;border-radius:26px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.14);font-size:13px;position:relative}
+.phone.notab{height:350px}
+.phone .body{flex:1;padding:10px;overflow:hidden;position:relative}
+.bubble{background:#eaeff4;border-radius:10px;padding:10px 11px;line-height:1.6;margin-bottom:8px;font-size:14px}
+.pbtn{display:inline-block;background:#e6f2f1;border:1px solid #7fb7b3;color:#095e5a;border-radius:6px;padding:4px 9px;font-size:11.5px;margin:2px 3px 2px 0}
+.inputrow{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px}
+.inputrow .in{flex:1;height:30px;border:1px solid var(--line);border-radius:8px;background:#fafbfc}
+.inputrow .send{background:#cfd6dd;color:#fff;border-radius:8px;padding:6px 10px;font-size:11.5px}
+.tabs{display:flex;border-top:1px solid var(--line);background:#f7f9fb}
+.tabs div{flex:1;text-align:center;padding:6px 1px 5px;font-size:10px;color:#556;line-height:1.3}
+.tabs div b{display:block;font-size:14px;font-weight:400}
+.tabs div.act{color:var(--teal);font-weight:700;background:#e6f2f1}
+.chips{display:flex;gap:5px;overflow:hidden;margin-bottom:8px;position:relative;white-space:nowrap}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;background:#fff;flex:0 0 auto}
+.chips span.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.fade{position:absolute;right:0;top:0;bottom:0;width:34px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff)}
+.row{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:5px 0;font-size:12.5px;display:flex;justify-content:space-between;background:#fff}
+.row i{font-style:normal;color:#8a97a5}
+.hl{background:#fff1b8;box-shadow:0 0 0 2px #f2c94c;border-radius:3px;padding:0 1px}
+.opcount{font-size:13px;font-weight:700}
+.opcount em{font-style:normal;font-size:18px;color:var(--navy)}
+/* ai card */
+.aicard{border-left:6px solid var(--teal);}
+.wt{display:inline-block;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;color:#fff;margin-left:8px;vertical-align:middle}
+.wt.heavy{background:var(--red)}.wt.mid{background:var(--amber)}
+.reveal>*{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}.reveal>*.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal>*{transition:none}}
+.lab{font-size:14px;font-weight:700;color:var(--teal);letter-spacing:.04em;margin-top:8px}
+.quote{background:#f3f7f7;border-radius:8px;padding:10px 14px;font-size:18px;line-height:1.65;margin:3px 0 6px}
+.decide{display:flex;gap:14px;margin:14px 0}
+.decide button{font:inherit;font-size:20px;font-weight:700;padding:14px 34px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#9aa6b2;cursor:default}
+.decide button.pick-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.decide button.pick-skip{background:#6b7785;color:#fff;border-color:#6b7785}
+.reveal-btn{font:inherit;font-size:15px;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+.arrow{align-self:center;font-size:34px;color:var(--sub)}
+.nochange{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:#6b7785;font-size:15px;line-height:1.6;padding:0 14px}
+/* summary */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.stat .big{font-size:42px;font-weight:700;color:var(--navy);line-height:1.2}
+.stat .big small{font-size:14px;font-weight:700}
+.stat .t{font-size:16px;margin-top:2px;line-height:1.5}
+.stat .s{font-size:12.5px;color:var(--sub);margin-top:5px;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:16.5px;line-height:1.7}
+.box h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.box.prop{border-color:#7fb7b3;background:#f1f8f7}
+.box ul{margin:4px 0 0;padding-left:20px}
+.cover{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:920px;margin:0 auto}
+.cover h2{font-size:42px;line-height:1.4;margin:0;color:var(--navy)}
+.cover .flow{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0}
+.cover .flow span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:17px;font-weight:700;color:var(--navy)}
+.cover .note{background:#fff8dc;border:1px solid #e8d48a;border-radius:10px;padding:14px 20px;font-size:17px;line-height:1.7}
+footer{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:8px 26px 12px;border-top:1px solid var(--line);background:#fff}
+footer .msg{font-size:12px;color:var(--sub);flex:1}
+footer button{font:inherit;font-size:15px;font-weight:700;border-radius:8px;padding:8px 22px;cursor:pointer;border:1px solid var(--navy)}
+#prev{background:#fff;color:var(--navy)}#next{background:var(--navy);color:#fff}
+footer button[disabled]{opacity:.35;cursor:default}
+@media (min-width:1700px){body{zoom:1.3}}
+</style>
+</head>
+<body>
+<header>
+  <h1>AIレビュー支援デモ</h1>
+  <span class="badge">実際の記録の再生・AIはその場で動いていません</span>
+  <nav class="stepper" id="stepper"></nav>
+</header>
+<main id="main"></main>
+<footer>
+  <div class="msg" id="msg"></div>
+  <button id="prev">← 戻る</button>
+  <button id="next">次へ →</button>
+</footer>
+
+<script>
+"use strict";
+/* ===== 記録から写したデータ（作り話・架空の数字なし）=====
+   記録A＝画面レビューの記録（2026-12-07 04:56 JST）／記録B＝直した前後の比較の記録（同 05:25 JST） */
+const CASES=[
+ {id:1,short:"例1　最初の案内の「キー」",weight:"heavy",wlabel:"重い",
+  head:"起動直後の案内が「キー」だけで、何のキーか分からない",
+  reason:"初めての人は、家の鍵にも、いろいろの「キー」にも取れる。設定画面には既に「xAIのキー」がある。",
+  fix:"最初の案内も、設定と同じ「xAIのキー」に揃える。",
+  decision:"ok",decText:"採用。案内の文を直した（英語も揃えた）。",
+  seeBefore:"アプリを初めて開いたときに出る案内です。",
+  before:"はじめに、キーが必要です。「設定」を開いて、キーを貼って保存してください。",
+  after:"はじめに、xAIのキーが必要です。「設定」を開いて、貼って保存してください。",
+  hlBefore:"キー",hlAfter:"xAIのキー"},
+ {id:2,short:"例2　「くらし」を開くと献立から始まる",weight:"heavy",wlabel:"重い",
+  head:"くらしを開くと、いきなり「今日の献立」になる",
+  reason:"このアプリを初めて使う人が先に知りたいのは、「財布はどこ」「出かける前の持ち物」であることが多い（仮置き）。その入口の「置き場所メモ」「持ち物」は、横8ボタンの奥にある。",
+  fix:"最初は機能名の縦一覧を出し、選んでから中に入る。一覧の先頭は「置き場所メモ」。",
+  extra:"AIの見立て：下にボタンが5つ並び、くらしを開くと献立の画面になる。自分の生活の何が楽になるのか分からないまま、設定の前で閉じる。",
+  decision:"ok",decText:"採用。横8ボタンをやめ、縦の一覧にした（先頭は置き場所メモ）。あわせて、下のタブを5つから3つに整理した（同じ記録の案）。",
+  seeBefore:"下のタブの「くらし」を開いた直後の画面です。",
+  opB:18,opA:9},
+ {id:3,short:"例3　同じ機能が2つの名前",weight:"mid",wlabel:"中くらい",
+  head:"「やること整理」と「マンダラ」が、同じ機能なのに混在している",
+  reason:"タブと設定は「やること整理」。一方、画面の言語の注記は「マンダラの8マス」と書いている。初めての人には、別の機能に見える。",
+  fix:"人が見る表示は、すでにある「やること整理（8マス）」に揃える。",
+  decision:"ok",decText:"採用。言語の注記を「やること整理の8マス」に直した。",
+  seeBefore:"同じ機能が、画面のあちこちでこう呼ばれています。"},
+ {id:4,short:"例4　英語の「Home」",weight:"mid",wlabel:"中くらい",
+  head:"英語のタブ名「Home」が、「くらし」と食い違う",
+  reason:"英語の Home は「最初の画面（チャット）」に聞こえやすい。くらしの中に入ったのに、ホームに戻ったように誤解するかもしれない。",
+  fix:"日本語は「くらし」のままでよい。ただし、英語の言い換えに使える意味の確定した語は、いま Home 以外に無い。新しい英訳を足すかは未確認。",
+  decision:"skip",decText:"見送り（候補として残した）。確かな言い換えの語がなく、新しい英語は人の確認がまだのため。",
+  seeBefore:"英語の表示にしたときの、下のタブです。"}
+];
+const STEPS=["表紙","① 直す前","② AI の指摘","③ 人が判断","④ 直した後","⑤ まとめ"];
+let st=0,cs=0,shown=false;
+
+/* ===== 部品 ===== */
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const hl=(t,w)=>esc(t).replace(esc(w),'<span class="hl">'+esc(w)+'</span>');
+const tabs=(arr,act)=>'<div class="tabs">'+arr.map((t,i)=>'<div class="'+(i===act?'act':'')+'"><b>'+t[0]+'</b>'+t[1]+'</div>').join('')+'</div>';
+const TAB5=[["💬","チャット"],["▦","やること整理"],["⏰","時計"],["🏠","くらし"],["⚙","設定"]];
+const TAB3=[["💬","チャット"],["🏠","くらし"],["⚙","設定"]];
+const TAB5EN=[["💬","Chat"],["▦","To-do grid"],["⏰","Clock"],["🏠","Home"],["⚙","Settings"]];
+
+function phone(c,which,small){
+  const after=which==="after";let h="",cap=after?"直した後":"直す前",nt=false;
+  if(c.id===1){nt=true;
+    h='<div class="bubble">'+hl(after?c.after:c.before,after?c.hlAfter:c.hlBefore)+'</div><span class="pbtn">設定を開く</span><div class="inputrow"><div class="in"></div><div class="send">送る</div></div>';
+    return wrap(cap,'<div class="phone notab"><div class="body">'+h+'</div></div>',"（画面の一部。案内の部分）");}
+  if(c.id===2){
+    if(!after){
+      h='<div class="chips">'+["献立・買い物","洗濯","こどもの予定","レシート・履歴","健康","持ち物","移動の余裕","置き場所メモ"].map((t,i)=>'<span class="'+(i?'':'on')+'">'+t+'</span>').join('')+'<div class="fade"></div></div>'
+       +'<div style="font-weight:700;margin:4px 0 6px">🍽 今日の献立</div>'+["材料を出す","提案を更新","追加","共有する","買った物を片付ける"].map(t=>'<span class="pbtn">'+t+'</span>').join('');
+      return wrap(cap,'<div class="phone"><div class="body">'+h+'</div>'+tabs(TAB5,3)+'</div>','<span class="opcount">押せる操作 <em>'+c.opB+'</em></span><br>横8ボタンのうち、一部を省略した図です');
+    }
+    h='<div style="font-size:12px;color:var(--sub);margin-bottom:6px">見たいものを選んでください（設定で隠せます）。</div>'
+     +[["置き場所メモ"],["持ち物"],["献立・買い物"],["⏰ 時計"],["▦ やること整理"]].map(r=>'<div class="row">'+r[0]+'<i>›</i></div>').join('')
+     +'<div class="row" style="color:var(--teal);justify-content:center">ほかも見る</div>';
+    return wrap(cap,'<div class="phone"><div class="body">'+h+'</div>'+tabs(TAB3,1)+'</div>','<span class="opcount">押せる操作 <em>'+c.opA+'</em></span>');
+  }
+  if(c.id===3){
+    const n=after?"やること整理":"マンダラ";
+    h='<div style="font-size:11px;color:var(--sub);margin-bottom:4px">下のタブ</div><div class="row"><span>▦ やること整理</span></div>'
+     +'<div style="font-size:11px;color:var(--sub);margin:8px 0 4px">設定の「画面に出すもの」の行</div><div class="row"><span>やること整理（8マス）</span></div>'
+     +'<div style="font-size:11px;color:var(--sub);margin:8px 0 4px">「画面の言語」の注記</div><div class="row"><span>…<span class="hl">'+n+'</span>の8マス…</span></div>';
+    return wrap(cap,'<div class="phone notab"><div class="body">'+h+'</div></div>',"（呼び名の3か所を並べた図）");
+  }
+  if(c.id===4){
+    if(after)return wrap("直した後",'<div class="phone notab"><div class="body nochange" style="height:100%">変更なし<br>（見送り）</div></div>',"");
+    h='<div style="font-size:12px;color:var(--sub);margin-bottom:6px">日本語表示では下のタブが「🏠 くらし」の画面です。英語表示にすると：</div>';
+    const t=tabs(TAB5EN,3).replace('<b>🏠</b>Home','<b>🏠</b><span class="hl">Home</span>');
+    return wrap(cap,'<div class="phone notab"><div class="body">'+h+'</div>'+t+'</div>',"（英語表示のタブ名）");
+  }
+}
+function wrap(cap,inner,foot){return '<div class="phonewrap"><div class="cap">'+cap+'</div>'+inner+'<div style="font-size:12px;color:var(--sub);min-height:20px">'+(foot||"")+'</div></div>';}
+const phoneOne=(c,w)=>phone(c,w);
+
+/* ===== 画面 ===== */
+function casebar(){return '<div class="casebar"><span class="lbl">例を選ぶ（記録にある7件のうち4件）：</span>'+CASES.map((c,i)=>'<button data-c="'+i+'" class="'+(i===cs?'on':'')+'">'+c.short+'</button>').join('')+'</div>';}
+function view(){
+  const c=CASES[cs];let h="";
+  if(st===0){
+    h='<div class="cover"><div class="h2" style="font-size:15px;color:var(--teal)">ご質問への回答</div>'
+     +'<h2>AI が、初めて使う人の目線で<br>「分かりにくさ」を見つけた実例</h2>'
+     +'<p class="lead" style="font-size:19px;margin:0">「AI分身でこんな改善点を見つけた」という具体例です。開発中のアプリで、実際にあったことだけを順に見ていただきます（数分）。</p>'
+     +'<div class="flow"><span>① 直す前</span><span>→</span><span>② AI の指摘</span><span>→</span><span>③ 人が判断</span><span>→</span><span>④ 直した後</span><span>→</span><span>⑤ まとめ</span></div>'
+     +'<div class="note"><b>これは記録の再生です。</b>この画面で AI をその場で動かしてはいません。2026年12月7日の開発記録2点（画面レビューの記録／直した前後の比較の記録）にある文言と数字だけを使っています。画面の絵は、記録の文言で組み直した再現図です。</div></div>';
+  }
+  else if(st===1){
+    h=casebar()+'<div class="stage">'+phone(c,"before")+'<div class="panel"><div class="h2">① 直す前</div><p class="lead">'+c.seeBefore+'</p>'
+     +'<p>この画面を、<b>初めて使う人の目線の AI</b> が確かめました。</p>'
+     +'<p style="color:var(--sub);font-size:15px">AI は、画面の文言と構造を読んで確かめました（記録によると、アプリは実機では開いていません）。</p>'
+     +(c.id===2?'<p style="color:var(--sub);font-size:15px">「押せる操作」は、記録の機械の数え方（画面を書き出して、見えているボタン・スイッチ・タブを数えた）の数です。</p>':'')
+     +'<div class="src">出所：直す前の画面の文言は記録A・記録B（2026-12-07）</div></div></div>';
+  }
+  else if(st===2){
+    h=casebar()+'<div class="stage">'+phone(c,"before")+'<div class="panel aicard"><div class="h2">② AI の指摘<span class="wt '+c.weight+'">重さ：'+c.wlabel+'</span></div>'
+     +'<div class="reveal"><div><div class="lab">見つけたこと</div><div class="quote"><b>'+esc(c.head)+'</b></div></div>'
+     +'<div><div class="lab">理由</div><div class="quote">'+esc(c.reason)+'</div></div>'
+     +'<div><div class="lab">直し方の案</div><div class="quote">'+esc(c.fix)+'</div></div>'
+     +(c.extra?'<div><div class="lab">もう一つ</div><div class="quote">'+esc(c.extra)+'</div></div>':'<div></div>')
+     +'<div class="src">出所：記録A「文言の直し（重い順）」。重さの印も記録のまま。</div></div></div></div>';
+  }
+  else if(st===3){
+    h=casebar()+'<div class="stage"><div class="panel"><div class="h2">③ 人が判断するところ</div>'
+     +'<p class="lead">AI は提案までです。採用するか見送るかは、人が決めます。</p>'
+     +'<div class="quote"><b>'+esc(c.head)+'</b><span class="wt '+c.weight+'">'+c.wlabel+'</span></div>'
+     +'<div class="decide"><button class="'+(shown&&c.decision==="ok"?'pick-ok':'')+'">採用</button><button class="'+(shown&&c.decision==="skip"?'pick-skip':'')+'">見送り</button></div>'
+     +(shown?'<div class="quote" style="font-size:16px"><b>記録の判断：</b>'+esc(c.decText)+'</div>':'<button class="reveal-btn" id="rv">記録の判断を見る</button>')
+     +'<div class="src">出所：直した前後の比較の記録（2026-12-07）。AI の案全体を人が承認したのが 05:07。そのうえで、確かな言い換えが無い「英語の Home」だけは反映せず、候補として残しました。</div></div></div>';
+  }
+  else if(st===4){
+    const mid=c.id===4?'<div class="arrow">→</div>':'<div class="arrow">→</div>';
+    h=casebar()+'<div class="stage" style="align-items:flex-start">'+phone(c,"before")+mid+phone(c,"after")
+     +'<div class="panel"><div class="h2">④ 直した後</div><p class="lead">'+(c.id===4?"この指摘では、画面は変わっていません。":"記録に残っている、直した前と後です。")+'</p>'
+     +'<div class="quote">'+esc(c.decText)+'</div>'
+     +(c.id===1?'<p style="font-size:14px">結果：案内と設定画面の言葉がそろい、初めての人にも何のキーかが分かるようになりました。</p>':'')
+     +(c.id===2?'<p style="font-size:14px">押せる操作の数は <b>18 → 9</b>。機能は消していません（時計ややること整理は、くらしの一覧に移しました）。</p><p style="color:var(--sub);font-size:12.5px">実機（スマートフォン）での押しやすさは未確認です。</p>':'')
+     +'<div class="src">出所：記録B「前後の数」「言葉の直し」</div></div></div>';
+  }
+  else{
+    h='<div class="h2">⑤ まとめ</div><p class="lead" style="margin-bottom:6px">この記録で、実際にあったこと（数字はすべて記録にあるもの）</p>'
+     +'<div class="grid">'
+     +'<div class="stat"><div class="big">7<small> 件</small></div><div class="t">AI が見つけた分かりにくさ（重い3・中くらい4）</div><div class="s">出所：記録A「文言の直し」の件数</div></div>'
+     +'<div class="stat"><div class="big">6<small> 件を反映</small></div><div class="t">1件は見送り。人が案を承認（05:07）</div><div class="s">出所：記録B「言葉の直し」「残り」7番</div></div>'
+     +'<div class="stat"><div class="big">5→3</div><div class="t">下のタブの数。くらしを開いた直後の操作は 18→9</div><div class="s">出所：記録B「前後の数」（画面を書き出して機械で数えた）</div></div>'
+     +'<div class="stat"><div class="big">約30<small> 分</small></div><div class="t">指摘（04:56）から前後の比較（05:25）まで</div><div class="s">出所：記録A・Bの時刻の差。05:25 はまとめた時刻（目安）</div></div>'
+     +'</div><div class="two"><div class="box prop"><h3>今回のトライアルでお約束すること（これは提案です。記録の実績ではありません）</h3><ul><li>現場の皆さんは、今のレビューを普段どおり続けていただきます。</li><li>AI の実行、人の指摘との比較、集計は、すべて開発側が引き受けます。</li><li>採用か見送りかを決めるのは、人です。</li></ul></div>'
+     +'<div class="box"><h3>この記録では、まだ確かめていないこと</h3><ul><li>AI の指摘が、人のレビューの指摘と何割合うか（トライアルで測ります）</li><li>スマートフォンの実機での、見え方と押しやすさ</li><li>費用の扱い・データを外に出さない守り方は、一枚物をご覧ください</li></ul></div></div>';
+  }
+  return h;
+}
+function render(){
+  document.getElementById("stepper").innerHTML=STEPS.map((s,i)=>'<button data-s="'+i+'" class="'+(i===st?'on':(i<st?'done':''))+'">'+s+'</button>').join('');
+  const m=document.getElementById("main");m.innerHTML=view();
+  document.getElementById("prev").disabled=st===0;
+  const nx=document.getElementById("next");nx.disabled=st===5;nx.textContent=st===0?"はじめる →":"次へ →";
+  document.getElementById("msg").textContent=(st>=1&&st<=4?"例"+(cs+1)+"／4　":"")+"矢印キー（← →）でも進めます。記録の再生で、AI はその場で動いていません。";
+  history.replaceState(null,"","#s="+st+"&c="+cs+(shown?"&d=1":""));
+  m.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cs=+b.dataset.c;shown=false;render();});
+  const rvl=m.querySelectorAll(".reveal>*");const slow=!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);rvl.forEach((el,i)=>{const t=slow?300+i*900:0;setTimeout(()=>el.classList.add("in"),t);});
+  const rv=document.getElementById("rv");if(rv)rv.onclick=()=>{shown=true;render();};
+}
+document.getElementById("stepper").onclick=e=>{const b=e.target.closest("[data-s]");if(b){st=+b.dataset.s;shown=false;render();}};
+document.getElementById("prev").onclick=()=>{if(st>0){st--;shown=false;render();}};
+document.getElementById("next").onclick=()=>{if(st<5){st++;shown=false;render();}};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")document.getElementById("next").click();if(e.key==="ArrowLeft")document.getElementById("prev").click();});
+(function(){const m=location.hash.match(/s=(\d)&c=(\d)(&d=1)?/);if(m){st=+m[1];cs=+m[2];shown=!!m[3];}render();})();
+</script>
+</body>
+</html>
