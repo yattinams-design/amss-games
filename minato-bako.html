@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>港の荷ほどき</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#fff;color-scheme:dark;--accent:#ffd796;--scene:#154944;background:#141a27}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,var(--scene),#141a27 74%)}
+main{width:min(100% - 2rem,32rem);margin:auto;padding:clamp(1rem,5vw,3rem) 0}h1{font-family:serif;letter-spacing:.09em;font-size:clamp(2.2rem,10vw,4rem);color:var(--accent);margin:0}
+p{line-height:1.7}.intro{color:#e7e9f3}section{background:#1c2635;border:1px solid #75829c;border-radius:1rem;padding:1rem}.meter{min-height:2.5rem;font-weight:700;line-height:1.55;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.45rem}button{font:inherit;font-weight:700;border:1px solid #8293ae;border-radius:.55rem;background:#30405c;color:#fff;min-height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.cell{aspect-ratio:1;min-width:0;font-size:clamp(1.15rem,7vw,2.15rem)}.cell.correct{background:var(--accent);color:#192636}.cell.marked{outline:3px solid white;outline-offset:-5px}
+.secondary{margin-top:.75rem;padding:.45rem .8rem}.gate{min-height:clamp(8rem,38vw,14rem);width:100%;font-size:clamp(1.4rem,6vw,2.4rem)}.gate[data-phase=wait]{background:#7f3042}.gate[data-phase=go]{background:#98f3af;color:#142c20}footer{margin-top:.75rem;color:#d3daea;font-size:.9rem}
+#board{touch-action:none;user-select:none}
+</style>
+</head>
+<body>
+<main>
+<h1>港の荷ほどき</h1>
+<p class="intro">コンテナを入れ替え、１から９の順に並べよう。２枚をタップするか、１枚を別のマスまで指でなぞって入れ替えます。</p>
+<section aria-label="ゲーム">
+
+<div class="meter" id="status" role="status"></div><div class="grid" id="board" style="--cols:3" aria-label="コンテナ盤"></div>
+
+<button type="button" class="secondary" id="reset">最初から</button>
+</section>
+<footer>制作 Codex</footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+function createCells(count, onChoose){
+ const board=byId("board");
+ return Array.from({length:count},(_,index)=>{
+   const button=document.createElement("button");
+   button.className="cell";button.type="button";
+   button.addEventListener("click",()=>onChoose(index));
+   board.append(button);
+   return button;
+ });
+}
+byId("reset").addEventListener("click",()=>restart());
+
+let board, selected, turns, firstDraw, finished;
+const goal = [1,2,3,4,5,6,7,8,9];
+const opening = [6,1,8,4,9,3,2,7,5];
+function restart(){
+  board = firstDraw ? opening.slice() : goal.slice();
+  if(!firstDraw){
+    for(let i=board.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [board[i],board[j]]=[board[j],board[i]];
+    }
+    if(board.every((value,i)=>value===goal[i])) [board[0],board[1]]=[board[1],board[0]];
+  }
+  firstDraw=false;
+  selected=null; turns=0; finished=false; render();
+}
+function choose(index){
+  if(finished)return;
+  if(selected===index) selected=null;
+  else if(selected===null) selected=index;
+  else{
+    [board[selected],board[index]]=[board[index],board[selected]];
+    selected=null; turns++;
+    finished=board.every((value,i)=>value===goal[i]);
+  }
+  render();
+}
+function render(){
+  cells.forEach((cell,i)=>{
+    cell.textContent=board[i]; cell.disabled=finished;
+    cell.classList.toggle("marked",selected===i);
+    cell.classList.toggle("correct",board[i]===goal[i]);
+    cell.setAttribute("aria-pressed",String(selected===i));
+    cell.setAttribute("aria-label",(i+1)+"番目の場所、コンテナ "+board[i]);
+  });
+  byId("status").textContent=finished ? turns+"手で荷ほどき完了！" : turns+"手　"+(selected===null?"１枚選んでください。":"入れ替える相手を選んでください。");
+}
+const cells=createCells(9,choose);
+const surface=byId("board");
+let drag=null;
+let suppressClick=false;
+surface.addEventListener("pointerdown",event=>{
+  if(finished || event.button!==0 || drag)return;
+  const index=cells.indexOf(event.target.closest(".cell"));
+  if(index<0)return;
+  suppressClick=false;
+  drag={pointer:event.pointerId,index,x:event.clientX,y:event.clientY};
+  surface.setPointerCapture(event.pointerId);
+});
+surface.addEventListener("pointerup",event=>{
+  if(!drag || drag.pointer!==event.pointerId)return;
+  const from=drag;
+  drag=null;
+  const distance=Math.hypot(event.clientX-from.x,event.clientY-from.y);
+  const target=document.elementFromPoint(event.clientX,event.clientY);
+  const to=cells.indexOf(target?.closest(".cell"));
+  // 盤面へポインターを捕捉するため、通常のタップもここで処理する。
+  suppressClick=true;
+  if(distance<12 && to===from.index)choose(to);
+  else if(to>=0 && to!==from.index){
+    selected=from.index;
+    choose(to);
+  }
+});
+surface.addEventListener("pointercancel",()=>{drag=null;});
+surface.addEventListener("lostpointercapture",()=>{drag=null;});
+surface.addEventListener("click",event=>{
+  if(suppressClick && event.detail>0){
+    suppressClick=false;
+    event.stopImmediatePropagation();
+  }
+},true);
+firstDraw=true; restart();
+
+</script>
+</body>
+</html>

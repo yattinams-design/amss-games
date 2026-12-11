@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暁のゲート</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#fff;color-scheme:dark;--accent:#ffc4a4;--scene:#682d48;background:#141a27}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,var(--scene),#141a27 74%)}
+main{width:min(100% - 2rem,32rem);margin:auto;padding:clamp(1rem,5vw,3rem) 0}h1{font-family:serif;letter-spacing:.09em;font-size:clamp(2.2rem,10vw,4rem);color:var(--accent);margin:0}
+p{line-height:1.7}.intro{color:#e7e9f3}section{background:#1c2635;border:1px solid #75829c;border-radius:1rem;padding:1rem}.meter{min-height:2.5rem;font-weight:700;line-height:1.55;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.45rem}button{font:inherit;font-weight:700;border:1px solid #8293ae;border-radius:.55rem;background:#30405c;color:#fff;min-height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.cell{aspect-ratio:1;min-width:0;font-size:clamp(1.15rem,7vw,2.15rem)}.cell.correct{background:var(--accent);color:#192636}.cell.marked{outline:3px solid white;outline-offset:-5px}
+.secondary{margin-top:.75rem;padding:.45rem .8rem}.gate{min-height:clamp(8rem,38vw,14rem);width:100%;font-size:clamp(1.4rem,6vw,2.4rem)}.gate[data-phase=wait]{background:#7f3042}.gate[data-phase=go]{background:#98f3af;color:#142c20}footer{margin-top:.75rem;color:#d3daea;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>暁のゲート</h1>
+<p class="intro">赤いまま待ち、合図が出た瞬間にボタンを押そう。５回の反応時間を測ります。</p>
+<section aria-label="ゲーム">
+
+<div class="meter" id="status" role="status"></div>
+<button type="button" id="gate" class="gate">測定を始める</button>
+<p id="record"></p>
+
+<button type="button" class="secondary" id="reset">最初から</button>
+</section>
+<footer>制作 Codex</footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+function createCells(count, onChoose){
+ const board=byId("board");
+ return Array.from({length:count},(_,index)=>{
+   const button=document.createElement("button");
+   button.className="cell";button.type="button";
+   button.addEventListener("click",()=>onChoose(index));
+   board.append(button);
+   return button;
+ });
+}
+byId("reset").addEventListener("click",()=>restart());
+
+let phase="idle", times=[], timer, signalAt;
+const gate=byId("gate"), status=byId("status");
+function draw(message){
+  gate.dataset.phase=phase;
+  gate.textContent={idle:"測定を始める",wait:"まだ待つ",go:"今！",early:"同じ回をやり直す",between:"次の回を始める",done:"もう一度測る"}[phase];
+  status.textContent=message;
+  byId("record").textContent=times.length ? "記録　"+times.map(time=>time+" ms").join(" ／ ") : "";
+}
+function arm(){
+  phase="wait";
+  draw("第 "+(times.length+1)+" 回 / 5　合図を待ってください。");
+  timer=setTimeout(()=>{
+    phase="go";
+    draw("合図が出ました。");
+    signalAt=performance.now();
+  }, 900+Math.random()*2100);
+}
+function press(){
+  if(phase==="wait"){
+    clearTimeout(timer); phase="early"; draw("少し早かったです。この回は計測しません。"); return;
+  }
+  if(phase==="go"){
+    const elapsed=Math.round(performance.now()-signalAt);
+    times.push(elapsed); phase=times.length===5?"done":"between";
+    const middle=[...times].sort((a,b)=>a-b)[2];
+    draw(phase==="done"?"５回完了。中央値 "+middle+" ms":elapsed+" ms");
+    return;
+  }
+  if(phase==="done")times=[];
+  arm();
+}
+function restart(){
+ clearTimeout(timer); times=[]; phase="idle"; draw("５回測ると、中央の記録が出ます。");
+}
+gate.addEventListener("click",press);
+restart();
+
+</script>
+</body>
+</html>
