@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>風待ち便</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#133d3e;background:#e6f2ee}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 50% 0,#fff3cf,#e6f2ee 65%);min-height:100vh}
+main{width:min(100% - 1.5rem,31rem);margin:auto;padding:clamp(.6rem,3vw,1.5rem) 0}
+h1{font-family:serif;font-size:clamp(2rem,7vw,3.2rem);letter-spacing:.1em;margin:0}p{line-height:1.55;margin:.35rem 0 .75rem}
+header,.actions{display:flex;justify-content:space-between;align-items:center;gap:.45rem;flex-wrap:wrap}
+.board{display:grid;grid-template:repeat(6,1fr)/repeat(6,1fr);gap:.22rem;aspect-ratio:1;padding:.38rem;border-radius:.85rem;border:1px solid #326d70;background:#326d70;touch-action:none;user-select:none}
+.cell{display:grid;place-items:center;position:relative;background:#abd9db;border-radius:.3rem;min-width:0;color:#154e54;font-weight:bold;font-size:clamp(.8rem,4vw,1.2rem)}
+.cell.rock{background:#44757b;color:white}.cell.goal{background:#ffe4a2}.cell.parcel{background:#ecf4bf}.cell.boat{outline:3px solid #164851;outline-offset:-3px;background:#fff8e6}.cell.wake:not(.boat){box-shadow:inset 0 0 0 3px #4f9299}
+.directions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin-top:.5rem}
+button{font:inherit;font-weight:700;border:1px solid #347478;border-radius:.55rem;background:#f6fbf8;color:#17494b;min-height:44px;padding:.4rem .65rem;cursor:pointer}
+button:focus-visible{outline:3px solid #963c17;outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+#next{background:#19585a;color:white;margin-left:auto}#status{min-height:1.55em;font-weight:650}footer{font-size:.88rem;color:#345d63;margin-top:.65rem}
+</style>
+</head>
+<body>
+<main>
+<h1>風待ち便</h1>
+<p>盤面をスワイプして小舟を動かし、荷物を拾って港に届けよう。舟は岩か岸に当たるまで進みます。</p>
+<header><strong id="stage"></strong><span id="moves"></span></header>
+<div class="board" id="board" role="group" aria-label="小舟の航路"></div>
+<div class="directions" aria-label="方向ボタン">
+<button type="button" data-direction="left">← 左</button>
+<button type="button" data-direction="up">↑ 上</button>
+<button type="button" data-direction="down">↓ 下</button>
+<button type="button" data-direction="right">→ 右</button>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="actions">
+<button id="undo" type="button">一手戻す</button>
+<button id="reset" type="button">やり直す</button>
+<button id="next" type="button" hidden>次の入り江へ</button>
+</div>
+<footer>舟＝現在地 ／ 荷＝荷物 ／ 港＝届け先。制作 Codex</footer>
+</main>
+<script>
+"use strict";
+const maps=[
+  ["G..#..",".....S",".....#","P#....",".....#","...###"],
+  ["#.....","S..P..","G...##",".###..",".....#","#....."],
+  ["..#..G",".#....","....S#","##....",".....P",".##..."],
+  ["...##.","......",".#..##","......","P..#.G","#S.#.#"]
+].map(rows=>rows.join(""));
+const size=6;
+const shifts={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
+function start(grid){
+  return {position:grid.indexOf("S"),cargo:false,won:false,wake:[]};
+}
+function glide(grid,state,direction){
+  if(state.won || !Object.hasOwn(shifts,direction))return state;
+  const [dx,dy]=shifts[direction];
+  let x=state.position%size,y=Math.floor(state.position/size),cargo=state.cargo;
+  const wake=[];
+  while(x+dx>=0 && x+dx<size && y+dy>=0 && y+dy<size){
+    const index=(y+dy)*size+x+dx;
+    if(grid[index]==="#")break;
+    x+=dx;y+=dy;wake.push(index);
+    cargo ||= grid[index]==="P";
+  }
+  if(!wake.length)return state;
+  const position=wake.at(-1);
+  return {position,cargo,won:cargo && grid[position]==="G",wake};
+}
+function swipeDirection(dx,dy){
+  if(Math.max(Math.abs(dx),Math.abs(dy))<22)return null;
+  return Math.abs(dx)>=Math.abs(dy) ? (dx>0?"right":"left") : (dy>0?"down":"up");
+}
+
+const $=id=>document.getElementById(id);
+const board=$("board");
+const buttons=[...document.querySelectorAll("[data-direction]")];
+const cells=Array.from({length:size*size},()=>{
+  const td=document.createElement("span");board.append(td);return td;
+});
+let level=0,state=start(maps[level]),history=[],gesture=null;
+const tiles={"#":["rock","岩"],P:["parcel","荷"],G:["goal","港"]};
+function render(message){
+  const grid=maps[level];
+  $("stage").textContent="入り江 "+(level+1)+" / "+maps.length;
+  $("moves").textContent=history.length+"手";
+  cells.forEach((cell,index)=>{
+    const tile=grid[index];
+    const [style,label]=tile==="P" && state.cargo ? ["",""] : tiles[tile] || ["",""];
+    const boat=index===state.position;
+    cell.className=["cell",style,boat?"boat":"",state.wake.includes(index)?"wake":""].join(" ");
+    cell.textContent=boat?"舟":label;
+    cell.setAttribute("aria-label",(Math.floor(index/size)+1)+"行 "+(index%size+1)+"列 "+(boat?"舟":label||"水面"));
+  });
+  $("status").textContent=message || (state.won ? (level===maps.length-1?"全４便、配達完了！":"港に配達できました。") : state.cargo ? "荷物を積みました。港で止まりましょう。" : "荷物を拾ってから港へ。");
+  $("undo").disabled=!history.length;
+  $("next").hidden=!state.won;
+  $("next").textContent=level===maps.length-1?"最初の入り江へ":"次の入り江へ";
+  for(const button of buttons)button.disabled=state.won;
+}
+function sail(direction){
+  if(!direction || state.won)return;
+  const next=glide(maps[level],state,direction);
+  if(next===state){render("岩か岸があって進めません。");return;}
+  history.push(state);state=next;render();
+}
+function reset(){
+  state=start(maps[level]);history=[];render();
+}
+for(const button of buttons)button.addEventListener("click",()=>sail(button.dataset.direction));
+$("undo").addEventListener("click",()=>{
+  if(!history.length)return;
+  state=history.pop();render();
+});
+$("reset").addEventListener("click",reset);
+$("next").addEventListener("click",()=>{
+  if(!state.won)return;
+  level=(level+1)%maps.length;reset();buttons[0].focus();
+});
+board.addEventListener("pointerdown",event=>{
+  if(gesture || state.won || event.button!==0)return;
+  gesture={id:event.pointerId,x:event.clientX,y:event.clientY};
+  board.setPointerCapture(event.pointerId);
+});
+board.addEventListener("pointerup",event=>{
+  if(gesture?.id!==event.pointerId)return;
+  const {x,y}=gesture;gesture=null;
+  sail(swipeDirection(event.clientX-x,event.clientY-y));
+});
+for(const eventName of ["pointercancel","lostpointercapture"]){
+  board.addEventListener(eventName,event=>{
+    if(gesture?.id===event.pointerId)gesture=null;
+  });
+}
+document.addEventListener("keydown",event=>{
+  const direction=event.key.startsWith("Arrow")?event.key.slice(5).toLowerCase():"";
+  if(Object.hasOwn(shifts,direction) && !event.ctrlKey && !event.altKey && !event.metaKey){
+    event.preventDefault();sail(direction);
+  }
+});
+render();
+</script>
+</body>
+</html>
