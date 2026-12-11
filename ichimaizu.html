@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1枚図 見本：AIに任せる所を1枚に（製造業・架空のA精機）</title>
+<!--
+  作成：Claude（Anthropic社のAI、Claude Opus 5.5）
+  依頼：持ち主（yattinams）／claude.ai プロジェクト「Amss」上の会話、2026-12-11
+  中身：中小企業向けAI導入支援の見本。アムスの5本柱と18の動作をもとに、
+        見積業務と不具合報告を「AIに任せる／人が承認して送る／人がやる」の3段に分けた。
+  会社は架空。外部のライブラリ・フォント・通信は使わない。
+-->
+<style>
+:root{
+  --ai:#2F7D6B; --ai-bg:#E6F2EF;
+  --ok:#9A520B; --ok-bg:#FDF1E2;
+  --hu:#2D4E80; --hu-bg:#E8EEF7;
+  --red:#B42318; --ink:#1f1e1b; --sub:#4a4944; --line:#d6d2c4; --bg:#F7F6F2; --card:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Hiragino Sans","Noto Sans JP",Meiryo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid #f0b84a;outline-offset:2px}
+main{max-width:1280px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(22px,4.6vw,34px);line-height:1.3}
+.lead{color:var(--sub);margin:8px 0 16px;font-size:15px}
+.lead b{color:var(--red)}
+
+/* タブと絞り込み */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.tab,.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed="true"]{border-color:var(--ink)}
+.spacer{flex:1}
+
+/* 凡例 */
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;font-size:14px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+/* 図：広い画面は3段×10列、狭い画面は縦の一覧 */
+.board{display:grid;grid-template-columns:168px repeat(10,minmax(0,1fr));gap:8px;align-items:stretch}
+.lane{grid-column:1;border-radius:12px;padding:12px;font-weight:700;display:flex;flex-direction:column;justify-content:center}
+.lane small{display:block;font-weight:400;font-size:12px;color:var(--sub);line-height:1.4;margin-top:2px}
+.lane.ai{background:var(--ai-bg);color:var(--ai)} .lane.ok{background:var(--ok-bg);color:var(--ok)} .lane.hu{background:var(--hu-bg);color:var(--hu)}
+.cell{border-radius:12px;min-height:132px}
+.cell.ai{background:var(--ai-bg)} .cell.ok{background:var(--ok-bg)} .cell.hu{background:var(--hu-bg)}
+.step{width:100%;height:100%;min-height:132px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:4px;transition:transform .12s,box-shadow .12s}
+.step:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.step .n{font-weight:800;font-size:15px}
+.step .tag{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.step .who{font-size:12px;color:var(--sub)}
+.step.ai{border-color:var(--ai)} .step.ai .n,.step.ai .tag{color:var(--ai)}
+.step.ok{border-color:var(--ok)} .step.ok .n,.step.ok .tag{color:var(--ok)}
+.step.hu{border-color:var(--hu)} .step.hu .n,.step.hu .tag{color:var(--hu)}
+.step .tag.red{color:var(--red)}
+.step[aria-expanded="true"]{box-shadow:0 0 0 3px var(--ink)}
+.step.dim{opacity:.28}
+
+/* 説明の欄 */
+.detail{margin:14px 0 0;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px 18px}
+.detail h2{font-size:18px;margin-bottom:6px}
+.detail dl{display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px;font-size:15px}
+.detail dt{color:var(--sub);font-weight:700}
+.hint{color:var(--sub);font-size:14px}
+
+/* 下の3枠 */
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style-position:inside}
+details ul{padding:0 0 12px 1.2em;font-size:14px}
+details p{font-size:14px;padding-bottom:12px}
+.redtxt{color:var(--red)}
+footer{margin-top:22px;font-size:12px;color:#6b6a65;line-height:1.6}
+
+@media (max-width:860px){
+  .board{display:flex;flex-direction:column;gap:10px}
+  .lane,.cell:empty{display:none}
+  .cell{min-height:0;padding:0;background:none}
+  .step{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 14px;border-left-width:8px}
+  .step .n{min-width:1.6em}
+  .step .t{flex:1 1 60%;font-size:15px}
+  .step .tag,.step .who{flex-basis:100%;padding-left:2.2em}
+  .panels{grid-template-columns:1fr}
+  .detail dl{grid-template-columns:1fr}
+  .detail dt{margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){.step{transition:none}.step:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>AIに任せる所を、1枚の図に。</h1>
+  <p class="lead">製造業（架空のA精機）の仕事を10の手順に分け、「AIに任せる／人が承認して送る／人がやる」に置きました。<b>赤い動作</b>（外に伝える・決める）は、AIには任せません。手順を押すと、理由が出ます。</p>
+
+  <div class="bar" role="group" aria-label="業務の切り替え">
+    <button class="tab" data-flow="mitsumori" aria-pressed="true">見積業務</button>
+    <button class="tab" data-flow="fuguai" aria-pressed="false">不具合報告</button>
+    <span class="spacer"></span>
+    <button class="chip" id="onlyHuman" aria-pressed="false">人が関わる手順だけ</button>
+  </div>
+
+  <div class="legend" aria-hidden="true">
+    <span><i class="dot" style="background:var(--ai)"></i>AIに任せる</span>
+    <span><i class="dot" style="background:var(--ok)"></i>人が承認して進める</span>
+    <span><i class="dot" style="background:var(--hu)"></i>人がやる</span>
+  </div>
+
+  <div class="board" id="board" aria-label="1枚図"></div>
+
+  <section class="detail" id="detail" aria-live="polite">
+    <p class="hint">手順を押すと、ここに「AIがすること」「人がすること」「なぜそうするか」が出ます。</p>
+  </section>
+
+  <div class="panels" id="panels"></div>
+
+  <footer>
+    架空の例です（実在の会社ではありません）。手順と担当者名は説明のための仮置きで、実際の会社に合わせて描き直します。［ ］内は、AIにさせてよいかを決める動作の名前（参謀Amssの18の動作）です。<br>
+    作成：Claude（Anthropic社のAI）／参謀Amssの5本柱と18の動作をもとに作成／2026-12-11
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var RED = { '伝える（外部）': 1, '選ぶ・決める': 1 };
+  var LANES = {
+    ai: { name: 'AIに任せる', sub: '読む・下書き・記録まで' },
+    ok: { name: '人が承認して進める', sub: '送る・回すのは人' },
+    hu: { name: '人がやる', sub: '決めるのは人' }
+  };
+  var FLOWS = {
+    mitsumori: {
+      title: '見積業務',
+      steps: [
+        ['ai', '依頼（メール・FAX）を読む', '見る', '', '届いた依頼から、品名・数量・納期・図面の有無を読み取る', '—', '読むだけなので外には何も出ない'],
+        ['ai', '図面・数量・納期の抜けを確かめる', '確かめる', '', '足りない情報を一覧にする', '—', '抜けを早く見つけるほど、問い合わせの往復が減る'],
+        ['ai', '抜けの問い合わせ文を下書き', '指を動かす', '', '取引先への問い合わせ文の下書きを作る', '—', '下書きまで。送るのは次の手順で人がする'],
+        ['ok', '問い合わせを送る', '伝える（外部）', '承認：営業担当', '下書きを渡す', '営業担当が読んで直し、自分のメールで送る', '外に出る文は、取り消しがきかないため'],
+        ['ai', '似た過去の見積を探す', '思い出す', '', '過去の見積から似た品物を探して並べる', '—', '探すのは速いが、使うかどうかは人が決める'],
+        ['ai', '加工時間と材料費の概算案を出す', '測る・考える', '案まで', '概算の「案」を、根拠と一緒に出す', '—', '金額の案を出すだけで、決めない'],
+        ['hu', '価格と納期を決める', '選ぶ・決める', '担当：社長', '—', '社長が案を見て、価格と納期を決める', 'お金と約束は、会社の判断そのものだから'],
+        ['ai', '見積書を作る', '指を動かす', '', '決まった価格と納期で見積書を作る', '—', '書式に流し込む作業は、AIが得意'],
+        ['ok', '見積書を送る', '伝える（外部）', '承認：営業担当', '送る前の最終版を渡す', '営業担当が確かめて、自分で送る', '外に出る書類は、人が最後に見る'],
+        ['ai', '回答を待ち、結果を記録', '待つ・覚える', '催促は下書きまで', '返事の期限を知らせ、受注・失注を記録する', '催促を送るのは人', '記録が、次の見積の「似た例」になる']
+      ],
+      stops: ['図面の単位や材質が読み取れない', '過去に例のない加工', '見積額が［御社で決める金額］を超える', '初めての取引先からの依頼', '図面と単価の置き場所は、御社と決めてから使い始める'],
+      assign: ['受付のAI担当：見る・確かめる・思い出す', '見積のAI担当：測る・考える・指を動かす', '連絡のAI担当：指を動かす・待つ・覚える・許可を求める'],
+      rule: ['インチ表記の図面を、ミリとして概算した', '図面の単位を最初に確かめ、分からなければ止まる']
+    },
+    fuguai: {
+      title: '不具合報告',
+      steps: [
+        ['ai', '現場のメモと写真を読む', '見る', '', 'メモと写真から、何が起きたかを読み取る', '—', '読むだけなので外には何も出ない'],
+        ['ai', '発生日・品番・数量の抜けを確かめる', '確かめる', '', '報告に要る項目の抜けを一覧にする', '—', '抜けたままだと、取引先から差し戻される'],
+        ['ai', '似た過去の不具合を探す', '思い出す', '', '過去の報告から似た例と対策を並べる', '—', '同じ失敗を繰り返さないため'],
+        ['ai', '原因の候補を挙げる', '考える・比べる', '案まで', '原因の候補を、根拠と一緒に並べる', '—', '候補を出すだけで、決めつけない'],
+        ['hu', '原因と対策を決める', '選ぶ・決める', '担当：品質責任者', '—', '品質責任者が候補を見て決める', '原因と対策は、会社の責任で決めること'],
+        ['ai', '報告書の下書きを作る', '指を動かす', '', '決まった内容で報告書の下書きを作る', '—', '書式に流し込む作業は、AIが得意'],
+        ['ok', '社内で回して確認する', '許可を求める', '承認：品質責任者', '確認を頼み、返事を待つ', '品質責任者が読んで直す', '社外に出す前に、社内の目を通す'],
+        ['ok', '取引先へ報告書を送る', '伝える（外部）', '承認：社長', '送る前の最終版を渡す', '社長が確かめて送る', '取引先への報告は、会社の顔だから'],
+        ['ai', '効き目を確かめる日を知らせる', '待つ', '', '対策の効き目を確かめる日を、前もって知らせる', '—', '確かめ忘れを防ぐ'],
+        ['ai', '結果を記録する', '覚える', '', '対策が効いたかを記録する', '—', '記録が、次の「似た例」になる']
+      ],
+      stops: ['けがや安全にかかわる不具合', '取引先から流出の指摘があった（急ぎ）', '品番やロットが特定できない', '過去に例のない不具合', '取引先が指定する報告書の書式が見つからない'],
+      assign: ['受付のAI担当：見る・確かめる・思い出す', '分析のAI担当：考える・比べる・指を動かす', '進行のAI担当：待つ・覚える・許可を求める'],
+      rule: ['写真の撮影日を、不具合の発生日として書いた', '発生日は現場メモの日付を使い、写真の日付とずれたら止まる']
+    }
+  };
+
+  var board = document.getElementById('board');
+  var detail = document.getElementById('detail');
+  var panels = document.getElementById('panels');
+  var onlyHuman = document.getElementById('onlyHuman');
+  var current = 'mitsumori';
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function render() {
+    var f = FLOWS[current];
+    board.textContent = '';
+    ['ai', 'ok', 'hu'].forEach(function (lane, r) {
+      var l = el('div', 'lane ' + lane, LANES[lane].name);
+      l.style.gridRow = String(r + 1);
+      l.appendChild(el('small', null, LANES[lane].sub));
+      board.appendChild(l);
+      f.steps.forEach(function (s, i) {
+        var c = el('div', 'cell ' + lane);
+        c.style.gridRow = String(r + 1);
+        c.style.gridColumn = String(i + 2);
+        if (s[0] === lane) c.appendChild(makeStep(s, i));
+        board.appendChild(c);
+      });
+    });
+    // 読み上げ・Tab の順を手順の順にそろえる（広い画面の見た目は grid の位置指定で変わらない）
+    {
+      var cells = Array.prototype.filter.call(board.querySelectorAll('.cell'), function (c) { return c.firstChild; });
+      cells.sort(function (a, b) { return +a.style.gridColumn - +b.style.gridColumn; });
+      cells.forEach(function (c) { board.appendChild(c); });
+    }
+    applyFilter();
+    renderPanels(f);
+    detail.innerHTML = '';
+    detail.appendChild(el('p', 'hint', '手順を押すと、ここに「AIがすること」「人がすること」「なぜそうするか」が出ます。'));
+  }
+
+  function makeStep(s, i) {
+    var b = el('button', 'step ' + s[0]);
+    b.type = 'button';
+    b.setAttribute('aria-expanded', 'false');
+    b.dataset.lane = s[0];
+    b.appendChild(el('span', 'n', String(i + 1)));
+    b.appendChild(el('span', 't', s[1]));
+    b.appendChild(el('span', 'tag' + (RED[s[2]] ? ' red' : ''), '［' + s[2] + '］'));
+    if (s[3]) b.appendChild(el('span', 'who', s[3]));
+    b.setAttribute('aria-label', (i + 1) + '、' + s[1] + '、' + LANES[s[0]].name + (s[3] ? '、' + s[3] : ''));
+    b.addEventListener('click', function () { show(s, i, b); });
+    return b;
+  }
+
+  function show(s, i, btn) {
+    Array.prototype.forEach.call(board.querySelectorAll('.step'), function (x) { x.setAttribute('aria-expanded', 'false'); });
+    btn.setAttribute('aria-expanded', 'true');
+    detail.innerHTML = '';
+    detail.appendChild(el('h2', null, (i + 1) + '. ' + s[1]));
+    var dl = el('dl');
+    [['置き場所', LANES[s[0]].name], ['動作の名前', '［' + s[2] + '］' + (RED[s[2]] ? '（AIには任せない動作）' : '')], ['AIがすること', s[4]], ['人がすること', s[5]], ['なぜ', s[6]]].forEach(function (p) {
+      dl.appendChild(el('dt', null, p[0]));
+      var dd = el('dd', p[0] === '動作の名前' && RED[s[2]] ? 'redtxt' : null, p[1]);
+      dl.appendChild(dd);
+    });
+    detail.appendChild(dl);
+  }
+
+  function renderPanels(f) {
+    panels.textContent = '';
+    var d1 = el('details'); d1.open = true;
+    d1.appendChild(el('summary', null, '止まって人に戻す線'));
+    var p1 = el('p', null, '次のどれかに当たったら、AIはそこで止まって人に知らせます。');
+    d1.appendChild(p1);
+    var u1 = el('ul'); f.stops.forEach(function (t) { u1.appendChild(el('li', null, t)); }); d1.appendChild(u1);
+
+    var d2 = el('details'); d2.open = true;
+    d2.appendChild(el('summary', null, 'AI担当の割り振り'));
+    var u2 = el('ul'); f.assign.forEach(function (t) { u2.appendChild(el('li', null, t)); });
+    u2.appendChild(el('li', 'redtxt', '「伝える（外部）」と「選ぶ・決める」は、どのAI担当にも渡しません。'));
+    d2.appendChild(u2);
+
+    var d3 = el('details'); d3.open = true;
+    d3.appendChild(el('summary', null, '決まり帳（例）'));
+    var u3 = el('ul');
+    u3.appendChild(el('li', null, '失敗：' + f.rule[0]));
+    u3.appendChild(el('li', null, '新しい決まり：' + f.rule[1]));
+    u3.appendChild(el('li', null, '決まりを増やす案はAIが出し、採るかどうかは人が決めます。'));
+    d3.appendChild(u3);
+
+    panels.appendChild(d1); panels.appendChild(d2); panels.appendChild(d3);
+  }
+
+  function applyFilter() {
+    var on = onlyHuman.getAttribute('aria-pressed') === 'true';
+    Array.prototype.forEach.call(board.querySelectorAll('.step'), function (b) {
+      b.classList.toggle('dim', on && b.dataset.lane === 'ai');
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+    t.addEventListener('click', function () {
+      current = t.dataset.flow;
+      Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (x) { x.setAttribute('aria-pressed', String(x === t)); });
+      render();
+    });
+  });
+  onlyHuman.addEventListener('click', function () {
+    onlyHuman.setAttribute('aria-pressed', String(onlyHuman.getAttribute('aria-pressed') !== 'true'));
+    applyFilter();
+  });
+  var mq = window.matchMedia('(max-width:860px)');
+  if (mq.addEventListener) mq.addEventListener('change', render); else if (mq.addListener) mq.addListener(render);
+  render();
+})();
+</script>
+</body>
+</html>
