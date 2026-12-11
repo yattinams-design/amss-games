@@ -7,36 +7,127 @@
   <style>
     html, body { margin: 0; min-height: 100%; background: #1a1414; color: #f3ece4;
       font-family: system-ui, sans-serif; }
-    main { max-width: 420px; margin: 0 auto; padding: 28px 16px 40px; }
+    main { max-width: 760px; margin: 0 auto; padding: 28px 16px 40px; }
     h1 { font-size: 22px; margin: 0 0 6px; }
-    .lead { color: #cfc3b6; font-size: 14px; line-height: 1.6; margin: 0 0 22px; }
+    h2 { font-size: 15px; color: #e8b9a0; margin: 26px 0 10px; letter-spacing: .04em; }
+    .lead { color: #cfc3b6; font-size: 14px; line-height: 1.6; margin: 0 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
     a.card { display: block; background: #6E2C33; color: inherit; text-decoration: none;
-      border-radius: 14px; padding: 16px 18px; margin: 0 0 12px;
+      border-radius: 14px; padding: 16px 18px;
       box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 4px 10px rgba(0,0,0,.28);
       min-height: 44px; }
+    a.card.alt { background: #2d3f52; }
+    a.card.demo { background: #3a3a2a; }
     a.card:active { transform: translateY(1px); }
+    a.card:focus-visible { outline: 3px solid #f0d77a; outline-offset: 2px; }
     a.card strong { display: block; font-size: 18px; margin-bottom: 4px; }
     a.card span { display: block; font-size: 13px; color: #f0d9c8; line-height: 1.5; }
-    .note { font-size: 12px; color: #9a8d84; margin-top: 18px; line-height: 1.5; }
+    a.card em { display: inline-block; font-style: normal; font-size: 11px; margin-top: 6px;
+      padding: 1px 8px; border-radius: 999px; background: rgba(255,255,255,.14); color: #f3ece4; }
+    .note { font-size: 12px; color: #9a8d84; margin-top: 22px; line-height: 1.6; }
   </style>
 </head>
 <body>
   <main>
     <h1>Amss ゲーム試し</h1>
-    <p class="lead">遊んでみたいものを選んでください。どれもこの端末のブラウザで動きます。</p>
-    <a class="card" href="demo.html">
-      <strong>コントローラー試し</strong>
-      <span>十字キーで四角を動かし、ボタンの感触を確かめます。</span>
-    </a>
-    <a class="card" href="jump.html">
-      <strong>ひとっとび</strong>
-      <span>穴を跳んで越えて、はたまで進む横スクロール。1ステージ。</span>
-    </a>
-    <a class="card" href="mogura.html">
-      <strong>もぐたた</strong>
-      <span>3×3の穴から出てくる相手を、狙いをつけて30秒たたきます。</span>
-    </a>
-    <p class="note">キャラクターはオリジナルです。特定のメーカーの名称やロゴは使っていません。</p>
+    <p class="lead">遊んでみたいものを選んでください。どれもこの端末のブラウザで動きます。スマホでは、タップや指でなぞって遊べます。</p>
+
+    <h2>スマホで遊ぶゲーム（Claude 作）</h2>
+    <div class="grid">
+      <a class="card" href="hanko.html">
+        <strong>はんこポン</strong>
+        <span>流れてくる書類を、下へなぞって承認、左へなぞって差し戻し。</span>
+        <em>なぞる</em>
+      </a>
+      <a class="card" href="uketome.html">
+        <strong>うけとめ</strong>
+        <span>指でなぞると、かごがついてくる。落ちてくる果物を受け取ろう。</span>
+        <em>なぞる</em>
+      </a>
+      <a class="card" href="tsumiki.html">
+        <strong>つみき</strong>
+        <span>動く板をタップで落として、高く積み上げる。</span>
+        <em>タップ</em>
+      </a>
+      <a class="card" href="patapata.html">
+        <strong>ぱたぱた</strong>
+        <span>タップではばたいて、木と木のすき間をくぐる。</span>
+        <em>タップ</em>
+      </a>
+      <a class="card" href="dontan.html">
+        <strong>どんたん</strong>
+        <span>音符に合わせて、左半分で「どん」、右半分で「たん」。</span>
+        <em>タップ</em>
+      </a>
+    </div>
+
+    <h2>考えるゲーム（Codex 作）</h2>
+    <div class="grid">
+      <a class="card alt" href="hoshiai.html">
+        <strong>星あい</strong>
+        <span>光の道を一筆でつないで、すべての星を集めて月へ。</span>
+        <em>タップ</em>
+      </a>
+      <a class="card alt" href="todai-tsushin.html">
+        <strong>灯台通信</strong>
+        <span>光った灯りを順番どおりに押して、夜の海に信号を返す。</span>
+        <em>タップ</em>
+      </a>
+      <a class="card alt" href="akatsuki-gate.html">
+        <strong>暁のゲート</strong>
+        <span>合図が出た瞬間に押す。5回の反応時間を測ります。</span>
+        <em>タップ</em>
+      </a>
+      <a class="card alt" href="minato-bako.html">
+        <strong>港の荷ほどき</strong>
+        <span>コンテナを入れ替えて、1から9の順に並べる。</span>
+        <em>タップ・なぞる</em>
+      </a>
+      <a class="card alt" href="niwa-no-tane.html">
+        <strong>庭のたね</strong>
+        <span>カードを裏返して、3つの庭を芽でいっぱいにする。</span>
+        <em>タップ</em>
+      </a>
+      <a class="card alt" href="kazemachi-bin.html">
+        <strong>風待ち便</strong>
+        <span>盤面をスワイプして小舟を動かし、荷物を港へ届ける。</span>
+        <em>スワイプ</em>
+      </a>
+    </div>
+
+    <h2>はじめのゲーム</h2>
+    <div class="grid">
+      <a class="card" href="jump.html">
+        <strong>ひとっとび</strong>
+        <span>穴を跳んで越えて、はたまで進む横スクロール。1ステージ。</span>
+      </a>
+      <a class="card" href="mogura.html">
+        <strong>もぐたた</strong>
+        <span>3×3の穴から出てくる相手を、狙いをつけて30秒たたきます。</span>
+      </a>
+      <a class="card" href="demo.html">
+        <strong>コントローラー試し</strong>
+        <span>十字キーで四角を動かし、ボタンの感触を確かめます。</span>
+      </a>
+    </div>
+
+    <h2>見本・デモ</h2>
+    <div class="grid">
+      <a class="card demo" href="ichimaizu.html">
+        <strong>1枚図の見本</strong>
+        <span>AIに任せる所・人が承認する所を1枚に（製造業・架空の会社）。</span>
+      </a>
+      <a class="card demo" href="shigoto-kengaku.html">
+        <strong>AIチームのしごと見学</strong>
+        <span>AIのチームが、頼まれた仕事をどう分けて仕上げるかを見る。</span>
+      </a>
+      <a class="card demo" href="ai-review-demo.html">
+        <strong>AIレビュー支援デモ</strong>
+        <span>実際の記録を再生して、レビューの流れを見る。</span>
+      </a>
+    </div>
+
+    <p class="note">キャラクターはオリジナルです。特定のメーカーの名称やロゴは使っていません。<br>この入口ページは 2026-12-11 に Claude が更新しました（持ち主の許可による）。</p>
   </main>
 </body>
 </html>
