@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>ぱたぱた</title>
+  <!-- 作成：Claude（Anthropic社のAI）／2026-12-11／持ち主の指示で作成したオリジナルのゲーム -->
+</head>
+<body>
+<script src="pad.js"></script>
+<script src="engine.js"></script>
+<script>
+/* ぱたぱた：小さな鳥を A（または画面タップ）ではばたかせ、木と木のすき間をくぐる。
+   くぐった数が点数。ぶつかるか、地面に落ちたら終わり。すき間はだんだん狭くなる。 */
+(function () {
+  var H = 360, GROUND = 330, GRAV = 520, FLAP = -168, GAP_MIN = 70, GAP_MAX = 100, TREE_W = 26;
+
+  function reset(g) {
+    g.bird = { x: 60, y: 160, w: 12, h: 10, vy: 0 };
+    g.trees = []; g.next = 1.0; g.passed = 0; g.scroll = 0;
+    g.resetScore();
+  }
+
+  function addTree(g) {
+    var gap = Math.max(GAP_MIN, GAP_MAX - g.passed * 1.2);
+    var top = 30 + Math.random() * (GROUND - 30 - gap - 20);
+    g.trees.push({ x: 260, top: top, gap: gap, scored: false });
+  }
+
+  function hitTree(b, t) {
+    var a = { x: b.x + 1, y: b.y + 1, w: b.w - 2, h: b.h - 2 };
+    return Amss.hit(a, { x: t.x, y: 0, w: TREE_W, h: t.top }) ||
+      Amss.hit(a, { x: t.x, y: t.top + t.gap, w: TREE_W, h: GROUND - t.top - t.gap });
+  }
+
+  function drawBird(ctx, b, t) {
+    var up = Math.sin(t * 20) > 0;
+    ctx.fillStyle = '#F4A261'; ctx.fillRect(b.x, b.y + 2, b.w, b.h - 3);
+    ctx.fillStyle = '#E76F51'; ctx.fillRect(b.x + 2, b.y + (up ? 0 : 6), 6, 3);
+    ctx.fillStyle = '#fff'; ctx.fillRect(b.x + 8, b.y + 3, 3, 3);
+    ctx.fillStyle = '#14322e'; ctx.fillRect(b.x + 9, b.y + 4, 2, 2);
+    ctx.fillStyle = '#E9C46A'; ctx.fillRect(b.x + b.w, b.y + 5, 3, 2);
+  }
+
+  function drawTree(ctx, t) {
+    ctx.fillStyle = '#6B4A2B';
+    ctx.fillRect(t.x + 9, 0, 8, t.top); ctx.fillRect(t.x + 9, t.top + t.gap, 8, GROUND - t.top - t.gap);
+    ctx.fillStyle = '#2E7D4F';
+    ctx.fillRect(t.x, t.top - 14, TREE_W, 14); ctx.fillRect(t.x, t.top + t.gap, TREE_W, 14);
+    ctx.fillStyle = '#4A8F4A';
+    ctx.fillRect(t.x + 2, t.top - 12, TREE_W - 4, 4); ctx.fillRect(t.x + 2, t.top + t.gap + 2, TREE_W - 4, 4);
+  }
+
+  function overlay(ctx, title, lines) {
+    ctx.fillStyle = 'rgba(20,20,30,0.65)'; ctx.fillRect(0, 0, 256, H);
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.font = '16px sans-serif'; ctx.fillText(title, 128, 120);
+    ctx.font = '8px sans-serif';
+    lines.forEach(function (s, i) { ctx.fillText(s, 128, 144 + i * 13); });
+    ctx.textAlign = 'left';
+  }
+
+  /* スマホの画面下のコントローラーに、ゲーム画面が隠れないようにする */
+  function fitAbovePad(g) {
+    function f() {
+      var h = g.pad && g.pad.element ? g.pad.element.getBoundingClientRect().height : 0;
+      g.canvas.parentNode.parentNode.style.bottom = h + 'px';
+      g.resize();
+    }
+    f(); setTimeout(f, 150); window.addEventListener('resize', f);
+  }
+
+  var game = Amss.game({
+    width: 256, height: H, storageKey: 'amss-patapata-hi', title: 'ぱたぱた',
+    init: function (g) { reset(g); g.goto('title'); },
+    update: function (dt, g) {
+      var flap = g.pressed('A') || g.pressed('UP') || g.taps.length > 0;
+      if (g.scene !== 'play') {
+        if (g.scene === 'over') { var b0 = g.bird; if (b0.y < GROUND - b0.h) { b0.vy += GRAV * dt; b0.y = Math.min(GROUND - b0.h, b0.y + b0.vy * dt); } }
+        if (g.scene === 'over' && g.time - g.overAt < 0.8) return;
+        if (g.pressed('START') || flap) { reset(g); g.goto('play'); g.bird.vy = FLAP; g.sfx('pip'); }
+        return;
+      }
+      var b = g.bird;
+      if (flap) { b.vy = FLAP; g.sfx('pip'); }
+      b.vy += GRAV * dt; b.y += b.vy * dt;
+      if (b.y < 0) { b.y = 0; b.vy = 0; }
+      var spd = Math.min(110, 70 + g.passed * 1.5);
+      g.scroll += spd * dt;
+      g.next -= dt;
+      if (g.next <= 0) { addTree(g); g.next = 150 / spd; }
+      for (var i = 0; i < g.trees.length; i++) {
+        var t = g.trees[i];
+        t.x -= spd * dt;
+        if (!t.scored && t.x + TREE_W < b.x) { t.scored = true; g.passed++; g.addScore(1); g.sfx('pon'); }
+        if (hitTree(b, t)) { g.goto('over'); g.overAt = g.time; g.sfx('bon'); return; }
+      }
+      g.trees = g.trees.filter(function (t) { return t.x > -TREE_W; });
+      if (b.y + b.h >= GROUND) { b.y = GROUND - b.h; g.goto('over'); g.overAt = g.time; g.sfx('bon'); }
+    },
+    draw: function (ctx, g) {
+      ctx.fillStyle = '#9fd0e6'; ctx.fillRect(0, 0, 256, H);
+      ctx.fillStyle = '#f4f0e0';
+      var s = (g.scroll || 0) * 0.2;
+      for (var k = 0; k < 4; k++) { var cx = ((k * 90 - s) % 360 + 360) % 360 - 40; ctx.fillRect(cx, 30 + k * 14, 30, 8); ctx.fillRect(cx + 6, 26 + k * 14, 18, 6); }
+      g.trees.forEach(function (t) { drawTree(ctx, t); });
+      ctx.fillStyle = '#4A8F4A'; ctx.fillRect(0, GROUND, 256, 6);
+      ctx.fillStyle = '#6B4A2B'; ctx.fillRect(0, GROUND + 6, 256, H - GROUND);
+      ctx.fillStyle = '#5a3d22';
+      for (var x = -((g.scroll || 0) % 12); x < 256; x += 12) ctx.fillRect(x, GROUND + 10, 6, 2);
+      drawBird(ctx, g.bird, g.time);
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, 256, 16);
+      ctx.fillStyle = '#fff'; ctx.font = '8px sans-serif';
+      ctx.fillText('くぐった数 ' + g.score + '  最高 ' + g.hiScore, 4, 11);
+      if (g.scene === 'title') overlay(ctx, 'ぱたぱた', ['A かタップで、はばたく', '木と木のすき間をくぐろう', 'ぶつかるか、地面に落ちたら終わり', '', 'スタート・A・タップではじめる']);
+      if (g.scene === 'over') overlay(ctx, 'ぶつかった！', ['くぐった数 ' + g.score + '  最高 ' + g.hiScore, '', 'スタート・A・タップでもういちど']);
+    }
+  });
+  fitAbovePad(game);
+})();
+</script>
+</body>
+</html>

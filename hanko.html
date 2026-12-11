@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>はんこポン</title>
+  <!-- 作成：Claude（Anthropic社のAI）／2026-12-11／持ち主の指示で作成したオリジナルのゲーム -->
+</head>
+<body>
+<script src="pad.js"></script>
+<script src="engine.js"></script>
+<script>
+/* はんこポン：AIの下書きが流れてくる。正しい書類は承認（下へなぞる／A）、まちがいは差し戻し（左へなぞる／B）。
+   見のがし・判定ちがいが3回で終わり。だんだん速くなる。左右の半分をタップしても判定できる。 */
+(function () {
+  var STAMP_X = 56, BELT_Y = 120;
+
+  /* 指の動きを拾う：はなしたときに、ちょんと押しただけか、なぞったかを見分ける */
+  function trackGesture(g) {
+    var c = g.canvas, st = null;
+    g.gest = [];
+    function pos(e) { var r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * g.width, y: (e.clientY - r.top) / r.height * g.height }; }
+    c.addEventListener('pointerdown', function (e) { st = pos(e); try { c.setPointerCapture(e.pointerId); } catch (_) {} });
+    c.addEventListener('pointermove', function (e) { if (st) e.preventDefault(); });
+    c.addEventListener('pointerup', function (e) {
+      if (!st || g.scene !== 'play') { st = null; return; }
+      var p = pos(e), dx = p.x - st.x, dy = p.y - st.y;
+      if (Math.abs(dx) < 16 && Math.abs(dy) < 16) g.gest.push(st.x < 128 ? 'ok' : 'back');
+      else if (Math.abs(dy) >= Math.abs(dx) && dy > 0) g.gest.push('ok');
+      else if (Math.abs(dx) > Math.abs(dy) && dx < 0) g.gest.push('back');
+      st = null;
+    });
+    c.addEventListener('pointercancel', function () { st = null; });
+  }
+
+  function reset(g) {
+    g.docs = []; g.spawn = 0.6; g.speed = 42; g.life = 3; g.flash = null; g.combo = 0; g.n = 0;
+    g.resetScore();
+    if (g.gest) g.gest.length = 0;
+  }
+
+  function newDoc(g) {
+    g.n++;
+    var bad = Math.random() < 0.4;
+    /* まちがいの種類：数字の書きまちがい（赤い線）、宛先ちがい（赤い角） */
+    g.docs.push({ x: 260, w: 28, h: 36, bad: bad, kind: bad ? (Math.random() < 0.5 ? 'num' : 'to') : '', done: '' });
+  }
+
+  function judge(g, approve) {
+    var target = null;
+    for (var i = 0; i < g.docs.length; i++) {
+      var d = g.docs[i];
+      if (!d.done && d.x < STAMP_X + 24 && d.x + d.w > STAMP_X - 8) { target = d; break; }
+    }
+    if (!target) { g.sfx('pon'); return; }
+    var right = approve ? !target.bad : target.bad;
+    target.done = approve ? 'ok' : 'back';
+    if (right) {
+      g.combo++; g.addScore(10 + Math.min(g.combo, 10) * 2); g.sfx(approve ? 'pip' : 'pon');
+      g.flash = { t: 0.3, good: true };
+    } else {
+      g.combo = 0; g.life--; g.sfx('bon'); g.flash = { t: 0.4, good: false };
+    }
+  }
+
+  function drawDoc(ctx, d) {
+    var y = BELT_Y - d.h;
+    ctx.fillStyle = '#fbf8ef'; ctx.fillRect(d.x, y, d.w, d.h);
+    ctx.fillStyle = '#c9c2b0'; ctx.fillRect(d.x, y, d.w, 1); ctx.fillRect(d.x, y + d.h - 1, d.w, 1);
+    ctx.fillStyle = '#8a8378';
+    for (var k = 0; k < 5; k++) ctx.fillRect(d.x + 4, y + 8 + k * 5, d.w - 8 - (k % 2) * 6, 1);
+    if (d.kind === 'num') { ctx.fillStyle = '#d64545'; ctx.fillRect(d.x + 4, y + 23, d.w - 8, 2); }
+    if (d.kind === 'to') { ctx.fillStyle = '#d64545'; ctx.fillRect(d.x + d.w - 8, y + 2, 6, 5); }
+    if (d.done === 'ok') {
+      ctx.strokeStyle = '#d64545'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(d.x + d.w / 2, y + d.h / 2, 8, 0, Math.PI * 2); ctx.stroke();
+    }
+    if (d.done === 'back') {
+      ctx.fillStyle = '#2f6fdb'; ctx.fillRect(d.x + 2, y + d.h / 2 - 1, d.w - 4, 3);
+    }
+  }
+
+  function overlay(ctx, title, lines) {
+    ctx.fillStyle = 'rgba(20,20,30,0.7)'; ctx.fillRect(0, 0, 256, 240);
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.font = '16px sans-serif'; ctx.fillText(title, 128, 70);
+    ctx.font = '8px sans-serif';
+    lines.forEach(function (s, i) { ctx.fillText(s, 128, 96 + i * 13); });
+    ctx.textAlign = 'left';
+  }
+
+  /* スマホの画面下のコントローラーに、ゲーム画面が隠れないようにする */
+  function fitAbovePad(g) {
+    function f() {
+      var h = g.pad && g.pad.element ? g.pad.element.getBoundingClientRect().height : 0;
+      g.canvas.parentNode.parentNode.style.bottom = h + 'px';
+      g.resize();
+    }
+    f(); setTimeout(f, 150); window.addEventListener('resize', f);
+  }
+
+  var game = Amss.game({
+    width: 256, height: 240, storageKey: 'amss-hanko-hi', title: 'はんこポン',
+    init: function (g) { trackGesture(g); reset(g); g.goto('title'); },
+    update: function (dt, g) {
+      if (g.scene !== 'play') {
+        if (g.scene === 'over' && g.time - g.overAt < 0.8) return;
+        if (g.pressed('START') || g.pressed('A') || g.taps.length) { reset(g); g.goto('play'); g.sfx('pip'); }
+        return;
+      }
+      if (g.pressed('A')) judge(g, true);
+      if (g.pressed('B')) judge(g, false);
+      while (g.gest.length) judge(g, g.gest.shift() === 'ok');
+      g.spawn -= dt;
+      if (g.spawn <= 0) { newDoc(g); g.spawn = Math.max(0.55, 1.5 - g.n * 0.02); }
+      g.speed = Math.min(120, 42 + g.n * 1.4);
+      g.docs.forEach(function (d) {
+        d.x -= g.speed * dt;
+        if (!d.done && d.x + d.w < STAMP_X - 8) { d.done = 'miss'; g.life--; g.combo = 0; g.sfx('bon'); g.flash = { t: 0.4, good: false }; }
+      });
+      g.docs = g.docs.filter(function (d) { return d.x > -40; });
+      if (g.flash) { g.flash.t -= dt; if (g.flash.t <= 0) g.flash = null; }
+      if (g.life <= 0) { g.goto('over'); g.overAt = g.time; g.sfx('bon'); }
+    },
+    draw: function (ctx, g) {
+      ctx.fillStyle = '#efe7d6'; ctx.fillRect(0, 0, 256, 240);
+      ctx.fillStyle = '#5b5a55'; ctx.fillRect(0, BELT_Y, 256, 10);
+      ctx.fillStyle = '#3a3935';
+      for (var x = -((g.time * (g.speed || 42)) % 16); x < 256; x += 16) ctx.fillRect(x, BELT_Y + 3, 8, 4);
+      ctx.fillStyle = 'rgba(214,69,69,0.18)'; ctx.fillRect(STAMP_X - 8, BELT_Y - 48, 32, 48);
+      ctx.fillStyle = '#6E2C33'; ctx.fillRect(STAMP_X, BELT_Y - 70, 16, 18);
+      ctx.fillStyle = '#d64545'; ctx.fillRect(STAMP_X + 2, BELT_Y - 54, 12, 4);
+      (g.docs || []).forEach(function (d) { drawDoc(ctx, d); });
+      ctx.fillStyle = '#2b2a27'; ctx.font = '8px sans-serif';
+      ctx.fillText('A：承認（まちがいなし）', 8, 160);
+      ctx.fillText('B：差し戻し（赤い印がある）', 8, 174);
+      ctx.fillText('指：下へなぞる＝はんこ（承認）', 8, 188);
+      ctx.fillText('　　左へなぞる＝差し戻し（左右の半分をタップでも可）', 8, 202);
+      if (g.flash) { ctx.fillStyle = g.flash.good ? 'rgba(46,158,91,0.18)' : 'rgba(214,69,69,0.25)'; ctx.fillRect(0, 0, 256, 240); }
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, 256, 16);
+      ctx.fillStyle = '#fff';
+      ctx.fillText('点数 ' + g.score + '  最高 ' + g.hiScore + '  のこり ' + '●'.repeat(Math.max(0, g.life)), 4, 11);
+      if (g.scene === 'title') overlay(ctx, 'はんこポン', ['AIの下書きが流れてきます', 'まちがいなしは、下へなぞって承認（A）', '赤い印があれば、左へなぞって差し戻し（B）', '見のがしと判定ちがいが3回で終わり', '', 'スタート・A・タップではじめる']);
+      if (g.scene === 'over') overlay(ctx, 'おしまい', ['点数 ' + g.score + '  最高 ' + g.hiScore, '送る前に人が見るのが、いちばんの安全', '', 'スタート・A・タップでもういちど']);
+    }
+  });
+  fitAbovePad(game);
+})();
+</script>
+</body>
+</html>

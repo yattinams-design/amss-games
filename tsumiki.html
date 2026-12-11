@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>つみき</title>
+  <!-- 作成：Claude（Anthropic社のAI）／2026-12-11／持ち主の指示で作成したオリジナルのゲーム -->
+</head>
+<body>
+<script src="pad.js"></script>
+<script src="engine.js"></script>
+<script>
+/* つみき：左右に動く板を、A（または画面タップ）で落として積む。はみ出した分は切れて、板は細くなる。
+   ぴったり重ねると幅がすこし戻る。板がなくなったら終わり。積んだ段数が点数。 */
+(function () {
+  var H = 360, BH = 12, BASE_Y = 336, COLORS = ['#2A9D8F', '#E9C46A', '#F4A261', '#E76F51', '#7BA3C9', '#9C89B8'];
+
+  function reset(g) {
+    g.stack = [{ x: 78, w: 100 }];
+    g.cur = { x: 0, w: 100, dir: 1 };
+    g.cam = 0; g.camTo = 0; g.pieces = []; g.perfect = 0;
+    g.resetScore();
+  }
+
+  function speed(g) { return Math.min(170, 70 + g.stack.length * 5); }
+
+  function drop(g) {
+    var top = g.stack[g.stack.length - 1], c = g.cur;
+    var left = Math.max(top.x, c.x), right = Math.min(top.x + top.w, c.x + c.w);
+    var w = right - left;
+    if (w <= 0) { g.pieces.push({ x: c.x, w: c.w, y: yOf(g.stack.length), vy: 0 }); g.goto('over'); g.overAt = g.time; g.sfx('bon'); return; }
+    if (Math.abs(c.x - top.x) <= 2) {
+      left = top.x; w = Math.min(100, top.w + 4); g.perfect++; g.sfx('paa');
+    } else {
+      g.perfect = 0; g.sfx('pip');
+      var cutX = c.x < top.x ? c.x : right, cutW = c.w - w;
+      g.pieces.push({ x: cutX, w: cutW, y: yOf(g.stack.length), vy: 0 });
+    }
+    g.stack.push({ x: left, w: w });
+    g.addScore(1 + (g.perfect > 0 ? g.perfect : 0));
+    g.cur = { x: g.cur.dir > 0 ? 256 - w : 0, w: w, dir: -g.cur.dir };
+    g.camTo = Math.max(0, (g.stack.length - 18) * BH);
+  }
+
+  function yOf(i) { return BASE_Y - i * BH; }
+
+  function overlay(ctx, title, lines) {
+    ctx.fillStyle = 'rgba(20,20,30,0.7)'; ctx.fillRect(0, 0, 256, H);
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.font = '16px sans-serif'; ctx.fillText(title, 128, 120);
+    ctx.font = '8px sans-serif';
+    lines.forEach(function (s, i) { ctx.fillText(s, 128, 144 + i * 13); });
+    ctx.textAlign = 'left';
+  }
+
+  /* スマホの画面下のコントローラーに、ゲーム画面が隠れないようにする */
+  function fitAbovePad(g) {
+    function f() {
+      var h = g.pad && g.pad.element ? g.pad.element.getBoundingClientRect().height : 0;
+      g.canvas.parentNode.parentNode.style.bottom = h + 'px';
+      g.resize();
+    }
+    f(); setTimeout(f, 150); window.addEventListener('resize', f);
+  }
+
+  var game = Amss.game({
+    width: 256, height: H, storageKey: 'amss-tsumiki-hi', title: 'つみき',
+    init: function (g) { reset(g); g.goto('title'); },
+    update: function (dt, g) {
+      g.pieces.forEach(function (p) { p.vy += 400 * dt; p.y += p.vy * dt; });
+      g.pieces = g.pieces.filter(function (p) { return p.y + g.cam < H + 20; });
+      if (g.scene !== 'play') {
+        if (g.scene === 'over' && g.time - g.overAt < 0.8) return;
+        if (g.pressed('START') || g.pressed('A') || g.taps.length) { reset(g); g.goto('play'); g.sfx('pip'); }
+        return;
+      }
+      var c = g.cur;
+      c.x += c.dir * speed(g) * dt;
+      if (c.x < 0) { c.x = 0; c.dir = 1; }
+      if (c.x + c.w > 256) { c.x = 256 - c.w; c.dir = -1; }
+      if (g.pressed('A') || g.taps.length) drop(g);
+      g.cam += (g.camTo - g.cam) * Math.min(1, dt * 6);
+    },
+    draw: function (ctx, g) {
+      var sky = Math.min(1, g.stack.length / 40);
+      ctx.fillStyle = 'rgb(' + Math.round(123 - 90 * sky) + ',' + Math.round(163 - 120 * sky) + ',' + Math.round(201 - 120 * sky) + ')';
+      ctx.fillRect(0, 0, 256, H);
+      ctx.save(); ctx.translate(0, g.cam);
+      ctx.fillStyle = '#6B4A2B'; ctx.fillRect(0, BASE_Y + BH, 256, H);
+      g.stack.forEach(function (b, i) {
+        ctx.fillStyle = COLORS[i % COLORS.length]; ctx.fillRect(b.x, yOf(i), b.w, BH - 1);
+        ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(b.x, yOf(i), b.w, 2);
+      });
+      if (g.scene === 'play') {
+        var i = g.stack.length;
+        ctx.fillStyle = COLORS[i % COLORS.length]; ctx.fillRect(g.cur.x, yOf(i), g.cur.w, BH - 1);
+      }
+      g.pieces.forEach(function (p) { ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(p.x, p.y, p.w, BH - 1); });
+      ctx.restore();
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, 256, 16);
+      ctx.fillStyle = '#fff'; ctx.font = '8px sans-serif';
+      ctx.fillText('段 ' + (g.stack.length - 1) + '  点数 ' + g.score + '  最高 ' + g.hiScore + (g.perfect > 1 ? '  ぴったり×' + g.perfect : ''), 4, 11);
+      if (g.scene === 'title') overlay(ctx, 'つみき', ['動く板を A かタップで落として積む', 'はみ出した分は切れて、板が細くなる', 'ぴったり重ねると、すこし幅が戻る', '', 'スタート・A・タップではじめる']);
+      if (g.scene === 'over') overlay(ctx, 'くずれた！', [(g.stack.length - 1) + ' 段  点数 ' + g.score + '  最高 ' + g.hiScore, '', 'スタート・A・タップでもういちど']);
+    }
+  });
+  fitAbovePad(game);
+})();
+</script>
+</body>
+</html>

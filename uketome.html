@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>うけとめ</title>
+  <!-- 作成：Claude（Anthropic社のAI）／2026-12-11／持ち主の指示で作成したオリジナルのゲーム -->
+</head>
+<body>
+<script src="pad.js"></script>
+<script src="engine.js"></script>
+<script>
+/* うけとめ：上から落ちてくる果物を、かごで受け取る。
+   スマホは画面を指でなぞると、かごが指についてくる。十字キーの左右でも動く。
+   同じ種類を続けて取ると点が増える。石を取るか、果物を3つ取りこぼしたら終わり。 */
+(function () {
+  var H = 360, BY = 316, KINDS = [
+    { name: 'りんご', c: '#d64545', leaf: '#4A8F4A' },
+    { name: 'みかん', c: '#F4A261', leaf: '#4A8F4A' },
+    { name: 'ぶどう', c: '#7b4fa0', leaf: '#4A8F4A' }
+  ];
+
+  /* 指の位置を論理座標で持つ（なぞる操作用） */
+  function trackFinger(g) {
+    var c = g.canvas;
+    g.finger = { down: false, x: 0 };
+    function lx(e) { var r = c.getBoundingClientRect(); return (e.clientX - r.left) / r.width * g.width; }
+    c.addEventListener('pointerdown', function (e) { g.finger.down = true; g.finger.x = lx(e); try { c.setPointerCapture(e.pointerId); } catch (_) {} });
+    c.addEventListener('pointermove', function (e) { if (g.finger.down) { g.finger.x = lx(e); e.preventDefault(); } });
+    ['pointerup', 'pointercancel'].forEach(function (n) { c.addEventListener(n, function () { g.finger.down = false; }); });
+  }
+
+  function reset(g) {
+    g.basket = { x: 108, y: BY, w: 40, h: 14 };
+    g.items = []; g.next = 0.6; g.miss = 0; g.lastKind = -1; g.streak = 0; g.pop = null; g.n = 0;
+    g.resetScore();
+  }
+
+  function spawn(g) {
+    g.n++;
+    var rock = g.n > 6 && Math.random() < 0.16;
+    g.items.push({ x: 12 + Math.random() * 220, y: -12, w: 14, h: 14, vy: 50 + Math.min(110, g.n * 2) + Math.random() * 20, kind: rock ? -1 : Math.floor(Math.random() * 3) });
+  }
+
+  function drawItem(ctx, it) {
+    var cx = it.x + 7, cy = it.y + 7;
+    if (it.kind < 0) { ctx.fillStyle = '#6b6a65'; ctx.fillRect(it.x + 1, it.y + 3, 12, 10); ctx.fillStyle = '#8f8d86'; ctx.fillRect(it.x + 3, it.y + 4, 5, 3); return; }
+    var k = KINDS[it.kind];
+    if (it.kind === 2) {
+      ctx.fillStyle = k.c;
+      [[0, 0], [5, 0], [2.5, 4], [-2.5, 4], [7.5, 4], [2.5, 8]].forEach(function (p) { ctx.beginPath(); ctx.arc(cx - 2.5 + p[0], cy - 4 + p[1], 3, 0, Math.PI * 2); ctx.fill(); });
+    } else {
+      ctx.fillStyle = k.c; ctx.beginPath(); ctx.arc(cx, cy + 1, 6.5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = k.leaf; ctx.fillRect(cx, it.y - 1, 4, 2);
+  }
+
+  function overlay(ctx, title, lines) {
+    ctx.fillStyle = 'rgba(20,20,30,0.7)'; ctx.fillRect(0, 0, 256, H);
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.font = '16px sans-serif'; ctx.fillText(title, 128, 120);
+    ctx.font = '8px sans-serif';
+    lines.forEach(function (s, i) { ctx.fillText(s, 128, 144 + i * 13); });
+    ctx.textAlign = 'left';
+  }
+
+  /* スマホの画面下のコントローラーに、ゲーム画面が隠れないようにする */
+  function fitAbovePad(g) {
+    function f() {
+      var h = g.pad && g.pad.element ? g.pad.element.getBoundingClientRect().height : 0;
+      g.canvas.parentNode.parentNode.style.bottom = h + 'px';
+      g.resize();
+    }
+    f(); setTimeout(f, 150); window.addEventListener('resize', f);
+  }
+
+  var game = Amss.game({
+    width: 256, height: H, storageKey: 'amss-uketome-hi', title: 'うけとめ',
+    init: function (g) { reset(g); trackFinger(g); g.goto('title'); },
+    update: function (dt, g) {
+      if (g.scene !== 'play') {
+        if (g.scene === 'over' && g.time - g.overAt < 0.8) return;
+        if (g.pressed('START') || g.pressed('A') || g.taps.length) { reset(g); g.goto('play'); g.sfx('pip'); }
+        return;
+      }
+      var b = g.basket;
+      if (g.finger.down) {
+        var target = g.finger.x - b.w / 2;
+        b.x += (target - b.x) * Math.min(1, dt * 18);
+      }
+      if (g.isDown('LEFT')) b.x -= 150 * dt;
+      if (g.isDown('RIGHT')) b.x += 150 * dt;
+      b.x = Math.max(0, Math.min(256 - b.w, b.x));
+      g.next -= dt;
+      if (g.next <= 0) { spawn(g); g.next = Math.max(0.35, 1.0 - g.n * 0.012); }
+      for (var i = g.items.length - 1; i >= 0; i--) {
+        var it = g.items[i];
+        it.y += it.vy * dt;
+        if (Amss.hit(it, { x: b.x, y: b.y, w: b.w, h: 6 })) {
+          g.items.splice(i, 1);
+          if (it.kind < 0) { g.goto('over'); g.overAt = g.time; g.sfx('bon'); g.pop = { s: '石だった！', t: 1 }; return; }
+          g.streak = it.kind === g.lastKind ? g.streak + 1 : 1;
+          g.lastKind = it.kind;
+          g.addScore(10 * g.streak);
+          g.pop = { s: KINDS[it.kind].name + (g.streak > 1 ? ' ×' + g.streak : ''), t: 0.5 };
+          g.sfx(g.streak > 2 ? 'paa' : 'pip');
+        } else if (it.y > H) {
+          g.items.splice(i, 1);
+          if (it.kind >= 0) { g.miss++; g.streak = 0; g.sfx('pon'); if (g.miss >= 3) { g.goto('over'); g.overAt = g.time; g.sfx('bon'); return; } }
+        }
+      }
+      if (g.pop) { g.pop.t -= dt; if (g.pop.t <= 0) g.pop = null; }
+    },
+    draw: function (ctx, g) {
+      ctx.fillStyle = '#cfe8d8'; ctx.fillRect(0, 0, 256, H);
+      ctx.fillStyle = '#4A8F4A'; ctx.fillRect(0, 0, 256, 10);
+      for (var x = 0; x < 256; x += 32) { ctx.fillStyle = '#2E7D4F'; ctx.fillRect(x + 4, 6, 24, 10); }
+      ctx.fillStyle = '#8fbf8f'; ctx.fillRect(0, BY + 14, 256, H - BY - 14);
+      g.items.forEach(function (it) { drawItem(ctx, it); });
+      var b = g.basket;
+      ctx.fillStyle = '#a0703a'; ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.fillStyle = '#7a5226'; for (var k = 0; k < b.w; k += 6) ctx.fillRect(b.x + k, b.y + 3, 3, b.h - 4);
+      ctx.fillStyle = '#c99a5b'; ctx.fillRect(b.x - 2, b.y, b.w + 4, 3);
+      if (g.pop) { ctx.fillStyle = '#2b2a27'; ctx.font = '9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(g.pop.s, b.x + b.w / 2, b.y - 8); ctx.textAlign = 'left'; }
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, 256, 16);
+      ctx.fillStyle = '#fff'; ctx.font = '8px sans-serif';
+      ctx.fillText('点数 ' + g.score + '  最高 ' + g.hiScore + '  とりこぼし ' + '×'.repeat(g.miss || 0), 4, 11);
+      if (g.scene === 'title') overlay(ctx, 'うけとめ', ['画面を指でなぞると、かごがついてくる', '（十字キーの左右でも動く）', '同じ果物を続けて取ると点が増える', '石を取るか、3つ取りこぼしたら終わり', '', 'タップ・スタート・A ではじめる']);
+      if (g.scene === 'over') overlay(ctx, 'おしまい', ['点数 ' + g.score + '  最高 ' + g.hiScore, '', 'タップ・スタート・A でもういちど']);
+    }
+  });
+  fitAbovePad(game);
+})();
+</script>
+</body>
+</html>

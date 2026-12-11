@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>どんたん</title>
+  <!-- 作成：Claude（Anthropic社のAI）／2026-12-11／持ち主の指示で作成したオリジナルのゲーム -->
+</head>
+<body>
+<script src="pad.js"></script>
+<script src="engine.js"></script>
+<script>
+/* どんたん：右から流れてくる音符が、左の輪に重なった瞬間にたたく。
+   赤い「どん」は A（または画面の左半分をタップ）、青い「たん」は B（右半分をタップ）。
+   全部で 48 個。最後に、ぴったり・よし・のがしの数と、続けて当てた最大の数が出る。 */
+(function () {
+  var HIT_X = 48, LANE_Y = 110, SPEED = 96, BPM = 112, TOTAL = 48;
+  var GREAT = 0.06, GOOD = 0.13;
+
+  function makeChart() {
+    var beat = 60 / BPM, notes = [], t = 2.0, pat = 'DDTDDTTDDDTDTTDD';
+    for (var i = 0; i < TOTAL; i++) {
+      var c = pat.charAt((i * 7 + Math.floor(i / 16) * 3) % pat.length);
+      notes.push({ t: t, type: c === 'D' ? 'don' : 'tan', res: '' });
+      t += (i % 8 === 7) ? beat * 2 : (i > 24 && i % 4 === 1 ? beat / 2 : beat);
+    }
+    return notes;
+  }
+
+  function reset(g) {
+    g.notes = makeChart(); g.clock = 0; g.combo = 0; g.maxCombo = 0;
+    g.cnt = { great: 0, good: 0, miss: 0 }; g.pop = null;
+    g.resetScore();
+  }
+
+  function hitNote(g, type) {
+    var best = null, bd = 9;
+    g.notes.forEach(function (n) { if (!n.res) { var d = Math.abs(n.t - g.clock); if (d < bd) { bd = d; best = n; } } });
+    if (!best || bd > GOOD) { g.sfx(type === 'don' ? 'bon' : 'pip'); return; }
+    if (best.type !== type) { best.res = 'miss'; g.cnt.miss++; g.combo = 0; g.pop = { s: 'ちがう', t: 0.4 }; g.sfx('pon'); return; }
+    var great = bd <= GREAT;
+    best.res = great ? 'great' : 'good';
+    g.cnt[best.res]++; g.combo++; g.maxCombo = Math.max(g.maxCombo, g.combo);
+    g.addScore((great ? 300 : 100) + Math.min(g.combo, 50) * 4);
+    g.pop = { s: great ? 'ぴったり' : 'よし', t: 0.35 };
+    g.sfx(type === 'don' ? 'bon' : 'pip');
+  }
+
+  function overlay(ctx, title, lines) {
+    ctx.fillStyle = 'rgba(20,20,30,0.75)'; ctx.fillRect(0, 0, 256, 240);
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.font = '16px sans-serif'; ctx.fillText(title, 128, 64);
+    ctx.font = '8px sans-serif';
+    lines.forEach(function (s, i) { ctx.fillText(s, 128, 88 + i * 13); });
+    ctx.textAlign = 'left';
+  }
+
+  /* スマホの画面下のコントローラーに、ゲーム画面が隠れないようにする */
+  function fitAbovePad(g) {
+    function f() {
+      var h = g.pad && g.pad.element ? g.pad.element.getBoundingClientRect().height : 0;
+      g.canvas.parentNode.parentNode.style.bottom = h + 'px';
+      g.resize();
+    }
+    f(); setTimeout(f, 150); window.addEventListener('resize', f);
+  }
+
+  var game = Amss.game({
+    width: 256, height: 240, storageKey: 'amss-dontan-hi', title: 'どんたん',
+    init: function (g) { reset(g); g.goto('title'); },
+    update: function (dt, g) {
+      if (g.scene !== 'play') {
+        if (g.scene === 'result' && g.time - g.overAt < 1.0) return;
+        if (g.pressed('START') || g.pressed('A') || g.taps.length) { reset(g); g.goto('play'); }
+        return;
+      }
+      g.clock += dt;
+      if (g.pressed('A')) hitNote(g, 'don');
+      if (g.pressed('B')) hitNote(g, 'tan');
+      g.taps.forEach(function (t) { hitNote(g, t.x < 128 ? 'don' : 'tan'); });
+      var beatNow = Math.floor(g.clock * BPM / 60), last = g.lastBeat == null ? -1 : g.lastBeat;
+      if (g.clock < 2.0 && beatNow !== last) { g.sfx('pon'); }
+      g.lastBeat = beatNow;
+      g.notes.forEach(function (n) { if (!n.res && g.clock - n.t > GOOD) { n.res = 'miss'; g.cnt.miss++; g.combo = 0; g.pop = { s: 'のがし', t: 0.35 }; } });
+      if (g.pop) { g.pop.t -= dt; if (g.pop.t <= 0) g.pop = null; }
+      var lastNote = g.notes[g.notes.length - 1];
+      if (g.clock > lastNote.t + 1.2) { g.goto('result'); g.overAt = g.time; g.sfx('paa'); }
+    },
+    draw: function (ctx, g) {
+      ctx.fillStyle = '#2b2233'; ctx.fillRect(0, 0, 256, 240);
+      ctx.fillStyle = '#3d3147'; ctx.fillRect(0, LANE_Y - 22, 256, 44);
+      ctx.strokeStyle = '#f3ece4'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(HIT_X, LANE_Y, 15, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(243,236,228,0.4)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(HIT_X, LANE_Y, 19, 0, Math.PI * 2); ctx.stroke();
+      (g.notes || []).forEach(function (n) {
+        if (n.res === 'great' || n.res === 'good') return;
+        var x = HIT_X + (n.t - g.clock) * SPEED;
+        if (x < -20 || x > 280) return;
+        ctx.globalAlpha = n.res === 'miss' ? 0.3 : 1;
+        ctx.fillStyle = n.type === 'don' ? '#d64545' : '#2f6fdb';
+        ctx.beginPath(); ctx.arc(x, LANE_Y, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, LANE_Y, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = n.type === 'don' ? '#d64545' : '#2f6fdb';
+        ctx.font = '8px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(n.type === 'don' ? 'ど' : 'た', x, LANE_Y + 3); ctx.textAlign = 'left';
+        ctx.globalAlpha = 1;
+      });
+      if (g.pop) {
+        ctx.fillStyle = g.pop.s === 'ぴったり' ? '#E9C46A' : (g.pop.s === 'よし' ? '#9fd0b6' : '#c9a0a0');
+        ctx.font = '10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(g.pop.s, HIT_X, LANE_Y - 28); ctx.textAlign = 'left';
+      }
+      ctx.fillStyle = '#cfc3b6'; ctx.font = '8px sans-serif';
+      ctx.fillText('赤「どん」＝ A／左半分をタップ', 8, 170);
+      ctx.fillText('青「たん」＝ B／右半分をタップ', 8, 184);
+      if (g.combo > 2) { ctx.fillStyle = '#E9C46A'; ctx.fillText(g.combo + ' つづけて！', 8, 70); }
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, 256, 16);
+      ctx.fillStyle = '#fff';
+      ctx.fillText('点数 ' + g.score + '  最高 ' + g.hiScore, 4, 11);
+      if (g.scene === 'title') overlay(ctx, 'どんたん', ['音符が左の輪に重なったら、たたく', '赤「どん」は A（左半分タップ）', '青「たん」は B（右半分タップ）', '全部で ' + TOTAL + ' 個。はじめの4拍は合図', '', 'スタート・A・タップではじめる']);
+      if (g.scene === 'result') overlay(ctx, 'おしまい', ['点数 ' + g.score + '  最高 ' + g.hiScore, 'ぴったり ' + g.cnt.great + '  よし ' + g.cnt.good + '  のがし ' + g.cnt.miss, '続けて当てた最大 ' + g.maxCombo, '', 'スタート・A・タップでもういちど']);
+    }
+  });
+  fitAbovePad(game);
+})();
+</script>
+</body>
+</html>
