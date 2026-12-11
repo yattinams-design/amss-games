@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雪の足あと</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#f8f9ff;background:#141a2a;--scene:#203c61;--accent:#bddfff;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,var(--scene),#141a2a 76%)}
+main{width:min(100% - 1.5rem,32rem);margin:auto;padding:clamp(.75rem,4vw,2rem) 0}
+h1{font-family:serif;color:var(--accent);font-size:clamp(2rem,8vw,3.8rem);letter-spacing:.09em;margin:0}p{line-height:1.6;margin:.45rem 0 .75rem}
+section{background:#202c40;border:1px solid #627296;border-radius:1rem;padding:.85rem}
+.meter{font-weight:bold;color:var(--accent);margin-bottom:.5rem}#status{min-height:1.65em;color:var(--accent);font-weight:650}
+button{font:inherit;font-weight:700;min-height:44px;border:1px solid #9aacc6;border-radius:.5rem;background:#324663;color:white;padding:.35rem .5rem;cursor:pointer}button:disabled{opacity:.7;cursor:default}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.snow{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.28rem;touch-action:none;user-select:none}
+.tile{aspect-ratio:1;background:#e8f3fc;color:#24466c;padding:0;font-size:clamp(.8rem,4vw,1.1rem)}.tile:disabled{background:#49627e;color:white}.tile.foot{background:#75b6e5;color:#152b48}.tile.here{box-shadow:inset 0 0 0 3px #174c86}
+.ticket{padding:.6rem .85rem;border-radius:.55rem;background:#fff1d5;color:#392a21}.ticket strong{font-size:1.55rem}
+.coins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.55rem 0}.coin{font-size:.9rem;padding:.2rem}footer{margin-top:.55rem;color:#ccd5e9;font-size:.88rem}
+</style></head>
+<body><main><h1>雪の足あと</h1><p>数字の順に目印を通り、雪のマスすべてに足あとを残して小屋まで歩こう。マスはなぞっても、タップしても進めます。</p><section aria-label="ゲーム">
+<div id="stage" class="meter"></div><div id="board" class="snow" aria-label="雪の盤面"></div><p id="status" role="status"></p>
+<button id="undo" type="button">一歩戻す</button>
+<button id="reset" type="button">やり直す</button>
+<button id="next" type="button" hidden>次の雪原へ</button>
+</section><footer>制作 Codex</footer></main>
+<script>
+"use strict";
+
+const levels=[
+ ["S.1.","....",".2..","G..."],
+ ["S.###","..#..","..#..",".1#2.","....G"],
+ ["S#.3.",".#.G.",".....","1....","...2."]
+];
+const $=id=>document.getElementById(id);
+const board=$("board");
+let level=0,path=[],grid=[],width=0,total=0,cells=[],won=false,pointer=null;
+function adjacent(a,b,w){
+  return Math.abs(a%w-b%w)+Math.abs(Math.floor(a/w)-Math.floor(b/w))===1;
+}
+function walk(tiles,w,route,next){
+  if(!Number.isInteger(next)||next<0||next>=tiles.length||!adjacent(route.at(-1),next,w))return route;
+  if(route.at(-2)===next)return route.slice(0,-1);
+  const tile=tiles[next];
+  if(tile==="#"||route.includes(next))return route;
+  if(tile==="G" && route.length!==tiles.length-tiles.filter(x=>x==="#").length-1)return route;
+  if(/[1-9]/.test(tile) && Number(tile)!==1+route.filter(index=>/[1-9]/.test(tiles[index])).length)return route;
+  return [...route,next];
+}
+function render(message){
+  cells.forEach((cell,i)=>{
+    const tile=grid[i],visited=path.includes(i);
+    cell.classList.toggle("foot",visited);
+    cell.classList.toggle("here",path.at(-1)===i);
+    cell.textContent=tile==="#"?"木":tile==="S"?"始":tile==="G"?"小屋":tile==="."?(visited?"•":""):tile;
+    cell.setAttribute("aria-label",(Math.floor(i/width)+1)+"行 "+(i%width+1)+"列 "+(cell.textContent||"雪")+(visited?" 足あとあり":""));
+  });
+  $("stage").textContent="雪原 "+(level+1)+" / "+levels.length+"　足あと "+path.length+" / "+total;
+  $("status").textContent=message || (won?"小屋に着きました。":"番号の順に歩いて、最後に小屋へ。");
+  $("undo").disabled=path.length===1;
+  $("next").hidden=!won;
+  $("next").textContent=level===levels.length-1?"最初の雪原へ":"次の雪原へ";
+}
+function take(index){
+  if(won)return;
+  const next=walk(grid,width,path,index);
+  if(next===path)return;
+  path=next;won=grid[path.at(-1)]==="G";
+  render();
+}
+function reset(){
+  pointer=null;width=levels[level][0].length;grid=levels[level].join("").split("");
+  total=grid.filter(tile=>tile!=="#").length;
+  path=[grid.indexOf("S")];won=false;
+  board.style.setProperty("--cols",width);
+  cells=grid.map((tile,i)=>{
+    const cell=document.createElement("button");cell.type="button";cell.className="tile";
+    cell.disabled=tile==="#";cell.dataset.tile=i;
+    cell.addEventListener("click",event=>{if(event.detail===0)take(i);});
+    return cell;
+  });
+  board.replaceChildren(...cells);
+  render();
+}
+function tileAt(x,y){
+  const tile=document.elementFromPoint(x,y)?.closest("[data-tile]");
+  return tile && board.contains(tile)?Number(tile.dataset.tile):null;
+}
+board.addEventListener("pointerdown",event=>{
+  if(pointer||event.button!==0||won)return;
+  pointer={id:event.pointerId,x:event.clientX,y:event.clientY};
+  board.setPointerCapture(event.pointerId);
+  take(tileAt(pointer.x,pointer.y));
+});
+board.addEventListener("pointermove",event=>{
+  if(pointer?.id!==event.pointerId||won)return;
+  const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
+  const steps=Math.min(60,Math.max(1,Math.ceil(Math.hypot(dx,dy)/12)));
+  for(let i=1;i<=steps;i++)take(tileAt(pointer.x+dx*i/steps,pointer.y+dy*i/steps));
+  pointer.x=event.clientX;pointer.y=event.clientY;
+});
+for(const name of ["pointerup","pointercancel","lostpointercapture"])board.addEventListener(name,event=>{
+  if(pointer?.id===event.pointerId)pointer=null;
+});
+$("undo").addEventListener("click",()=>{
+  if(path.length>1){path.pop();won=false;render();}
+});
+$("reset").addEventListener("click",reset);
+$("next").addEventListener("click",()=>{
+  if(!won)return;
+  level=(level+1)%levels.length;reset();cells[path[0]].focus();
+});
+reset();
+
+</script></body></html>
