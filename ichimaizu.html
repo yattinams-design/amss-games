@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>1枚図 見本：AIに任せる所を1枚に（製造業・架空のA精機）</title>
 <!--
-  作成：Claude（Anthropic社のAI、Claude Opus 5.5）
-  依頼：持ち主（yattinams）／claude.ai プロジェクト「Amss」上の会話、2026-12-11
+  作成：Amss Team／2026-12-11
   中身：中小企業向けAI導入支援の見本。アムスの5本柱と18の動作をもとに、
         見積業務と不具合報告を「AIに任せる／人が承認して送る／人がやる」の3段に分けた。
   会社は架空。外部のライブラリ・フォント・通信は使わない。
@@ -30,7 +29,7 @@ h1{font-size:clamp(22px,4.6vw,34px);line-height:1.3}
 
 /* タブと絞り込み */
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-.tab,.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.tab,.chip{min-height:48px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
 .tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip[aria-pressed="true"]{border-color:var(--ink)}
 .spacer{flex:1}
@@ -69,7 +68,7 @@ h1{font-size:clamp(22px,4.6vw,34px);line-height:1.3}
 /* 下の3枠 */
 .panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
-summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style-position:inside}
+summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style-position:inside}
 details ul{padding:0 0 12px 1.2em;font-size:14px}
 details p{font-size:14px;padding-bottom:12px}
 .redtxt{color:var(--red)}
@@ -88,10 +87,12 @@ footer{margin-top:22px;font-size:12px;color:#6b6a65;line-height:1.6}
   .detail dt{margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){.step{transition:none}.step:hover{transform:none}}
+.amss-back{display:inline-flex;align-items:center;min-height:48px;margin:2px 0 4px;padding:0 14px;border:1px solid currentColor;border-radius:.6rem;color:inherit;font-weight:700;font-size:1rem;text-decoration:none}.amss-back:focus-visible{outline:3px solid #f0b84a;outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
+  <a class="amss-back" href="index.html">← ゲーム一覧へ</a>
   <h1>AIに任せる所を、1枚の図に。</h1>
   <p class="lead">製造業（架空のA精機）の仕事を10の手順に分け、「AIに任せる／人が承認して送る／人がやる」に置きました。<b>赤い動作</b>（外に伝える・決める）は、AIには任せません。手順を押すと、理由が出ます。</p>
 
@@ -118,7 +119,7 @@ footer{margin-top:22px;font-size:12px;color:#6b6a65;line-height:1.6}
 
   <footer>
     架空の例です（実在の会社ではありません）。手順と担当者名は説明のための仮置きで、実際の会社に合わせて描き直します。［ ］内は、AIにさせてよいかを決める動作の名前（参謀Amssの18の動作）です。<br>
-    作成：Claude（Anthropic社のAI）／参謀Amssの5本柱と18の動作をもとに作成／2026-12-11
+    作成：Amss Team／参謀Amssの5本柱と18の動作をもとに作成／2026-12-11
   </footer>
 </main>
 

@@ -12,12 +12,14 @@ h1{font-family:serif;font-size:clamp(2.5rem,9vw,4rem);letter-spacing:.12em;margi
 .board{display:grid;gap:.3rem;aspect-ratio:1;border:1px solid #61749f;border-radius:1rem;padding:.5rem;background:#111b31}
 .cell{display:grid;place-items:center;font-size:clamp(1.05rem,6vw,2.25rem);min-width:0;padding:0;border:1px solid #45577c;border-radius:.45rem;background:#1c2a48;color:#c9d8f9}
 .cell.selectable{cursor:pointer}.cell.visited{background:#275169;border-color:#81c7d7;color:#f8fbff}.cell.path-head{box-shadow:inset 0 0 0 2px #f6dc8a}.cell.star{color:#f6dc8a}.cell.wall{background:#101827;border-color:#28344b;color:#8492ae}.cell:focus-visible,button:focus-visible{outline:3px solid #f6dc8a;outline-offset:2px}
-.controls{margin-top:.6rem;justify-content:flex-start}button.action{background:#243657;color:#f2f6ff;border:1px solid #7d90b5;border-radius:.45rem;padding:.55rem .8rem;font:inherit;min-height:44px;cursor:pointer}
+.controls{margin-top:.6rem;justify-content:flex-start}button.action{background:#243657;color:#f2f6ff;border:1px solid #7d90b5;border-radius:.45rem;padding:.55rem .8rem;font:inherit;min-height:48px;cursor:pointer}
 button:disabled{opacity:.48;cursor:default}.next{margin-left:auto}#notice{min-height:2em;color:#f6dc8a;margin:.55rem 0 0}footer{margin-top:1rem;color:#bccbe7;font-size:.9rem}
+.amss-back{display:inline-flex;align-items:center;min-height:48px;margin:2px 0 4px;padding:0 14px;border:1px solid currentColor;border-radius:.6rem;color:inherit;font-weight:700;font-size:1rem;text-decoration:none}.amss-back:focus-visible{outline:3px solid #f0b84a;outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
+<a class="amss-back" href="index.html">← ゲーム一覧へ</a>
 <h1>星あい</h1>
 <p class="intro">光の道を一筆でつないで、すべての星を集めて月へ。隣のマスを選び、ひとつ前のマスで引き返せます。</p>
 <div class="hud"><span id="stage"></span><span id="stars"></span></div>
@@ -28,7 +30,7 @@ button:disabled{opacity:.48;cursor:default}.next{margin-left:auto}#notice{min-he
 <button class="action" id="reset">やり直す</button>
 <button class="action next" id="next" hidden>次の夜へ</button>
 </div>
-<footer>操作はタップ、または Tab でマスを選んで Enter。制作 Codex</footer>
+<footer>操作はタップ、または Tab でマスを選んで Enter。制作 Amss Team</footer>
 </main>
 <script>
 "use strict";

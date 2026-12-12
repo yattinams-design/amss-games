@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Amss ゲーム試し</title>
   <style>
     html, body { margin: 0; min-height: 100%; background: #1a1414; color: #f3ece4;
@@ -22,9 +22,11 @@
     a.card:focus-visible { outline: 3px solid #f0d77a; outline-offset: 2px; }
     a.card strong { display: block; font-size: 18px; margin-bottom: 4px; }
     a.card span { display: block; font-size: 13px; color: #f0d9c8; line-height: 1.5; }
-    a.card em { display: inline-block; font-style: normal; font-size: 11px; margin-top: 6px;
+    a.card em { display: inline-block; font-style: normal; font-size: 12px; margin-top: 6px;
       padding: 1px 8px; border-radius: 999px; background: rgba(255,255,255,.14); color: #f3ece4; }
-    .note { font-size: 12px; color: #9a8d84; margin-top: 22px; line-height: 1.6; }
+    .note { font-size: 13px; color: #b3a79e; margin-top: 22px; line-height: 1.6; }
+    .brand { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: #cfc3b6; line-height: 1.6; letter-spacing: .02em; }
+    .brand b { font-weight: 700; color: #f3ece4; }
   </style>
 </head>
 <body>
@@ -32,7 +34,7 @@
     <h1>Amss ゲーム試し</h1>
     <p class="lead">遊んでみたいものを選んでください。どれもこの端末のブラウザで動きます。スマホでは、タップや指でなぞって遊べます。</p>
 
-    <h2>スマホで遊ぶゲーム（Claude 作）</h2>
+    <h2>スマホで遊ぶゲーム</h2>
     <div class="grid">
       <a class="card" href="hanko.html">
         <strong>はんこポン</strong>
@@ -61,7 +63,7 @@
       </a>
     </div>
 
-    <h2>考えるゲーム（Codex 作）</h2>
+    <h2>考えるゲーム</h2>
     <div class="grid">
       <a class="card alt" href="hoshiai.html">
         <strong>星あい</strong>
@@ -92,6 +94,21 @@
         <strong>風待ち便</strong>
         <span>盤面をスワイプして小舟を動かし、荷物を港へ届ける。</span>
         <em>スワイプ</em>
+      </a>
+      <a class="card alt" href="hoshiai-difficulty.html">
+        <strong>星あい（難易度つき）</strong>
+        <span>やさしい・ふつう・むずかしいから選んで、星を集める一筆がき。</span>
+        <em>なぞる・タップ</em>
+      </a>
+      <a class="card alt" href="yuki-no-ashiato.html">
+        <strong>雪の足あと</strong>
+        <span>数字の順に目印を通り、雪のマスすべてに足あとを残して小屋へ。</span>
+        <em>なぞる・タップ</em>
+      </a>
+      <a class="card alt" href="asaichi-otsuri.html">
+        <strong>朝市のおつり</strong>
+        <span>使える硬貨を選んで、ぴったりのおつりを渡す。</span>
+        <em>タップ</em>
       </a>
     </div>
 
@@ -127,7 +144,8 @@
       </a>
     </div>
 
-    <p class="note">キャラクターはオリジナルです。特定のメーカーの名称やロゴは使っていません。<br>この入口ページは 2026-12-11 に Claude が更新しました（持ち主の許可による）。</p>
+    <p class="note">キャラクターはオリジナルです。特定のメーカーの名称やロゴは使っていません。<br>このページのゲームは、AI と一緒に作りました。</p>
+    <p class="brand"><b>株式会社フカラボ</b>がお届けしています。</p>
   </main>
 </body>
 </html>

@@ -17,6 +17,10 @@
     el.textContent = [
       '.amss-game-root{position:fixed;inset:0;background:#141414;display:flex;',
       'flex-direction:column;overflow:hidden;}',
+      '.amss-game-back{flex:0 0 auto;display:flex;align-items:center;min-height:48px;background:#141414;}',
+      '.amss-game-back a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;',
+      'color:#f0e6d8;font:700 15px/1 system-ui,sans-serif;text-decoration:none;border-radius:8px;}',
+      '.amss-game-back a:focus-visible{outline:3px solid #f0d77a;outline-offset:-3px;}',
       '.amss-game-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;',
       'justify-content:center;background:#0d0d0d;}',
       '.amss-game-stage canvas{image-rendering:pixelated;image-rendering:crisp-edges;',
@@ -113,6 +117,15 @@
     canvas.height = height;
     canvas.setAttribute('aria-label', opts.title || 'ゲーム画面');
     stage.appendChild(canvas);
+    if (opts.back !== false) {
+      var back = document.createElement('div');
+      back.className = 'amss-game-back';
+      var backLink = document.createElement('a');
+      backLink.setAttribute('href', opts.backHref || 'index.html');
+      backLink.textContent = '← ゲーム一覧へ';
+      back.appendChild(backLink);
+      rootEl.appendChild(back);
+    }
     rootEl.appendChild(stage);
     (opts.parent ? (typeof opts.parent === 'string' ? document.querySelector(opts.parent) : opts.parent) : document.body)
       .appendChild(rootEl);
