@@ -221,7 +221,7 @@ footer{text-align:center;font-size:.85rem;color:#555;padding:.35rem .6rem;backgr
 <section class="screen on" id="s-start" aria-labelledby="t-start">
   <span class="hero-tag">デモ用の画面です</span>
   <h2 id="t-start">はじめてのIT、いっしょに見てみましょう</h2>
-  <p class="lead">頼みごとを1つ選ぶと、依頼する人が頼み、アムス・ムサシ・ミオが役割を分けて進める様子を、順番に見られます。最後に、依頼した人が承認します。</p>
+  <p class="lead">頼みごとを1つ選ぶと、依頼する人が頼み、作る役・確かめる役・使う人役のAIが役割を分けて進める様子を、順番に見られます。最後に、依頼した人が承認します。</p>
   <div class="team" id="team"></div>
   <button class="btn primary" id="begin" type="button">はじめる</button>
   <p class="note">所要時間は約2分です。ボタンを押すだけで、すべて自動で進みます。</p>
@@ -310,9 +310,9 @@ footer{text-align:center;font-size:.85rem;color:#555;padding:.35rem .6rem;backgr
 
 var CAST = {
   tad:{n:"依頼する人",s:"依頼者",c:"#8a6400",r:"頼む人・最後に決める人",f:"依"},
-  ams:{n:"アムス",s:"アムス",c:"#1f7a45",r:"作るAI：仕事を分けて、説明の下書きを作る",f:"ア"},
-  sam:{n:"ムサシ",s:"ムサシ",c:"#c13a3a",r:"確かめるAI：下書きを見て、直す点を伝える",f:"ム"},
-  mio:{n:"ミオ",s:"ミオ",c:"#262626",r:"使う人目線のAI：初めての人として試す",f:"ミ"}
+  ams:{n:"作る役",s:"作る役",c:"#1f7a45",r:"作るAI：仕事を分けて、説明の下書きを作る",f:"作"},
+  sam:{n:"確かめる役",s:"確かめる役",c:"#c13a3a",r:"確かめるAI：下書きを見て、直す点を伝える",f:"確"},
+  mio:{n:"使う人役",s:"使う人役",c:"#262626",r:"使う人目線のAI：初めての人として試す",f:"使"}
 };
 var STEP_NAMES = ["頼みを出す","仕事の分け方","確認","試し読み","直し","報告"];
 var SCREENS = ["start","pick","work","result"];
@@ -512,7 +512,7 @@ async function runMain(sc){
   holder("tad","頼みごとを出しています。",0);
   say("tad","「"+sc.req+"」を、やさしく教えてほしいです。");
   await sleep(2200);
-  say("tad","アムスさん、お願いします。");
+  say("tad","作る役さん、お願いします。");
   await sleep(1600);
 
   holder("ams","説明の分け方（9マス）を作っています。",1);
@@ -523,7 +523,7 @@ async function runMain(sc){
     var el=cells[cellIndex(i)]; el.textContent=sc.cells[i]; el.classList.add("filled");
     await sleep(430);
   }
-  say("ams","8つの部分に分けられました（真ん中はお題）。ムサシにお渡しします。");
+  say("ams","8つの部分に分けられました（真ん中はお題）。確かめる役にお渡しします。");
   await sleep(1200);
 
   holder("sam","下書きを確かめて、直す点を3つ見つけます。",2);
