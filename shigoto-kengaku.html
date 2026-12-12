@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>タドコロさん向け AIチームのしごと見学</title>
+<title>はじめての方向け AIチームのしごと見学</title>
 <style>
 :root{
   --gold:#d9a400; --gold-d:#7a5a00; --blue:#2f6fdb; --blue-d:#1d4aa0; --green:#2e9e5b; --green-d:#1d6e3e;
@@ -218,7 +218,7 @@ footer{text-align:center;font-size:.85rem;color:#555;padding:.35rem .6rem;backgr
 <section class="screen on" id="s-start" aria-labelledby="t-start">
   <span class="hero-tag">デモ用の画面です</span>
   <h2 id="t-start">はじめてのIT、いっしょに見てみましょう</h2>
-  <p class="lead">頼みごとを1つ選ぶと、タドコロさんが頼み、アムス・サムス・ミオが役割を分けて進める様子を、順番に見られます。最後に、タドコロさんが承認します。</p>
+  <p class="lead">頼みごとを1つ選ぶと、依頼する人が頼み、アムス・ムサシ・ミオが役割を分けて進める様子を、順番に見られます。最後に、依頼した人が承認します。</p>
   <div class="team" id="team"></div>
   <button class="btn primary" id="begin" type="button">はじめる</button>
   <p class="note">所要時間は約2分です。ボタンを押すだけで、すべて自動で進みます。</p>
@@ -284,7 +284,7 @@ footer{text-align:center;font-size:.85rem;color:#555;padding:.35rem .6rem;backgr
       <ul class="who-list" id="wholist"></ul>
       <div class="total"><span>合計：約2分30秒</span><small>かかった時間は、すべてデモ用の例です</small></div>
       <div class="human-box">
-        <div class="human-line"><span class="human">タドコロさんが決めます</span><span class="human-note">頼んだ人が、最後に承認します</span></div>
+        <div class="human-line"><span class="human">依頼した人が決めます</span><span class="human-note">頼んだ人が、最後に承認します</span></div>
         <div class="dec">
           <button class="btn ok" id="approve" type="button">承認する</button>
           <button class="btn ng" id="redo" type="button">直してもらう</button>
@@ -306,9 +306,9 @@ footer{text-align:center;font-size:.85rem;color:#555;padding:.35rem .6rem;backgr
 "use strict";
 
 var CAST = {
-  tad:{n:"タドコロさん",s:"タドコロ",c:"#d9a400",r:"頼む人・最後に決める人",f:"タ"},
+  tad:{n:"依頼する人",s:"依頼者",c:"#d9a400",r:"頼む人・最後に決める人",f:"依"},
   ams:{n:"アムス",s:"アムス",c:"#2e9e5b",r:"作るAI：仕事を分けて、説明の下書きを作る",f:"ア"},
-  sam:{n:"サムス",s:"サムス",c:"#d64545",r:"確かめるAI：下書きを見て、直す点を伝える",f:"サ"},
+  sam:{n:"ムサシ",s:"ムサシ",c:"#d64545",r:"確かめるAI：下書きを見て、直す点を伝える",f:"ム"},
   mio:{n:"ミオ",s:"ミオ",c:"#262626",r:"使う人目線のAI：初めての人として試す",f:"ミ"}
 };
 var STEP_NAMES = ["頼みを出す","仕事の分け方","確認","試し読み","直し","報告"];
@@ -520,7 +520,7 @@ async function runMain(sc){
     var el=cells[cellIndex(i)]; el.textContent=sc.cells[i]; el.classList.add("filled");
     await sleep(430);
   }
-  say("ams","8つの部分に分けられました（真ん中はお題）。サムスにお渡しします。");
+  say("ams","8つの部分に分けられました（真ん中はお題）。ムサシにお渡しします。");
   await sleep(1200);
 
   holder("sam","下書きを確かめて、直す点を3つ見つけます。",2);
@@ -556,11 +556,11 @@ async function runMain(sc){
   say("ams","3か所を直し、分かりにくい言葉も言い換えました。");
   await sleep(1200);
 
-  holder("ams","結果をまとめて、タドコロさんに報告します。",5);
+  holder("ams","結果をまとめて、依頼した人に報告します。",5);
   say("ams","できました。ご確認ください。");
   mainLen=logEl.children.length;
   await sleep(1400);
-  holder("tad","ここから先は、タドコロさんが決めます。",5);
+  holder("tad","ここから先は、依頼した人が決めます。",5);
   chipEls.forEach(function(d){d.className="done";});
   await sleep(1000);
   showResult(sc);
@@ -602,10 +602,10 @@ async function runRedo(sc){
   marks.forEach(function(m){m.classList.remove("chk"); m.classList.add("fixed");});
   redoCount++;
   await sleep(1800);
-  holder("ams","見直した結果を、タドコロさんに報告します。",5);
+  holder("ams","見直した結果を、依頼した人に報告します。",5);
   say("ams","見直しが終わりました。ご確認ください。");
   await sleep(1400);
-  holder("tad","ここから先は、タドコロさんが決めます。",5);
+  holder("tad","ここから先は、依頼した人が決めます。",5);
   chipEls.forEach(function(d){d.className="done";});
   await sleep(1000);
   showResult(sc);
