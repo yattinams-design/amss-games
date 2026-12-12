@@ -9,14 +9,16 @@
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,var(--scene),#141a27 74%)}
 main{width:min(100% - 2rem,32rem);margin:auto;padding:clamp(1rem,5vw,3rem) 0}h1{font-family:serif;letter-spacing:.09em;font-size:clamp(2.2rem,10vw,4rem);color:var(--accent);margin:0}
 p{line-height:1.7}.intro{color:#e7e9f3}section{background:#1c2635;border:1px solid #75829c;border-radius:1rem;padding:1rem}.meter{min-height:2.5rem;font-weight:700;line-height:1.55;color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.45rem}button{font:inherit;font-weight:700;border:1px solid #8293ae;border-radius:.55rem;background:#30405c;color:#fff;min-height:44px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.45rem}button{font:inherit;font-weight:700;border:1px solid #8293ae;border-radius:.55rem;background:#30405c;color:#fff;min-height:48px;cursor:pointer}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.cell{aspect-ratio:1;min-width:0;font-size:clamp(1.15rem,7vw,2.15rem)}.cell.correct{background:var(--accent);color:#192636}.cell.marked{outline:3px solid white;outline-offset:-5px}
 .secondary{margin-top:.75rem;padding:.45rem .8rem}.gate{min-height:clamp(8rem,38vw,14rem);width:100%;font-size:clamp(1.4rem,6vw,2.4rem)}.gate[data-phase=wait]{background:#7f3042}.gate[data-phase=go]{background:#98f3af;color:#142c20}footer{margin-top:.75rem;color:#d3daea;font-size:.9rem}
 #board{touch-action:none;user-select:none}
+.amss-back{display:inline-flex;align-items:center;min-height:48px;margin:2px 0 4px;padding:0 14px;border:1px solid currentColor;border-radius:.6rem;color:inherit;font-weight:700;font-size:1rem;text-decoration:none}.amss-back:focus-visible{outline:3px solid #f0b84a;outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
+<a class="amss-back" href="index.html">← ゲーム一覧へ</a>
 <h1>港の荷ほどき</h1>
 <p class="intro">コンテナを入れ替え、１から９の順に並べよう。２枚をタップするか、１枚を別のマスまで指でなぞって入れ替えます。</p>
 <section aria-label="ゲーム">

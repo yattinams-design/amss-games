@@ -7,14 +7,17 @@
   <style>
     html, body { margin: 0; height: 100%; background: #1c1c1c; color: #eee;
       font-family: system-ui, sans-serif; overflow: hidden; touch-action: none; }
-    #field { position: absolute; inset: 0 0 180px 0; }
+    #field { position: absolute; inset: 48px 0 180px 0; }
+    .amss-back { position: absolute; top: 0; left: 0; z-index: 5; display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; color: #eee; font-weight: 700; font-size: 15px; text-decoration: none; touch-action: manipulation; }
+    .amss-back:focus-visible { outline: 3px solid #f0d77a; outline-offset: -3px; }
     canvas { display: block; width: 100%; height: 100%; }
-    #hud { position: absolute; top: 8px; left: 10px; right: 10px;
+    #hud { position: absolute; top: 52px; left: 10px; right: 10px;
       font-size: 13px; line-height: 1.5; pointer-events: none; text-shadow: 0 1px 2px #000; }
     #hud b { color: #ffd38a; }
   </style>
 </head>
 <body>
+  <a class="amss-back" href="index.html">← ゲーム一覧へ</a>
   <div id="field"><canvas id="view"></canvas></div>
   <div id="hud"></div>
   <script src="pad.js"></script>

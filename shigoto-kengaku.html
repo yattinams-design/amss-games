@@ -6,7 +6,7 @@
 <title>はじめての方向け AIチームのしごと見学</title>
 <style>
 :root{
-  --gold:#d9a400; --gold-d:#7a5a00; --blue:#2f6fdb; --blue-d:#1d4aa0; --green:#2e9e5b; --green-d:#1d6e3e;
+  --gold:#d9a400; --gold-d:#7a5a00; --gold-t:#8a6400; --green-t:#1f7a45; --red-t:#c13a3a; --blue:#2f6fdb; --blue-d:#1d4aa0; --green:#2e9e5b; --green-d:#1d6e3e;
   --red:#d64545; --black:#262626; --bg:#f6f4ee; --ink:#222; --line:#ddd6c6; --card:#fff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -21,16 +21,18 @@ button:disabled{cursor:default}
 /* ---------- ヘッダー ---------- */
 .top{display:flex;align-items:center;gap:.8rem;padding:.55rem 1.2rem;background:#fff;border-bottom:3px solid var(--gold);flex:none}
 .brand{display:flex;align-items:center;gap:.6rem;min-width:0}
-.logo{width:2.4rem;height:2.4rem;border-radius:.6rem;background:var(--gold);color:#fff;font-weight:800;font-size:1.3rem;display:flex;align-items:center;justify-content:center;flex:none}
+.logo{width:2.4rem;height:2.4rem;border-radius:.6rem;background:var(--gold-t);color:#fff;font-weight:800;font-size:1.3rem;display:flex;align-items:center;justify-content:center;flex:none}
 .brand h1{font-size:1.35rem;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .steps{display:flex;gap:.35rem;margin:0 auto;list-style:none;align-items:center}
 .steps li{display:flex;align-items:center;gap:.4rem;padding:.2rem .7rem .2rem .25rem;border-radius:2rem;background:#eee9da;color:#6b6450;font-weight:700;font-size:.95rem;white-space:nowrap}
 .steps li .n{width:1.7rem;height:1.7rem;border-radius:50%;background:#c9c2b0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex:none}
 .steps li.now{background:#fff3cf;color:var(--gold-d);box-shadow:0 0 0 2px var(--gold)}
-.steps li.now .n{background:var(--gold)}
+.steps li.now .n{background:var(--gold-t)}
 .steps li.done{background:#e3f5ea;color:var(--green-d)}
-.steps li.done .n{background:var(--green)}
-.reset{margin-left:auto;flex:none;min-height:2.8rem;padding:.3rem 1.1rem;border:2px solid #888;border-radius:.7rem;background:#fff;color:#333;font-weight:700}
+.steps li.done .n{background:var(--green-t)}
+.back{flex:none;display:inline-flex;align-items:center;min-height:3rem;padding:0 .9rem;border:2px solid #888;border-radius:.7rem;background:#fff;color:#333;font-weight:700;text-decoration:none}
+.back:focus-visible{outline:3px solid #f0d77a;outline-offset:2px}
+.reset{margin-left:auto;flex:none;min-height:3rem;padding:.3rem 1.1rem;border:2px solid #888;border-radius:.7rem;background:#fff;color:#333;font-weight:700}
 .steps+.reset{margin-left:0}
 .reset:hover{background:#f1efe6}
 
@@ -46,9 +48,9 @@ button:disabled{cursor:default}
 .btn.sub{background:#fff;border:2px solid #888;color:#333;font-size:1.1rem;padding:.4rem 1.4rem}
 .btn.sub:hover:not(:disabled){background:#f1efe6}
 .btn.sub.on{background:#333;color:#fff}
-.btn.ok{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d)}
+.btn.ok{background:var(--green-t);color:#fff;box-shadow:0 4px 0 var(--green-d)}
 .btn.ok:disabled{opacity:.4;box-shadow:none}
-.btn.ng{background:#fff;color:var(--red);border:2px solid var(--red);font-size:1.15rem}
+.btn.ng{background:#fff;color:var(--red-t);border:2px solid var(--red-t);font-size:1.15rem}
 .btn.ng:disabled{opacity:.4}
 .note{font-size:.9rem;color:#555}
 
@@ -71,10 +73,10 @@ button:disabled{cursor:default}
 #s-pick .hint{color:#555;font-size:1.05rem}
 .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
 .topic{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.3rem;text-align:left;min-height:7.5rem;padding:1rem 1.1rem;background:#fffaf0;border:3px solid var(--gold);border-radius:1rem;color:#4a3800}
-.topic .no{font-size:.85rem;font-weight:800;background:var(--gold);color:#fff;border-radius:1rem;padding:0 .7rem}
+.topic .no{font-size:.85rem;font-weight:800;background:var(--gold-t);color:#fff;border-radius:1rem;padding:0 .7rem}
 .topic .tx{font-size:1.25rem;font-weight:800;line-height:1.35}
 .topic:hover:not(:disabled){background:#ffeebb}
-.topic.on{background:var(--gold);color:#fff;box-shadow:0 0 0 4px rgba(217,164,0,.35)}
+.topic.on{background:var(--gold-t);color:#fff;box-shadow:0 0 0 4px rgba(217,164,0,.35)}
 .topic.on .no{background:#fff;color:var(--gold-d)}
 .free-row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
 .free-row label{font-weight:700}
@@ -90,7 +92,7 @@ button:disabled{cursor:default}
 .ball .q{font-weight:700;color:#ffd75e;white-space:nowrap}
 .ball .who{font-size:1.3rem;font-weight:800;padding:.05rem 1rem;border-radius:2rem;background:#666;white-space:nowrap;transition:background .3s}
 .ball .what{font-size:1.1rem;flex:1;min-width:12rem}
-.ball .ff{min-height:2.8rem;font-size:1rem;padding:.2rem 1rem;margin-left:auto}
+.ball .ff{min-height:3rem;font-size:1rem;padding:.2rem 1rem;margin-left:auto}
 .bar{height:.7rem;background:#444;border-radius:1rem;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd75e,#7ddc9a);border-radius:1rem;transition:width .8s ease}
 .chips{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none}
@@ -121,7 +123,7 @@ button:disabled{cursor:default}
 .cell.cmt{border-color:var(--black);background:#eee;color:#000}
 .cell.fixed{border-color:var(--green);background:#d8f5e2;animation:pop .5s}
 .cell .tag{position:absolute;top:2px;left:4px;font-size:.7rem;font-weight:800;color:#fff;padding:0 .4rem;border-radius:.5rem}
-.tag.r{background:var(--red)}.tag.k{background:var(--black)}.tag.g{background:var(--green)}
+.tag.r{background:var(--red-t)}.tag.k{background:var(--black)}.tag.g{background:var(--green-t)}
 @keyframes pop{0%{transform:scale(.7);opacity:.2}70%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
 
 .talk{display:flex;flex-direction:column;gap:.4rem;min-height:0}
@@ -155,12 +157,12 @@ button:disabled{cursor:default}
 .total{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3rem;padding:.4rem .8rem;background:#eef3fd;border-radius:.8rem;font-weight:800}
 .total small{font-weight:700;color:#555;font-size:.8rem}
 .human-box{border:3px solid var(--gold);background:#fffaf0;border-radius:1rem;padding:.6rem .9rem;display:flex;flex-direction:column;gap:.5rem}
-.human{display:inline-block;font-size:.95rem;font-weight:800;background:var(--gold);color:#fff;border-radius:1rem;padding:.05rem .9rem}
+.human{display:inline-block;font-size:.95rem;font-weight:800;background:var(--gold-t);color:#fff;border-radius:1rem;padding:.05rem .9rem}
 .human-line{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 .human-note{font-weight:700;color:var(--gold-d);font-size:1rem}
 .dec{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
 .dec .btn{font-size:1.2rem;padding:.4rem 1.5rem}
-.thanks{display:none;font-weight:800;color:var(--green)}
+.thanks{display:none;font-weight:800;color:var(--green-t)}
 .thanks.show{display:block}
 .res-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;flex:none}
 .res-actions .btn{min-width:11rem}
@@ -209,6 +211,7 @@ footer{text-align:center;font-size:.85rem;color:#555;padding:.35rem .6rem;backgr
 <body>
 
 <header class="top">
+  <a class="back" href="index.html">← ゲーム一覧へ</a>
   <div class="brand"><span class="logo" aria-hidden="true">AI</span><h1>AIチームのしごと見学</h1></div>
   <ol class="steps" id="steps" aria-label="いまの段階"></ol>
   <button class="reset" id="reset" type="button">最初に戻る</button>
@@ -306,9 +309,9 @@ footer{text-align:center;font-size:.85rem;color:#555;padding:.35rem .6rem;backgr
 "use strict";
 
 var CAST = {
-  tad:{n:"依頼する人",s:"依頼者",c:"#d9a400",r:"頼む人・最後に決める人",f:"依"},
-  ams:{n:"アムス",s:"アムス",c:"#2e9e5b",r:"作るAI：仕事を分けて、説明の下書きを作る",f:"ア"},
-  sam:{n:"ムサシ",s:"ムサシ",c:"#d64545",r:"確かめるAI：下書きを見て、直す点を伝える",f:"ム"},
+  tad:{n:"依頼する人",s:"依頼者",c:"#8a6400",r:"頼む人・最後に決める人",f:"依"},
+  ams:{n:"アムス",s:"アムス",c:"#1f7a45",r:"作るAI：仕事を分けて、説明の下書きを作る",f:"ア"},
+  sam:{n:"ムサシ",s:"ムサシ",c:"#c13a3a",r:"確かめるAI：下書きを見て、直す点を伝える",f:"ム"},
   mio:{n:"ミオ",s:"ミオ",c:"#262626",r:"使う人目線のAI：初めての人として試す",f:"ミ"}
 };
 var STEP_NAMES = ["頼みを出す","仕事の分け方","確認","試し読み","直し","報告"];

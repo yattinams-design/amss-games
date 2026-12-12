@@ -14,13 +14,15 @@ header,.actions{display:flex;justify-content:space-between;align-items:center;ga
 .cell{display:grid;place-items:center;position:relative;background:#abd9db;border-radius:.3rem;min-width:0;color:#154e54;font-weight:bold;font-size:clamp(.8rem,4vw,1.2rem)}
 .cell.rock{background:#44757b;color:white}.cell.goal{background:#ffe4a2}.cell.parcel{background:#ecf4bf}.cell.boat{outline:3px solid #164851;outline-offset:-3px;background:#fff8e6}.cell.wake:not(.boat){box-shadow:inset 0 0 0 3px #4f9299}
 .directions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin-top:.5rem}
-button{font:inherit;font-weight:700;border:1px solid #347478;border-radius:.55rem;background:#f6fbf8;color:#17494b;min-height:44px;padding:.4rem .65rem;cursor:pointer}
+button{font:inherit;font-weight:700;border:1px solid #347478;border-radius:.55rem;background:#f6fbf8;color:#17494b;min-height:48px;padding:.4rem .65rem;cursor:pointer}
 button:focus-visible{outline:3px solid #963c17;outline-offset:2px}button:disabled{opacity:.5;cursor:default}
 #next{background:#19585a;color:white;margin-left:auto}#status{min-height:1.55em;font-weight:650}footer{font-size:.88rem;color:#345d63;margin-top:.65rem}
+.amss-back{display:inline-flex;align-items:center;min-height:48px;margin:2px 0 4px;padding:0 14px;border:1px solid currentColor;border-radius:.6rem;color:inherit;font-weight:700;font-size:1rem;text-decoration:none}.amss-back:focus-visible{outline:3px solid #f0b84a;outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
+<a class="amss-back" href="index.html">← ゲーム一覧へ</a>
 <h1>風待ち便</h1>
 <p>盤面をスワイプして小舟を動かし、荷物を拾って港に届けよう。舟は岩か岸に当たるまで進みます。</p>
 <header><strong id="stage"></strong><span id="moves"></span></header>

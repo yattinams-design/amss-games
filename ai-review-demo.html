@@ -115,10 +115,14 @@ body{word-break:auto-phrase;line-break:strict}
 @media (max-width:600px) and (max-height:900px){
 .grid{grid-template-columns:1fr;gap:8px}.stat{padding:10px 14px}.stat .big{font-size:28px;white-space:nowrap}
 }
+.amss-back{display:inline-flex;align-items:center;min-height:48px;margin:2px 0 4px;padding:0 14px;border:1px solid currentColor;border-radius:.6rem;color:inherit;font-weight:700;font-size:1rem;text-decoration:none}.amss-back:focus-visible{outline:3px solid #f0b84a;outline-offset:2px}
+.amss-back{color:#fff;font-size:14px;min-height:40px}
+@media (pointer:coarse){.amss-back{min-height:48px}.stepper button,.casebar button,footer button{min-height:48px}}
 </style>
 </head>
 <body>
 <header>
+  <a class="amss-back" href="index.html">← ゲーム一覧へ</a>
   <h1>AIレビュー支援デモ</h1>
   <span class="badge">実際の記録の再生・AIはその場で動いていません</span>
   <nav class="stepper" id="stepper"></nav>
