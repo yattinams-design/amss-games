@@ -29,6 +29,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.cell{as
 </section>
 <footer>制作 Amss Team</footer>
 </main>
+<script src="sound.js"></script>
 <script>
 "use strict";
 const byId=id=>document.getElementById(id);
@@ -42,7 +43,7 @@ function createCells(count, onChoose){
    return button;
  });
 }
-byId("reset").addEventListener("click",()=>restart());
+byId("reset").addEventListener("click",()=>{ sfx("undo"); restart(); });
 
 const width=4, fields=width*width;
 const seeds=[[0,5,10],[1,4,6,10,15],[0,2,5,7,8,13,15]];
@@ -59,10 +60,12 @@ function restart(){
   for(const index of seeds[level]) flip(board,index);
   turns=0; complete=false; render();
 }
+const sfx = (name, option) => { if (window.AmssSound) AmssSound.play(name, option); };
 function choose(index){
   if(complete)return;
   flip(board,index);turns++;
   complete=board.every(Boolean);
+  sfx(complete ? (level===seeds.length-1 ? "clear" : "ok") : "tap");
   render();
   if(complete)byId("next").focus();
 }
@@ -80,6 +83,7 @@ function render(){
 const cells=createCells(fields,choose);
 byId("next").addEventListener("click",()=>{
  if(!complete)return;
+ sfx("start");
  level=(level+1)%seeds.length; restart();cells[0].focus();
 });
 restart();

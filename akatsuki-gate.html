@@ -30,6 +30,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.cell{as
 </section>
 <footer>制作 Amss Team</footer>
 </main>
+<script src="sound.js"></script>
 <script>
 "use strict";
 const byId=id=>document.getElementById(id);
@@ -45,6 +46,7 @@ function createCells(count, onChoose){
 }
 byId("reset").addEventListener("click",()=>restart());
 
+const sfx = (name, option) => { if (window.AmssSound) AmssSound.play(name, option); };
 let phase="idle", times=[], timer, signalAt;
 const gate=byId("gate"), status=byId("status");
 function draw(message){
@@ -58,25 +60,29 @@ function arm(){
   draw("第 "+(times.length+1)+" 回 / 5　合図を待ってください。");
   timer=setTimeout(()=>{
     phase="go";
+    sfx("star");
     draw("合図が出ました。");
     signalAt=performance.now();
   }, 900+Math.random()*2100);
 }
 function press(){
   if(phase==="wait"){
-    clearTimeout(timer); phase="early"; draw("少し早かったです。この回は計測しません。"); return;
+    clearTimeout(timer); phase="early"; sfx("miss"); draw("少し早かったです。この回は計測しません。"); return;
   }
   if(phase==="go"){
     const elapsed=Math.round(performance.now()-signalAt);
     times.push(elapsed); phase=times.length===5?"done":"between";
+    sfx(phase==="done"?"clear":"ok");
     const middle=[...times].sort((a,b)=>a-b)[2];
     draw(phase==="done"?"５回完了。中央値 "+middle+" ms":elapsed+" ms");
     return;
   }
+  if(phase==="idle"||phase==="done")sfx("start");
   if(phase==="done")times=[];
   arm();
 }
 function restart(){
+ if(phase!=="idle")sfx("undo");
  clearTimeout(timer); times=[]; phase="idle"; draw("５回測ると、中央の記録が出ます。");
 }
 gate.addEventListener("click",press);

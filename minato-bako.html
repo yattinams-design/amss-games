@@ -29,6 +29,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.cell{as
 </section>
 <footer>制作 Amss Team</footer>
 </main>
+<script src="sound.js"></script>
 <script>
 "use strict";
 const byId=id=>document.getElementById(id);
@@ -42,7 +43,7 @@ function createCells(count, onChoose){
    return button;
  });
 }
-byId("reset").addEventListener("click",()=>restart());
+byId("reset").addEventListener("click",()=>{ sfx("undo"); restart(); });
 
 let board, selected, turns, firstDraw, finished;
 const goal = [1,2,3,4,5,6,7,8,9];
@@ -59,14 +60,16 @@ function restart(){
   firstDraw=false;
   selected=null; turns=0; finished=false; render();
 }
+const sfx = (name, option) => { if (window.AmssSound) AmssSound.play(name, option); };
 function choose(index){
   if(finished)return;
-  if(selected===index) selected=null;
-  else if(selected===null) selected=index;
+  if(selected===index){ selected=null; sfx("undo"); }
+  else if(selected===null){ selected=index; sfx("select"); }
   else{
     [board[selected],board[index]]=[board[index],board[selected]];
     selected=null; turns++;
     finished=board.every((value,i)=>value===goal[i]);
+    sfx(finished?"clear":"tap");
   }
   render();
 }

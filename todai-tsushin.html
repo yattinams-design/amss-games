@@ -44,6 +44,7 @@ button:focus-visible{outline:3px solid #ffe8a8;outline-offset:2px}button:disable
 </section>
 <footer>タップまたは数字キー 1〜4。全８通信。制作 Amss Team</footer>
 </main>
+<script src="sound.js"></script>
 <script>
 "use strict";
 const maxRound = 8;
@@ -56,6 +57,7 @@ function extend(sequence, random = Math.random) {
 }
 
 const $ = id => document.getElementById(id);
+const sfx = (name, option) => { if (window.AmssSound) AmssSound.play(name, option); };
 const lamps = Array.from(document.querySelectorAll(".lamp"));
 const names = ["丸", "三角", "四角", "ひし形"];
 const storageKey = "amss-todai-best-v1";
@@ -93,6 +95,7 @@ async function playSignals() {
   for (const key of sequence) {
     if (run !== current) return;
     show(key);
+    sfx("lamp", key);
     $("message").textContent = names[key - 1] + " が点灯";
     await wait(550);
     if (run !== current) return;
@@ -109,6 +112,7 @@ function choose(key) {
   if (phase !== "input") return;
   const result = grade(sequence, offset, key);
   if (result === "miss") {
+    sfx("miss");
     phase = "ended";
     show(sequence[offset]);
     $("message").textContent = "通信が途切れました。正解は「" + names[sequence[offset] - 1] + "」でした。";
@@ -117,6 +121,7 @@ function choose(key) {
   }
   offset += 1;
   show(key);
+  sfx("lamp", key);
   if (result === "more") {
     $("message").textContent = offset + " / " + sequence.length + " を返信しました。";
     render();
@@ -125,12 +130,14 @@ function choose(key) {
   best = Math.max(best, sequence.length);
   try { localStorage.setItem(storageKey, String(best)); } catch {}
   if (sequence.length === maxRound) {
+    sfx("clear");
     phase = "ended";
     $("message").textContent = "全８通信成功。夜の航路が開きました！";
     render();
     return;
   }
   phase = "playing";
+  sfx("ok");
   $("message").textContent = "通信成功。次の信号を受信します。";
   render();
   const current = ++run;
@@ -143,6 +150,7 @@ function choose(key) {
 }
 
 $("start").addEventListener("click", () => {
+  sfx("start");
   sequence = extend([]);
   replays = 1;
   playSignals();
