@@ -22,6 +22,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <button id="reset" type="button">やり直す</button>
 <button id="next" type="button" hidden>次の雪原へ</button>
 </section><footer>制作 Amss Team</footer></main>
+<script src="sound.js"></script>
 <script>
 "use strict";
 
@@ -32,6 +33,7 @@ const levels=[
 ];
 const $=id=>document.getElementById(id);
 const board=$("board");
+const sfx = (name, option) => { if (window.AmssSound) AmssSound.play(name, option); };
 let level=0,path=[],grid=[],width=0,total=0,cells=[],won=false,pointer=null;
 function adjacent(a,b,w){
   return Math.abs(a%w-b%w)+Math.abs(Math.floor(a/w)-Math.floor(b/w))===1;
@@ -63,7 +65,11 @@ function take(index){
   if(won)return;
   const next=walk(grid,width,path,index);
   if(next===path)return;
+  const shorter=next.length<path.length;
   path=next;won=grid[path.at(-1)]==="G";
+  if(won) sfx(level===levels.length-1?"clear":"ok");
+  else if(shorter) sfx("undo");
+  else sfx(/[1-9]/.test(grid[index])?"star":"tap");
   render();
 }
 function reset(){
@@ -74,7 +80,11 @@ function reset(){
   cells=grid.map((tile,i)=>{
     const cell=document.createElement("button");cell.type="button";cell.className="tile";
     cell.disabled=tile==="#";cell.dataset.tile=i;
-    cell.addEventListener("click",event=>{if(event.detail===0)take(i);});
+    cell.addEventListener("click",event=>{
+      if(event.detail!==0)return;
+      const before=path;take(i);
+      if(path===before&&!won&&i!==path.at(-1))sfx("miss");
+    });
     return cell;
   });
   board.replaceChildren(...cells);
@@ -101,11 +111,12 @@ for(const name of ["pointerup","pointercancel","lostpointercapture"])board.addEv
   if(pointer?.id===event.pointerId)pointer=null;
 });
 $("undo").addEventListener("click",()=>{
-  if(path.length>1){path.pop();won=false;render();}
+  if(path.length>1){sfx("undo");path.pop();won=false;render();}
 });
-$("reset").addEventListener("click",reset);
+$("reset").addEventListener("click",()=>{ sfx("undo"); reset(); });
 $("next").addEventListener("click",()=>{
   if(!won)return;
+  sfx("start");
   level=(level+1)%levels.length;reset();cells[path[0]].focus();
 });
 reset();

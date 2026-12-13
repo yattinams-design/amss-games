@@ -49,6 +49,7 @@ footer{margin-top:.55rem;color:#ccd5e9;font-size:.88rem}
 <button id="again" type="button">もう一度あそぶ</button>
 </section>
 <footer>制作 Amss Team</footer></main>
+<script src="sound.js"></script>
 <script>
 "use strict";
 
@@ -88,6 +89,7 @@ const orders=[
  {item:"朝市の福袋",price:113,paid:1000,stock:[8,1,3,2,2],limit:15}
 ];
 const $=id=>document.getElementById(id);
+const sfx = (name, option) => { if (window.AmssSound) AmssSound.play(name, option); };
 let level=0,selected=[],won=false,missed=false,credited=false,firstTry=0,finished=false;
 function total(coins){return coins.reduce((sum,i)=>sum+denominations[i],0);}
 function remaining(order,coins,i){return order.stock[i]-coins.filter(index=>index===i).length;}
@@ -105,6 +107,9 @@ function choose(i){
  selected.push(i);won=total(selected)===order.paid-order.price;
  if(won&&!missed&&!credited){firstTry++;credited=true;}
  render();
+ if(won)sfx("ok");
+ else if(!buttons.some(b=>!b.disabled))sfx("miss");
+ else sfx("select");
  if(won)$("next").focus();
 }
 function render(){
@@ -128,6 +133,7 @@ function render(){
  $("next").textContent=last?"けっかを見る":"次のお客さん";
 }
 function reset(){if(selected.length&&!won)missed=true;selected=[];won=false;render();}
+function resetByUser(){if(finished)return;if(selected.length&&!won)sfx("undo");reset();}
 function showClear(){
  finished=true;
  $("play").hidden=true;$("clear").hidden=false;
@@ -139,14 +145,15 @@ function startOver(){
  $("clear").hidden=true;$("play").hidden=false;
  selected=[];won=false;render();
 }
- $("undo").addEventListener("click",()=>{if(selected.length){if(!won)missed=true;selected.pop();won=false;render();}});
- $("reset").addEventListener("click",reset);
+ $("undo").addEventListener("click",()=>{if(selected.length){sfx("undo");if(!won)missed=true;selected.pop();won=false;render();}});
+ $("reset").addEventListener("click",resetByUser);
  $("next").addEventListener("click",()=>{
    if(!won||finished)return;
-   if(level===orders.length-1){showClear();return;}
+   if(level===orders.length-1){showClear();sfx("clear");return;}
+   sfx("start");
    level++;missed=false;credited=false;reset();
  });
- $("again").addEventListener("click",startOver);
+ $("again").addEventListener("click",()=>{ sfx("start"); startOver(); });
 reset();
 
 </script></body></html>

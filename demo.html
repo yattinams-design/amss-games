@@ -22,6 +22,7 @@
   <div id="field"><canvas id="view"></canvas></div>
   <div id="hud"></div>
   <script src="pad.js"></script>
+  <script src="sound.js"></script>
   <script>
     (function () {
       var canvas = document.getElementById('view');
@@ -32,6 +33,7 @@
       var square = { x: 80, y: 80, w: 36, h: 36, vx: 0, vy: 0 };
       var paused = false;
       var onGround = false;
+      var landed = false;
       var W = 0, H = 0;
 
       function resize() {
@@ -46,10 +48,13 @@
       window.addEventListener('resize', resize);
       resize();
 
+      var sfx = function (name) { if (window.AmssSound) AmssSound.play(name); };
       pad.on('press', function (btn) {
-        if (btn === 'START') paused = !paused;
-        if (btn === 'B' && !paused) colorIndex = (colorIndex + 1) % colors.length;
-        if (btn === 'SELECT' && !paused) {
+        if (btn === 'START') { paused = !paused; sfx('select'); }
+        else if (!paused && btn === 'A' && onGround) sfx('tap');
+        else if (!paused && (btn === 'LEFT' || btn === 'RIGHT' || btn === 'UP' || btn === 'DOWN')) sfx('tap');
+        if (btn === 'B' && !paused) { colorIndex = (colorIndex + 1) % colors.length; sfx('select'); }
+        if (btn === 'SELECT' && !paused) { sfx('undo');
           square.x = 80; square.y = 80; square.vx = 0; square.vy = 0;
         }
       });
@@ -68,9 +73,12 @@
           square.y += square.vy / 60;
           if (square.x < 0) square.x = 0;
           if (square.x > W - square.w) square.x = W - square.w;
+          var wasAir = !onGround;
           onGround = false;
           if (square.y + square.h >= ground) {
             square.y = ground - square.h; square.vy = 0; onGround = true;
+            if (wasAir && square.vy === 0 && landed) sfx('ok');
+            landed = true;
           }
           if (square.y < 0) { square.y = 0; if (square.vy < 0) square.vy = 0; }
         }

@@ -41,6 +41,7 @@ button:focus-visible{outline:3px solid #963c17;outline-offset:2px}button:disable
 </div>
 <footer>舟＝現在地 ／ 荷＝荷物 ／ 港＝届け先。制作 Amss Team</footer>
 </main>
+<script src="sound.js"></script>
 <script>
 "use strict";
 const maps=[
@@ -80,6 +81,7 @@ const buttons=[...document.querySelectorAll("[data-direction]")];
 const cells=Array.from({length:size*size},()=>{
   const td=document.createElement("span");board.append(td);return td;
 });
+const sfx = (name, option) => { if (window.AmssSound) AmssSound.play(name, option); };
 let level=0,state=start(maps[level]),history=[],gesture=null;
 const tiles={"#":["rock","岩"],P:["parcel","荷"],G:["goal","港"]};
 function render(message){
@@ -103,8 +105,13 @@ function render(message){
 function sail(direction){
   if(!direction || state.won)return;
   const next=glide(maps[level],state,direction);
-  if(next===state){render("岩か岸があって進めません。");return;}
-  history.push(state);state=next;render();
+  if(next===state){sfx("miss");render("岩か岸があって進めません。");return;}
+  const hadCargo=state.cargo;
+  history.push(state);state=next;
+  if(state.won) sfx(level===maps.length-1?"clear":"ok");
+  else if(!hadCargo && state.cargo) sfx("star");
+  else sfx("tap");
+  render();
 }
 function reset(){
   state=start(maps[level]);history=[];render();
@@ -112,11 +119,13 @@ function reset(){
 for(const button of buttons)button.addEventListener("click",()=>sail(button.dataset.direction));
 $("undo").addEventListener("click",()=>{
   if(!history.length)return;
+  sfx("undo");
   state=history.pop();render();
 });
-$("reset").addEventListener("click",reset);
+$("reset").addEventListener("click",()=>{ sfx("undo"); reset(); });
 $("next").addEventListener("click",()=>{
   if(!state.won)return;
+  sfx("start");
   level=(level+1)%maps.length;reset();buttons[0].focus();
 });
 board.addEventListener("pointerdown",event=>{
