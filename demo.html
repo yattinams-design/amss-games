@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
   <title>コントローラー試し</title>
   <style>
     html, body { margin: 0; height: 100%; background: #1c1c1c; color: #eee;
@@ -25,7 +26,7 @@
     (function () {
       var canvas = document.getElementById('view');
       var ctx = canvas.getContext('2d');
-      var pad = Amss.pad();
+      var pad = Amss.pad(null, { labels: { A: 'ジャンプ', B: 'いろ' } });
       var colors = ['#e85d4c', '#3dbb8b', '#5aa6e8', '#f0c14a', '#c084fc'];
       var colorIndex = 0;
       var square = { x: 80, y: 80, w: 36, h: 36, vx: 0, vy: 0 };

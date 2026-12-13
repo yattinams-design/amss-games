@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
   <title>どんたん</title>
   <!-- 作成：Amss Team／2026-12-11／オリジナルのゲーム -->
 </head>
@@ -65,7 +66,7 @@
     f(); setTimeout(f, 150); window.addEventListener('resize', f);
   }
 
-  var game = Amss.game({
+  var game = Amss.game({ padOptions: { labels: {"A":"どん","B":"たん"}, unused: [] }, 
     width: 256, height: 240, storageKey: 'amss-dontan-hi', title: 'どんたん',
     init: function (g) { reset(g); g.goto('title'); },
     update: function (dt, g) {

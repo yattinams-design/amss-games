@@ -21,47 +21,74 @@
     if (typeof document === 'undefined') return;
     if (document.getElementById(STYLE_ID)) return;
     var css = [
+      /* 操作盤の土台：画面下に固定。親指で押しやすい大きさ・間隔にそろえる */
       '.amss-pad{position:fixed;left:0;right:0;bottom:0;z-index:1000;',
       'touch-action:none;user-select:none;-webkit-user-select:none;',
-      '-webkit-touch-callout:none;overscroll-behavior:none;}',
+      '-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;}',
+      '.amss-pad button{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;',
+      'user-select:none;-webkit-user-select:none;touch-action:none;font-family:system-ui,sans-serif;}',
       '.amss-pad-body{background:#6E2C33;color:#f0e6d8;',
       'border-radius:14px 14px 0 0;margin:0 auto;max-width:720px;',
-      'padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));',
-      'display:flex;align-items:center;justify-content:space-between;gap:10px;',
+      'padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px));',
+      'display:grid;grid-template-columns:auto 1fr auto;',
+      'grid-template-areas:"sys sys sys" "dpad . ab";row-gap:12px;align-items:center;',
       'box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 -6px 18px rgba(0,0,0,.35);',
-      'min-height:168px;box-sizing:border-box;}',
-      '.amss-pad-dpad{position:relative;width:132px;height:132px;flex:0 0 132px;',
-      'touch-action:none;}',
+      'box-sizing:border-box;}',
+      /* 十字キー 140px */
+      '.amss-pad-dpad{grid-area:dpad;position:relative;width:140px;height:140px;touch-action:none;}',
       '.amss-pad-well{position:absolute;inset:0;border-radius:50%;',
       'background:#2a2424;box-shadow:inset 0 3px 8px rgba(0,0,0,.55);}',
-      '.amss-pad-plus{position:absolute;left:50%;top:50%;width:44px;height:132px;',
-      'margin-left:-22px;margin-top:-66px;background:#1a1a1a;border-radius:6px;}',
+      '.amss-pad-plus{position:absolute;left:50%;top:50%;width:54px;height:140px;',
+      'margin-left:-27px;margin-top:-70px;background:#1a1a1a;border-radius:8px;}',
       '.amss-pad-plus:after{content:"";position:absolute;left:50%;top:50%;',
-      'width:132px;height:44px;margin-left:-66px;margin-top:-22px;',
-      'background:#1a1a1a;border-radius:6px;}',
-      '.amss-pad-nub{position:absolute;left:50%;top:50%;width:28px;height:28px;',
-      'margin-left:-14px;margin-top:-14px;border-radius:50%;',
+      'width:140px;height:54px;margin-left:-70px;margin-top:-27px;',
+      'background:#1a1a1a;border-radius:8px;}',
+      '.amss-pad-nub{position:absolute;left:50%;top:50%;width:32px;height:32px;',
+      'margin-left:-16px;margin-top:-16px;border-radius:50%;',
       'background:#111;box-shadow:inset 0 1px 2px rgba(255,255,255,.15);z-index:1;}',
-      '.amss-pad-mid{display:flex;flex-direction:column;align-items:center;gap:10px;',
-      'flex:1 1 auto;min-width:0;}',
-      '.amss-pad-rect{min-width:72px;min-height:48px;padding:0 12px;',
-      'border:0;border-radius:8px;background:#2b2b2b;color:#cfc6b8;',
-      'font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em;',
+      /* スタート／セレクトは上の段へ。A・B から離して押し間違いを防ぐ */
+      '.amss-pad-mid{grid-area:sys;display:flex;justify-content:center;gap:16px;}',
+      '.amss-pad-rect{min-width:104px;min-height:48px;padding:0 14px;',
+      'border:0;border-radius:10px;background:#2b2b2b;color:#e4dccf;',
+      'font:700 14px/1 system-ui,sans-serif;letter-spacing:.04em;',
       'box-shadow:inset 0 -2px 0 rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.12);',
-      'touch-action:none;cursor:pointer;}',
-      '.amss-pad-rect[data-down="1"]{transform:translateY(1px);background:#1a1a1a;}',
-      '.amss-pad-ab{display:flex;align-items:center;gap:12px;flex:0 0 auto;',
-      'padding-right:4px;}',
-      '.amss-pad-round{width:56px;height:56px;min-width:48px;min-height:48px;',
-      'border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8786a,#c4473a 58%,#8e2e28);',
-      'color:#4a1410;font:700 16px/56px system-ui,sans-serif;text-align:center;',
-      'box-shadow:inset 0 3px 0 rgba(255,255,255,.25),0 3px 0 #6a1f1a;',
-      'touch-action:none;cursor:pointer;padding:0;}',
-      '.amss-pad-round[data-down="1"]{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.4);}',
-      '.amss-pad-b{order:0;}',
-      '.amss-pad-a{order:1;}',
+      'cursor:pointer;}',
+      '.amss-pad-rect[data-down="1"]{transform:translateY(2px);background:#111;color:#fff;box-shadow:inset 0 2px 5px rgba(0,0,0,.6);}',
+      /* A・B：直径76px、横の間隔20px、Aを上・Bを下に段差。親指の弧に沿う並び */
+      '.amss-pad-ab{grid-area:ab;position:relative;width:172px;height:128px;}',
+      '.amss-pad-round{position:absolute;width:76px;height:76px;',
+      'border:0;border-radius:50%;color:#fff;cursor:pointer;padding:0;',
+      'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;',
+      'transition:transform .04s,box-shadow .04s,filter .04s;}',
+      '.amss-pad-round:after{content:"";position:absolute;inset:-4px;border-radius:50%;}',
+      '.amss-pad-letter{font-size:28px;font-weight:800;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.35);pointer-events:none;}',
+      '.amss-pad-cap{font-size:12px;font-weight:700;line-height:1;letter-spacing:0;pointer-events:none;min-height:12px;}',
+      '.amss-pad-a{left:96px;top:0;background:radial-gradient(circle at 35% 30%,#f07a52,#d4472b 58%,#9c2f1c);',
+      'box-shadow:inset 0 3px 0 rgba(255,255,255,.28),0 4px 0 #5e170c;}',
+      '.amss-pad-b{left:0;top:52px;background:radial-gradient(circle at 35% 30%,#5f93ee,#2f66cf 58%,#1d428f);',
+      'box-shadow:inset 0 3px 0 rgba(255,255,255,.28),0 4px 0 #112a5e;}',
+      '.amss-pad-round[data-down="1"]{transform:translateY(4px) scale(.94);filter:brightness(1.25);',
+      'box-shadow:inset 0 3px 8px rgba(0,0,0,.45),0 0 0 4px rgba(255,255,255,.85);}',
+      '.amss-pad-unused{opacity:.38;filter:saturate(.5);}',
+      '@media (max-width:359px){',
+      '.amss-pad-body{padding-left:10px;padding-right:10px;}',
+      '.amss-pad-dpad{width:116px;height:116px;}',
+      '.amss-pad-plus{width:46px;height:116px;margin-left:-23px;margin-top:-58px;}',
+      '.amss-pad-plus:after{width:116px;height:46px;margin-left:-58px;margin-top:-23px;}',
+      '.amss-pad-ab{width:156px;height:116px;}',
+      '.amss-pad-round{width:68px;height:68px;}',
+      '.amss-pad-a{left:88px;}.amss-pad-b{top:48px;}',
+      '}',
       '@media (orientation:landscape) and (max-height:500px){',
-      '.amss-pad-body{min-height:140px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));}',
+      '.amss-pad-body{grid-template-columns:auto 1fr auto;grid-template-areas:"dpad sys ab";row-gap:0;',
+      'padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));}',
+      '.amss-pad-mid{flex-direction:column;align-items:center;gap:12px;}',
+      '.amss-pad-dpad{width:124px;height:124px;}',
+      '.amss-pad-plus{width:48px;height:124px;margin-left:-24px;margin-top:-62px;}',
+      '.amss-pad-plus:after{width:124px;height:48px;margin-left:-62px;margin-top:-24px;}',
+      '.amss-pad-ab{width:164px;height:116px;}',
+      '.amss-pad-round{width:68px;height:68px;}',
+      '.amss-pad-a{left:96px;}.amss-pad-b{top:48px;}',
       '}'
     ].join('');
     var el = document.createElement('style');
@@ -136,20 +163,37 @@
     rootEl.setAttribute('aria-label', 'ゲーム用コントローラー');
     rootEl.innerHTML =
       '<div class="amss-pad-body">' +
+        '<div class="amss-pad-mid">' +
+          '<button type="button" class="amss-pad-rect" data-btn="SELECT">セレクト</button>' +
+          '<button type="button" class="amss-pad-rect" data-btn="START">スタート</button>' +
+        '</div>' +
         '<div class="amss-pad-dpad" data-dpad="1" aria-label="方向">' +
           '<div class="amss-pad-well"></div>' +
           '<div class="amss-pad-plus"></div>' +
           '<div class="amss-pad-nub"></div>' +
         '</div>' +
-        '<div class="amss-pad-mid">' +
-          '<button type="button" class="amss-pad-rect" data-btn="SELECT">セレクト</button>' +
-          '<button type="button" class="amss-pad-rect" data-btn="START">スタート</button>' +
-        '</div>' +
         '<div class="amss-pad-ab">' +
-          '<button type="button" class="amss-pad-round amss-pad-b" data-btn="B">B</button>' +
-          '<button type="button" class="amss-pad-round amss-pad-a" data-btn="A">A</button>' +
+          '<button type="button" class="amss-pad-round amss-pad-b" data-btn="B"><span class="amss-pad-letter">B</span><span class="amss-pad-cap"></span></button>' +
+          '<button type="button" class="amss-pad-round amss-pad-a" data-btn="A"><span class="amss-pad-letter">A</span><span class="amss-pad-cap"></span></button>' +
         '</div>' +
       '</div>';
+    /* 役割名（A=ジャンプ など）と、使わないボタンの薄表示 */
+    var labels = opts.labels || {};
+    var unused = {};
+    (opts.unused || []).forEach(function (n) { unused[norm(n)] = true; });
+    ['A', 'B'].forEach(function (n) {
+      var b = rootEl.querySelector('[data-btn="' + n + '"]');
+      if (!b) return;
+      var cap = b.querySelector('.amss-pad-cap');
+      if (labels[n]) {
+        cap.textContent = String(labels[n]);
+        b.setAttribute('aria-label', n + ' ' + labels[n]);
+      }
+      if (unused[n]) {
+        b.classList.add('amss-pad-unused');
+        b.setAttribute('aria-disabled', 'true');
+      }
+    });
     parent.appendChild(rootEl);
 
     var dpadEl = rootEl.querySelector('[data-dpad]');
@@ -242,7 +286,9 @@
         if (wasEmpty) vibrate();
         applyPointerDirs();
       } else {
-        pointerDownBtn(ev.pointerId, norm(t.getAttribute('data-btn')));
+        var bn = norm(t.getAttribute('data-btn'));
+        if (unused[bn]) return; /* 使わないボタンは反応させない */
+        pointerDownBtn(ev.pointerId, bn);
       }
     }
 

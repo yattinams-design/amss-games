@@ -205,6 +205,8 @@
     }
 
     function resize() {
+      /* 操作盤の高さぶんだけゲーム画面を上にずらし、ボタンに隠れないようにする */
+      if (pad && pad.element) rootEl.style.bottom = padHeight() + 'px';
       var maxW = stage.clientWidth || root.innerWidth || width;
       var maxH = stage.clientHeight || (root.innerHeight - padHeight()) || height;
       var raw = Math.min(maxW / width, maxH / height);
