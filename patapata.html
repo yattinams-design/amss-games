@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
   <title>ぱたぱた</title>
   <!-- 作成：Amss Team／2026-12-11／オリジナルのゲーム -->
 </head>
@@ -70,7 +71,7 @@
     f(); setTimeout(f, 150); window.addEventListener('resize', f);
   }
 
-  var game = Amss.game({
+  var game = Amss.game({ padOptions: { labels: {"A":"はばたく"}, unused: ["B"] }, 
     width: 256, height: H, storageKey: 'amss-patapata-hi', title: 'ぱたぱた',
     init: function (g) { reset(g); g.goto('title'); },
     update: function (dt, g) {

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
   <title>もぐたた</title>
 </head>
 <body>
@@ -59,7 +60,7 @@
     ctx.fillRect(x + 1, y - 13, 4, 2);
   }
 
-  Amss.game({
+  Amss.game({ padOptions: { labels: {"A":"たたく"}, unused: ["B"] }, 
     width: 256, height: 240, storageKey: 'amss-mogutata-hi', title: 'もぐたた',
     scale: scaleOpt(),
     init: function (g) { reset(g); g.goto('title'); },

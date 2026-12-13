@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
   <title>はんこポン</title>
   <!-- 作成：Amss Team／2026-12-11／オリジナルのゲーム -->
 </head>
@@ -99,7 +100,7 @@
     f(); setTimeout(f, 150); window.addEventListener('resize', f);
   }
 
-  var game = Amss.game({
+  var game = Amss.game({ padOptions: { labels: {"A":"承認","B":"差し戻し"}, unused: [] }, 
     width: 256, height: 240, storageKey: 'amss-hanko-hi', title: 'はんこポン',
     init: function (g) { trackGesture(g); reset(g); g.goto('title'); },
     update: function (dt, g) {
