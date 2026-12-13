@@ -8,12 +8,17 @@
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0a1225;color:#f2f6ff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#20355d,transparent 65%)}main{width:min(100% - 2rem,34rem);margin:auto;padding:2rem 0}
 h1{font-family:serif;font-size:clamp(2.5rem,9vw,4rem);letter-spacing:.12em;margin:0;color:#e9d698}p{line-height:1.65}.intro{margin:.25rem 0 1rem;color:#d9e3f6}
-.hud,.controls{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}.hud{margin-bottom:.65rem;font-weight:bold}
+.hud,.controls{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}.hud{margin-bottom:.65rem;font-weight:bold;font-size:1.15rem}
+.nights{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:0 0 .9rem;padding:0;border:0}.nights legend{padding:0;margin:0 0 .35rem;color:#d9e3f6;font-size:.95rem}
+button.night{position:relative;min-height:48px;min-width:0;padding:0;border:1px solid #7d90b5;border-radius:.45rem;background:#1c2a48;color:#f2f6ff;font:inherit;font-weight:bold;font-size:1.1rem;cursor:pointer}
+button.night.done{background:#275169;border-color:#81c7d7}button.night.current{background:#f6dc8a;border-color:#f6dc8a;color:#10182b}
+button.night .mark{position:absolute;top:1px;right:4px;font-size:.7rem;line-height:1}
 .board{display:grid;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;gap:.3rem;aspect-ratio:1;border:1px solid #61749f;border-radius:1rem;padding:.5rem;background:#111b31}
 .cell{display:grid;place-items:center;font-size:clamp(1.05rem,6vw,2.25rem);min-width:0;padding:0;border:1px solid #45577c;border-radius:.45rem;background:#1c2a48;color:#c9d8f9}
 .cell.selectable{cursor:pointer}.cell.visited{background:#275169;border-color:#81c7d7;color:#f8fbff}.cell.path-head{box-shadow:inset 0 0 0 2px #f6dc8a}.cell.star{color:#f6dc8a}.cell.wall{background:#101827;border-color:#28344b;color:#8492ae}.cell:focus-visible,button:focus-visible{outline:3px solid #f6dc8a;outline-offset:2px}
 .controls{margin-top:.6rem;justify-content:flex-start}button.action{background:#243657;color:#f2f6ff;border:1px solid #7d90b5;border-radius:.45rem;padding:.55rem .8rem;font:inherit;min-height:48px;cursor:pointer}
 button:disabled{opacity:.48;cursor:default}.next{margin-left:auto}#notice{min-height:2em;color:#f6dc8a;margin:.55rem 0 0}footer{margin-top:1rem;color:#bccbe7;font-size:.9rem}
+.ending{margin:.8rem 0 0;padding:.9rem 1rem;border:1px solid #f6dc8a;border-radius:.8rem;background:#1a2542;color:#f8fbff}.ending strong{display:block;color:#f6dc8a;font-size:1.25rem;margin-bottom:.25rem}.ending p{margin:0}
 .amss-back{display:inline-flex;align-items:center;min-height:48px;margin:2px 0 4px;padding:0 14px;border:1px solid currentColor;border-radius:.6rem;color:inherit;font-weight:700;font-size:1rem;text-decoration:none}.amss-back:focus-visible{outline:3px solid #f0b84a;outline-offset:2px}
 </style>
 </head>
@@ -21,7 +26,8 @@ button:disabled{opacity:.48;cursor:default}.next{margin-left:auto}#notice{min-he
 <main>
 <a class="amss-back" href="index.html">← ゲーム一覧へ</a>
 <h1>星あい</h1>
-<p class="intro">光の道を一筆でつないで、すべての星を集めて月へ。指でマスをなぞるか、タップして進みます。ひとつ前のマスで引き返せます。</p>
+<p class="intro">光の道を一筆でつないで、すべての星を集めて月へ。指でマスをなぞるか、タップして進みます。ひとつ前のマスで引き返せます。全10夜です。</p>
+<fieldset class="nights" id="nights"><legend>夜を選ぶ（どの夜からでも遊べます）</legend></fieldset>
 <div class="hud"><span id="stage"></span><span id="stars"></span></div>
 <div id="board" class="board" role="group" aria-label="星を集める盤面"></div>
 <p id="notice" role="status" aria-live="polite"></p>
@@ -30,22 +36,32 @@ button:disabled{opacity:.48;cursor:default}.next{margin-left:auto}#notice{min-he
 <button class="action" id="reset">やり直す</button>
 <button class="action next" id="next" hidden>次の夜へ</button>
 </div>
+<div class="ending" id="ending" role="status" aria-live="polite" hidden><strong>全10夜クリア！おめでとうございます</strong><p>夜空に、10の星あかりがそろいました。最初の夜から、もう一度ゆっくり遊べます。</p></div>
 <footer>操作は指でなぞる、タップ、または Tab でマスを選んで Enter。制作 Amss Team</footer>
 </main>
 <script src="sound.js"></script>
 <script>
 "use strict";
+// 盤面の記号: S=出発 / *=星 / M=月 / #=岩 / .=空きマス。1夜ごとに盤の大きさが違ってよい（行数＝列数）。
+// 並びはやさしい順。1〜3夜は 3×3・4×4 の練習、4〜7夜は 5×5 の基本、8〜10夜は星が多くて道が限られる仕上げ。
 const levels = [
-  ["S.*..", ".##..", "..*#.", ".#...", ".*..M"],
+  ["S..", "**M", "..."],
+  ["S#..", "***.", "..M.", "...#"],
+  ["#*..", "*...", "*.*M", "S..."],
   ["S....", ".#*#.", ".*...", "..#*.", "....M"],
-  ["S..*.", ".###.", ".*.*.", "...#.", "..*.M"]
+  ["S..*.", ".###.", ".*.*.", "...#.", "..*.M"],
+  ["*.*..", ".M.#*", "#*...", "....#", "#...S"],
+  ["S.*..", ".##..", "..*#.", ".#...", ".*..M"],
+  ["....M", "*#.#*", ".*.*.", ".S*..", ".#..#"],
+  ["*.S..", ".##*.", "...**", "...*.", "#M#.#"],
+  ["M..#.", "#**..", "...#.", "*..#*", ".*S*."]
 ];
-const size = 5;
+const sizeOf = stage => levels[stage].length;
 const indexOf = (level, tile) => level.join("").indexOf(tile);
 function start(stage) {
   return {stage, path:[indexOf(levels[stage],"S")], complete:false};
 }
-function adjacent(a,b) {
+function adjacent(a,b,size) {
   return Math.abs(Math.floor(a/size)-Math.floor(b/size)) + Math.abs(a%size-b%size) === 1;
 }
 function countStars(path, grid) {
@@ -53,29 +69,85 @@ function countStars(path, grid) {
 }
 function move(current, index) {
   const grid = levels[current.stage].join("");
+  const size = sizeOf(current.stage);
   const path = current.path;
   if (current.complete || !Number.isInteger(index) || index < 0 || index >= grid.length) return current;
   if (path.length > 1 && path.at(-2) === index) return {...current,path:path.slice(0,-1)};
-  if (grid[index] === "#" || path.includes(index) || !adjacent(path.at(-1),index)) return current;
+  if (grid[index] === "#" || path.includes(index) || !adjacent(path.at(-1),index,size)) return current;
   if (grid[index] === "M" && countStars(path,grid) !== grid.split("*").length-1) return current;
   return {...current,path:[...path,index],complete:grid[index] === "M"};
 }
 
+// 進み具合の保存（この端末の中だけ。個人情報は入れない）。読めない・壊れていても落ちずに最初から遊べる。
+const SAVE_KEY = "amss-games-hoshiai";
+const progress = {
+  cleared: new Set(),
+  last: 0,
+  load() {
+    try {
+      const data = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+      if (data && Array.isArray(data.cleared)) {
+        this.cleared = new Set(data.cleared.filter(n => Number.isInteger(n) && n >= 0 && n < levels.length));
+      }
+      if (data && Number.isInteger(data.last) && data.last >= 0 && data.last < levels.length) this.last = data.last;
+    } catch (e) { this.cleared = new Set(); this.last = 0; }
+  },
+  save() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({cleared:[...this.cleared].sort((a,b) => a-b), last:this.last})); } catch (e) {}
+  },
+  allCleared() { return this.cleared.size === levels.length; },
+  // 次に遊ぶ夜: 今の夜の次から順に、まだクリアしていない夜。全部クリア済みなら第1夜へ。
+  nextNight(stage) {
+    for (let step = 1; step <= levels.length; step += 1) {
+      const candidate = (stage+step)%levels.length;
+      if (!this.cleared.has(candidate) && candidate !== stage) return candidate;
+    }
+    return 0;
+  }
+};
+
 const byId = id => document.getElementById(id);
 const board = byId("board");
-const cells = [];
-let state = start(0);
+let cells = [];
+let pointer = null;
+progress.load();
+let state = start(progress.last);
 const names = {S:"出発", M:"月", "*":"星", "#":"岩", ".":"空きマス"};
 const icons = {S:"◇", M:"☾", "*":"✦", "#":"▪", ".":""};
+const nightButtons = [];
+const nights = byId("nights");
+for (let stage = 0; stage < levels.length; stage += 1) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "night";
+  button.dataset.night = stage;
+  button.textContent = String(stage+1);
+  button.addEventListener("click", () => { sfx("select"); enter(stage); });
+  nights.append(button);
+  nightButtons.push(button);
+}
+
+function renderNights() {
+  for (const [stage, button] of nightButtons.entries()) {
+    const done = progress.cleared.has(stage);
+    const current = stage === state.stage;
+    button.className = ["night",done?"done":"",current?"current":""].join(" ");
+    button.innerHTML = String(stage+1) + (done ? '<span class="mark" aria-hidden="true">✓</span>' : "");
+    button.setAttribute("aria-label", "第 " + (stage+1) + " 夜" + (done ? " クリア済み" : "") + (current ? " いま遊んでいます" : ""));
+    if (current) button.setAttribute("aria-current", "true"); else button.removeAttribute("aria-current");
+  }
+}
 
 function render() {
-  const grid = levels[state.stage].join("");
+  const rows = levels[state.stage], grid = rows.join(""), size = rows.length;
   const total = grid.split("*").length-1;
   byId("stage").textContent = "第 " + (state.stage+1) + " 夜 / " + levels.length;
   byId("stars").textContent = "星 " + countStars(state.path,grid) + " / " + total;
+  const finished = state.complete && progress.allCleared();
   byId("notice").textContent = state.complete
-    ? (state.stage === levels.length-1 ? "夜空が完成しました。全ステージクリア！" : "すべての星が月へ届きました。")
-    : "";
+    ? (finished ? "全10夜クリア！夜空が完成しました。" : "すべての星が月へ届きました。")
+    : (state.stage === 0 && state.path.length === 1 ? "◇ から、星 ✦ をぜんぶ通って、月 ☾ へ進みましょう。" : "");
+  byId("ending").hidden = !finished;
   for (const [index, cell] of cells.entries()) {
     const tile = grid[index];
     const used = state.path.includes(index);
@@ -87,31 +159,46 @@ function render() {
   }
   byId("undo").disabled = state.complete || state.path.length === 1;
   byId("next").hidden = !state.complete;
-  byId("next").textContent = state.stage === levels.length-1 ? "第1夜から遊ぶ" : "次の夜へ";
+  byId("next").textContent = progress.allCleared() ? "第1夜から遊ぶ" : "次の夜へ";
+  renderNights();
 }
-board.style.gridTemplateColumns = "repeat(" + size + ",1fr)";
-for (let index = 0; index < size*size; index += 1) {
-  const cell = document.createElement("button");
-  cell.type = "button";
-  cell.dataset.tile = index;
-  cell.addEventListener("click", event => {
-    if (event.detail !== 0) return; // 指・マウスの操作は盤面のポインター処理で受ける（二重に進めない）
-    const prior = state;
-    state = move(state,index);
-    if (state !== prior) stepSound(prior, state, index);
-    else if (!state.complete) sfx("miss");
-    render();
-    if (state === prior && !state.complete) {
-      const grid = levels[state.stage].join("");
-      byId("notice").textContent = grid[index] === "M" ? "星をすべて集めてから月へ。" : "光の先から隣のマスへ進んでください。";
-    }
-    if(state.complete) byId("next").focus();
+// 夜を切り替える（盤面を作り直す）。ひとつの夜の途中経過は、夜を移ると最初からになる。
+function enter(stage) {
+  pointer = null;
+  state = start(stage);
+  progress.last = stage;
+  progress.save();
+  const size = sizeOf(stage);
+  board.style.gridTemplateColumns = "repeat(" + size + ",minmax(0,1fr))";
+  board.style.gridTemplateRows = "repeat(" + size + ",minmax(0,1fr))"; // 行の高さも等しく（絵文字の有無でマスの高さがずれない）
+  cells = Array.from({length:size*size}, (_, index) => {
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.dataset.tile = index;
+    cell.addEventListener("click", event => {
+      if (event.detail !== 0) return; // 指・マウスの操作は盤面のポインター処理で受ける（二重に進めない）
+      const prior = state;
+      state = move(state,index);
+      if (state !== prior) stepSound(prior, state, index);
+      else if (!state.complete) sfx("miss");
+      if (state.complete && !prior.complete) markCleared();
+      render();
+      if (state === prior && !state.complete) {
+        const grid = levels[state.stage].join("");
+        byId("notice").textContent = grid[index] === "M" ? "星をすべて集めてから月へ。" : "光の先から隣のマスへ進んでください。";
+      }
+      if(state.complete) byId("next").focus();
+    });
+    return cell;
   });
-  board.append(cell);
-  cells.push(cell);
+  board.replaceChildren(...cells);
+  render();
+}
+function markCleared() {
+  progress.cleared.add(state.stage);
+  progress.save();
 }
 // 指・マウスでなぞる操作（タップも同じ処理で受ける）
-let pointer = null;
 function tileAt(x,y) {
   const cell = document.elementFromPoint(x,y)?.closest("[data-tile]");
   return cell && board.contains(cell) ? Number(cell.dataset.tile) : null;
@@ -137,6 +224,7 @@ function take(index) {
   if (next === state) return false;
   state = next;
   stepSound(prior, state, index);
+  if (state.complete) markCleared();
   render();
   if (state.complete) byId("next").focus();
   return true;
@@ -186,16 +274,14 @@ byId("undo").addEventListener("click", () => {
 });
 byId("reset").addEventListener("click", () => {
   sfx("undo");
-  state = start(state.stage);
-  render();
+  enter(state.stage);
 });
 byId("next").addEventListener("click", () => {
   sfx("start");
-  state = start((state.stage+1)%levels.length);
-  render();
+  enter(progress.nextNight(state.stage));
   cells[state.path[0]].focus();
 });
-render();
+enter(progress.last);
 </script>
 </body>
 </html>
