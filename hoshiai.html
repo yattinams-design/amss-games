@@ -32,6 +32,7 @@ button:disabled{opacity:.48;cursor:default}.next{margin-left:auto}#notice{min-he
 </div>
 <footer>操作は指でなぞる、タップ、または Tab でマスを選んで Enter。制作 Amss Team</footer>
 </main>
+<script src="sound.js"></script>
 <script>
 "use strict";
 const levels = [
@@ -97,6 +98,8 @@ for (let index = 0; index < size*size; index += 1) {
     if (event.detail !== 0) return; // 指・マウスの操作は盤面のポインター処理で受ける（二重に進めない）
     const prior = state;
     state = move(state,index);
+    if (state !== prior) stepSound(prior, state, index);
+    else if (!state.complete) sfx("miss");
     render();
     if (state === prior && !state.complete) {
       const grid = levels[state.stage].join("");
@@ -119,11 +122,21 @@ function showBlocked(index) {
   const grid = levels[state.stage].join("");
   byId("notice").textContent = grid[index] === "M" ? "星をすべて集めてから月へ。" : "光の先から隣のマスへ進んでください。";
 }
+const sfx = name => { if (window.AmssSound) AmssSound.play(name); };
+function stepSound(before, after, index) {
+  if (after === before) return;
+  if (after.complete) { sfx("clear"); return; }
+  if (after.path.length < before.path.length) { sfx("undo"); return; }
+  const grid = levels[after.stage].join("");
+  sfx(grid[index] === "*" ? "star" : "tap");
+}
 function take(index) {
   if (index === null || index === state.path.at(-1)) return false;
+  const prior = state;
   const next = move(state,index);
   if (next === state) return false;
   state = next;
+  stepSound(prior, state, index);
   render();
   if (state.complete) byId("next").focus();
   return true;
@@ -160,20 +173,24 @@ board.addEventListener("pointerup", event => {
   const end = tileAt(event.clientX, event.clientY);
   if (!pointer.changed) showBlocked(pointer.start);
   else if (end !== null && end !== state.path.at(-1)) showBlocked(end); // なぞった先が月（星が残っている）などで止まったときも理由を出す
+  if (!pointer.changed && pointer.start !== null && !state.complete && pointer.start !== state.path.at(-1)) sfx("miss");
   pointer = null;
 });
 for (const name of ["pointercancel","lostpointercapture"]) {
   board.addEventListener(name, event => { if (pointer?.id === event.pointerId) pointer = null; });
 }
 byId("undo").addEventListener("click", () => {
+  if (state.path.length > 1) sfx("undo");
   state = move(state,state.path.at(-2));
   render();
 });
 byId("reset").addEventListener("click", () => {
+  sfx("undo");
   state = start(state.stage);
   render();
 });
 byId("next").addEventListener("click", () => {
+  sfx("start");
   state = start((state.stage+1)%levels.length);
   render();
   cells[state.path[0]].focus();

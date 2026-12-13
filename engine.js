@@ -24,7 +24,13 @@
       '.amss-game-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;',
       'justify-content:center;background:#0d0d0d;}',
       '.amss-game-stage canvas{image-rendering:pixelated;image-rendering:crisp-edges;',
-      'display:block;background:#000;}'
+      'display:block;background:#000;}',
+      '.amss-sound-toggle{display:inline-flex;align-items:center;justify-content:center;',
+      'min-width:48px;min-height:44px;margin:2px 8px 2px auto;padding:0 14px;border:2px solid #f0e6d8;',
+      'border-radius:8px;background:rgba(255,255,255,.08);color:#f0e6d8;font:700 15px/1 system-ui,sans-serif;',
+      'cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}',
+      '.amss-sound-toggle[aria-pressed="true"]{border-style:dashed;opacity:.85;}',
+      '.amss-sound-toggle:focus-visible{outline:3px solid #f0d77a;outline-offset:-3px;}'
     ].join('');
     document.head.appendChild(el);
   }
@@ -63,7 +69,20 @@
     return game._ac;
   }
 
+  /* 効果音の ON / OFF（localStorage に保存。読めなくても落ちない） */
+  var SOUND_KEY = 'amss-games-sound';
+  var soundMemory = null; // 保存できない環境でも、そのページの間は覚えておく
+  function soundMuted() {
+    if (soundMemory !== null) return soundMemory;
+    try { return root.localStorage.getItem(SOUND_KEY) === 'off'; } catch (e) { return false; }
+  }
+  function setSoundMuted(v) {
+    soundMemory = !!v;
+    try { root.localStorage.setItem(SOUND_KEY, v ? 'off' : 'on'); soundMemory = null; } catch (e) { /* 保存できなくても動く */ }
+  }
+
   function sfx(game, name) {
+    if (soundMuted()) return;
     var ac = getAudio(game);
     if (!ac) return;
     var o = ac.createOscillator();
@@ -124,6 +143,25 @@
       backLink.setAttribute('href', opts.backHref || 'index.html');
       backLink.textContent = '← ゲーム一覧へ';
       back.appendChild(backLink);
+      var soundBtn = document.createElement('button');
+      soundBtn.type = 'button';
+      soundBtn.className = 'amss-sound-toggle';
+      var labelSound = function () {
+        var m = soundMuted();
+        soundBtn.textContent = m ? '🔇 音 OFF' : '🔊 音 ON';
+        soundBtn.setAttribute('aria-pressed', m ? 'true' : 'false');
+        soundBtn.setAttribute('aria-label', m ? '音 OFF（押すと音を出します）' : '音 ON（押すと音を消します）');
+      };
+      labelSound();
+      soundBtn.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
+      soundBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var was = soundMuted();
+        setSoundMuted(!was);
+        labelSound();
+        if (was) sfx(game, 'pon'); // 音を戻したときは短い音で知らせる
+      });
+      back.appendChild(soundBtn);
       rootEl.appendChild(back);
     }
     rootEl.appendChild(stage);
@@ -296,7 +334,7 @@
       drawFrame();
     }
 
-    function onFirstInput() { getAudio(game); }
+    function onFirstInput() { if (!soundMuted()) getAudio(game); }
     function onResize() { resize(); }
 
     function setManual(on) {
@@ -317,7 +355,7 @@
       if (x < 0 || y < 0 || x > width || y > height) return;
       ev.preventDefault();
       justTaps.push({ x: x, y: y });
-      getAudio(game);
+      if (!soundMuted()) getAudio(game);
     }
 
     function destroy() {
