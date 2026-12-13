@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#20355d,transparent 65%)}main{width:min(100% - 2rem,34rem);margin:auto;padding:2rem 0}
 h1{font-family:serif;font-size:clamp(2.5rem,9vw,4rem);letter-spacing:.12em;margin:0;color:#e9d698}p{line-height:1.65}.intro{margin:.25rem 0 1rem;color:#d9e3f6}
 .hud,.controls{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}.hud{margin-bottom:.65rem;font-weight:bold}
-.board{display:grid;gap:.3rem;aspect-ratio:1;border:1px solid #61749f;border-radius:1rem;padding:.5rem;background:#111b31}
+.board{display:grid;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;gap:.3rem;aspect-ratio:1;border:1px solid #61749f;border-radius:1rem;padding:.5rem;background:#111b31}
 .cell{display:grid;place-items:center;font-size:clamp(1.05rem,6vw,2.25rem);min-width:0;padding:0;border:1px solid #45577c;border-radius:.45rem;background:#1c2a48;color:#c9d8f9}
 .cell.selectable{cursor:pointer}.cell.visited{background:#275169;border-color:#81c7d7;color:#f8fbff}.cell.path-head{box-shadow:inset 0 0 0 2px #f6dc8a}.cell.star{color:#f6dc8a}.cell.wall{background:#101827;border-color:#28344b;color:#8492ae}.cell:focus-visible,button:focus-visible{outline:3px solid #f6dc8a;outline-offset:2px}
 .controls{margin-top:.6rem;justify-content:flex-start}button.action{background:#243657;color:#f2f6ff;border:1px solid #7d90b5;border-radius:.45rem;padding:.55rem .8rem;font:inherit;min-height:48px;cursor:pointer}
@@ -21,7 +21,7 @@ button:disabled{opacity:.48;cursor:default}.next{margin-left:auto}#notice{min-he
 <main>
 <a class="amss-back" href="index.html">← ゲーム一覧へ</a>
 <h1>星あい</h1>
-<p class="intro">光の道を一筆でつないで、すべての星を集めて月へ。隣のマスを選び、ひとつ前のマスで引き返せます。</p>
+<p class="intro">光の道を一筆でつないで、すべての星を集めて月へ。指でマスをなぞるか、タップして進みます。ひとつ前のマスで引き返せます。</p>
 <div class="hud"><span id="stage"></span><span id="stars"></span></div>
 <div id="board" class="board" role="group" aria-label="星を集める盤面"></div>
 <p id="notice" role="status" aria-live="polite"></p>
@@ -30,7 +30,7 @@ button:disabled{opacity:.48;cursor:default}.next{margin-left:auto}#notice{min-he
 <button class="action" id="reset">やり直す</button>
 <button class="action next" id="next" hidden>次の夜へ</button>
 </div>
-<footer>操作はタップ、または Tab でマスを選んで Enter。制作 Amss Team</footer>
+<footer>操作は指でなぞる、タップ、または Tab でマスを選んで Enter。制作 Amss Team</footer>
 </main>
 <script>
 "use strict";
@@ -92,7 +92,9 @@ board.style.gridTemplateColumns = "repeat(" + size + ",1fr)";
 for (let index = 0; index < size*size; index += 1) {
   const cell = document.createElement("button");
   cell.type = "button";
-  cell.addEventListener("click", () => {
+  cell.dataset.tile = index;
+  cell.addEventListener("click", event => {
+    if (event.detail !== 0) return; // 指・マウスの操作は盤面のポインター処理で受ける（二重に進めない）
     const prior = state;
     state = move(state,index);
     render();
@@ -104,6 +106,64 @@ for (let index = 0; index < size*size; index += 1) {
   });
   board.append(cell);
   cells.push(cell);
+}
+// 指・マウスでなぞる操作（タップも同じ処理で受ける）
+let pointer = null;
+function tileAt(x,y) {
+  const cell = document.elementFromPoint(x,y)?.closest("[data-tile]");
+  return cell && board.contains(cell) ? Number(cell.dataset.tile) : null;
+}
+function showBlocked(index) {
+  if (index === null || state.complete) return;
+  if (move(state,index) !== state) return;
+  const grid = levels[state.stage].join("");
+  byId("notice").textContent = grid[index] === "M" ? "星をすべて集めてから月へ。" : "光の先から隣のマスへ進んでください。";
+}
+function take(index) {
+  if (index === null || index === state.path.at(-1)) return false;
+  const next = move(state,index);
+  if (next === state) return false;
+  state = next;
+  render();
+  if (state.complete) byId("next").focus();
+  return true;
+}
+function traceTo(x,y) {
+  const dx = x - pointer.x, dy = y - pointer.y;
+  const steps = Math.min(80, Math.max(1, Math.ceil(Math.hypot(dx,dy)/8)));
+  for (let i = 1; i <= steps; i += 1) {
+    if (state.complete) break;
+    take(tileAt(pointer.x + dx*i/steps, pointer.y + dy*i/steps));
+  }
+  pointer.x = x;
+  pointer.y = y;
+}
+board.addEventListener("pointerdown", event => {
+  if (pointer || event.button !== 0) return;
+  if (event.pointerType !== "mouse") event.preventDefault();
+  const index = tileAt(event.clientX, event.clientY);
+  pointer = {id:event.pointerId, x:event.clientX, y:event.clientY, start:index, changed:false};
+  try { board.setPointerCapture(event.pointerId); } catch (e) {}
+  if (take(index)) pointer.changed = true;
+});
+board.addEventListener("pointermove", event => {
+  if (!pointer || pointer.id !== event.pointerId) return;
+  const before = state;
+  traceTo(event.clientX, event.clientY);
+  if (state !== before) pointer.changed = true;
+});
+board.addEventListener("pointerup", event => {
+  if (!pointer || pointer.id !== event.pointerId) return;
+  const before = state;
+  traceTo(event.clientX, event.clientY);
+  if (state !== before) pointer.changed = true;
+  const end = tileAt(event.clientX, event.clientY);
+  if (!pointer.changed) showBlocked(pointer.start);
+  else if (end !== null && end !== state.path.at(-1)) showBlocked(end); // なぞった先が月（星が残っている）などで止まったときも理由を出す
+  pointer = null;
+});
+for (const name of ["pointercancel","lostpointercapture"]) {
+  board.addEventListener(name, event => { if (pointer?.id === event.pointerId) pointer = null; });
 }
 byId("undo").addEventListener("click", () => {
   state = move(state,state.path.at(-2));
