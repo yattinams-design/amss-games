@@ -141,6 +141,7 @@ const rb=s=>String(s).replace(/底面積|円周率|円柱|角柱/g,m=>`<ruby>${m
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('ja-JP',{maximumFractionDigits:2});
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const WO={},wo=(k,n,f)=>WO[k]||(WO[k]=f?[...shuf([...Array(n-1).keys()]),n-1]:shuf([...Array(n).keys()]));
 const mk=o=>{const s=new Set();o.ch=shuf(o.ch.filter(c=>!s.has(c.t)&&s.add(c.t)));return o};
 const N=[4,6,8,12,16,24,32,48];
 const f1=v=>v.toFixed(1);
@@ -332,7 +333,7 @@ function vDone(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>${rb(s
 function vWhy(){let h=`<div class="qhead"><b>なんで？の いずみ</b><button class="btn" data-act="map">マップへ</button></div><div class="say">${mas('n')}<p>こたえが わかっても「なんで？」が 言えたら ほんもの。おうちの ひとにも せつめい してみよう。</p></div>`;
  WHY.forEach((w,i)=>{const open=S.wi===i;h+=`<div class="card"><h3>${S.why[i]?'✅ ':''}${rb(w.q)}</h3>`;
   if(!open)h+=`<button class="btn" data-act="wopen" data-i="${i}">${S.why[i]?'もういちど 見る':'考える'}</button>`;
-  else{h+=(w.fig?`<div class="figw">${w.fig()}</div>`:'')+`<div class="ch long">${w.ch.map((c,k)=>`<button data-act="wans" data-k="${k}" class="${S.wpick===k?(c[1]?'o':'x'):''}" ${S.wpick!=null&&w.ch[S.wpick][1]?'disabled':''}>${rb(c[0])}</button>`).join('')}</div>`;
+  else{h+=(w.fig?`<div class="figw">${w.fig()}</div>`:'')+`<div class="ch long">${wo('w'+i,w.ch.length).map(k=>{const c=w.ch[k];return `<button data-act="wans" data-k="${k}" class="${S.wpick===k?(c[1]?'o':'x'):''}" ${S.wpick!=null&&w.ch[S.wpick][1]?'disabled':''}>${rb(c[0])}</button>`}).join('')}</div>`;
    if(S.wpick!=null)h+=w.ch[S.wpick][1]?`<div class="say ok">${mas('ok')}<p>${rb(w.a)}<br><b>おうちの ひとに、じぶんの ことばで せつめい してみよう！</b></p></div>`:`<div class="say ng">${mas('ng')}<p>ほんとうに そうかな？ 図や これまでの もんだいを 思い出して、もう1つ えらんでみよう。</p></div>`}
   h+='</div>'});
  return h}
