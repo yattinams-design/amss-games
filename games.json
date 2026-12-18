@@ -166,6 +166,13 @@
       "desc": "cm・mm、L・dL を、ブロックを動かして計算する。「なんで？」もさがせる。",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "compass-no-shima.html",
+      "name": "コンパスの しま",
+      "desc": "3年の円と三角形。コンパスで円をかき、2つの円の交わりで三角形を作図する",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
