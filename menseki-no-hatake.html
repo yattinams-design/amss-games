@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>めんせきの はたけ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4fbf2,#0f1a12);--card:light-dark(#ffffff,#18261b);--ink:light-dark(#1d2b1f,#e8f5e9);--mute:light-dark(#5b7260,#a9c4ad);--line:light-dark(#cfe6cf,#2f4a35);--c1:#2f9e44;--c2:#1b5e20;--tile:light-dark(#b2f2bb,#2b6e3a);--tile2:light-dark(#ffd8a8,#7a4a1a);--sun:#ffc83d;--ng:#e03131;--blue:#1c7ed6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+rt{font-size:.5em}
+.top{background:var(--c1);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:12px}
+.top svg{width:42px;height:42px;flex:none}
+.top h1{margin:0;font-size:clamp(22px,5vw,30px);font-weight:900;flex:1;letter-spacing:.04em}
+.pill{background:#fff;color:var(--c2);border-radius:99px;padding:2px 12px;font-weight:900}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 24px}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.hero>svg{width:70px;flex:none}
+.hero p{margin:0;font-weight:700;font-size:18px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.lvb{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 var(--ink);min-height:64px}
+.lvb b{font-size:18px}.lvb small{color:var(--mute);font-weight:700}
+.lvb .st{color:var(--sun);-webkit-text-stroke:.6px #7a5600;font-size:18px}
+.lvb.why{background:light-dark(#fff9db,#2e2a12)}
+details.home{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+details.home summary{font-weight:900;cursor:pointer}
+details.home li{margin:6px 0;font-size:15px}
+.btn,.go{border:2px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:700;background:var(--card);min-height:46px;box-shadow:0 3px 0 var(--ink)}
+.go{background:var(--c1);color:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2);font-weight:900}
+.btn[aria-pressed=true]{background:var(--sun);color:#2b1d0e}
+.btn:active:not(:disabled),.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qhead b{flex:1;font-size:17px}
+.q{font-size:clamp(18px,4.4vw,22px);font-weight:900;margin:0 0 10px;line-height:1.7}
+.figw{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;margin:0 0 10px;text-align:center}
+.fig{display:block;width:100%;max-width:440px;margin:0 auto}
+.tile{fill:none;stroke:var(--line);stroke-width:1}
+.tile.on{fill:var(--tile);stroke:var(--c1)}
+.tile.new{animation:pop .3s both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.tile.on{transform-box:fill-box;transform-origin:center}
+.shape{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.shapef{fill:light-dark(#ebfbee,#1d3322);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.pa{fill:var(--tile);stroke:none}.pb{fill:var(--tile2);stroke:none}
+.cut{fill:light-dark(#ffe3e3,#4a1d1d);stroke:var(--ng);stroke-width:2;stroke-dasharray:6 4}
+.dash{stroke:var(--ng);stroke-width:3;stroke-dasharray:7 5;fill:none}
+.lab{font:700 15px 'Zen Maru Gothic',sans-serif;fill:var(--ink);text-anchor:middle}
+.lab.in{font-size:17px;font-weight:900}
+.lab.big{font-size:22px;font-weight:900;fill:var(--c2)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 12px}
+.ch button{border:2px solid var(--ink);border-radius:14px;background:var(--card);font-weight:900;font-size:19px;padding:8px;min-height:56px;box-shadow:0 3px 0 var(--ink)}
+.ch button.x{background:light-dark(#fff5f5,#3a1a1a);border-color:var(--ng);box-shadow:none;text-decoration:line-through}
+.ch button.o{background:light-dark(#ebfbee,#1d3322);border-color:var(--c1)}
+.ch.long button{font-size:16px;text-align:left;padding:10px 14px}
+.slide{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.slide input{width:100%;height:44px;accent-color:var(--c1)}
+.slide p{margin:0;font-weight:900;text-align:center;font-size:18px}
+.say{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.say>svg{width:50px;flex:none}
+.say p{margin:0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;flex:1}
+.say.ok p{border-color:var(--c1)}.say.ng p{border-color:var(--ng)}
+.exp{background:var(--card);border:2px solid var(--c1);border-radius:14px;padding:10px 14px 10px 36px;margin:0 0 12px;font-weight:700}
+.exp li{margin:2px 0}
+.exp h4{margin:0 0 4px -22px;font-size:16px}
+.helpbox{background:var(--card);border:3px dashed var(--blue);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.helpbox h3{margin:0 0 6px;font-size:18px}
+.helpbox ol{margin:0 0 10px;padding-left:24px;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 8px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.ways button{border:2px solid var(--ink);border-radius:12px;background:var(--card);font-weight:700;padding:8px;min-height:48px}
+.ways button[aria-pressed=true]{background:var(--sun);color:#2b1d0e}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.big{font-size:34px;font-weight:900;color:var(--sun);-webkit-text-stroke:1px #7a5600;margin:4px 0;text-align:center}
+.win{text-align:center;font-size:26px;font-weight:900;color:var(--c1);margin:4px 0 10px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.mute{color:var(--mute)}
+.lv{display:inline-block;border-radius:9px;padding:0 8px;font-size:14px;font-weight:900;white-space:nowrap;background:var(--line)}
+.lv.l1{background:#d0ebff;color:#0b4f8a}.lv.l2{background:#d3f9d8;color:#1b5e20}.lv.l3{background:var(--sun);color:#2b1d0e}
+textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 10px}
+.show>svg:first-child{width:80px;display:block;margin:0 auto}
+.facts{font-weight:700;padding-left:22px}
+.foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
+.amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="7" fill="#fff"/><path d="M4 15h32M4 26h32M15 4v32M26 4v32" stroke="#2f9e44" stroke-width="2"/><circle cx="14" cy="19" r="2.6" fill="#1d2b1f"/><circle cx="26" cy="19" r="2.6" fill="#1d2b1f"/><path d="M15 26q5 4 10 0" stroke="#1d2b1f" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+<h1>めんせきの はたけ</h1>
+<span class="pill" id="total">★ 0</span>
+</header>
+<main id="app"><p>よみこみちゅう…</p></main>
+<footer class="foot"><a class="amss-back" href="https://yattinams-design.github.io/amss-games/">← ゲーム一覧へ</a>
+<details class="fb" id="fb"><summary>感想を送る（テスターの方へ）</summary>
+<p class="fb-n">書いた感想をコピーして、いつもの部屋に貼ってください。<b>お子さんの名前や学校名は書かないでください。</b></p>
+<label for="fb-w">どこで</label><input id="fb-w" readonly>
+<label for="fb-t">感想・気になったところ</label><textarea id="fb-t" rows="4" maxlength="600" placeholder="例：ひきざんで ブロックが消えるのが早くて、子どもが目で追えなかった"></textarea>
+<div class="fb-a"><button type="button" id="fb-c">コピーする</button><span id="fb-m" aria-live="polite"></span></div>
+<textarea id="fb-o" rows="5" readonly hidden aria-label="コピー用の文"></textarea>
+</details></footer>
+<style>
+.fb{margin-top:14px;border:2px dashed light-dark(#c9b99a,#5a4a33);border-radius:14px;padding:8px 14px;font-size:15px}
+.fb summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.fb-n{margin:6px 0}
+.fb label{display:block;font-weight:700;margin-top:6px}
+.fb input,.fb textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;padding:6px 10px;box-sizing:border-box}
+.fb input{opacity:.75}
+.fb-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.fb-a button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+#fb-m{font-weight:700}
+</style>
+<script>
+{const fb=document.getElementById('fb'),w=document.getElementById('fb-w'),t=document.getElementById('fb-t'),o=document.getElementById('fb-o'),m=document.getElementById('fb-m');
+const where=()=>{const h=document.querySelector('#app .qhead b');return document.title+(h?'／'+h.textContent.trim():'／はじめの画面')};
+fb.addEventListener('toggle',()=>{if(fb.open)w.value=where()});
+document.getElementById('fb-c').addEventListener('click',async()=>{const x=t.value.trim();if(!x){m.textContent='感想を書いてから押してね';return}
+ const d=new Date(),txt=`【テスターの声】${where()}\n${d.getMonth()+1}/${d.getDate()}\n${x}`;w.value=where();
+ let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ if(!ok){o.hidden=false;o.value=txt;o.select();try{ok=document.execCommand('copy')}catch(e){}}
+ m.textContent=ok?'コピーしました。部屋に貼ってください':'コピーできませんでした。下の文を長押しでコピーしてください';if(!ok){o.hidden=false;o.value=txt}});}
+</script>
+<script>
+{
+const app=document.getElementById('app');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rb=s=>String(s).replace(/面積/g,'<ruby>面積<rt>めんせき</rt></ruby>');
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const fmt=n=>n.toLocaleString('ja-JP');
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=o=>{const s=new Set();o.ch=shuf(o.ch.filter(c=>!s.has(c.t)&&s.add(c.t)));return o};
+
+/* ---------- え ---------- */
+function rectSVG(w,h,o={}){const u=o.u||Math.max(14,Math.min(34,Math.floor(260/w),Math.floor(170/h))),ox=52,oy=12,W=w*u,H=h*u;let s='';
+ if(o.grid)for(let r=0;r<h;r++)for(let c=0;c<w;c++){const f=o.fill!=null&&r<o.fill;s+=`<rect x="${ox+c*u}" y="${oy+r*u}" width="${u}" height="${u}" class="tile${f?' on':''}${f&&o.anim&&r===o.fill-1?' new':''}" ${f&&o.anim&&!RM&&r===o.fill-1?`style="animation-delay:${c*45}ms"`:''}/>`}
+ s+=`<rect x="${ox}" y="${oy}" width="${W}" height="${H}" class="${o.grid?'shape':'shapef'}"/>`;
+ if(o.lab)s+=`<text x="${ox+W/2}" y="${oy+H+22}" class="lab">${o.lab[0]}</text><text x="${ox-8}" y="${oy+H/2+5}" class="lab" style="text-anchor:end">${o.lab[1]}</text>`;
+ if(o.inner)s+=`<text x="${ox+W/2}" y="${oy+H/2+6}" class="lab in">${o.inner}</text>`;
+ if(o.one)s+=`<text x="${ox+u/2}" y="${oy-1}" class="lab" style="font-size:11px">1cm</text>`;
+ const bw=o.box?o.box[0]:W,bh=o.box?o.box[1]:H;
+ return `<svg class="fig" viewBox="0 0 ${bw+70} ${bh+(o.lab?40:24)}" role="img" aria-label="${o.aria||'長方形'}">${s}</svg>`}
+function twoSVG(a,b){const u=20,gap=40,ox=20,oy=30,w1=a[0]*u,w2=b[0]*u,h=Math.max(a[1],b[1])*u;let s='';
+ const one=(x,[w,hh],n)=>{let t='';for(let r=0;r<hh;r++)for(let c=0;c<w;c++)t+=`<rect x="${x+c*u}" y="${oy+r*u}" width="${u}" height="${u}" class="tile"/>`;return t+`<rect x="${x}" y="${oy}" width="${w*u}" height="${hh*u}" class="shape"/><text x="${x+w*u/2}" y="${oy-10}" class="lab in">${n}</text><text x="${x+w*u/2}" y="${oy+hh*u+20}" class="lab">${w}cm × ${hh}cm</text>`};
+ s+=one(ox,a,'A')+one(ox+w1+gap,b,'B');
+ return `<svg class="fig" viewBox="0 0 ${ox*2+w1+gap+w2} ${oy+h+30}" role="img" aria-label="AとBの 長方形">${s}</svg>`}
+function LSVG(q,how){const{W,H,cw,nh:ch}=q,u=Math.max(18,Math.min(30,Math.floor(250/W),Math.floor(200/H))),ox=46,oy=14,X=x=>ox+x*u,Y=y=>oy+y*u;let s='';
+ const poly=`M${X(0)} ${Y(0)}H${X(W-cw)}V${Y(ch)}H${X(W)}V${Y(H)}H${X(0)}Z`;
+ if(how==='split')s+=`<rect x="${X(0)}" y="${Y(0)}" width="${(W-cw)*u}" height="${H*u}" class="pa"/><rect x="${X(W-cw)}" y="${Y(ch)}" width="${cw*u}" height="${(H-ch)*u}" class="pb"/>`;
+ if(how==='sub')s+=`<rect x="${X(0)}" y="${Y(0)}" width="${W*u}" height="${H*u}" class="pa"/><rect x="${X(W-cw)}" y="${Y(0)}" width="${cw*u}" height="${ch*u}" class="cut"/><text x="${X(W-cw/2)}" y="${Y(ch/2)+6}" class="lab" style="fill:var(--ng)">ひく</text>`;
+ s+=`<path d="${poly}" class="${how?'shape':'shapef'}"/>`;
+ if(how==='split')s+=`<path d="M${X(W-cw)} ${Y(ch)}V${Y(H)}" class="dash"/>`;
+ s+=`<text x="${X(W/2)}" y="${Y(H)+22}" class="lab">${W}cm</text><text x="${X(0)-8}" y="${Y(H/2)+5}" class="lab" style="text-anchor:end">${H}cm</text><text x="${X((W-cw)/2)}" y="${Y(0)-2}" class="lab">${W-cw}cm</text><text x="${X(W-cw)+6}" y="${Y(ch/2)+5}" class="lab" style="text-anchor:start">${ch}cm</text><text x="${X(W)+6}" y="${Y((H+ch)/2)+5}" class="lab" style="text-anchor:start">${H-ch}cm</text><text x="${X(W-cw/2)}" y="${Y(ch)-6}" class="lab" style="font-size:13px">${how==='sub'?'':cw+'cm'}</text>`;
+ return `<svg class="fig" viewBox="0 0 ${W*u+110} ${H*u+44}" role="img" aria-label="長方形が くっついた 形">${s}</svg>`}
+function unitSVG(side,inner,show){const S=170,ox=74,oy=12;let s=`<rect x="${ox}" y="${oy}" width="${S}" height="${S}" class="shapef"/>`;
+ if(show){for(let c=0;c<10;c++)s+=`<rect x="${ox+c*17}" y="${oy}" width="17" height="17" class="tile on"/>`;for(let r=1;r<10;r++)s+=`<rect x="${ox}" y="${oy+r*17}" width="17" height="17" class="tile on" style="opacity:.55"/>`;s+=`<text x="${ox+S/2+8}" y="${oy+S/2+10}" class="lab in">${inner}</text>`}
+ s+=`<text x="${ox+S/2}" y="${oy+S+22}" class="lab">${side}</text><text x="${ox-8}" y="${oy+S/2+5}" class="lab" style="text-anchor:end">${side.split('（')[0]}</text>`;
+ return `<svg class="fig" viewBox="0 0 ${S+150} ${S+42}" role="img" aria-label="1ぺんが ${side}の 正方形">${s}</svg>`}
+function mas(t){const m=t==='ok'?'<path d="M14 26q6 6 12 0" fill="#ff8787" stroke="#1d2b1f" stroke-width="2.4" stroke-linecap="round"/>':t==='ng'?'<ellipse cx="20" cy="28" rx="3" ry="3.5" fill="#1d2b1f"/>':'<path d="M15 27q5 3 10 0" stroke="#1d2b1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+ return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="8" fill="#8ce99a" stroke="#2f9e44" stroke-width="2"/><path d="M3 14.3h34M3 25.6h34M14.3 3v34M25.6 3v34" stroke="#2f9e44" stroke-width="1" opacity=".5"/><circle cx="14" cy="19" r="3" fill="#fff"/><circle cx="26" cy="19" r="3" fill="#fff"/><circle cx="14" cy="19" r="1.6" fill="#1d2b1f"/><circle cx="26" cy="19" r="1.6" fill="#1d2b1f"/>${m}</svg>`}
+
+/* ---------- もんだい ---------- */
+const G={
+ count(){const w=R(3,7),h=R(2,5),a=w*h;return mk({g:'count',w,h,tool:'fill',q:'1cm²の タイルで しきつめたよ。面積は 何cm²？',
+  ch:[{t:a+'cm²',ok:1},{t:(w+h)+'cm²',why:'たてと よこを たしたね。タイルは もっと たくさん あるよ'},{t:2*(w+h)+'cm²',why:'それは まわりの 長さと 同じ 数。中の タイルを かぞえよう'},{t:(a+w)+'cm²',why:'1だん 多く かぞえたかも。だんの 数を たしかめよう'}],
+  exp:[`1だんに ${w}まい`,`それが ${h}だん`,`${w} × ${h} ＝ ${a}まい → ${a}cm²`],steps:['1cm²は、1ぺんが 1cmの 正方形 1こ分の 広さだよ','「1だん ならべる」を おして、1だんに 何まい あるか 見よう','1だんの まい数 × だんの 数 で、ぜんぶの まい数が わかるよ']})},
+ concept(){return mk({g:'concept',long:1,q:'タイルを 1まいずつ かぞえないで、長方形の 面積を もとめるには？',
+  ch:[{t:'たて × よこ',ok:1},{t:'たて ＋ よこ',why:'たすと、1だん分と 1れつ分 くらいしか ないよ'},{t:'（たて ＋ よこ）× 2',why:'それは まわりの 長さの もとめかた だよ'}],
+  exp:['1だんに「よこ」の 数だけ タイルが ある','それが「たて」の 数だけ だんに なる','だから 長方形の 面積 ＝ たて × よこ'],steps:['さっきの「1だん ならべる」を 思い出そう','1だんの まい数は、どの 長さと 同じ？','だんの 数は、どの 長さと 同じ？']})},
+ calc(){let w=R(4,12),h=R(3,9);if(w===h)w++;const a=w*h;return mk({g:'calc',w,h,q:`たて ${h}cm、よこ ${w}cmの 長方形の 面積は？`,
+  ch:[{t:a+'cm²',ok:1},{t:a+'cm',why:'数は あってる！ でも 単位を 見て。面積は cm²'},{t:2*(w+h)+'cm',why:'それは まわりの 長さ。面積は 中の 広さだよ'},{t:(w+h)+'cm²',why:'たしざんに なってるよ。1だんの タイルが 何だん？'}],
+  exp:['たて × よこ',`${h} × ${w} ＝ ${a}`,`面積は ${a}cm²`],steps:['1cm²の タイルが ならんでいると 考えよう',`1だんに ${w}まい、それが ${h}だん`,'単位は cm² だよ']})},
+ sq(){const s=R(3,12),a=s*s;return mk({g:'sq',w:s,h:s,q:`1ぺんが ${s}cmの 正方形の 面積は？`,
+  ch:[{t:a+'cm²',ok:1},{t:s*4+'cm',why:'それは まわりの 長さ（1ぺん × 4）だよ'},{t:s*2+'cm²',why:'正方形は たても よこも 同じ長さ。たして いないかな？'},{t:a+'cm',why:'数は あってる！ 単位は cm² だよ'}],
+  exp:['正方形は たても よこも 同じ 長さ',`${s} × ${s} ＝ ${a}`,`面積は ${a}cm²`],steps:['正方形も 長方形の なかま',`たても よこも ${s}cm`,'1ぺん × 1ぺん だよ']})},
+ rev(){const w=R(4,9),h=R(3,9),a=w*h;return mk({g:'rev',w,h,a,q:`面積が ${a}cm²で、よこが ${w}cmの 長方形。たては 何cm？`,
+  ch:[{t:h+'cm',ok:1},{t:(a-w)+'cm',why:'ひきざんで いいかな？ たて × よこ ＝ 面積 だったね'},{t:a*w+'cm',why:'かけると もっと 大きく なっちゃう'},{t:(h+1)+'cm',why:`${h+1} × ${w} は ${(h+1)*w}。たしかめて みよう`}],
+  exp:[`たて × ${w} ＝ ${a}`,`たて ＝ ${a} ÷ ${w} ＝ ${h}`,`たしかめ：${h} × ${w} ＝ ${a}`],steps:['たて × よこ ＝ 面積 の 式を 書いてみよう',`□ × ${w} ＝ ${a} の □を さがそう`,'わり算で もとめられるよ']})},
+ L(){const W=R(6,10),H=R(5,8),cw=R(2,W-3),nh=R(2,H-2),a=W*H-cw*nh;return mk({g:'L',W,H,cw,nh,a,tool:'how',q:'この 形の 面積は 何cm²？',
+  ch:[{t:a+'cm²',ok:1},{t:W*H+'cm²',why:'へこんだ ところも 入れちゃったね'},{t:2*(W+H)+'cm²',why:'それは まわりの 長さと 同じ 数だよ'},{t:(W-cw)*H+'cm²',why:'1つの 長方形 だけ だね。のこりも わすれずに'}],
+  steps:['このままでは たて × よこ が 使えないね','長方形に わけるか、大きい 長方形から へこみを ひくか、えらんでみよう','それぞれ たて × よこ を して、たすか ひくか しよう']})},
+ um2(n=R(2,9)){const a=n*10000;return mk({g:'um2',n,fig:'m',q:`${n}m² は 何cm²？`,
+  ch:[{t:fmt(a)+'cm²',ok:1},{t:fmt(n*100)+'cm²',why:'1mは 100cm。でも 面積は たても よこも 100cm だよ'},{t:fmt(n*1000)+'cm²',why:'100 × 100 を けいさん してみよう'}],
+  exp:['1m ＝ 100cm','1m² は たて 100cm × よこ 100cm の 正方形','100 × 100 ＝ 10000 → 1m² ＝ 10000cm²',...(n>1?[`${n}m² ＝ ${fmt(a)}cm²`]:[])],steps:['1m² は、1ぺんが 1mの 正方形の 広さ','1mを cmに なおすと？','たても よこも 100cm。100 × 100 だよ']})},
+ ua(n=R(2,9)){return mk({g:'ua',n,fig:'a',q:`1a（アール）は、1ぺんが 10mの 正方形の 広さ。${n}a は 何m²？`,
+  ch:[{t:fmt(n*100)+'m²',ok:1},{t:fmt(n*10)+'m²',why:'1ぺんは 10m。たても よこも 10m だよ'},{t:fmt(n*1000)+'m²',why:'10 × 10 を けいさん してみよう'}],
+  exp:['1a は たて 10m × よこ 10m','10 × 10 ＝ 100 → 1a ＝ 100m²',...(n>1?[`${n}a ＝ ${fmt(n*100)}m²`]:[]),'教室 2つ分 くらいの 広さだよ'],steps:['正方形の 面積は 1ぺん × 1ぺん','1ぺんは 10m','10 × 10 は？']})},
+ uha(n=R(2,9)){return mk({g:'uha',n,fig:'ha',q:`1ha（ヘクタール）は、1ぺんが 100mの 正方形の 広さ。${n}ha は 何m²？`,
+  ch:[{t:fmt(n*10000)+'m²',ok:1},{t:fmt(n*100)+'m²',why:'1ぺんは 100m。たても よこも 100m だよ'},{t:fmt(n*1000)+'m²',why:'100 × 100 を けいさん してみよう'}],
+  exp:['1ha は たて 100m × よこ 100m','100 × 100 ＝ 10000 → 1ha ＝ 10000m²','1ha ＝ 100a でもあるよ',...(n>1?[`${n}ha ＝ ${fmt(n*10000)}m²`]:[])],steps:['正方形の 面積は 1ぺん × 1ぺん','1ぺんは 100m','100 × 100 は？']})},
+ ukm(n=R(2,5)){return mk({g:'ukm',n,fig:'km',q:`${n}km² は 何m²？`,
+  ch:[{t:fmt(n*1000000)+'m²',ok:1},{t:fmt(n*1000)+'m²',why:'1kmは 1000m。でも たても よこも 1000m だよ'},{t:fmt(n*10000)+'m²',why:'1000 × 1000 を けいさん してみよう'}],
+  exp:['1km ＝ 1000m','1km² は たて 1000m × よこ 1000m','1000 × 1000 ＝ 1000000 → 1km² ＝ 1000000m²',...(n>1?[`${n}km² ＝ ${fmt(n*1000000)}m²`]:[])],steps:['1kmを mに なおすと？','たても よこも 1000m','1000 × 1000 は 0が いくつ？']})},
+ upick(){const L=[['ノートの 表紙','cm²'],['教室の ゆか','m²'],['学校の 校庭','a'],['広い 牧場','ha'],['町や 市','km²']],U=['cm²','m²','a','ha','km²'],[it,ok]=L[R(0,4)],oi=U.indexOf(ok);
+  const others=shuf(U.filter(u=>u!==ok)).slice(0,3);return mk({g:'upick',long:0,q:`「${it}」の 広さを あらわすのに、いちばん あう 単位は？`,
+  ch:[{t:ok,ok:1},...others.map(u=>({t:u,why:U.indexOf(u)<oi?'それだと 数が とても 大きく なるよ。もっと 大きな 単位が べんり':'それだと 1より ずっと 小さく なっちゃう。もっと 小さな 単位が べんり'}))],
+  exp:['cm²：ノートや 本','m²：へやや 教室','a：校庭や 田んぼ（10m × 10m）','ha：牧場や 大きな 公園（100m × 100m）','km²：町や 市（1km × 1km）'],steps:['広さの 大きい じゅんに ならべると km² ＞ ha ＞ a ＞ m² ＞ cm²','「1」が どれくらいの 広さか 思いうかべよう','数が 大きすぎも 小さすぎも しない 単位が べんり']})},
+ peri(P){P=P||[24,20,28,16][R(0,3)];const s=P/2;return {g:'peri',P,s,tool:'peri',q:`まわりの 長さが ${P}cmの 長方形。よこの 長さを かえると、面積は どう かわる？ いちばん 大きく なる ところで「これ！」を おそう`,
+  exp:[`まわりが ${P}cm なら、たて ＋ よこ は ${s}cm`,`たても よこも ${s/2}cmの 正方形の とき、いちばん 大きい（${s*s/4}cm²）`,'まわりが 同じでも、面積が 同じ とは かぎらない'],steps:['スライダーを うごかして、面積を くらべよう','ほそながい ときと、正方形に ちかい ときで くらべよう','たてと よこが 同じに なる ところを さがそう']}},
+ cmpA(first){const s=first?10:R(8,12),a=[first?2:1,0],b=[Math.floor(s/2),0];a[1]=s-a[0];b[1]=s-b[0];const A=a[0]*a[1],B=b[0]*b[1];return mk({g:'cmpA',a,b,q:`Aも Bも、まわりの 長さは ${2*s}cm。面積が 大きいのは どっち？`,
+  ch:[{t:'B',ok:1},{t:'A',why:'Aは ほそながいね。タイルを かぞえて くらべよう'},{t:'おなじ',why:'まわりが 同じでも、面積が 同じ とは かぎらないよ'}],
+  exp:[`A：${a[0]} × ${a[1]} ＝ ${A}cm²`,`B：${b[0]} × ${b[1]} ＝ ${B}cm²`,'まわりが 同じでも、Bの ほうが 広い'],steps:['まわりの 長さと、面積は ちがう もの','それぞれ たて × よこ を けいさん しよう','くらべてみよう']})},
+ cmpB(){return mk({g:'cmpB',a:[9,1],b:[4,3],q:'Aの まわりは 20cm、Bの まわりは 14cm。まわりが 長い Aの ほうが、面積も 大きい？',
+  ch:[{t:'いいえ',ok:1},{t:'はい',why:'けいさん してみよう：A は 9 × 1、B は 4 × 3'}],
+  exp:['A：9 × 1 ＝ 9cm²（まわり 20cm）','B：4 × 3 ＝ 12cm²（まわり 14cm）','まわりが 長くても、面積が 大きい とは かぎらない！'],steps:['まわりが 長い ＝ 広い、とは かぎらない','A と B の 面積を それぞれ けいさん しよう','9 と 12、どっちが 大きい？']})}
+};
+const NOSIM=new Set(['concept','cmpB']);
+const ST=[
+ {t:'タイルで かぞえよう',d:'1cm²の タイルで 広さを はかる',make:()=>[G.count(),G.count(),G.concept(),G.count()]},
+ {t:'長方形と 正方形',d:'たて × よこ で もとめる',make:()=>[G.calc(),G.sq(),G.calc(),G.rev()]},
+ {t:'くっついた 形',d:'わけるか、ひくか',make:()=>[G.L(),G.L(),G.L()]},
+ {t:'大きな 単位',d:'m²・a・ha・km²',make:()=>[G.um2(1),G.um2(),G.ua(1),G.uha(1),G.ukm(1),G.upick()]},
+ {t:'まわりと 面積',d:'まわりが 同じなら 面積も 同じ？',make:()=>[G.cmpA(true),G.peri(24),G.cmpB()]}
+];
+const WHY=[
+ {q:'なんで 長方形の 面積は「たて × よこ」で もとめられるの？',ch:[['1だんに「よこ」の 数だけ タイルが あって、それが「たて」の 数だけ あるから',1],['そう きまって いるから',0],['たてと よこを たすと まわりに なるから',0]],a:'「きまり」じゃなくて、タイルの ならびかたから 出てきた 式なんだ。1だんの まい数 × だんの 数。',fig:()=>rectSVG(5,3,{grid:true,fill:3,u:30})},
+ {q:'なんで 1m² は 100cm² じゃないの？',ch:[['たても よこも 100cm だから、100 × 100 に なるから',1],['1m は 100cm だから、そのまま 100cm²',0],['m² の ほうが 新しい 単位 だから',0]],a:'長さは 100倍 でも、広さは たてと よこの りょうほうが 100倍。だから 100 × 100 ＝ 10000倍 なんだ。',fig:()=>unitSVG('1m（100cm）','100まい × 100だん',true)},
+ {q:'なんで 面積の 単位は cm じゃなくて cm² なの？',ch:[['1cm²の 正方形が いくつ分か を あらわして いるから',1],['cm だと みじかいから',0],['とくに いみは ない',0]],a:'cm は 長さ（線）、cm² は 広さ（ます）。はかって いる ものが ちがうから、単位も ちがうんだ。'},
+ {q:'くっついた 形を「わけて たす」と「ひく」で、同じ こたえに なるのは なんで？',ch:[['どちらも 同じ タイルを かぞえて いるから',1],['ぐうぜん',0],['ひく ほうが いつも 正しいから',0]],a:'わけても、大きいのから ひいても、さいごに のこる タイルは 同じ。だから こたえも 同じ。2つの やりかたで たしかめにも 使えるね。'},
+ {q:'まわりの 長さが 同じ なのに、面積が ちがうのは なんで？',ch:[['ほそながいと、中に 入る タイルが へるから',1],['まわりが 同じなら 面積も かならず 同じ',0],['はかり まちがい だから',0]],a:'まわりは「ふち」の 長さ、面積は「中」の 広さ。ほそながく すると ふちばかり 長くて 中が せまく なる。正方形に ちかいほど 広いよ。',fig:()=>twoSVG([9,1],[5,5])}
+];
+
+/* ---------- きろく ---------- */
+const WAYS=['なんとなく','ずを 見て かんがえた','わけたり くみあわせたり した','なんでか せつめい できる'];
+const SEEN=['みたよ！ すごいね！','みたよ！ せつめい わかりやすい！','みたよ！ こんど いっしょに はかろう'];
+let LOG={r:[],q:[],seen:[]};try{const l=JSON.parse(localStorage.getItem('menseki-log'));if(l&&l.r)LOG={...LOG,...l}}catch(e){}
+const saveLog=()=>{try{localStorage.setItem('menseki-log',JSON.stringify(LOG))}catch(e){}};
+let S={view:'map',st:0,qs:[],i:0,tries:0,help:0,res:null,picked:[],fill:0,how:null,pw:1,msg:null,stars:{},why:{},wi:null,wpick:null,refl:null,rmsg:'',praises:[],showR:null,showMsg:''};
+try{S.stars=JSON.parse(localStorage.getItem('menseki-stars'))||{}}catch(e){}
+try{S.why=JSON.parse(localStorage.getItem('menseki-why'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('menseki-stars',JSON.stringify(S.stars));localStorage.setItem('menseki-why',JSON.stringify(S.why))}catch(e){}};
+const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const cur=()=>S.qs[S.i];
+
+/* ---------- がめん ---------- */
+function vMap(){const wd=Object.keys(S.why).length;
+ return `<div class="hero">${mas('ok')}<p>ぼく シカクン。1cm²の タイルで できてるよ。<br>はたけの 広さを いっしょに はかろう！ 「なんで？」も いっしょに 考えよう。</p></div>
+ <div class="lvs">${ST.map((s,i)=>`<button class="lvb" data-act="go" data-i="${i}"><b>${i+1}. ${rb(s.t)}</b><small>${rb(s.d)}</small><span class="st">${starStr(S.stars[i]||0)}</span></button>`).join('')}
+ <button class="lvb why" data-act="why"><b>なんで？の いずみ</b><small>どうして そう なるの？を 考える</small><span class="mute" style="font-weight:700">${wd}/${WHY.length} こ</span></button></div>
+ <div class="acts"><button class="btn" data-act="note">ふりかえり ノート</button></div>
+ <details class="home"><summary>おうちの方へ</summary><ul>
+ <li>小学4年生の「面積」の単元です。1cm²のタイルを数えるところから始めて、「たて×よこ」の公式が「なぜそうなるか」までをつなげます。</li>
+ <li>つまずきやすいところを、わざと選択肢に入れています。たとえば、まわりの長さとのとりちがえ、単位（cmとcm²）、そして「1m²＝100cm²」というまちがいです。まちがえたときは、どうしてそう考えたのかに合わせたヒントが出ます。</li>
+ <li>「くっついた形」では、「分けてたす」と「大きい長方形からひく」のどちらでも解けます。答えのあとに両方のやり方を見せるので、「どちらでも同じ答えになる理由」を話題にしてみてください。</li>
+ <li>「まわりと面積」では、スライダーで長方形の形を変えて、まわりが同じでも面積が変わることを確かめます。</li>
+ <li>「わからない」ボタンで、考えるための手がかりが少しずつ出ます。まちがえたあとは、にた問題でもう1回ためせます（星には入りません）。</li>
+ <li>記録はこの端末の中だけに保存されます。</li></ul></details>`}
+function figHTML(q){
+ if(q.g==='count')return rectSVG(q.w,q.h,{grid:true,fill:S.fill,anim:true,one:true,aria:'タイルを しきつめた 長方形'});
+ if(q.g==='calc'||q.g==='sq')return rectSVG(q.w,q.h,{lab:[q.w+'cm',q.h+'cm'],inner:S.res==='ok'?q.w*q.h+'cm²':'?'});
+ if(q.g==='rev')return rectSVG(q.w,q.h,{lab:[q.w+'cm','? cm'],inner:q.a+'cm²'});
+ if(q.g==='L')return LSVG(q,S.how);
+ if(q.g==='cmpA'||q.g==='cmpB')return twoSVG(q.a,q.b);
+ if(q.g==='peri'){const w=S.pw,h=q.s-w,u=Math.floor(240/(q.s-1));return rectSVG(w,h,{grid:true,fill:h,u,lab:[w+'cm',h+'cm'],box:[(q.s-1)*u,(q.s-1)*u],aria:'まわりが 同じ 長方形'})}
+ if(q.fig){const show=S.res!=null||S.help>=2,F={m:['1m（100cm）','100まい × 100だん'],a:['10m','10 × 10 ＝ 100m²'],ha:['100m','100 × 100'],km:['1km（1000m）','1000 × 1000']}[q.fig];return unitSVG(F[0],F[1],show)}
+ return ''}
+function lExp(q,how){const{W,H,cw,nh:ch,a}=q;return how==='split'?['長方形 2つに わける',`左：${H} × ${W-cw} ＝ ${H*(W-cw)}`,`右：${H-ch} × ${cw} ＝ ${(H-ch)*cw}`,`${H*(W-cw)} ＋ ${(H-ch)*cw} ＝ ${a}cm²`]:['大きい 長方形から へこみを ひく',`大きい 長方形：${H} × ${W} ＝ ${W*H}`,`へこみ：${ch} × ${cw} ＝ ${ch*cw}`,`${W*H} － ${ch*cw} ＝ ${a}cm²`]}
+const expBox=(lines,h)=>`<div class="exp">${h?`<h4>${rb(h)}</h4>`:''}<ol>${lines.map(l=>`<li>${rb(l)}</li>`).join('')}</ol></div>`;
+function vPlay(){const st=ST[S.st],q=cur(),n=S.qs.length;let h=`<div class="qhead"><b>${rb(st.t)}　${S.i+1} / ${n}${q.bonus?'（にた もんだい）':''}</b><button class="btn" data-act="map">マップへ</button></div><p class="q">${rb(q.q)}</p>`;
+ const fig=figHTML(q);if(fig)h+=`<div class="figw" id="fig">${fig}</div>`;
+ if(q.tool==='fill'&&!S.res)h+=`<div class="tools"><button class="btn" data-act="fill" ${S.fill>=q.h?'disabled':''}>1だん ならべる</button>${S.fill?`<span style="font-weight:900">1だんに ${q.w}まい × ${S.fill}だん ＝ ${q.w*S.fill}まい</span>`:''}</div>`;
+ if(q.tool==='how'&&!S.how)h+=`<div class="tools"><button class="go" data-act="how" data-h="split">長方形 2つに わける</button><button class="go" data-act="how" data-h="sub">大きい 長方形から ひく</button></div>`;
+ if(q.tool==='peri'){h+=`<div class="slide"><label for="pw" style="font-weight:700">よこの 長さ</label><input id="pw" type="range" min="1" max="${q.s-1}" step="1" value="${S.pw}" ${S.res?'disabled':''}><p id="pwv">${periTxt(q)}</p></div>`;if(!S.res)h+=`<div class="tools"><button class="go" data-act="pick">これ！ いちばん 大きい</button></div>`}
+ if(q.ch&&(q.tool!=='how'||S.how))h+=`<div class="ch${q.long?' long':''}">${q.ch.map((c,k)=>{const x=S.picked.includes(k),o=S.res&&c.ok;return `<button data-act="ans" data-k="${k}" class="${x?'x':o?'o':''}" ${S.res||x?'disabled':''}>${c.t}</button>`}).join('')}</div>`;
+ if(S.msg&&!S.res)h+=`<div class="say ${S.msg.t}">${mas(S.msg.t)}<p>${rb(S.msg.x)}</p></div>`;
+ if(!S.res){if(S.help===0)h+=`<div class="tools"><button class="btn" data-act="help">わからない</button></div>`;
+  else{const k=Math.min(S.help,q.steps.length);h+=`<div class="helpbox"><h3>シカクンと いっしょに</h3><ol>${q.steps.slice(0,k).map(s=>`<li>${rb(s)}</li>`).join('')}</ol>${k<q.steps.length?'<button class="btn" data-act="helpn">つぎの ヒント</button>':''}</div>`}}
+ if(S.res==='ok'){h+=`<div class="say ok">${mas('ok')}<p>せいかい！ ${rb(S.pr)}</p></div>`;
+  if(q.g==='L'){const o=S.how==='split'?'sub':'split';h+=expBox(lExp(q,S.how),'きみの やりかた')+`<div class="figw">${LSVG(q,o)}</div>`+expBox(lExp(q,o),'もう1つの やりかたでも…同じ こたえ！')}else h+=expBox(q.exp)}
+ if(S.res==='ng'){h+=`<div class="say ng">${mas('ng')}<p>おしい！ こたえと 考えかたを いっしょに 見よう。${!q.bonus&&!NOSIM.has(q.g)?'<br>そのあと、にた もんだいで もう1かい ためせるよ。':''}</p></div>`;
+  h+=q.g==='L'?expBox(lExp(q,S.how||'split')):q.g==='peri'?expBox(q.exp):expBox([`こたえ：${q.ch.find(c=>c.ok).t}`,...q.exp])}
+ if(S.res){h+=`<div class="acts">${S.res==='ng'&&!q.bonus&&!NOSIM.has(q.g)&&!S.qs[S.i+1]?.bonus?'<button class="go" data-act="again">にた もんだいで もう1かい</button>':''}<button class="${S.res==='ok'?'go':'btn'}" data-act="next">${S.i+1<n?'つぎへ':'おわり'}</button></div>`}
+ return h}
+function periTxt(q){const w=S.pw,h=q.s-w;return `よこ ${w}cm × たて ${h}cm ＝ <span style="color:var(--c1);font-size:24px">${w*h}cm²</span>`}
+function vDone(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>${rb(st.t)}</b><button class="btn" data-act="map">マップへ</button></div><p class="win">はたけ クリア！</p><div class="big">${starStr(R2.stars)}</div>
+ <div class="say ok">${mas('ok')}<p>${R2.n}もん中 ${R2.ok}もん、1回で せいかい！${R2.grow}</p></div>`;
+ if(S.praises.length)h+=`<div class="card"><h3>きょうの よかった ところ</h3><ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')}</ul></div>`;
+ h+=`<div class="card"><h3>どうやって 考えた？</h3><div class="ways">${WAYS.map((w,i)=>`<button data-act="way" data-w="${i}" aria-pressed="${S.refl===i}" ${S.refl!=null?'disabled':''}>${w}</button>`).join('')}</div>${S.rmsg?`<div class="say" style="margin:10px 0 0">${mas('ok')}<p>${S.rmsg}</p></div>`:''}</div>
+ <div class="acts"><button class="go" data-act="show">おうちの ひとに みせる</button>${S.st+1<ST.length?`<button class="go" data-act="go" data-i="${S.st+1}">つぎ：${rb(ST[S.st+1].t)}</button>`:'<button class="go" data-act="why">なんで？の いずみへ</button>'}<button class="btn" data-act="go" data-i="${S.st}">もういちど</button></div>`;
+ return h}
+function vWhy(){let h=`<div class="qhead"><b>なんで？の いずみ</b><button class="btn" data-act="map">マップへ</button></div><div class="say">${mas('n')}<p>こたえが わかっても「なんで？」が 言えたら ほんもの。おうちの ひとにも せつめい してみよう。</p></div>`;
+ WHY.forEach((w,i)=>{const open=S.wi===i;h+=`<div class="card"><h3>${S.why[i]?'✅ ':''}${rb(w.q)}</h3>`;
+  if(!open)h+=`<button class="btn" data-act="wopen" data-i="${i}">${S.why[i]?'もういちど 見る':'考える'}</button>`;
+  else{h+=(w.fig?`<div class="figw">${w.fig()}</div>`:'')+`<div class="ch long">${w.ch.map((c,k)=>`<button data-act="wans" data-k="${k}" class="${S.wpick===k?(c[1]?'o':'x'):''}" ${S.wpick!=null&&w.ch[S.wpick][1]?'disabled':''}>${rb(c[0])}</button>`).join('')}</div>`;
+   if(S.wpick!=null)h+=w.ch[S.wpick][1]?`<div class="say ok">${mas('ok')}<p>${rb(w.a)}<br><b>おうちの ひとに、じぶんの ことばで せつめい してみよう！</b></p></div>`:`<div class="say ng">${mas('ng')}<p>ほんとうに そうかな？ ずや これまでの もんだいを 思い出して、もう1つ えらんでみよう。</p></div>`}
+  h+='</div>'});
+ return h}
+function vNote(){const rows=ST.map((s,i)=>{const xs=LOG.q.filter(x=>x.st===i);if(!xs.length)return '';const f=xs[0],z=xs[xs.length-1];return `<li><span><b>${i+1}. ${rb(s.t)}</b><br><span class="mute">${f.d}</span> <span class="lv l${f.w}">${WAYS[f.w]}</span> → <span class="mute">${z.d}</span> <span class="lv l${z.w}">${WAYS[z.w]}</span></span></li>`}).join('');
+ const rs=LOG.r.slice(-15).reverse();
+ return `<div class="qhead"><b>ふりかえり ノート</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card"><h3>考えかたの へんか</h3>${rows?`<ul class="rl">${rows}</ul>`:'<p>まだ きろくが ないよ。</p>'}</div>
+ <div class="card"><h3>なんで？の いずみ</h3><p style="margin:0;font-weight:700">${Object.keys(S.why).length} / ${WHY.length} こ 考えたよ</p></div>
+ ${LOG.seen.length?`<div class="card"><h3>みてもらった きろく</h3><ul class="rl">${LOG.seen.slice(-10).reverse().map(x=>`<li><span><b>${esc(x.d)}　${rb(esc(x.t))}</b><br>${SEEN[x.r]||''}${x.m?`「${esc(x.m)}」`:''}</span></li>`).join('')}</ul></div>`:''}
+ ${rs.length?`<div class="card"><h3>これまでの きろく</h3><ul class="rl">${rs.map(r=>`<li><span>${r.d}　${rb(esc(r.t))}<br><small class="mute">${r.n}もん中 ${r.ok}もん 1回で せいかい</small></span><span>${starStr(r.stars)}</span></li>`).join('')}</ul></div>`:''}`}
+function vShow(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>おうちの ひとに みせよう</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card show">${mas('ok')}<p class="win">みて！ みて！</p><p style="text-align:center;font-weight:900;font-size:20px;margin:0">「${rb(st.t)}」を クリアしたよ ${starStr(R2.stars)}</p>
+ <ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')||'<li>さいごまで やりきったよ</li>'}</ul>
+ <p style="font-weight:700;margin:0">せつめい してみよう：${rb(st.t==='大きな 単位'?'なんで 1m² は 10000cm² なの？':st.t==='くっついた 形'?'どうやって わけたの？':st.t==='まわりと 面積'?'まわりが 同じでも 面積が ちがうのは なんで？':'なんで たて × よこ で わかるの？')}</p></div>`;
+ if(S.showR==null)h+=`<div class="card"><h3>おうちの方へ</h3><p>お子さんの「見て！」です。上の「せつめい してみよう」を聞いてから、ひとこと声をかけて、どれか押してください。</p><label for="show-msg">ひとこと（なくても大丈夫。お子さんに読んであげてください）</label><textarea id="show-msg" rows="2" maxlength="60">${esc(S.showMsg||'')}</textarea><div class="acts">${SEEN.map((x,j)=>`<button class="${j===0?'go':'btn'}" data-act="seen" data-j="${j}">${x}</button>`).join('')}</div></div>`;
+ else h+=`<div class="say ok">${mas('ok')}<p>おうちの ひとが みてくれたよ！「${SEEN[S.showR]}」${S.showMsg?`<br>「${esc(S.showMsg)}」`:''}<br>ノートにも のこしたよ</p></div><div class="acts"><button class="go" data-act="map">マップへ</button><button class="btn" data-act="note">ふりかえり ノート</button></div>`;
+ return h}
+function render(){document.getElementById('total').textContent='★ '+Object.values(S.stars).reduce((a,b)=>a+b,0);
+ app.innerHTML=({play:vPlay,done:vDone,why:vWhy,note:vNote,show:vShow}[S.view]||vMap)()}
+
+/* ---------- うごき ---------- */
+function resetQ(){Object.assign(S,{tries:0,help:0,res:null,picked:[],fill:0,how:null,pw:1,msg:null,pr:''})}
+function start(i){Object.assign(S,{view:'play',st:i,qs:ST[i].make(),i:0,praises:[],refl:null,rmsg:'',done:null});resetQ();render();scrollTo(0,0)}
+function praise(q){if(S.help>0)return '「わからない」から、いっしょに とけたね！ わからないって 言えるのは つよい！';
+ if(S.tries>0)return 'まちがいを 手がかりに して、なおせたね！';
+ if(q.g==='count'&&S.fill>0)return '1だんずつ ならべて、しくみを たしかめたね！';
+ if(q.g==='L')return S.how==='split'?'長方形に わけて 考えたね！':'大きい 長方形から ひいて 考えたね！';
+ if(q.g==='um2'||q.g==='ukm'||q.g==='uha'||q.g==='ua')return 'たても よこも かける、に 気づけたね！';
+ if(q.g==='peri')return 'うごかして くらべて、見つけたね！';
+ if(q.g==='calc'||q.g==='sq')return '単位の cm² まで ばっちり！';
+ return '1回で せいかい！'}
+function hit(ok,why){const q=cur();if(S.res)return;
+ if(ok){S.res='ok';q.ok1=S.tries===0;S.pr=praise(q);if(!q.bonus||S.tries===0)S.praises.push(S.pr)}
+ else{S.tries++;S.msg={t:'ng',x:why||'もう1回 考えてみよう'};if(S.tries>=2){S.res='ng';q.ok1=false}}
+ render();if(S.res)document.querySelector('.say')?.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
+function finish(){const main=S.qs.filter(q=>!q.bonus),ok=main.filter(q=>q.ok1).length,n=main.length,stars=ok===n?3:ok>=n-1?2:1;
+ const prev=LOG.r.filter(r=>r.st===S.st).pop();S.stars[S.st]=Math.max(S.stars[S.st]||0,stars);save();
+ LOG.r.push({ts:Date.now(),d:today(),st:S.st,t:ST[S.st].t,n,ok,stars});LOG.r=LOG.r.slice(-200);saveLog();
+ S.done={n,ok,stars,grow:prev?(ok>prev.ok?`<br>まえ（${prev.d}）より ${ok-prev.ok}もん ふえた！ のびてるよ`:ok===prev.ok&&ok===n?'<br>こんども ぜんぶ 1回で せいかい！':''):''};S.view='done';render();scrollTo(0,0)}
+function reflect(w){const d=today(),past=LOG.q.filter(x=>x.st===S.st),prev=past.filter(x=>x.d!==d).pop()||past.pop();
+ LOG.q.push({d,st:S.st,w});LOG.q=LOG.q.slice(-300);saveLog();S.refl=w;
+ S.rmsg=!prev?(w===0?'なんとなく でも だいじょうぶ。つぎは ずを 見て「どうして？」を 考えてみよう':`「${WAYS[w]}」って じぶんで 言えるのが すごい！`):w>prev.w?`まえは「${WAYS[prev.w]}」だったのに、いまは「${WAYS[w]}」！ 考えかたが レベルアップ したね`:w===prev.w?`まえと おなじ「${WAYS[w]}」。じぶんの やりかたが できてきたね`:w>0?`こんかいは「${WAYS[w]}」。やりかたを えらべるのも ちから だよ`:'こんかいは なんとなく。つぎは「わからない」の ヒントも 使ってみよう'}
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,q=S.view==='play'?cur():null;
+ if(a==='go')return start(+b.dataset.i);
+ if(a==='map'||a==='note'){S.view=a;render();return scrollTo(0,0)}
+ if(a==='why'){S.view='why';S.wi=null;S.wpick=null;render();return scrollTo(0,0)}
+ if(a==='fill'){if(S.fill<q.h)S.fill++;return render()}
+ if(a==='how'){S.how=b.dataset.h;S.msg={t:'n',x:S.how==='split'?'点線で 2つの 長方形に わけたよ。それぞれの 面積を たそう':'へこみを ふくめた 大きい 長方形から、へこみを ひこう'};return render()}
+ if(a==='ans'){const k=+b.dataset.k,c=q.ch[k];if(!c.ok)S.picked.push(k);return hit(!!c.ok,c.why)}
+ if(a==='pick'){const best=q.s/2,w=S.pw;return hit(w===best,w*(q.s-w)<(best-1)*(q.s-best+1)?'もっと 大きく なる ところが ありそう。ほそながい形と、正方形に ちかい形を くらべよう':'おしい！ となりも ためして くらべてみよう')}
+ if(a==='help'){S.help=1;S.msg={t:'ok',x:'「わからない」って 言えたね。いっしょに 考えよう！'};return render()}
+ if(a==='helpn'){S.help++;return render()}
+ if(a==='again'){const nq=q.g in G?G[q.g]():null;if(nq){nq.bonus=true;S.qs.splice(S.i+1,0,nq)}return render()}
+ if(a==='next'){if(S.i+1>=S.qs.length)return finish();S.i++;resetQ();render();return scrollTo(0,0)}
+ if(a==='way'){if(S.refl==null)reflect(+b.dataset.w);return render()}
+ if(a==='show'){S.view='show';S.showR=null;S.showMsg='';render();return scrollTo(0,0)}
+ if(a==='seen'&&S.showR==null){S.showR=+b.dataset.j;S.showMsg=(document.getElementById('show-msg')?.value||'').trim().slice(0,60);LOG.seen.push({d:today(),t:ST[S.st].t,r:S.showR,m:S.showMsg});LOG.seen=LOG.seen.slice(-50);saveLog();return render()}
+ if(a==='wopen'){S.wi=+b.dataset.i;S.wpick=null;return render()}
+ if(a==='wans'){S.wpick=+b.dataset.k;if(WHY[S.wi].ch[S.wpick][1]){S.why[S.wi]=true;save()}return render()}
+});
+app.addEventListener('input',e=>{if(e.target.id==='pw'){S.pw=+e.target.value;const q=cur(),f=document.getElementById('fig'),p=document.getElementById('pwv');if(f)f.innerHTML=figHTML(q);if(p)p.innerHTML=periTxt(q)}if(e.target.id==='show-msg')S.showMsg=e.target.value});
+
+const boot=d=>{if(d&&d.view&&d.qs){S={...S,...d}}render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
