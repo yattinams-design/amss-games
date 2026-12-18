@@ -109,6 +109,16 @@ p{margin:0 0 10px}
 .lv.l1{background:#ffe08a;color:#2b1d0e}.lv.l2{background:var(--cm);color:#fff}.lv.l3{background:var(--mm);color:#fff}
 .rl{list-style:none;padding:0;margin:10px 0;text-align:left}
 .rl li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:2px dashed var(--line)}
+.helpbox{background:var(--card);border:3px dashed var(--w);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.helpbox h3{margin:0 0 6px;font-size:18px}
+.helpbox ol{margin:0 0 10px;padding-left:24px;font-size:18px;font-weight:700}
+.helpbox li+li{margin-top:4px}
+.tag{display:inline-block;background:var(--w);color:#fff;font-size:13px;font-weight:900;border-radius:9px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.show{text-align:center}
+.show>svg{width:96px;height:auto;display:block;margin:0 auto}
+.show .big{font-size:30px;font-weight:900;line-height:1.3;margin:8px 0}
+.show .facts{display:grid;gap:8px;text-align:left;margin:12px 0;padding:0;list-style:none}
+.show .facts li{background:var(--tray);border-radius:12px;padding:8px 12px;font-weight:700}
 .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center;background:var(--tray);border-radius:16px;padding:12px;margin:12px 0}
 .vs b{font-size:34px;display:block;line-height:1.1}
 .vs .now b{color:var(--mm)}
@@ -204,7 +214,7 @@ function qConvP(t){
    intro:'「1たば ばらす」と 10こに なるよ',
    exp:[`1たば ＝ 10こ だから、${b}たば ＝ ${b*10}こ`,`${b*10} ＋ ${s} ＝ ${b*10+s}`,`たばの かずが じゅうの くらい、ばらの かずが いちの くらい`]}}
  const x=R(2,7);let d=0;while(!d)d=R(-8,8);const y=x*10+d,A=x+'たば',B=y+'こ',win=d<0?A:B;
- return{k:'pv',type:'ch',text:`10の たば ${x}こ と ばら ${y}こ、おおいのは どっち？`,ch:shuf([A,B]),ans:win,
+ return{k:'pv',type:'ch',cmp:true,text:`10の たば ${x}こ と ばら ${y}こ、おおいのは どっち？`,ch:shuf([A,B]),ans:win,
   intro:'たばと ばら、そのままだと くらべにくいね',hint:`1たば ＝ 10こ。${x}たば は 何こかな？`,
   exp:[`${x}たば ＝ ${x*10}こ`,`${x*10}こ と ${y}こ を くらべると…`,`${win} のほうが おおい！`]}}
 function qAddP(carry,pre){let a0=R(1,4),b0=R(1,4),a1,b1;
@@ -242,7 +252,7 @@ function qConv(k,t){if(k==='pv')return qConvP(t);const u=U[k];
    intro:`「1こ ばらす」と 1${u.B}が 10${u.S}に なるよ`,
    exp:[`1${u.B} = 10${u.S} だから、${b}${u.B} = ${b*10}${u.S}`,`${b*10} ＋ ${s} ＝ ${b*10+s}`,`こたえ ${b*10+s}${u.S}`]}}
  const x=R(2,7);let d=0;while(!d)d=R(-8,8);const y=x*10+d,A=x+u.B,B=y+u.S,win=d<0?A:B;
- return{k,type:'ch',text:`${A} と ${B}、${u.more}のは どっち？`,ch:shuf([A,B]),ans:win,
+ return{k,type:'ch',cmp:true,text:`${A} と ${B}、${u.more}のは どっち？`,ch:shuf([A,B]),ans:win,
   intro:`たんいが ちがうと くらべにくいね。そろえてみよう`,hint:`1${u.B} = 10${u.S}。${A} は 何${u.S}かな？`,
   exp:[`${A} = ${x*10}${u.S}`,`${x*10}${u.S} と ${y}${u.S} を くらべると…`,`${win} のほうが ${u.more}！`]}}
 function qAdd(k,carry,pre){if(k==='pv')return qAddP(carry,pre);const u=U[k];let a0=R(1,5),b0=R(1,4),a1,b1;
@@ -272,7 +282,7 @@ const CON=[
  ['となりの まちまでの みちのりは？',['cm','m','km'],'km','とおい みちのりは km で あらわすよ'],
  ['おふろの おゆの かさは？',['mL','dL','L'],'L','おふろは 200L くらい。たくさんの かさは L'],
  ['きゅうしょくの ぎゅうにゅうは？',['200mL','200L','200km'],'200mL','ぎゅうにゅうパック 1こは 200mL ＝ 2dL']
-].map(([text,ch,ans,e])=>({k:'len',type:'ch',text,ch:shuf(ch.slice()),ans,intro:'どれかな？ よく かんがえよう',hint:'ちがうみたい。もういちど！',exp:[e]}));
+].map(([text,ch,ans,e])=>({k:'len',type:'ch',con:true,text,ch:shuf(ch.slice()),ans,intro:'どれかな？ よく かんがえよう',hint:'ちがうみたい。もういちど！',exp:[e]}));
 function build(st){
  if(st.g==='conv')return shuf(['up','down','cmp','up','down']).map(t=>qConv(st.k,t));
  if(st.g==='add')return[qAdd(st.k,false),qAdd(st.k,true),qAdd(st.k,true),qAdd(st.k,true),qAdd(st.k,true)];
@@ -280,6 +290,27 @@ function build(st){
  if(st.g==='link')return qLink();
  return shuf(shuf(CON.slice()).slice(0,4).concat([qConv('len','cmp'),qConv('vol','cmp')]));
 }
+
+function similar(q){let n=null;
+ for(let t=0;t<8;t++){
+  if(q.type==='num')n=q.kind==='add'?qAdd(q.k,true):q.kind==='sub'?qSub(q.k,true):qConv(q.k,q.kind);
+  else if(q.cmp)n=qConv(q.k,'cmp');
+  else if(q.con){const c=shuf(CON.filter(x=>x.text!==q.text))[0];n={...c,ch:shuf(c.ch.slice())}}
+  else return null;
+  if(n.text!==q.text)break}
+ n.bonus=true;n.intro='さっきと にた もんだい。おしえて もらった やりかたで、じぶんで やってみよう！';return n}
+const mainIdx=()=>S.qs.map((q,i)=>q.bonus?-1:i).filter(i=>i>=0);
+const PRAISE=['せいかい！ やったね！','すごい！ できたね！','かんぺき！ よく かんがえたね','せいかい！ じしん もって いいよ！'];
+function praise(q){const d=S.did||{};
+ if(q.bonus)return 'ほら、できた！ さっき おしえて もらった やりかたで、じぶんで できたね！ すごい！';
+ if(S.help!=null)return S.tries===0?'わからないって いえて、きいた やりかたで じぶんで できた！ それが いちばん すごい ことだよ':'きいて、ためして、できた！ あきらめなかったね';
+ if(S.tries>0)return 'せいかい！ あきらめずに できたね！ まちがえても やりなおせるのが すごい';
+ if(d.merge)return 'せいかい！ じぶんで まとめて たしかめたね。すごい！';
+ if(d.split)return 'せいかい！ ばらして かんがえたから できたんだね。すごい！';
+ if(d.take)return 'せいかい！ ちゃんと とって のこりを かぞえたね！';
+ return PRAISE[R(0,PRAISE.length-1)]}
+function helpSteps(q){if(q.type==='num')return q.exp.filter(e=>!/^こたえ/.test(e)&&!/^さっきの/.test(e));
+ return q.exp.length>1?q.exp.slice(0,-1):[q.intro,...q.exp]}
 
 /* ---------- ふりかえり ---------- */
 const WAYS={num:['なんとなく','ブロックを うごかした','10の まとまりで かんがえた','あたまの なかで できた'],ch:['なんとなく','おぼえていた','たんいを そろえて くらべた']};
@@ -433,6 +464,8 @@ function vMap(){
  <li>1問ごとに「どうやって かんがえた？」を選びます。前に同じ種類の問題を解いたときの選び方と比べて、考え方の変化をハカルンが言葉で返します。「ふりかえり ノート」で、問題の種類ごとに最初の考え方と今の考え方を並べて見られます。「なんとなく」から「10の まとまりで」に変わった日が、自分の考え方に気づけた日です。正解したかどうかより、そこをほめてあげてください。</li>
  <li>「なんで？の かいだん」は、単位の「なんで？」をたどって、10進法・位取り・「まとまったら上へ」という共通の構造、そして自分できまりを作るところまで5段で上がります。各段は「予想 → 試す → 気づきを選ぶ → 次の問い」の順で、ハカルンは答えを先に言いません。予想と結果のずれに気づくこと、自分の「なんで？」を書くことがメタ認知の練習になります。書いた言葉は「ふりかえり ノート」に残ります。</li>
  <li>5段目のあとは「かぞくに せつめい」に進みます。子どもが計算の手順を並べて説明カードを作り、おうちの方がそのきまりの問題を解きます。そのあと、わかったかどうかと質問を入力して子どもに返してください。人に説明すると、自分があいまいなところが見えてきます。わざと少し間違えて、子どもに直してもらうのもおすすめです。</li>
+ <li>問題の途中で「わからない」を押すと、ハカルンが考え方を1つずつ見せます（答えは見せません）。「わからない」と言えたこと自体をほめます。まちがえたときや「わからない」を押したときは、そのあとに「にた もんだいで もう1かい」が出ます。教わったやり方で自分でやってみて「ほら、できた！」を体験するためのものです。星の数には入りません。</li>
+ <li>ステージが終わったら「おうちの ひとに みせる」を押して、お子さんの「見て！見て！」に応えてあげてください。「みたよ！」とひとことを入れると、お子さんへの返事になってノートに残ります。</li>
  <li>星は「1回目で正解した数」で決まります。3回まちがえると答えと考え方が出るので、そこを一緒に読んであげてください。星はこの端末だけに保存されます。</li></ul></details>`}
 
 function trayHTML(q,t){const u=U[q.k],nb=anim?.B||0,ns=anim?.S||0;
@@ -450,18 +483,22 @@ function trayHTML(q,t){const u=U[q.k],nb=anim?.B||0,ns=anim?.S||0;
 
 function vPlay(){const q=cur(),st=stg(),u=U[q.k],m=S.msg||{t:'n',x:q.intro};
  let h=`<div class="qhead"><b>${st.t}</b><span class="dots">${S.qs.map((_,i)=>`<i class="${i<S.i?(S.res[i]?'d':'n'):''}"></i>`).join('')}</span><button class="btn" data-act="map">マップへ</button></div>
- <div class="q">${q.text}</div>`;
+ <div class="q">${q.text}${q.bonus?'<span class="tag">もう1かい</span>':''}</div>`;
  if(q.type==='num'){
   h+=trayHTML(q,S.tray);
   h+=`<div class="ans">${q.f.map(f=>`<div class="fld"><button data-act="dec" data-f="${f}" aria-label="へらす" ${S.solved?'disabled':''}>−</button><input id="in-${f}" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="${lab(q,f)}" value="${S.inp[f]}" ${S.solved?'disabled':''}><button data-act="inc" data-f="${f}" aria-label="ふやす" ${S.solved?'disabled':''}>＋</button><span class="u${lab(q,f).length>3?' lng':''}">${lab(q,f)}</span></div>`).join('')}
-  ${S.solved?'':'<button class="go" data-act="check">こたえる</button>'}</div>`;
+  ${S.solved?'':'<button class="go" data-act="check">こたえる</button>'}${S.solved||S.help!=null?'':'<button class="btn" data-act="help">わからない</button>'}</div>`;
  }else{
+  if(!S.solved&&S.help==null)h+=`<div class="acts" style="justify-content:flex-start;margin:0 0 10px"><button class="btn" data-act="help">わからない</button></div>`;
   h+=`<div class="chs">${q.ch.map(c=>`<button data-act="pick" data-c="${c}" class="${S.wrong.includes(c)?'x':''}${S.solved&&c===q.ans?'r':''}" ${S.solved||S.wrong.includes(c)?'disabled':''}>${c}</button>`).join('')}</div>`;
  }
  h+=`<div class="say ${m.t}">${mas(m.t)}<p>${m.x}</p></div>`;
+ if(S.help!=null&&!S.solved){const st=helpSteps(q),n=Math.min(S.help,st.length);
+  h+=`<div class="helpbox"><h3>ハカルンと いっしょに</h3><ol>${st.slice(0,n).map(e=>`<li>${e}</li>`).join('')}</ol>${n<st.length?'<button class="btn" data-act="helpn">つぎを おしえて</button>':'<p style="margin:0;font-weight:700">さあ、じぶんで やってみよう！ ブロックも つかえるよ</p>'}</div>`}
  if(S.solved){h+=`<ol class="exp">${q.exp.map(e=>`<li>${e}</li>`).join('')}</ol>
   <div class="refl"><h3>どうやって かんがえた？</h3><div class="ways">${WAYS[wk(q)].map((w,i)=>`<button data-act="way" data-lv="${i}" aria-pressed="${S.refl===i}" ${S.refl!=null?'disabled':''}>${w}</button>`).join('')}</div></div>`;
-  if(S.refl!=null)h+=`<div class="acts" style="justify-content:flex-start"><button class="go" data-act="next">${S.i+1<S.qs.length?'つぎへ':'けっかを みる'}</button></div>`}
+  const re=S.refl!=null&&(!S.res[S.i]||S.help!=null)&&similar(q)!==null;
+  if(S.refl!=null)h+=`<div class="acts" style="justify-content:flex-start">${re?'<button class="go" data-act="again">にた もんだいで もう1かい</button>':''}<button class="${re?'btn':'go'}" data-act="next">${S.i+1<S.qs.length?'つぎへ':'けっかを みる'}</button></div>`}
  return h}
 
 function vNote(){
@@ -475,9 +512,10 @@ function vNote(){
  ${rows?`<ul class="rl">${rows}</ul>`:'<p>まだ きろくが ないよ。ステージを あそぶと ここに たまっていくよ。</p>'}</div>
  ${wr?`<div class="card"><h3>なんで？の かいだん</h3><ul class="rl">${wr}</ul></div>`:''}
  ${LOG.teach.length?`<div class="card"><h3>かぞくに せつめい した きろく</h3><ul class="rl">${LOG.teach.slice().reverse().map(t=>`<li><span><b>${esc(t.d)}　${esc(t.rule.r)}${esc(t.rule.sn)} で 1${esc(t.rule.bn)}</b>${t.word?`<br><span class="mute">ここが だいじ！</span> ${esc(t.word)}`:''}<br><span class="mute">おうちの ひと</span> ${FAM[t.fam]||''}${t.fq?`「${esc(t.fq)}」`:''}<br><span class="mute">じぶん</span> ${SELF[t.self]||''}</span></li>`).join('')}</ul></div>`:''}
- ${rs.length?`<div class="card"><h3>これまでの ちょうせん</h3><div class="gr">${rs.map(r=>`<span>${r.d}<br><small class="mute">${(STG.find(s=>s.id===r.st)||{}).t||''}</small></span><span><span class="bar"><i style="width:${Math.round(said(r)/r.rl.length*100)}%"></i></span><small>やりかたを いえた ${said(r)}/${r.rl.length}　${starStr(r.stars)}</small></span>`).join('')}</div></div>`:''}`}
+ ${LOG.seen&&LOG.seen.length?`<div class="card"><h3>みてもらった きろく</h3><ul class="rl">${LOG.seen.slice(-10).reverse().map(x=>`<li><span><b>${esc(x.d)}　${esc((STG.find(s=>s.id===x.st)||{}).t||'')}</b><br>${SEEN[x.r]||''}${x.m?`「${esc(x.m)}」`:''}</span></li>`).join('')}</ul></div>`:''}
+ ${rs.length?`<div class="card"><h3>これまでの ちょうせん</h3><div class="gr">${rs.map(r=>`<span>${r.d}<br><small class="mute">${(STG.find(s=>s.id===r.st)||{}).t||''}</small></span><span><span class="bar"><i style="width:${Math.round(said(r)/r.rl.length*100)}%"></i></span><small>やりかたを いえた ${said(r)}/${r.rl.length}　${starStr(r.stars)}${r.asked?`　わからないって いえた ${r.asked}`:''}${r.againOk?`　もう1かいで できた ${r.againOk}`:''}</small></span>`).join('')}</div></div>`:''}`}
 
-function vDone(){const n=S.res.filter(Boolean).length,st=stg(),s=stars(n,S.qs.length),ni=STG.findIndex(x=>x.id===st.id)+1;
+function vDone(){const mi=mainIdx(),n=mi.filter(i=>S.res[i]).length,st=stg(),s=stars(n,mi.length),ni=STG.findIndex(x=>x.id===st.id)+1;
  const mine=LOG.r.filter(r=>r.st===st.id),now=mine[mine.length-1],prev=mine[mine.length-2];
  let cmp='';
  if(now&&prev){const a=said(prev),b=said(now);cmp=`<div class="vs"><div><small>まえ（${prev.d}）</small><b>${a}</b>もん</div><div>→</div><div class="now"><small>こんかい</small><b>${b}</b>もん</div></div>
@@ -485,9 +523,10 @@ function vDone(){const n=S.res.filter(Boolean).length,st=stg(),s=stars(n,S.qs.le
  else if(now)cmp=`<div class="say" style="text-align:left">${mas('n')}<p>はじめての きろく！ つぎに あそんだとき、きょうの きみと くらべられるよ</p></div>`;
  return `<div class="done">${mas('ok')}<div class="big">${starStr(s)}</div>
  <h2>${s===3?'パーフェクト！ すごい！':s===2?'よく できました！':'さいごまで できたね！'}</h2>
- <p>${S.qs.length}もん中 ${n}もん、1かいめで せいかい</p>
+ <p>${mi.length}もん中 ${n}もん、1かいめで せいかい</p>
+ <div class="acts" style="margin:4px 0 14px"><button class="go" data-act="show">おうちの ひとに みせる</button></div>
  <div class="card"><h3>きょうの かんがえかた</h3><p class="mute">やりかたを いえた もんだい（「なんとなく」いがい）</p>${cmp}
- <ul class="rl">${S.qs.map((q,i)=>`<li><span>${q.text}</span>${S.rl[i]!=null?lvTag(wk(q),S.rl[i]):''}</li>`).join('')}</ul>
+ <ul class="rl">${S.qs.map((q,i)=>`<li><span>${q.text}${q.bonus?'<span class="tag">もう1かい</span>':''}</span>${S.rl[i]!=null?lvTag(wk(q),S.rl[i]):''}</li>`).join('')}</ul>
  <button class="btn" data-act="note">ふりかえり ノートを みる</button></div>
  <div class="acts"><button class="btn" data-act="go" data-id="${st.id}">もういちど</button>${ni<STG.length?`<button class="go" data-act="go" data-id="${STG[ni].id}">つぎ：${STG[ni].t}</button>`:`<button class="go" data-act="zukan">たんいって なに？</button>`}<button class="btn" data-act="map">マップへ</button></div></div>`}
 
@@ -514,20 +553,35 @@ function vZukan(){const t=TOOLS.find(x=>x.id===S.tool);
  <div><b>35</b><p>10の まとまりが 3こ（じゅうの くらい）<br>ばらが 5こ（いちの くらい）</p></div></div>
  <p style="margin-top:12px">10こ あつまったら ひとつ上へ ＝ くりあがり。1つ ばらすと 10こ ＝ くりさがり。たんいの けいさんも、ふつうの たしざん・ひきざんと おなじ なんだ！</p></div>`}
 
+const SEEN=['みたよ！ すごいね！','みたよ！ がんばったね','みたよ！ こんど いっしょに やろう'];
+function vShow(){const L=LOG.r[LOG.r.length-1];if(!L)return vMap();const st=STG.find(x=>x.id===L.st)||{t:''},facts=[];
+ facts.push(`「${st.t}」を さいごまで やった`);
+ if(L.n)facts.push(`1かいめで せいかい ${L.n}もん`);
+ if(said(L))facts.push(`やりかたを ことばで いえた ${said(L)}もん`);
+ if(L.asked)facts.push(`「わからない」って いえた ${L.asked}かい`);
+ if(L.againOk)facts.push(`おしえて もらって、もう1かいで できた ${L.againOk}もん`);
+ let h=`<div class="qhead"><b>おうちの ひとに みせよう</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card show">${mas('ok')}<p class="big">みて！ みて！<br>${starStr(L.stars)}</p><ul class="facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul></div>`;
+ if(S.showR==null)h+=`<div class="card"><h3>おうちの方へ</h3><p>お子さんの「見て！」です。ひとこと声をかけてから、どれか押してください。</p>
+  <label for="show-msg">ひとこと（なくても大丈夫。お子さんに読んであげてください）</label><textarea id="show-msg" rows="2" maxlength="60">${esc(S.showMsg||'')}</textarea>
+  <div class="acts">${SEEN.map((x,j)=>`<button class="${j===0?'go':'btn'}" data-act="seen" data-j="${j}">${x}</button>`).join('')}</div></div>`;
+ else h+=`<div class="say ok" id="phnow">${mas('ok')}<p>おうちの ひとが みてくれたよ！「${SEEN[S.showR]}」${S.showMsg?`<br>「${esc(S.showMsg)}」`:''}<br>ちゃんと みてもらえたね。ノートにも のこしたよ</p></div>
+  <div class="acts"><button class="go" data-act="map">マップへ</button><button class="btn" data-act="note">ふりかえり ノート</button></div>`;
+ return h}
 const stars=(n,t)=>n>=t?3:n>=t-2?2:1;
 function render(){
  const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);document.getElementById('total').textContent='★ '+tot;
- app.innerHTML=S.view==='play'?vPlay():S.view==='done'?vDone():S.view==='zukan'?vZukan():S.view==='note'?vNote():S.view==='why'?vWhy():S.view==='teach'&&S.teach&&LOG.why.rule?vTeach():vMap();
+ app.innerHTML=S.view==='play'?vPlay():S.view==='done'?vDone():S.view==='zukan'?vZukan():S.view==='note'?vNote():S.view==='show'?vShow():S.view==='why'?vWhy():S.view==='teach'&&S.teach&&LOG.why.rule?vTeach():vMap();
  anim=null;
  if(S.jump){S.jump=false;app.querySelector('#phnow')?.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}
 }
 
 /* ---------- うごき ---------- */
-function start(id){const st=STG.find(s=>s.id===id);Object.assign(S,{view:'play',st:id,qs:build(st),i:0,res:[],rl:[]});load();render();scrollTo(0,0)}
-function load(){const q=cur();Object.assign(S,{tray:q.tray?{...q.tray,taken:false}:null,inp:{B:'',S:''},tries:0,msg:null,solved:false,wrong:[],refl:null})}
+function start(id){const st=STG.find(s=>s.id===id);Object.assign(S,{view:'play',st:id,qs:build(st),i:0,res:[],rl:[],asked:0,again:0,shown:false});load();render();scrollTo(0,0)}
+function load(){const q=cur();Object.assign(S,{tray:q.tray?{...q.tray,taken:false}:null,inp:{B:'',S:''},tries:0,msg:null,solved:false,wrong:[],refl:null,help:null,did:{}})}
 function reflect(lv){const q=cur(),k=key(q),w=WAYS[wk(q)],d=today(),good=S.res[S.i];
  const past=LOG.q.filter(x=>x.key===k),prev=past.filter(x=>x.d!==d).pop()||past.pop();
- LOG.q.push({ts:Date.now(),d,st:S.st,key:k,lv,ok:!!good});LOG.q=LOG.q.slice(-500);saveLog();
+ LOG.q.push({ts:Date.now(),d,st:S.st,key:k,lv,ok:!!good,help:S.help!=null,bonus:!!q.bonus});LOG.q=LOG.q.slice(-500);saveLog();
  S.refl=lv;S.rl[S.i]=lv;
  const when=prev?(prev.d===d?'さっきの きみ':`${prev.d}の きみ`):'';let x,t='ok';
  if(!prev)x=lv===0?'なんとなく でも だいじょうぶ。つぎは「なんで そうなるの？」を さがしてみよう':`「${w[lv]}」って じぶんで いえるのが すごい！ それが かんがえる ちから だよ`;
@@ -538,7 +592,7 @@ function reflect(lv){const q=cur(),k=key(q),w=WAYS[wk(q)],d=today(),good=S.res[S
  say(t,x)}
 function say(t,x){S.msg={t,x}}
 function solve(good){const q=cur();S.solved=true;S.res[S.i]=good&&S.tries===0;
- say(good?'ok':'ng',good?(S.tries===0?'せいかい！ やったね！':'せいかい！ よく がんばった！'):`こたえは ${ansTxt(q)}。いっしょに たしかめよう`)}
+ say(good?'ok':'ng',good?praise(q):`こたえは ${ansTxt(q)}。いっしょに たしかめよう。${similar(q)?'この あと「にた もんだいで もう1かい」が できるよ':''}`)}
 function hint(q,v){const u=U[q.k];
  if(q.k==='pv'&&q.kind!=='down'&&q.kind!=='up'){
   if(v[0]*10+v[1]===q.ans[0]*10+q.ans[1]&&v[1]>=10)return `おしい！ いちの くらいが ${v[1]}。10こで 1たばに まとめて、じゅうの くらいへ`;
@@ -604,20 +658,27 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b
    const n=W.i+1;S.why=n<WHY.length?{i:n,ph:0,pred:null,note:null,mine:LOG.why.rec[n]?.mine||'',ok:false,msg:'',x:initX(n)}:null;render();return scrollTo(0,0)}
  }
  if(a==='way'){if(S.solved&&S.refl==null)reflect(+b.dataset.lv);return render()}
+ if(a==='help'&&!S.solved&&S.help==null){S.help=1;S.asked=(S.asked||0)+1;say('ok','「わからない」って いえたね。それが だいじな いっぽ！ いっしょに 1つずつ みていこう');return render()}
+ if(a==='helpn'&&S.help!=null){S.help++;return render()}
+ if(a==='again'&&S.solved){const n=similar(q);if(!n)return;S.qs.splice(S.i+1,0,n);S.again=(S.again||0)+1;S.i++;load();render();return scrollTo(0,0)}
+ if(a==='show'){S.view='show';S.showR=null;S.showMsg='';render();return scrollTo(0,0)}
+ if(a==='seen'&&S.view==='show'&&S.showR==null){const L=LOG.r[LOG.r.length-1];S.showR=+b.dataset.j;S.showMsg=(document.getElementById('show-msg')?.value||S.showMsg||'').trim().slice(0,60);
+  if(!LOG.seen)LOG.seen=[];LOG.seen.push({d:today(),st:L?.st,stars:L?.stars,r:S.showR,m:S.showMsg});LOG.seen=LOG.seen.slice(-50);saveLog();S.jump=true;return render()}
  if(a==='tool'){S.tool=b.dataset.id;return render()}
  if(a==='check')return check();
- if(a==='next'){S.i++;if(S.i>=S.qs.length){const n=S.res.filter(Boolean).length,s=stars(n,S.qs.length);S.stars[S.st]=Math.max(S.stars[S.st]||0,s);save();LOG.r.push({ts:Date.now(),d:today(),st:S.st,stars:s,n,rl:S.qs.map((_,i)=>S.rl[i]??0)});LOG.r=LOG.r.slice(-200);saveLog();S.view='done'}else load();render();return scrollTo(0,0)}
+ if(a==='next'){S.i++;if(S.i>=S.qs.length){const mi=mainIdx(),n=mi.filter(i=>S.res[i]).length,s=stars(n,mi.length);S.stars[S.st]=Math.max(S.stars[S.st]||0,s);save();LOG.r.push({ts:Date.now(),d:today(),st:S.st,stars:s,n,rl:S.qs.map((_,i)=>S.rl[i]??0),asked:S.asked||0,again:S.again||0,againOk:S.qs.filter((x,i)=>x.bonus&&S.res[i]).length});LOG.r=LOG.r.slice(-200);saveLog();S.view='done'}else load();render();return scrollTo(0,0)}
  if(a==='pick'){const c=b.dataset.c;if(S.solved)return;if(c===q.ans)solve(true);else{S.tries++;S.wrong.push(c);if(S.wrong.length>=q.ch.length-1)solve(false);else say('ng',q.hint)}return render()}
  if(a==='inc'||a==='dec'){const f=b.dataset.f,v=parseInt(S.inp[f]||'0',10)+(a==='inc'?1:-1);S.inp[f]=String(Math.max(0,Math.min(999,v)));return render()}
- if(a==='merge'&&t.S>=10){const g=document.querySelector('#rowS .grp.full');return flyThen(g?[g]:[],()=>{t.S-=10;t.B++;anim={B:1};say('n',`10${U[q.k].S} が 1${U[q.k].B} に なったよ！`);render()})}
- if(a==='split'&&t.B>=1)return flyThen(lastN('#rowB',1),()=>{t.B--;t.S+=10;anim={S:10};say('n',`1${U[q.k].B} を ばらすと 10${U[q.k].S}！`);render()});
+ if(a==='merge'&&t.S>=10){S.did.merge=1;const g=document.querySelector('#rowS .grp.full');return flyThen(g?[g]:[],()=>{t.S-=10;t.B++;anim={B:1};say('n',`10${U[q.k].S} が 1${U[q.k].B} に なったよ！`);render()})}
+ if(a==='split'&&t.B>=1){S.did.split=1}if(a==='split'&&t.B>=1)return flyThen(lastN('#rowB',1),()=>{t.B--;t.S+=10;anim={S:10};say('n',`1${U[q.k].B} を ばらすと 10${U[q.k].S}！`);render()});
  if(a==='take'&&t.take&&!t.taken){const[tb,ts]=t.take,u=U[q.k];
   if(t.S<ts){say('ng',`${u.sn||u.S}が ${ts}こ いるけど ${t.S}こ しか ないよ。1${u.B}を ばらしてみよう`);return render()}
   if(t.B<tb){say('ng',`${u.B}が たりないよ。${u.S}を まとめて もどそう`);return render()}
-  return flyThen(lastN('#rowB',tb).concat(lastN('#rowS',ts)),()=>{t.B-=tb;t.S-=ts;t.taken=true;say('n',`とったよ！ のこりは いくつかな？`);render()})}
+  S.did.take=1;return flyThen(lastN('#rowB',tb).concat(lastN('#rowS',ts)),()=>{t.B-=tb;t.S-=ts;t.taken=true;say('n',`とったよ！ のこりは いくつかな？`);render()})}
  if(a==='reset'){S.tray={...q.tray,taken:false};say('n','もとに もどしたよ');return render()}
 });
 app.addEventListener('input',e=>{const W=S.why,id=e.target.id,T=S.teach;
+ if(id==='show-msg'){S.showMsg=e.target.value;return}
  if(T&&id.startsWith('teach-')){
   if(id==='teach-word'){T.word=e.target.value;return}
   if(id==='teach-q'){T.fq=e.target.value;return}
