@@ -610,6 +610,12 @@ function check(){const q=cur();if(S.solved)return;
  if(v.every((x,i)=>x===q.ans[i]))solve(true);
  else{S.tries++;if(S.tries>=3)solve(false);else say('ng',hint(q,v))}
  render()}
+function takeSteps(q,t,tb,ts){const u=U[q.k],pS=q.k==='pv'?'いちの くらい（ばら）':u.S,pB=q.k==='pv'?'じゅうの くらい（たば）':u.B,done=()=>{busy=false;t.B-=tb;t.S-=ts;t.taken=true;say('n','とったよ！ のこりは いくつかな？');render()};
+ if(RM)return done();
+ const sEl=lastN('#rowS',ts).reverse(),bEl=lastN('#rowB',tb).reverse(),p=document.querySelector('.say p'),msg=x=>{if(p)p.textContent=x};let d=0;busy=true;const num=(id,n,unit)=>{const t0=document.querySelector(id)?.previousElementSibling?.firstChild;if(t0)t0.nodeValue=n+unit},uS=q.k==='pv'?'こ':u.S,uB=q.k==='pv'?'こ':u.B;
+ if(ts){msg(`まず ${pS}から ${ts}こ とるよ`);d=500;sEl.forEach((e,i)=>{setTimeout(()=>{e.classList.add('fly');msg(`${pS}から ${i+1}こ…`);num('#rowS',t.S-i-1,uS)},d);d+=260});d+=400;setTimeout(()=>msg(tb?`${pS}から ${ts}こ とったよ。つぎは ${pB}から ${tb}こ`:`${pS}から ${ts}こ とったよ`),d);d+=900}
+ if(tb){if(!ts){msg(`${pB}から ${tb}こ とるよ`);d=500}bEl.forEach((e,i)=>{setTimeout(()=>{e.classList.add('fly');msg(`${pB}から ${i+1}こ…`);num('#rowB',t.B-i-1,uB)},d);d+=380});d+=300}
+ setTimeout(done,d+300)}
 function flyThen(sel,fn){if(RM||!sel.length){fn();return}busy=true;sel.forEach(e=>e.classList.add('fly'));setTimeout(()=>{busy=false;fn()},420)}
 const lastN=(id,n)=>n>0?[...document.querySelectorAll(id+' i')].slice(-n):[];
 
@@ -675,7 +681,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b
  if(a==='take'&&t.take&&!t.taken){const[tb,ts]=t.take,u=U[q.k];
   if(t.S<ts){say('ng',`${u.sn||u.S}が ${ts}こ いるけど ${t.S}こ しか ないよ。${nB(q.k,1)}を ばらしてみよう`);return render()}
   if(t.B<tb){say('ng',`${u.B}が たりないよ。${u.S}を まとめて もどそう`);return render()}
-  S.did.take=1;return flyThen(lastN('#rowB',tb).concat(lastN('#rowS',ts)),()=>{t.B-=tb;t.S-=ts;t.taken=true;say('n',`とったよ！ のこりは いくつかな？`);render()})}
+  S.did.take=1;return takeSteps(q,t,tb,ts)}
  if(a==='reset'){S.tray={...q.tray,taken:false};say('n','もとに もどしたよ');return render()}
 });
 app.addEventListener('input',e=>{const W=S.why,id=e.target.id,T=S.teach;
