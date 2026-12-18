@@ -97,6 +97,17 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 .foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ov{margin:0 0 10px;padding:8px 10px;background:#fff9db;border:3px solid #f08c00;border-radius:16px}
+.ov figcaption{font-weight:900;font-size:16px;color:#8a4b00;margin:0 0 6px}
+.zenchain{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}
+.zenchain li{margin:0}
+.cn{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:4px 6px;border-radius:10px;background:#fff;border:2px solid #dee2e6;font-size:14px;font-weight:800;line-height:1.2;text-align:center}
+.cn svg{width:30px;height:30px}
+.cn.miss{border:3px dashed #e8590c;background:#fff3bf;color:#c92a2a}
+.cn.ball{border-color:#e03131}.cn.bell{border-color:#f08c00}
+.zenchain .ar{font-size:22px;font-weight:900;color:#8a4b00}
+.ov-f{margin:6px 0 0;font-size:15px;font-weight:700;text-align:center}
+.ov-f b{color:#c92a2a}
 </style>
 </head>
 <body>
@@ -270,8 +281,22 @@ function vMap(){
  <li>記録はこの端末の中だけに保存されます。</li></ul></details>`}
 function used(p){return Object.values(S.place).filter(x=>x===p).length}
 function palHTML(){const lv=curLv();return `<div class="pal">${Object.keys(lv.inv).map(p=>{const left=lv.inv[p]-used(p);return `<button data-act="sel" data-p="${p}" aria-pressed="${S.sel===p}" ${left<=0&&S.sel!==p?'disabled':''}><svg viewBox="0 0 40 40" aria-hidden="true">${partSVG(p,0,0)}</svg><span>${PARTS[p]}<br><small>${lv.free?'':'のこり '+left}</small></span></button>`}).join('')}</div>`}
+/* GB-641: もんだいの はじめの「ぜんたいの え」（ボールから ベルまでの つながりと、かける ぶひん ？） */
+const CHAIN=[
+ [['ball','ボール'],['miss','さか ？'],['bell','ベル']],
+ [['ball','ボール'],['part','さか'],['part','ドミノ'],['miss','ドミノ ？'],['bell','ベル']],
+ [['ball','ボール'],['miss','バネ ？'],['wall','かべを こえる'],['bell','ベル']],
+ [['ball','あかい ボール'],['miss','さか ？'],['sw','スイッチ'],['gate','ゲートが ひらく'],['ball2','あおい ボール'],['miss','さか ？'],['bell','ベル']],
+ [['ball','あかい ボール'],['miss','さか ？'],['ball2','あおい ボールを おす'],['miss','バネ ？'],['bell','ベル']],
+ [['ball','ボール'],['miss','さか ？'],['part','ドミノ'],['miss','ドミノ ？'],['ball2','あおい ボール'],['sw','スイッチ'],['gate','ゲート'],['ball2','あおい ボール'],['miss','さか ？'],['bell','ベル']]
+];
+function chainIcon(k){const m={ball:'<circle cx="16" cy="16" r="11" fill="#e03131" stroke="#2b1d0e" stroke-width="2"/>',ball2:'<circle cx="16" cy="16" r="11" fill="#1c7ed6" stroke="#2b1d0e" stroke-width="2"/>',part:'<rect x="5" y="5" width="22" height="22" rx="4" fill="#ffd8a8" stroke="#2b1d0e" stroke-width="2"/>',miss:'<rect x="4" y="4" width="24" height="24" rx="5" fill="#fff3bf" stroke="#e8590c" stroke-width="3" stroke-dasharray="5 3"/><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="900" fill="#c92a2a">？</text>',wall:'<rect x="11" y="3" width="10" height="26" fill="#a9714b" stroke="#2b1d0e" stroke-width="2"/>',sw:'<rect x="4" y="18" width="24" height="8" rx="3" fill="#e03131" stroke="#2b1d0e" stroke-width="2"/>',gate:'<rect x="6" y="4" width="20" height="24" rx="3" fill="#adb5bd" stroke="#2b1d0e" stroke-width="2"/><path d="M10 10h12M10 16h12M10 22h12" stroke="#495057" stroke-width="2"/>',bell:'<path d="M16 4c-7 0-8 7-8 13l-3 6h22l-3-6c0-6-1-13-8-13z" fill="#fcc419" stroke="#2b1d0e" stroke-width="2"/>'};
+ return `<svg viewBox="0 0 32 32" aria-hidden="true">${m[k]||''}</svg>`}
+function overviewChainHTML(){if(S.lv<0||!CHAIN[S.lv])return '';const c=CHAIN[S.lv];
+ return `<figure class="ov"><figcaption>ぜんたいの え：ボールから ベルまでの つながり</figcaption><div class="zenchain">${c.map((n,i)=>`<li class="cn ${n[0]}">${chainIcon(n[0])}<span>${n[1]}</span></li>${i<c.length-1?'<li class="ar" aria-hidden="true">→</li>':''}`).join('')}</div><p class="ov-f"><b>？</b> ＝ ぶひんを おいて つなぐ ところ</p></figure>`}
 function vPlay(){const lv=curLv(),m=S.msg||{t:'n',x:S.lv<0?'ぶひんを えらんで、ばんを タップして おこう。':'ぶひんを えらんで、ばんの マスを タップ。おいた ぶひんを タップすると はずせるよ'};
  let h=`<div class="qhead"><b>${S.lv<0?'':S.lv+1+'. '}${lv.t}</b><button class="btn" data-act="map">マップへ</button></div><div class="q">${lv.d}</div>`;
+ h+=overviewChainHTML();
  if(S.phase==='edit')h+=palHTML();
  h+=boardHTML();
  if(S.phase==='edit'){

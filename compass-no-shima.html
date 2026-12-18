@@ -128,6 +128,13 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 .pop{animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.drawin{stroke-dashoffset:0}}
+.ov{margin:0 auto 12px;max-width:560px;padding:8px 10px 6px;background:#fff9db;border:3px solid #f08c00;border-radius:16px}
+.ov figcaption{font-weight:900;font-size:16px;color:#8a4b00;margin:0 0 4px}
+.ov-b{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ov svg{display:block;flex:0 0 42%;width:42%;max-width:220px;height:auto}
+.ov text{font-size:15px;font-weight:700}
+.ov-n{flex:1 1 170px;margin:0;padding:0 0 0 1.1em;font-size:16px;font-weight:700;line-height:1.55}
+.ov-n li.qst{color:#c92a2a}
 </style>
 </head>
 <body>
@@ -360,9 +367,44 @@ function playTools(q){let h='';const help=S.solved||S.help!=null?'':'<button cla
  const modes=q.type==='draw'?'':`<button class="btn" data-act="mode" data-m="needle" aria-pressed="${S.m==='needle'}">コンパス</button><button class="btn" data-act="mode" data-m="pick" aria-pressed="${S.m==='pick'}">${q.type==='tre'?'ここを ほる':'ちょうてんを えらぶ'}</button>`;
  h+=`<div class="tools">${modes}${S.m==='needle'?`<button class="go" data-act="spin" ${S.b.needle?'':'disabled'}>くるっと かく</button>`:''}<button class="btn" data-act="clear" ${S.b.circ.length?'':'disabled'}>えんを けす</button>${help}${q.type==='tri'&&S.tries>=3?'<button class="btn" data-act="model">おてほんを みる</button>':''}</div>`;
  return h}
+/* GB-641: もんだいの はじめの「ぜんたいの え」（できあがりの すがた・パーツの かんけい・？） */
+function ovWrap(pic,cap,notes,lab){return `<figure class="ov"><figcaption>${cap}</figcaption><div class="ov-b"><svg viewBox="${pic[0]}" role="img" aria-label="${lab}">${pic[1]}</svg><ul class="ov-n">${notes.map(n=>`<li${n[1]?' class="qst"':''}>${n[0]}</li>`).join('')}</ul></div></figure>`}
+const OV_GOAL='stroke="#e8590c" stroke-width="3" stroke-dasharray="7 6" fill="none"';
+function overviewHTML(q){const g=q.g;
+ if(g==='goat'){const c={x:90,y:78},r=50;let s='';
+  for(const an of [-2.4,-1.2,0.6,2.2,3.0]){const x=c.x+r*Math.cos(an),y=c.y+r*Math.sin(an);s+=`<line x1="${c.x}" y1="${c.y}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#adb5bd" stroke-width="2" stroke-dasharray="3 4"/><text x="${(x-9).toFixed(1)}" y="${(y+8).toFixed(1)}" font-size="18">🚩</text>`}
+  s+=`<line x1="${c.x}" y1="${c.y}" x2="${c.x+r}" y2="${c.y}" stroke="#1c7ed6" stroke-width="4"/><text x="${c.x+r/2}" y="${c.y-8}" text-anchor="middle" class="lbl l2">${f1(q.r)}cm</text>`;
+  s+=`<rect x="${c.x-4}" y="${c.y-14}" width="8" height="18" fill="#8d5a2b"/><text x="${c.x}" y="${c.y+34}" text-anchor="middle" class="lbl">くい</text><text x="${c.x-44}" y="${c.y+10}" font-size="24">🐐</text>`;
+  s+=`<circle cx="${c.x+r+22}" cy="${c.y-40}" r="14" fill="#fff3bf" stroke="#e8590c" stroke-width="3"/><text x="${c.x+r+22}" y="${c.y-33}" text-anchor="middle" class="lbl" style="fill:#e8590c;font-weight:900">？</text>`;
+  return ovWrap(['0 0 180 150',s],'ぜんたいの え：くい・ロープ・はたの かんけい',[[`ロープ ${f1(q.r)}cm を ぴんと はる`],[`くいから ちょうど ${f1(q.r)}cm の ところに はた`],['はたを ぜんぶ つなぐと どんな かたち？',1]],'くいからロープの長さだけ離れた所に旗を立てる全体図')}
+ if(g==='draw'){const c={x:85,y:78},r=52;let s=`<circle cx="${c.x}" cy="${c.y}" r="${r}" ${OV_GOAL}/>`;
+  s+=`<circle cx="${c.x}" cy="${c.y}" r="5" fill="#2b1d0e"/><text x="${c.x}" y="${c.y+24}" text-anchor="middle" class="lbl">${q.target.n}</text>`;
+  let notes;
+  if(q.dia){s+=`<line x1="${c.x-r}" y1="${c.y}" x2="${c.x+r}" y2="${c.y}" stroke="#1c7ed6" stroke-width="4"/><text x="${c.x}" y="${c.y-8}" text-anchor="middle" class="lbl l2">ちょっけい ${f1(q.r*2)}cm</text>`;
+   s+=`<line x1="${c.x}" y1="${c.y}" x2="${c.x}" y2="${c.y-r}" stroke="#f76707" stroke-width="4"/><text x="${c.x+6}" y="${c.y-r/2+6}" class="lbl l1">？</text>`;
+   notes=[[`ちゅうしん ${q.target.n}・ちょっけい ${f1(q.r*2)}cm`],['コンパスで ひらくのは はんけい'],['はんけい ？ ＝ ちょっけいの はんぶん',1],['① ひらく → ② はりを さす → ③ くるっと']]}
+  else{s+=`<line x1="${c.x}" y1="${c.y}" x2="${c.x+r}" y2="${c.y}" stroke="#f76707" stroke-width="4"/><text x="${c.x+r/2}" y="${c.y-8}" text-anchor="middle" class="lbl l1">${f1(q.r)}cm</text>`;
+   notes=[[`ちゅうしん ${q.target.n}・はんけい ${f1(q.r)}cm`],['コンパスの ひらき ＝ はんけい'],['① ひらく → ② はりを さす → ③ くるっと']]}
+  return ovWrap(['0 0 170 150',s],'ぜんたいの え：できあがりの えん（てんせん）',notes,'中心と半径または直径から描く円の完成イメージ')}
+ if(g==='tre'){const A={x:62,y:52},B={x:148,y:52},ra=56,rb=56;const d=B.x-A.x,a=(ra*ra-rb*rb+d*d)/(2*d),hh=Math.sqrt(Math.max(0,ra*ra-a*a)),P={x:A.x+a,y:A.y+hh};
+  let s=`<circle cx="${A.x}" cy="${A.y}" r="${ra}" ${OV_GOAL}/><circle cx="${B.x}" cy="${B.y}" r="${rb}" stroke="#7048e8" stroke-width="3" stroke-dasharray="7 6" fill="none"/>`;
+  s+=`<line x1="${A.x}" y1="${A.y}" x2="${P.x}" y2="${P.y}" stroke="#e8590c" stroke-width="3"/><line x1="${B.x}" y1="${B.y}" x2="${P.x}" y2="${P.y}" stroke="#7048e8" stroke-width="3"/>`;
+  s+=`<text x="${(A.x+P.x)/2-8}" y="${(A.y+P.y)/2+18}" text-anchor="end" class="lbl l1">${f1(q.ra)}cm</text><text x="${(B.x+P.x)/2+8}" y="${(B.y+P.y)/2+18}" class="lbl" style="fill:#7048e8">${f1(q.rb)}cm</text>`;
+  s+=`<text x="${A.x-14}" y="${A.y+4}" font-size="24">🌳</text><text x="${B.x-10}" y="${B.y+4}" font-size="24">🌳</text><text x="${A.x}" y="${A.y-12}" text-anchor="middle" class="lbl">ア</text><text x="${B.x}" y="${B.y-12}" text-anchor="middle" class="lbl">イ</text>`;
+  s+=`<circle cx="${P.x}" cy="${P.y}" r="14" fill="#fff3bf" stroke="#e8590c" stroke-width="3"/><text x="${P.x}" y="${P.y+7}" text-anchor="middle" class="lbl" style="fill:#e8590c;font-weight:900">？</text>`;
+  return ovWrap(['0 0 210 160',s],'ぜんたいの え：2つの えんの まじわる ところが たから',[[`ア から ${f1(q.ra)}cm → ア の えんの 上`],[`イ から ${f1(q.rb)}cm → イ の えんの 上`],['2つの えんが まじわる ところが ？',1]],'2本の木を中心にした2つの円が交わる所が宝の全体図')}
+ if(g==='tri'){const {a,b,c}=q,sc=Math.min(20,130/a,95/Math.max(b,c));const A={x:36,y:118},B={x:36+a*sc,y:118};const x=(b*b-c*c+a*a)/(2*a),y=Math.sqrt(Math.max(0,b*b-x*x));const P={x:36+x*sc,y:118-y*sc};
+  let s=`<polygon points="${A.x},${A.y} ${B.x.toFixed(1)},${B.y} ${P.x.toFixed(1)},${P.y.toFixed(1)}" fill="#fff4e6" ${OV_GOAL}/>`;
+  s+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x.toFixed(1)}" y2="${B.y}" stroke="#1c7ed6" stroke-width="5"/>`;
+  [[A,'ア',-14,20],[B,'イ',6,20],[P,'ウ',-5,-10]].forEach(([p,n,dx,dy])=>{s+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#2b1d0e"/><text x="${(p.x+dx).toFixed(1)}" y="${(p.y+dy).toFixed(1)}" class="lbl">${n}</text>`});
+  s+=`<text x="${((A.x+B.x)/2).toFixed(1)}" y="${A.y+24}" text-anchor="middle" class="lbl l2">${a}cm</text>`;
+  s+=`<text x="${((A.x+P.x)/2-6).toFixed(1)}" y="${((A.y+P.y)/2).toFixed(1)}" text-anchor="end" class="lbl l1">${b}cm</text><text x="${((B.x+P.x)/2+6).toFixed(1)}" y="${((B.y+P.y)/2).toFixed(1)}" class="lbl l1">${c}cm</text>`;
+  return ovWrap([`0 0 ${Math.round(Math.max(B.x+30,P.x+50))} 150`,s],'ぜんたいの え：できあがりの 三角形 と かく じゅんばん',[[`① ア→イ の へん ${a}cm（ものさし）`],[`② ア から ${b}cm の えん`],[`③ イ から ${c}cm の えん`],['2つの えんの まじわり ＝ ウ ？',1]],'3辺の長さが示された完成三角形と作図の順番')}
+ return ''}
 function vPlay(){const q=cur(),st=stg(),m=S.msg||{t:'n',x:q.intro||'よく みて かんがえよう'};
  let h=`<div class="qhead"><b>${st.t}</b><span class="dots">${S.qs.map((_,i)=>`<i class="${i<S.i?(S.res[i]?'d':'n'):''}"></i>`).join('')}</span><button class="btn" data-act="map">マップへ</button></div>
  <div class="q">${q.text}${q.bonus?'<span class="tag">もう1かい</span>':''}</div>`;
+ h+=overviewHTML(q);
  if(q.type==='num'){h+=q.fig+`<div class="ans"><div class="fld"><button data-act="dec" aria-label="へらす" ${S.solved?'disabled':''}>−</button><input id="in-a" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="こたえ" value="${S.inp}" ${S.solved?'disabled':''}><button data-act="inc" aria-label="ふやす" ${S.solved?'disabled':''}>＋</button><span class="u">${q.unit}</span></div>${S.solved?'':'<button class="go" data-act="check">こたえる</button>'}${S.solved||S.help!=null?'':'<button class="btn" data-act="help">わからない</button>'}</div>`}
  else if(q.type==='ch'){h+=(q.tri?boardHTML(q):q.fig);if(!S.solved&&S.help==null)h+=`<div class="tools"><button class="btn" data-act="help">わからない</button></div>`;h+=chHTML(q)}
  else h+=boardHTML(q)+playTools(q);
