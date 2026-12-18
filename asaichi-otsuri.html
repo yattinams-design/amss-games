@@ -37,11 +37,34 @@ footer{margin-top:.55rem;color:#ccd5e9;font-size:.88rem}
 .tray-coin.yen500{--s:60px}.tray-coin.yen100{--s:54px}.tray-coin.yen50{--s:48px}.tray-coin.yen10{--s:52px}.tray-coin.yen5{--s:46px}.tray-coin.yen1{--s:42px}
 .tray-coin:focus-visible{outline:3px solid #ffe08a;outline-offset:1px}
 .tray-more{color:#fff4dc;font-weight:700;font-size:1.05rem;padding:0 .3rem}
+/* GB-641: ぜんたいの え（テープ図） */
+.zentai{margin:.1rem 0 .6rem;padding:.55rem .6rem .65rem;border-radius:.7rem;background:#ffffff;color:#14213d;border:3px solid #1f3a68}
+.zentai figcaption,.zt-cap{margin:0 0 .35rem;font-weight:900;font-size:1.05rem;color:#1f3a68}
+.zt-eq{margin:-.2rem 0 .35rem;font-weight:800;font-size:1rem;color:#1f3a68}
+.zt-top{position:relative;text-align:center;font-weight:900;font-size:1.15rem;color:#1f3a68;padding:.1rem 0 .45rem}
+.zt-top::before,.zt-top::after{content:"";position:absolute;bottom:0;width:2px;height:.45rem;background:#1f3a68}
+.zt-top::before{left:0}.zt-top::after{right:0}
+.zt-top span{display:inline-block;border-bottom:3px solid #1f3a68;padding:0 .4rem .15rem;width:100%}
+.zt-row{display:flex;border:3px solid #1f3a68;border-radius:.45rem;overflow:hidden;min-height:64px}
+.zt-price,.zt-change{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.35rem .25rem;font-weight:900;line-height:1.2;text-align:center;min-width:0}
+.zt-price{min-width:0;background:#dbe7f7;color:#102a52;border-right:3px solid #1f3a68}
+.zt-change{min-width:5.2rem;background:#fff3bf;color:#8a1c1c;background-image:repeating-linear-gradient(135deg,rgba(201,42,42,.10) 0 8px,transparent 8px 16px);outline:3px dashed #c92a2a;outline-offset:-6px}
+.zt-lab{font-size:.95rem}
+.zt-val{font-size:1.35rem;white-space:nowrap}
+.zt-change .zt-val{font-size:1.55rem}
+.zt-note{margin:.4rem 0 0;font-size:.95rem;font-weight:700;color:#1f3a68;text-align:center}
 </style></head>
 <body><main><a class="amss-back" href="index.html">← ゲーム一覧へ</a><h1>朝市のおつり</h1><p>硬貨をタップして、ぴったりのおつりを渡そう。使える硬貨と枚数の上限は注文ごとに変わります。</p>
 <section aria-label="ゲーム" id="play">
 <div class="meter"><span id="stage"></span><span class="score" id="score"></span></div>
 <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+<figure class="zentai" id="zentai" aria-labelledby="ztCap">
+<p class="zt-cap" id="ztCap">ぜんたいの え</p>
+<p class="zt-eq">お預かり ＝ ねだん ＋ おつり</p>
+<div class="zt-top"><span id="ztPaid"></span></div>
+<div class="zt-row" role="img" id="ztRow"><div class="zt-price" id="ztPrice"><span class="zt-lab">ねだん</span><span class="zt-val" id="ztPriceV"></span></div><div class="zt-change" id="ztChange"><span class="zt-lab">おつり</span><span class="zt-val">？円</span></div></div>
+<p class="zt-note">右の「？」の分を、硬貨でぴったり作ろう</p>
+</figure>
 <div class="ticket"><p id="order"></p><strong id="target"></strong><p id="count"></p></div>
 <div class="coins" id="coins" aria-label="硬貨を選ぶ"></div>
 <div class="tray" id="tray" aria-label="おつりのお盆">
@@ -187,6 +210,14 @@ function render(){
  $("stage").textContent="注文 "+(level+1)+" / "+orders.length;
  $("score").textContent="ぴったり "+(level+(won?1:0))+"問";
  $("bar").style.width=((level+(won?1:0))/orders.length*100)+"%";
+ // GB-641: テープ図（全体＝お預かり、左＝ねだん、右＝おつり？）。答えの金額は出さない。
+ const ztP=Math.max(order.price/order.paid,0), ztC=1-ztP;
+ $("ztPaid").textContent="お預かり "+order.paid+"円（ぜんぶ）";
+ $("ztPriceV").textContent=order.price+"円";
+ $("ztPrice").querySelector(".zt-lab").textContent="ねだん（"+order.item+"）";
+ $("ztPrice").style.flex=ztP+" 1 0";
+ $("ztChange").style.flex=ztC+" 1 0";
+ $("ztRow").setAttribute("aria-label","お預かり "+order.paid+"円の全体のうち、"+order.item+"のねだんが "+order.price+"円、のこりが おつり ？円");
  $("order").textContent=order.item+" "+order.price+"円　お預かり "+order.paid+"円";
  $("target").textContent="おつり "+change+"円";
  $("count").textContent="選んだ額 "+sum+"円　"+selected.length+" / "+order.limit+" 枚";
