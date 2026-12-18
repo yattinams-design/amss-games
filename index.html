@@ -27,6 +27,13 @@
     .note { font-size: 13px; color: #b3a79e; margin-top: 22px; line-height: 1.6; }
     .brand { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: #cfc3b6; line-height: 1.6; letter-spacing: .02em; }
     .brand b { font-weight: 700; color: #f3ece4; }
+    h2 { scroll-margin-top: 12px; }
+    nav.genres { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+    nav.genres a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px;
+      background: rgba(255,255,255,.1); color: #f3ece4; text-decoration: none; font-size: 14px; font-weight: 700; }
+    nav.genres a b { font-size: 12px; background: rgba(255,255,255,.18); border-radius: 999px; padding: 1px 8px; }
+    nav.genres a:focus-visible { outline: 3px solid #f0d77a; outline-offset: 2px; }
+    a.card.learn { background: #5a4a14; }
   </style>
 </head>
 <body>
@@ -34,7 +41,9 @@
     <h1>Amss ゲーム試し</h1>
     <p class="lead">遊んでみたいものを選んでください。どれもこの端末のブラウザで動きます。スマホでは、タップや指でなぞって遊べます。</p>
 
-    <h2>スマホで遊ぶゲーム</h2>
+    <!-- amss:catalog:start（この間は自動で作り直します。手で直さないでください） -->
+    <nav class="genres" aria-label="ジャンル"><a href="#g-smartphone">スマホで遊ぶゲーム<b>5</b></a><a href="#g-think">考えるゲーム<b>9</b></a><a href="#g-learn">まなぶゲーム<b>1</b></a><a href="#g-first">はじめのゲーム<b>3</b></a><a href="#g-demo">見本・デモ<b>3</b></a></nav>
+    <h2 id="g-smartphone">スマホで遊ぶゲーム</h2>
     <div class="grid">
       <a class="card" href="hanko.html">
         <strong>はんこポン</strong>
@@ -63,7 +72,7 @@
       </a>
     </div>
 
-    <h2>考えるゲーム</h2>
+    <h2 id="g-think">考えるゲーム</h2>
     <div class="grid">
       <a class="card alt" href="hoshiai.html">
         <strong>星あい</strong>
@@ -112,7 +121,16 @@
       </a>
     </div>
 
-    <h2>はじめのゲーム</h2>
+    <h2 id="g-learn">まなぶゲーム</h2>
+    <div class="grid">
+      <a class="card learn" href="tanni-no-kuni.html">
+        <strong>たんいの くに</strong>
+        <span>cm・mm、L・dL を、ブロックを動かして計算する。「なんで？」もさがせる。</span>
+        <em>タップ</em>
+      </a>
+    </div>
+
+    <h2 id="g-first">はじめのゲーム</h2>
     <div class="grid">
       <a class="card" href="jump.html">
         <strong>ひとっとび</strong>
@@ -128,7 +146,7 @@
       </a>
     </div>
 
-    <h2>見本・デモ</h2>
+    <h2 id="g-demo">見本・デモ</h2>
     <div class="grid">
       <a class="card demo" href="ichimaizu.html">
         <strong>1枚図の見本</strong>
@@ -143,6 +161,7 @@
         <span>実際の記録を再生して、レビューの流れを見る。</span>
       </a>
     </div>
+    <!-- amss:catalog:end -->
 
     <p class="note">キャラクターはオリジナルです。特定のメーカーの名称やロゴは使っていません。<br>このページのゲームは、AI と一緒に作りました。</p>
     <p class="brand"><b>株式会社フカラボ</b>がお届けしています。</p>

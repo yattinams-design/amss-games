@@ -1,0 +1,171 @@
+{
+  "note": "Amss ゲーム試しのサイトの台帳。一覧ページ（index.html）のジャンル別の欄は、この台帳から自動で作ります。ゲームの追加・差し替え・取り下げは amss-game-deploy で行います。",
+  "genres": [
+    {
+      "id": "smartphone",
+      "title": "スマホで遊ぶゲーム"
+    },
+    {
+      "id": "think",
+      "title": "考えるゲーム",
+      "style": "alt"
+    },
+    {
+      "id": "learn",
+      "title": "まなぶゲーム",
+      "style": "learn"
+    },
+    {
+      "id": "first",
+      "title": "はじめのゲーム"
+    },
+    {
+      "id": "demo",
+      "title": "見本・デモ",
+      "style": "demo"
+    }
+  ],
+  "games": [
+    {
+      "file": "hanko.html",
+      "name": "はんこポン",
+      "desc": "流れてくる書類を、下へなぞって承認、左へなぞって差し戻し。",
+      "tags": "なぞる",
+      "genre": "smartphone"
+    },
+    {
+      "file": "uketome.html",
+      "name": "うけとめ",
+      "desc": "指でなぞると、かごがついてくる。落ちてくる果物を受け取ろう。",
+      "tags": "なぞる",
+      "genre": "smartphone"
+    },
+    {
+      "file": "tsumiki.html",
+      "name": "つみき",
+      "desc": "動く板をタップで落として、高く積み上げる。",
+      "tags": "タップ",
+      "genre": "smartphone"
+    },
+    {
+      "file": "patapata.html",
+      "name": "ぱたぱた",
+      "desc": "タップではばたいて、木と木のすき間をくぐる。",
+      "tags": "タップ",
+      "genre": "smartphone"
+    },
+    {
+      "file": "dontan.html",
+      "name": "どんたん",
+      "desc": "音符に合わせて、左半分で「どん」、右半分で「たん」。",
+      "tags": "タップ",
+      "genre": "smartphone"
+    },
+    {
+      "file": "hoshiai.html",
+      "name": "星あい",
+      "desc": "光の道を一筆でつないで、すべての星を集めて月へ。",
+      "tags": "タップ",
+      "genre": "think"
+    },
+    {
+      "file": "todai-tsushin.html",
+      "name": "灯台通信",
+      "desc": "光った灯りを順番どおりに押して、夜の海に信号を返す。",
+      "tags": "タップ",
+      "genre": "think"
+    },
+    {
+      "file": "akatsuki-gate.html",
+      "name": "暁のゲート",
+      "desc": "合図が出た瞬間に押す。5回の反応時間を測ります。",
+      "tags": "タップ",
+      "genre": "think"
+    },
+    {
+      "file": "minato-bako.html",
+      "name": "港の荷ほどき",
+      "desc": "コンテナを入れ替えて、1から9の順に並べる。",
+      "tags": "タップ・なぞる",
+      "genre": "think"
+    },
+    {
+      "file": "niwa-no-tane.html",
+      "name": "庭のたね",
+      "desc": "カードを裏返して、3つの庭を芽でいっぱいにする。",
+      "tags": "タップ",
+      "genre": "think"
+    },
+    {
+      "file": "kazemachi-bin.html",
+      "name": "風待ち便",
+      "desc": "盤面をスワイプして小舟を動かし、荷物を港へ届ける。",
+      "tags": "スワイプ",
+      "genre": "think"
+    },
+    {
+      "file": "hoshiai-difficulty.html",
+      "name": "星あい（難易度つき）",
+      "desc": "やさしい・ふつう・むずかしいから選んで、星を集める一筆がき。",
+      "tags": "なぞる・タップ",
+      "genre": "think"
+    },
+    {
+      "file": "yuki-no-ashiato.html",
+      "name": "雪の足あと",
+      "desc": "数字の順に目印を通り、雪のマスすべてに足あとを残して小屋へ。",
+      "tags": "なぞる・タップ",
+      "genre": "think"
+    },
+    {
+      "file": "asaichi-otsuri.html",
+      "name": "朝市のおつり",
+      "desc": "使える硬貨を選んで、ぴったりのおつりを渡す。",
+      "tags": "タップ",
+      "genre": "think"
+    },
+    {
+      "file": "jump.html",
+      "name": "ひとっとび",
+      "desc": "穴を跳んで越えて、はたまで進む横スクロール。1ステージ。",
+      "genre": "first"
+    },
+    {
+      "file": "mogura.html",
+      "name": "もぐたた",
+      "desc": "3×3の穴から出てくる相手を、狙いをつけて30秒たたきます。",
+      "genre": "first"
+    },
+    {
+      "file": "demo.html",
+      "name": "コントローラー試し",
+      "desc": "十字キーで四角を動かし、ボタンの感触を確かめます。",
+      "genre": "first"
+    },
+    {
+      "file": "ichimaizu.html",
+      "name": "1枚図の見本",
+      "desc": "AIに任せる所・人が承認する所を1枚に（製造業・架空の会社）。",
+      "genre": "demo"
+    },
+    {
+      "file": "shigoto-kengaku.html",
+      "name": "AIチームのしごと見学",
+      "desc": "AIのチームが、頼まれた仕事をどう分けて仕上げるかを見る。",
+      "genre": "demo"
+    },
+    {
+      "file": "ai-review-demo.html",
+      "name": "AIレビュー支援デモ",
+      "desc": "実際の記録を再生して、レビューの流れを見る。",
+      "genre": "demo"
+    },
+    {
+      "file": "tanni-no-kuni.html",
+      "name": "たんいの くに",
+      "desc": "cm・mm、L・dL を、ブロックを動かして計算する。「なんで？」もさがせる。",
+      "tags": "タップ",
+      "genre": "learn"
+    }
+  ]
+}
