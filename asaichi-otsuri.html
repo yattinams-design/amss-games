@@ -15,7 +15,15 @@ section{background:#202c40;border:1px solid #627296;border-radius:1rem;padding:.
 button{font:inherit;font-weight:700;min-height:48px;border:1px solid #9aacc6;border-radius:.5rem;background:#324663;color:white;padding:.35rem .5rem;cursor:pointer}button:disabled{opacity:.7;cursor:default}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ticket{padding:.6rem .85rem;border-radius:.55rem;background:#fff1d5;color:#392a21}.ticket strong{font-size:1.8rem}
-.coins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.55rem 0}.coin{font-size:1.05rem;padding:.2rem;min-height:56px}
+.coins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.55rem 0}.coin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;font-size:1.05rem;padding:.3rem .2rem;min-height:56px}
+.coin-face{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;font-weight:900;font-size:1.15rem;line-height:1;border:3px solid;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.coin-left{font-size:1rem;font-weight:700;white-space:nowrap}
+.coin.yen500{background:#3a3320;border-color:#e3c25a}.coin.yen500 .coin-face{width:54px;height:54px;font-size:1.35rem;background:radial-gradient(circle at 35% 30%,#fbe58a,#e0b83c 60%,#c39a22);border-color:#8a6a10;color:#2b1f00}
+.coin.yen100 .coin-face{background:#dfe3e8;border-color:#7c858f;color:#161b22}
+.coin.yen50 .coin-face{background:#c9d0d8;border-color:#6d7680;color:#161b22}
+.coin.yen10 .coin-face{background:#d08a55;border-color:#7a4320;color:#241004}
+.coin.yen5 .coin-face{background:#e8c35a;border-color:#96701a;color:#2b1f00}
+.coin.yen1 .coin-face{background:#f4f6f8;border-color:#a3abb4;color:#161b22}
 .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.actions button{min-height:52px}
 #next{grid-column:1 / -1;background:#8a4b1f;border-color:var(--accent);font-size:1.15rem;min-height:56px}
 footer{margin-top:.55rem;color:#ccd5e9;font-size:.88rem}
@@ -90,40 +98,40 @@ footer{margin-top:.55rem;color:#ccd5e9;font-size:.88rem}
 <script>
 "use strict";
 
-const denominations=[100,50,10,5,1];
+const denominations=[500,100,50,10,5,1];
 // 30問。前半はやさしく、後半は少しずつむずかしく。
-// stock は 100円・50円・10円・5円・1円 の順に使える枚数。limit は渡せる枚数の上限。
+// stock は 500円・100円・50円・10円・5円・1円 の順に使える枚数。limit は渡せる枚数の上限。
 const orders=[
- {item:"小みかん",price:150,paid:200,stock:[0,1,1,1,2],limit:3},
- {item:"焼きいも",price:50,paid:100,stock:[0,1,1,1,2],limit:3},
- {item:"りんご",price:80,paid:100,stock:[0,0,2,1,2],limit:3},
- {item:"お茶",price:120,paid:200,stock:[0,1,3,1,2],limit:5},
- {item:"だいこん",price:65,paid:100,stock:[0,0,3,2,2],limit:6},
- {item:"たまご",price:230,paid:300,stock:[0,1,3,1,2],limit:5},
- {item:"おにぎり",price:135,paid:200,stock:[0,1,2,2,2],limit:5},
- {item:"干し柿",price:260,paid:300,stock:[0,0,4,1,2],limit:5},
- {item:"花の苗",price:415,paid:500,stock:[0,1,3,2,2],limit:7},
- {item:"焼きだんご",price:372,paid:500,stock:[1,1,2,1,4],limit:9},
- {item:"おもち",price:640,paid:1000,stock:[3,1,2,1,2],limit:7},
- {item:"はちみつ",price:517,paid:1000,stock:[4,1,3,1,4],limit:13},
- {item:"朝市セット",price:327,paid:500,stock:[1,1,3,1,4],limit:8},
- {item:"せんべい",price:446,paid:500,stock:[0,1,1,1,4],limit:6},
- {item:"お茶の葉",price:683,paid:1000,stock:[3,1,1,1,3],limit:8},
- {item:"干物",price:255,paid:500,stock:[2,1,4,1,2],limit:8},
- {item:"お漬物",price:138,paid:500,stock:[3,1,1,1,2],limit:8},
- {item:"手作りジャム",price:714,paid:1000,stock:[2,1,3,1,2],limit:9},
- {item:"お土産かご",price:414,paid:500,stock:[1,1,3,2,2],limit:6},
- {item:"野菜セット",price:236,paid:500,stock:[2,1,1,2,4],limit:9},
- {item:"木のおもちゃ",price:565,paid:1000,stock:[4,1,3,1,2],limit:9},
- {item:"お花の鉢",price:347,paid:1000,stock:[6,1,1,1,3],limit:10},
- {item:"竹かご",price:826,paid:1000,stock:[1,1,2,1,4],limit:9},
- {item:"干ししいたけ",price:158,paid:500,stock:[3,1,4,1,2],limit:9},
- {item:"海苔の詰め合わせ",price:473,paid:1000,stock:[5,1,2,1,2],limit:10},
- {item:"手作りみそ",price:629,paid:1000,stock:[3,1,2,1,1],limit:7},
- {item:"陶器のお皿",price:341,paid:1000,stock:[6,1,1,1,4],limit:12},
- {item:"朝どれの魚",price:187,paid:1000,stock:[8,1,1,2,3],limit:13},
- {item:"果物かご",price:264,paid:1000,stock:[7,1,3,1,1],limit:12},
- {item:"朝市の福袋",price:113,paid:1000,stock:[8,1,3,2,2],limit:15}
+ {item:"小みかん",price:150,paid:200,stock:[0,0,1,1,1,2],limit:3},
+ {item:"焼きいも",price:50,paid:100,stock:[0,0,1,1,1,2],limit:3},
+ {item:"りんご",price:80,paid:100,stock:[0,0,0,2,1,2],limit:3},
+ {item:"お茶",price:120,paid:200,stock:[0,0,1,3,1,2],limit:5},
+ {item:"だいこん",price:65,paid:100,stock:[0,0,0,3,2,2],limit:6},
+ {item:"たまご",price:230,paid:300,stock:[0,0,1,3,1,2],limit:5},
+ {item:"おにぎり",price:135,paid:200,stock:[0,0,1,2,2,2],limit:5},
+ {item:"干し柿",price:260,paid:300,stock:[0,0,0,4,1,2],limit:5},
+ {item:"花の苗",price:415,paid:500,stock:[0,0,1,3,2,2],limit:7},
+ {item:"焼きだんご",price:372,paid:500,stock:[0,1,1,2,1,4],limit:9},
+ {item:"おもち",price:640,paid:1000,stock:[0,3,1,2,1,2],limit:7},
+ {item:"はちみつ",price:517,paid:1000,stock:[0,4,1,3,1,4],limit:13},
+ {item:"朝市セット",price:327,paid:500,stock:[0,1,1,3,1,4],limit:8},
+ {item:"せんべい",price:446,paid:500,stock:[0,0,1,1,1,4],limit:6},
+ {item:"お茶の葉",price:683,paid:1000,stock:[0,3,1,1,1,3],limit:8},
+ {item:"干物",price:255,paid:500,stock:[0,2,1,4,1,2],limit:8},
+ {item:"お漬物",price:138,paid:500,stock:[0,3,1,1,1,2],limit:8},
+ {item:"手作りジャム",price:714,paid:1000,stock:[0,2,1,3,1,2],limit:9},
+ {item:"お土産かご",price:414,paid:500,stock:[0,1,1,3,2,2],limit:6},
+ {item:"野菜セット",price:236,paid:500,stock:[0,2,1,1,2,4],limit:9},
+ {item:"木のおもちゃ",price:565,paid:1000,stock:[0,4,1,3,1,2],limit:9},
+ {item:"お花の鉢",price:347,paid:1000,stock:[1,6,1,1,1,3],limit:10},
+ {item:"竹かご",price:826,paid:1000,stock:[0,1,1,2,1,4],limit:9},
+ {item:"干ししいたけ",price:158,paid:500,stock:[0,3,1,4,1,2],limit:9},
+ {item:"海苔の詰め合わせ",price:473,paid:1000,stock:[1,5,1,2,1,2],limit:10},
+ {item:"手作りみそ",price:629,paid:1000,stock:[0,3,1,2,1,1],limit:7},
+ {item:"陶器のお皿",price:341,paid:1000,stock:[1,6,1,1,1,4],limit:12},
+ {item:"朝どれの魚",price:187,paid:1000,stock:[1,8,1,1,2,3],limit:13},
+ {item:"果物かご",price:264,paid:1000,stock:[1,7,1,3,1,1],limit:12},
+ {item:"朝市の福袋",price:113,paid:1000,stock:[1,8,1,3,2,2],limit:15}
 ];
 
 // 硬貨の絵。見た目だけを受け持つ（お金の計算・判定は変えない）。
@@ -190,7 +198,10 @@ function allowed(order,coins,i){
  return remaining(order,coins,i)>0 && coins.length<order.limit && total(coins)+denominations[i]<=order.paid-order.price;
 }
 const buttons=denominations.map((value,i)=>{
-  const b=document.createElement("button");b.type="button";b.className="coin";
+  const b=document.createElement("button");b.type="button";b.className="coin yen"+value;
+  const face=document.createElement("span");face.className="coin-face";face.setAttribute("aria-hidden","true");face.textContent=String(value);
+  const left=document.createElement("span");left.className="coin-left";
+  b.append(face,left);
   b.addEventListener("click",()=>choose(i));$("coins").append(b);return b;
 });
 function choose(i){
@@ -222,7 +233,9 @@ function render(){
  $("target").textContent="おつり "+change+"円";
  $("count").textContent="選んだ額 "+sum+"円　"+selected.length+" / "+order.limit+" 枚";
  buttons.forEach((b,i)=>{
-   b.textContent=denominations[i]+"円 ("+remaining(order,selected,i)+"枚)";
+   const leftN=remaining(order,selected,i);
+   b.querySelector(".coin-left").textContent="のこり"+leftN+"枚";
+   b.setAttribute("aria-label",denominations[i]+"円玉、のこり "+leftN+"枚");
    b.disabled=won||!allowed(order,selected,i);
  });
  const stuck=!won&&!buttons.some(b=>!b.disabled);
