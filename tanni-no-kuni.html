@@ -163,6 +163,9 @@ details li{margin-bottom:6px}
 @keyframes fly{to{transform:translateY(-26px) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:520px){.lane{grid-template-columns:4.4em minmax(0,1fr)}.lane .n{font-size:20px}}
+.zen{margin:0 0 14px;background:#fffdf6;border:2.5px solid #e6cf95;border-radius:20px;padding:8px 10px 6px;max-width:640px}
+.zenh{font-weight:900;font-size:clamp(15px,3.6vw,18px);color:#77623f;margin:2px 4px 2px}
+.zen svg{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -352,7 +355,7 @@ const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
 const lvTag=(w,lv)=>`<span class="lv l${lv}">${WAYS[w][lv]}</span>`;
 const said=r=>r.rl.filter(x=>x>0).length;
 if(!LOG.why||!LOG.why.rec)LOG.why={done:0,rec:{}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
 
 /* ---------- なんで？の かいだん ---------- */
 const WHY=[
@@ -510,9 +513,221 @@ function trayHTML(q,t){const u=U[q.k],nb=anim?.B||0,ns=anim?.S||0;
  ${tk&&!t.taken?`<button class="btn hot" data-act="take">${fmt(q.k,tk[0],tk[1])} を とる</button>`:''}
  <button class="btn" data-act="reset">もとに もどす</button></div></div>`}
 
+
+/* ---------- ぜんたいの え（v2：全体・引く/足す部分・？を1枚の図で） ---------- */
+const ZP={ink:'#2b1d0e',keep:'#ffd08a',keepS:'#c2410c',take:'#ffb3b3',takeS:'#c92a2a',addB:'#bfe3ff',addS:'#1864ab',q:'#d3f9d8',qS:'#2b8a3e',mut:'#77623f',line:'#e6cf95',bg:'#fffdf6',pvB:'#ffe08a',pvS:'#c99a00',dot:'#ff8787'};
+let zid=0;
+const zt=(x,y,s,o={})=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||16)+'" font-weight="'+(o.w||800)+'" fill="'+(o.f||ZP.ink)+'" font-family="sans-serif">'+s+'</text>';
+const zr=(x,y,w,h,f,st,o={})=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" rx="'+(o.r??3)+'" fill="'+f+'"'+(st?' stroke="'+st+'" stroke-width="'+(o.sw||2)+'"':'')+(o.d?' stroke-dasharray="'+o.d+'"':'')+'/>';
+function zdefs(){const a='zh'+(++zid),b='zs'+zid;
+ return{take:'url(#'+a+')',add:'url(#'+b+')',svg:'<defs><pattern id="'+a+'" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="'+ZP.take+'"/><rect width="4" height="8" fill="#ff8787"/></pattern><pattern id="'+b+'" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="'+ZP.addB+'"/><rect width="4" height="8" fill="#8ecbff"/></pattern></defs>'}}
+function zbr(x1,x2,y,up,label,col,fs){const d=up?-7:7;if(x2-x1<2)return'';
+ return '<path d="M'+x1+' '+(y-d)+'V'+y+'H'+x2+'V'+(y-d)+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linecap="round"/>'+zt((x1+x2)/2,up?y-11:y+fs+5,label,{s:fs,f:col,w:900})}
+const zName={len:['ながさ','ものさし'],vol:['かさ','ビーカー'],pv:['かず','10の たばと ばら']};
+function zWrap(q,inner,H,aria,title){return '<figure class="zen" role="img" aria-label="'+aria.replace(/"/g,'')+'"><div class="zenh">'+title+'</div><svg viewBox="0 0 400 '+H+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+inner+'</svg></figure>'}
+
+/* 長さ：ものさしテープ */
+function zLenTape(q){
+ const k=q.k,u=U[k],sub=q.kind==='sub',[a0,a1]=q.a,[b0,b1]=q.b,A=a0*10+a1,B=b0*10+b1,T=sub?A:A+B,rem=A-B,D=zdefs();
+ const x0=24,W=352,un=W/Math.max(T,60),X=v=>x0+v*un,y=64,h=48,fs=15;let s=D.svg;
+ const fa=fmt(k,a0,a1),fb=fmt(k,b0,b1);
+ if(sub){
+  s+=zbr(x0,X(T),42,true,'ぜんぶ '+fa,'#b45309',17);
+  s+=zr(X(0),y,X(rem)-X(0),h,ZP.q,null,{r:0})+zr(X(rem),y,X(T)-X(rem),h,D.take,null,{r:0});
+ }else{
+  s+=zr(X(0),y,X(A)-X(0),h,ZP.keep,null,{r:0})+zr(X(A),y,X(T)-X(A),h,D.add,null,{r:0});
+  s+=zbr(X(0),X(A),y+h+12,false,fa,'#b45309',fs)+zbr(X(A),X(T),y+h+12,false,fb,ZP.addS,fs);
+ }
+ for(let i=0;i<=T;i++){const big=i%10===0;s+='<line x1="'+X(i)+'" y1="'+y+'" x2="'+X(i)+'" y2="'+(y+(big?16:i%5===0?11:7))+'" stroke="'+ZP.ink+'" stroke-width="'+(big?1.6:.8)+'" opacity=".75"/>'}
+ for(let c=0;c<Math.ceil(T/10);c++){const e=Math.min(T,(c+1)*10);if((e-c*10)*un>26)s+=zt((X(c*10)+X(e))/2,y+h-8,(c+1)+u.B,{s:13,f:ZP.ink,w:800})}
+ if(sub){const bx=X(rem);s+='<line x1="'+bx+'" y1="'+(y-4)+'" x2="'+bx+'" y2="'+(y+h+4)+'" stroke="'+ZP.takeS+'" stroke-width="3"/>'}
+ else s+='<line x1="'+X(A)+'" y1="'+(y-4)+'" x2="'+X(A)+'" y2="'+(y+h+4)+'" stroke="'+ZP.addS+'" stroke-width="3"/>';
+ s+=zr(x0,y,X(T)-x0,h,'none',ZP.ink,{r:4,sw:2.5});
+ let H;
+ if(sub){
+  s+=zbr(X(0),X(rem),y+h+12,false,'のこり ？',ZP.qS,fs)+zbr(X(rem),X(T),y+h+12,false,'ひく '+fb,ZP.takeS,fs);
+  H=y+h+52;
+  const borrow=a1<b1;
+  if(borrow){
+   const cy=H+8;s+=zr(14,cy,372,92,'#fff8e6',ZP.line,{r:12});
+   s+=zt(200,cy+22,'1'+u.B+' を 10'+u.S+' に くずすと、ひける！',{s:16,w:900,f:'#b45309'});
+   const bx0=34,by=cy+38;s+=zr(bx0,by,70,34,'#ffb347',ZP.keepS,{r:5})+zt(bx0+35,by+23,'1'+u.B,{s:16,w:900});
+   s+='<path d="M112 '+(by+17)+'h26m-8-7 8 7-8 7" stroke="'+ZP.ink+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+   for(let i=0;i<10;i++)s+=zr(150+i*15,by+4,12,26,i<b1-a1?ZP.take:'#ff8787',ZP.takeS,{r:2,sw:1.2});
+   s+=zt(150+75,by+50,'10'+u.S,{s:14,w:800,f:ZP.takeS});
+   
+   H=cy+100;
+  }
+  return zWrap(q,s,H,fa+' から '+fb+' を ひく 図。ぜんぶ '+fa+' の うち、ひく '+fb+' と のこり ？',zName[k][0]+'の ひきざん：ぜんぶ から ひく と のこり ？');
+ }
+ s+=zbr(x0,X(T),42,true,'あわせて ？',ZP.qS,17);
+ H=y+h+52;
+ const carry=a1+b1>=10;
+ if(carry){
+  const cy=H+4;s+=zr(14,cy,372,78,'#fff8e6',ZP.line,{r:12});
+  s+=zt(200,cy+22,u.S+' が 10こ あつまったら 1'+u.B+' に まとまる！',{s:16,w:900,f:'#b45309'});
+  for(let i=0;i<10;i++)s+=zr(40+i*14,cy+34,11,26,'#ff8787',ZP.takeS,{r:2,sw:1.2});
+  s+='<path d="M188 '+(cy+47)+'h26m-8-7 8 7-8 7" stroke="'+ZP.ink+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+  s+=zr(226,cy+32,70,32,'#ffb347',ZP.keepS,{r:5})+zt(261,cy+54,'1'+u.B,{s:16,w:900});
+  s+=zt(200,cy+72,'10'+u.S+' ＝ 1'+u.B,{s:13,w:800,f:ZP.mut});
+  H=cy+86;
+ }
+ return zWrap(q,s,H,fa+' と '+fb+' を あわせる 図。あわせて ？',zName[k][0]+'の たしざん：2つを あわせて ？');
+}
+
+/* かさ：ビーカー */
+function zVol(q){
+ const u=U.vol,sub=q.kind==='sub',[a0,a1]=q.a,[b0,b1]=q.b,A=a0*10+a1,B=b0*10+b1,D=zdefs();
+ const fa=fmt('vol',a0,a1),fb=fmt('vol',b0,b1);
+ const maxV=sub?A:A+B,top=Math.ceil(maxV/10)*10,bx=70,bw=120,by=46,bh=200,Y=v=>by+bh-v/top*bh;let s=D.svg;
+ const lvl=(v,f)=>zr(bx+3,Y(v),bw-6,Y(0)-Y(v)-3,f,null,{r:2});
+ if(sub){s+=lvl(A,ZP.q)+zr(bx+3,Y(A),bw-6,Y(rem0(A,B))-Y(A),D.take,null,{r:0});
+  s+='<line x1="'+(bx-6)+'" y1="'+Y(rem0(A,B))+'" x2="'+(bx+bw+6)+'" y2="'+Y(rem0(A,B))+'" stroke="'+ZP.takeS+'" stroke-width="3" stroke-dasharray="7 4"/>';
+ }else{s+=lvl(A,ZP.keep)+zr(bx+3,Y(A+B),bw-6,Y(A)-Y(A+B),D.add,null,{r:0})}
+ for(let v=0;v<=top;v++){const big=v%10===0;s+='<line x1="'+(bx+bw- (big?22:12))+'" y1="'+Y(v)+'" x2="'+(bx+bw)+'" y2="'+Y(v)+'" stroke="'+ZP.ink+'" stroke-width="'+(big?1.8:1)+'" opacity=".7"/>';if(big&&v>0)s+=zt(bx+bw+6,Y(v)+5,(v/10)+'L',{s:13,a:'start',f:ZP.mut})}
+ s+='<path d="M'+bx+' '+by+'V'+(by+bh)+'H'+(bx+bw)+'V'+by+'" fill="none" stroke="'+ZP.ink+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M'+(bx-6)+' '+by+'h10" stroke="'+ZP.ink+'" stroke-width="3.5" stroke-linecap="round"/>';
+ const lx=bx+bw+34;
+ if(sub){
+  const r=A-B;
+  s+=zt(lx,Y(A)+5,'ぜんぶ '+fa,{s:16,a:'start',f:'#b45309',w:900});
+  s+='<line x1="'+(bx+bw)+'" y1="'+Y(A)+'" x2="'+(lx-4)+'" y2="'+Y(A)+'" stroke="#b45309" stroke-width="2"/>';
+  const my=(Y(A)+Y(r))/2;s+=zt(lx,my+5,'つかう '+fb,{s:16,a:'start',f:ZP.takeS,w:900});
+  s+=zt(lx,(Y(r)+Y(0))/2+6,'のこり ？',{s:20,a:'start',f:ZP.qS,w:900});
+ }else{
+  s+=zt(lx,Y(A+B)-8,'あわせて ？',{s:20,a:'start',f:ZP.qS,w:900});
+  s+='<line x1="'+(bx+bw)+'" y1="'+Y(A+B)+'" x2="'+(lx-4)+'" y2="'+Y(A+B)+'" stroke="'+ZP.qS+'" stroke-width="2"/>';
+  s+=zt(lx,(Y(A+B)+Y(A))/2+5,'たす '+fb,{s:16,a:'start',f:ZP.addS,w:900});
+  s+=zt(lx,(Y(A)+Y(0))/2+5,'はじめ '+fa,{s:16,a:'start',f:'#b45309',w:900});
+ }
+ let H=by+bh+16;
+ const flag=sub?a1<b1:a1+b1>=10;
+ if(flag){
+  const cy=H;s+=zr(14,cy,372,72,'#fff8e6',ZP.line,{r:12});
+  if(sub){s+=zt(200,cy+22,'1L を 10dL に くずすと、つかえる！',{s:16,w:900,f:'#b45309'});
+   s+=zr(60,cy+32,54,30,'#74c0fc',ZP.addS,{r:5})+zt(87,cy+53,'1L',{s:15,w:900});
+  }else{s+=zt(200,cy+22,'dL が 10こ あつまったら 1L！',{s:16,w:900,f:'#b45309'});s+=zr(60,cy+32,54,30,'#74c0fc',ZP.addS,{r:5})+zt(87,cy+53,'1L',{s:15,w:900})}
+  s+='<path d="M124 '+(cy+47)+'h22m-7-6 7 6-7 6" stroke="'+ZP.ink+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+  for(let i=0;i<10;i++)s+=zr(156+i*13,cy+34,10,26,'#a5d8ff',ZP.addS,{r:2,sw:1.2});
+  s+=zt(310,cy+53,'10dL',{s:15,w:900,f:ZP.addS});
+  H=cy+80;
+ }
+ return zWrap(q,s,H,sub?fa+' から '+fb+' を つかう 図。のこり ？':fa+' に '+fb+' を たす 図。あわせて ？','かさの '+(sub?'ひきざん':'たしざん')+'：ビーカーで ぜんたいを みる');
+}
+const rem0=(A,B)=>A-B;
+
+/* くらい：10のたばと ばら */
+function zBundle(x,y){let s=zr(x,y,22,50,'#ffe08a',ZP.pvS,{r:4});for(let i=1;i<5;i++)s+='<line x1="'+(x+i*4.4)+'" y1="'+(y+4)+'" x2="'+(x+i*4.4)+'" y2="'+(y+46)+'" stroke="#d9a400" stroke-width="1.2"/>';
+ s+=zr(x-2,y+20,26,10,'#e8590c',null,{r:2});return s}
+function zDot(x,y,f){return '<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="'+(f||ZP.dot)+'" stroke="#c92a2a" stroke-width="1.3"/>'}
+function zPvGroup(x,y,w,B,S,takenB,takenS,label,col){
+ // returns [svg,height]; bundles in rows of up to 5, dots in rows of 10
+ let s='',cy=y+22;const per=Math.max(1,Math.floor((w-16)/30));
+ for(let i=0;i<B;i++){const r=Math.floor(i/per),c=i%per;const gx=x+10+c*30,gy=cy+r*58;const tk=takenB&&i>=B-takenB;
+  s+=tk?'<g opacity=".45">'+zBundle(gx,gy)+'</g><line x1="'+(gx-2)+'" y1="'+(gy+50)+'" x2="'+(gx+24)+'" y2="'+gy+'" stroke="'+ZP.takeS+'" stroke-width="3"/>':zBundle(gx,gy)}
+ if(B)cy+=Math.ceil(B/per)*58+4;
+ const dper=Math.max(1,Math.floor((w-16)/16));
+ for(let i=0;i<S;i++){const r=Math.floor(i/dper),c=i%dper;const gx=x+12+c*16,gy=cy+8+r*17;const tk=takenS&&i>=S-takenS;
+  s+=zDot(gx,gy,tk?ZP.take:'#ffd43b');if(tk)s+='<line x1="'+(gx-6)+'" y1="'+(gy+6)+'" x2="'+(gx+6)+'" y2="'+(gy-6)+'" stroke="'+ZP.takeS+'" stroke-width="2.5"/>'}
+ if(S)cy+=Math.ceil(S/dper)*17+6;
+ if(!B&&!S)cy+=10;
+ return [s,cy-y]}
+function zPv(q){
+ const sub=q.kind==='sub',[a0,a1]=q.a,[b0,b1]=q.b,na=a0*10+a1,nb=b0*10+b1;let s='';
+ const gw=176,x1=16,x2=208,y0=58;
+ const g1=zPvGroup(x1,y0,gw,a0,a1,0,0),g2=zPvGroup(x2,y0,gw,b0,b1,0,0);
+ const gh=Math.max(g1[1],g2[1],70)+8;
+ s+=zr(x1,y0,gw,gh,sub?'#fff':'#fff7e0','#b45309',{r:12,sw:2.5})+g1[0];
+ s+=zr(x2,y0,gw,gh,sub?'#fff0f0':'#eef7ff',sub?ZP.takeS:ZP.addS,{r:12,sw:2.5,d:sub?'7 5':''})+g2[0];
+ s+=zt(x1+gw/2,y0-24,sub?'ぜんぶ '+na:'ひとつめ '+na,{s:17,w:900,f:'#b45309'});
+ s+=zt(x1+gw/2,y0-6,'たば '+a0+'・ばら '+a1,{s:13,f:ZP.mut});
+ s+=zt(x2+gw/2,y0-24,(sub?'とる ':'たす ')+nb,{s:17,w:900,f:sub?ZP.takeS:ZP.addS});
+ s+=zt(x2+gw/2,y0-6,'たば '+b0+'・ばら '+b1,{s:13,f:ZP.mut});
+ s+=zt(200,y0+gh/2+10,sub?'−':'＋',{s:30,w:900});
+ let H=y0+gh+12;
+ s+=zr(16,H,368,46,ZP.q,ZP.qS,{r:12,sw:2.5,d:'7 5'})+zt(200,H+31,sub?'のこり は ？':'あわせて ？',{s:22,w:900,f:ZP.qS});
+ H+=56;
+ const flag=sub?a1<b1:a1+b1>=10;
+ if(flag){s+=zr(16,H,368,40,'#fff8e6',ZP.line,{r:12})+zt(200,H+26,sub?'ばらが たりない → たば 1こ を ばら 10こ に くずす':'ばらが 10こ 以上 → たば 1こ に まとめる',{s:15,w:900,f:'#b45309'});H+=50}
+ return zWrap(q,s,H,sub?na+' から '+nb+' を とる 図。のこり ？':na+' と '+nb+' を あわせる 図。あわせて ？','かずの '+(sub?'ひきざん':'たしざん')+'：たばと ばらで ぜんたいを みる');
+}
+
+/* たんいの かんけい（換算）の 図 */
+function zUnitStrip(x,y,w,h,n,col,colS,label){let s=zr(x,y,w,h,col,colS,{r:5,sw:2});for(let i=1;i<n;i++)s+='<line x1="'+(x+w*i/n)+'" y1="'+y+'" x2="'+(x+w*i/n)+'" y2="'+(y+h)+'" stroke="'+colS+'" stroke-width="1.2"/>';
+ if(label)s+=zt(x+w/2,y+h/2+6,label,{s:15,w:900});return s}
+function zConv(q){
+ const k=q.k,u=U[k],pv=k==='pv',BN=pv?'たば':u.B,SN=pv?'こ':u.S;let s='',H;
+ const bigCol=k==='vol'?'#74c0fc':'#ffb347',bigS=k==='vol'?ZP.addS:ZP.keepS;
+ if(q.kind==='up'){
+  const n=q.tray.S,full=Math.floor(n/10),rest=n%10;
+  s+=zt(200,26,'ぜんぶ '+n+SN,{s:19,w:900,f:'#b45309'});
+  const gw=66,gp=6,total=(full+(rest?1:0)),sx=(400-total*(gw+gp)+gp)/2;let x=sx;const y=44;
+  for(let g=0;g<full;g++,x+=gw+gp){s+=zr(x-2,y-2,gw+4,50,'none',bigS,{r:7,sw:2.5,d:'6 4'});for(let i=0;i<10;i++)s+=zr(x+i*6.6,y+6,5,30,k==='vol'?'#a5d8ff':'#ff8787',k==='vol'?ZP.addS:ZP.takeS,{r:1.5,sw:1});s+=zt(x+gw/2,y+66,'1'+BN,{s:14,w:900,f:bigS})}
+  if(rest){s+=zr(x-2,y-2,gw+4,50,'none',ZP.mut,{r:7,sw:2,d:'4 4'});for(let i=0;i<rest;i++)s+=zr(x+i*6.6,y+6,5,30,k==='vol'?'#a5d8ff':'#ff8787',k==='vol'?ZP.addS:ZP.takeS,{r:1.5,sw:1});s+=zt(x+gw/2,y+66,'のこり '+rest+SN,{s:13,w:900,f:ZP.mut})}
+  s+=zt(200,y+92,'10'+SN+' で 1'+BN,{s:15,w:900,f:ZP.mut});
+  s+=zr(40,y+104,320,44,ZP.q,ZP.qS,{r:12,sw:2.5,d:'7 5'})+zt(200,y+133,'？ '+BN+' と ？ '+SN,{s:21,w:900,f:ZP.qS});
+  H=y+158;
+  return zWrap(q,s,H,n+SN+' を 10こずつ まとめる 図','10こずつ まとめると ？');
+ }
+ if(q.kind==='down'){
+  const b=q.b,r=q.s;s+=zt(200,26,(pv?'たば '+b+'こ と ばら '+r+'こ':b+BN+r+SN),{s:19,w:900,f:'#b45309'});
+  const bw=Math.min(60,(352-40)/Math.max(1,b)-6),sx=24;let x=sx;const y=42;
+  for(let i=0;i<b;i++,x+=bw+6)s+=pv?(s0=>zBundle(x+bw/2-11,y))():zUnitStrip(x,y,bw,44,10,bigCol,bigS,'1'+BN);
+  s+='<path d="M'+(x+11)+' '+(y+15)+'v14M'+(x+4)+' '+(y+22)+'h14" stroke="'+ZP.ink+'" stroke-width="3" stroke-linecap="round"/>';
+  for(let i=0;i<r;i++)s+=zr(x+26+i*7,y+8,5,28,k==='vol'?'#a5d8ff':'#ff8787',k==='vol'?ZP.addS:ZP.takeS,{r:1.5,sw:1});
+  s+=zt(200,y+66,BN+' 1つ ＝ 10'+SN+' の めもり。ぜんぶで ？ '+SN,{s:15,w:900,f:ZP.mut});
+  s+=zr(60,y+78,280,44,ZP.q,ZP.qS,{r:12,sw:2.5,d:'7 5'})+zt(200,y+107,'ぜんぶで ？ '+SN,{s:21,w:900,f:ZP.qS});
+  H=y+132;
+  return zWrap(q,s,H,b+BN+' と '+r+SN+' を ぜんぶ '+SN+' に する 図','ひとつずつ 10こに わけると ？');
+ }
+ // cmp
+ let A,B,la,lb;
+ if(pv){const m=q.text.match(/たば (\d+)こ と ばら (\d+)こ/);A=+m[1]*10;B=+m[2];la='たば '+m[1]+'こ';lb='ばら '+m[2]+'こ'}
+ else{const m=q.text.match(/^(\S+) と (\S+)、/);la=m[1];lb=m[2];const v=t=>{const a=t.match(/^(\d+)(cm|L)$/);return a?+a[1]*10:+t.match(/^\d+/)[0]};A=v(la);B=v(lb)}
+ const mx=Math.max(A,B,10),W=280,x0=96,un=W/mx;
+ s+=zt(200,24,'おなじ たんいに そろえて、ながさを くらべよう',{s:15,w:900,f:ZP.mut});
+ [[la,A,50,bigCol,bigS],[lb,B,104,k==='vol'?'#a5d8ff':'#ff8787',k==='vol'?ZP.addS:ZP.takeS]].forEach(([l,v,y,c,cs])=>{
+  s+=zt(x0-8,y+22,l,{s:16,a:'end',w:900});s+=zr(x0,y,v*un,32,c,cs,{r:4,sw:2});
+  for(let i=10;i<v;i+=10)s+='<line x1="'+(x0+i*un)+'" y1="'+y+'" x2="'+(x0+i*un)+'" y2="'+(y+32)+'" stroke="'+cs+'" stroke-width="1.4"/>';
+  s+=zt(x0+v*un+6,y+22,pv||true?'':'' ,{});
+ });
+ s+=zt(200,160,(pv?'たば 1こ':'1'+BN)+' ＝ 10'+SN+'（めもりの 1区切り）',{s:14,w:800,f:ZP.mut});
+ s+=zr(90,172,220,40,ZP.q,ZP.qS,{r:12,sw:2.5,d:'7 5'})+zt(200,199,(pv?'おおい':'')+(pv?'のは ？':'おおい／ながいのは ？'),{s:19,w:900,f:ZP.qS});
+ return zWrap(q,s,222,la+' と '+lb+' を くらべる 図','くらべっこ：おなじ たんいで ならべる');
+}
+function zConcept(q){
+ const t=q.text;let s='';const m=t.match(/^1(cm|m|km|L|dL) は 何(mm|cm|m|dL|mL)？/);
+ if(m){const n=parseInt(q.ans,10),big=m[1];
+  s+=zt(200,26,'1'+big+' を わけると？',{s:18,w:900,f:'#b45309'});
+  const col=big==='L'||big==='dL'?'#74c0fc':'#ffb347',cs=big==='L'||big==='dL'?ZP.addS:ZP.keepS;
+  let H;
+  if(n===10){s+=zUnitStrip(30,42,340,50,10,col,cs,'');
+   s+='<path d="M30 100V106H64V100" fill="none" stroke="'+ZP.ink+'" stroke-width="2"/>'+zt(47,122,'1つぶん',{s:12,f:ZP.mut});
+   s+=zt(200,146,'ぜんぶで 何こ に わかれた？',{s:17,w:900});H=160;}
+  else if(n===100){for(let r=0;r<10;r++)s+=zUnitStrip(30,40+r*16,340,13,10,col,cs,'');
+   s+=zt(200,40+160+24,'10この れつが、なんれつ あるかな？',{s:17,w:900});H=40+160+40;}
+  else{for(let g=0;g<10;g++){const gx=26+(g%5)*71,gy=42+Math.floor(g/5)*62;s+=zr(gx,gy,64,54,'#fff8e6',cs,{r:5,sw:1.8});for(let r=0;r<10;r++)s+=zUnitStrip(gx+4,gy+3+r*4.8,56,3.8,10,col,cs,'')}
+   s+=zt(200,42+124+22,'ちいさな ますの まとまりが 10こ。ぜんぶで いくつ？',{s:16,w:900});H=42+124+38;}
+  s+=zr(110,H,180,40,ZP.q,ZP.qS,{r:12,sw:2.5,d:'7 5'})+zt(200,H+27,'？',{s:22,w:900,f:ZP.qS});
+  return zWrap(q,s,H+50,t+' の 図','たんいの かんけいを 図で みる');
+ }
+ s+=zr(30,26,340,80,'#fff8e6',ZP.line,{r:14,sw:2});
+ s+=zUnitStrip(50,46,140,40,10,'#ffb347',ZP.keepS,'1cm')+'<path d="M200 66h20m-7-6 7 6-7 6" stroke="'+ZP.ink+'" stroke-width="2.5" fill="none"/>';
+ for(let i=0;i<10;i++)s+=zr(232+i*12,52,9,28,'#ff8787',ZP.takeS,{r:2,sw:1.2});
+ s+=zt(200,126,'10mm ＝ 1cm、10dL ＝ 1L の ように',{s:15,w:800,f:ZP.mut})+zt(200,148,'10こ で ひとつ上の たんい',{s:15,w:800,f:ZP.mut});
+ s+=zr(110,160,180,40,ZP.q,ZP.qS,{r:12,sw:2.5,d:'7 5'})+zt(200,187,'どれ？ ？',{s:20,w:900,f:ZP.qS});
+ return zWrap(q,s,210,t+' の 図','たんいの ヒント');
+}
+function zenHTML(q){try{
+ if(q.con)return zConcept(q);
+ if(q.cmp)return zConv(q);
+ if(q.kind==='up'||q.kind==='down')return zConv(q);
+ if(q.kind==='add'||q.kind==='sub'){if(q.k==='pv')return zPv(q);if(q.k==='vol')return zVol(q);return zLenTape(q)}
+ if(q.type==='ch')return zConcept(q);
+ return ''}catch(e){return ''}}
+
 function vPlay(){const q=cur(),st=stg(),u=U[q.k],m=S.msg||{t:'n',x:q.intro};
  let h=`<div class="qhead"><b>${st.t}</b><span class="dots">${S.qs.map((_,i)=>`<i class="${i<S.i?(S.res[i]?'d':'n'):''}"></i>`).join('')}</span><button class="btn" data-act="map">マップへ</button></div>
- <div class="q">${q.text}${q.bonus?'<span class="tag">もう1かい</span>':''}</div>`;
+ <div class="q">${q.text}${q.bonus?'<span class="tag">もう1かい</span>':''}</div>`+zenHTML(q);
  if(q.type==='num'){
   h+=trayHTML(q,S.tray);
   h+=`<div class="ans">${q.f.map(f=>`<div class="fld"><button data-act="dec" data-f="${f}" aria-label="へらす" ${S.solved?'disabled':''}>−</button><input id="in-${f}" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="${lab(q,f)}" value="${S.inp[f]}" ${S.solved?'disabled':''}><button data-act="inc" data-f="${f}" aria-label="ふやす" ${S.solved?'disabled':''}>＋</button><span class="u${lab(q,f).length>3?' lng':''}">${lab(q,f)}</span></div>`).join('')}
