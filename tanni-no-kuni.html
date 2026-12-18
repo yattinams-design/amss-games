@@ -63,6 +63,7 @@ p{margin:0 0 10px}
 .bg.pv{width:calc(var(--u)*10);height:40px;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--u) - 1px),rgba(255,255,255,.55) calc(var(--u) - 1px) var(--u)),var(--ok);border-radius:4px;display:grid;place-items:center;font-size:14px;font-weight:900;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
 .sm.pv{width:var(--u);height:40px;background:#94d82d;border-right:1px solid rgba(255,255,255,.8)}
 .empty{color:var(--mute);font-size:15px}
+.foot{max-width:760px;margin:0 auto;padding:0 16px 32px}.amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ans{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px}
 .fld{display:flex;align-items:center;gap:6px}
@@ -163,21 +164,21 @@ details li{margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:520px){.lane{grid-template-columns:4.4em minmax(0,1fr)}.lane .n{font-size:20px}}
 </style>
-<style>.amss-back{position:fixed;left:max(8px,env(safe-area-inset-left,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(20,20,20,.82);color:#fff;font:700 15px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)}.amss-back:focus-visible{outline:3px solid #f0b84a;outline-offset:2px}@media print{.amss-back{display:none}}</style>
 </head>
 <body>
-<a class="amss-back" href="index.html">← ゲーム一覧へ</a>
 <header class="top">
 <svg viewBox="0 0 80 100" aria-hidden="true"><rect x="14" y="8" width="52" height="84" rx="12" fill="#fff3c4" stroke="#2b1d0e" stroke-width="3"/><path d="M14 22h10M14 32h6M14 42h10M14 52h6M14 62h10M14 72h6M14 82h10" stroke="#2b1d0e" stroke-width="2.5"/><circle cx="38" cy="38" r="5" fill="#2b1d0e"/><circle cx="54" cy="38" r="5" fill="#2b1d0e"/><path d="M40 50q6 7 12 0" stroke="#2b1d0e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
 <h1>たんいの くに</h1>
 <span class="pill" id="total">★ 0</span>
 </header>
 <main id="app"><p>よみこみちゅう…</p></main>
+<footer class="foot"><a class="amss-back" href="https://yattinams-design.github.io/amss-games/">← ゲーム一覧へ</a></footer>
 <script>
 {
 const app=document.getElementById('app');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const U={len:{B:'cm',S:'mm',r:10,more:'ながい'},vol:{B:'L',S:'dL',r:10,more:'おおい'},pv:{B:'たば',S:'こ',r:10,more:'おおい',fB:'じゅうの くらい',fS:'いちの くらい',sn:'ばら'}};
+const nB=(k,n)=>k==='pv'?`たば ${n}こ`:n+U[k].B,nS=(k,n)=>k==='pv'?`ばら ${n}こ`:n+U[k].S;
 const lab=(q,f)=>(q.lab&&q.lab[f])||U[q.k]['f'+f]||U[q.k][f];
 const STG=[
  {id:'l1',k:'len',reg:0,t:'mm と cm の なかま',g:'conv'},
@@ -208,15 +209,15 @@ function qConvP(t){
  if(t==='up'){const n=R(11,59),a=Math.floor(n/10),b=n%10;
   return{k:'pv',type:'num',kind:'up',text:`ばらが ${n}こ。10こずつ たばに すると？`,f:['B','S'],ans:[a,b],tray:{B:0,S:n},
    intro:'「10こ まとめる」で たばを つくろう',
-   exp:['10こで 1たば',`${n}こ は 10の たばが ${a}こ と、ばらが ${b}こ`,`じゅうの くらいが ${a}、いちの くらいが ${b} で「${n}」`]}}
+   exp:['ばら 10こで たば 1こ',`${n}こ は 10の たばが ${a}こ と、ばらが ${b}こ`,`じゅうの くらいが ${a}、いちの くらいが ${b} で「${n}」`]}}
  if(t==='down'){const b=R(1,6),s=R(1,9);
   return{k:'pv',type:'num',kind:'down',text:`10の たばが ${b}こ と ばらが ${s}こ。ぜんぶで 何こ？`,f:['S'],lab:{S:'こ'},ans:[b*10+s],tray:{B:b,S:s},b,s,
-   intro:'「1たば ばらす」と 10こに なるよ',
-   exp:[`1たば ＝ 10こ だから、${b}たば ＝ ${b*10}こ`,`${b*10} ＋ ${s} ＝ ${b*10+s}`,`たばの かずが じゅうの くらい、ばらの かずが いちの くらい`]}}
- const x=R(2,7);let d=0;while(!d)d=R(-8,8);const y=x*10+d,A=x+'たば',B=y+'こ',win=d<0?A:B;
+   intro:'「たば 1こを ばらす」と ばら 10こに なるよ',
+   exp:[`たば 1こ ＝ 10こ だから、たば ${b}こ ＝ ${b*10}こ`,`${b*10} ＋ ${s} ＝ ${b*10+s}`,`たばの かずが じゅうの くらい、ばらの かずが いちの くらい`]}}
+ const x=R(2,7);let d=0;while(!d)d=R(-8,8);const y=x*10+d,A=`たば ${x}こ`,B=`ばら ${y}こ`,win=d<0?A:B;
  return{k:'pv',type:'ch',cmp:true,text:`10の たば ${x}こ と ばら ${y}こ、おおいのは どっち？`,ch:shuf([A,B]),ans:win,
-  intro:'たばと ばら、そのままだと くらべにくいね',hint:`1たば ＝ 10こ。${x}たば は 何こかな？`,
-  exp:[`${x}たば ＝ ${x*10}こ`,`${x*10}こ と ${y}こ を くらべると…`,`${win} のほうが おおい！`]}}
+  intro:'たばと ばら、そのままだと くらべにくいね',hint:`たば 1こ ＝ 10こ。たば ${x}こ は 何こかな？`,
+  exp:[`たば ${x}こ ＝ ${x*10}こ`,`${x*10}こ と ${y}こ を くらべると…`,`${win} のほうが おおい！`]}}
 function qAddP(carry,pre){let a0=R(1,4),b0=R(1,4),a1,b1;
  if(carry){a1=R(2,9);b1=R(10-a1,9)}else{a1=R(1,7);b1=R(1,9-a1)}
  if(pre)[a0,a1,b0,b1]=pre;
@@ -232,7 +233,7 @@ function qSubP(borrow,pre){let a0=R(3,8),b0=R(1,a0-1),a1,b1;
  return{k:'pv',type:'num',kind:'sub',text:`${na} − ${nb} は？`,f:['B','S'],ans:[A,S2],tray:{B:a0,S:a1,take:[b0,b1]},a:[a0,a1],b:[b0,b1],
   cap:`${na} から ${nb} を とろう（たば ＝ 10、ばら ＝ 1）`,
   intro:borrow?`ばらが ${b1}こ ないと とれないね。どうする？`:'「とる」を おしてみよう',
-  exp:(borrow?[`いちの くらい： ${a1} から ${b1} は ひけない`,`1たば ばらして 10こに → じゅうが ${a0-1}、いちが ${a1+10}`,`いちの くらい： ${a1+10} − ${b1} ＝ ${S2}`,`じゅうの くらい： ${a0-1} − ${b0} ＝ ${A}`]:[`いちの くらい： ${a1} − ${b1} ＝ ${S2}`,`じゅうの くらい： ${a0} − ${b0} ＝ ${A}`]).concat([`こたえ ${t}`])}}
+  exp:(borrow?[`いちの くらい： ${a1} から ${b1} は ひけない`,`たば 1こを ばらして 10こに → じゅうが ${a0-1}、いちが ${a1+10}`,`いちの くらい： ${a1+10} − ${b1} ＝ ${S2}`,`じゅうの くらい： ${a0-1} − ${b0} ＝ ${A}`]:[`いちの くらい： ${a1} − ${b1} ＝ ${S2}`,`じゅうの くらい： ${a0} − ${b0} ＝ ${A}`]).concat([`こたえ ${t}`])}}
 function qLink(){const out=[];
  [['add',qAddP,qAdd,'＋'],['sub',qSubP,qSub,'−']].forEach(([kd,fp,fl,op])=>{const p=fp(true),d=[p.a[0],p.a[1],p.b[0],p.b[1]],l=fl('len',true,d);
   p.intro='あれ？ さっきの もんだいと くらべてみて！';
@@ -473,11 +474,11 @@ function trayHTML(q,t){const u=U[q.k],nb=anim?.B||0,ns=anim?.S||0;
  let sm='',idx=0;for(let g=0;g<Math.ceil(t.S/10);g++){const n=Math.min(10,t.S-g*10);let c='';for(let j=0;j<n;j++,idx++)c+=`<i class="sm ${q.k}${idx>=t.S-ns?' pop':''}"></i>`;sm+=`<span class="grp${n===10?' full':''}" data-n="10">${c}</span>`}
  const tk=t.take;
  return `<div class="tray"><div class="cap">${q.cap||'ブロックを うごかして かんがえよう'}</div>
- <div class="lane"><div class="n">${t.B}${u.B}<small>${({len:'1cm ブロック',vol:'1L ます',pv:'10の たば'})[q.k]}</small></div><div class="row" id="rowB">${big||'<span class="empty">なし</span>'}</div></div>
+ <div class="lane"><div class="n">${q.k==='pv'?t.B+'こ':t.B+u.B}<small>${({len:'1cm ブロック',vol:'1L ます',pv:'10の たば'})[q.k]}</small></div><div class="row" id="rowB">${big||'<span class="empty">なし</span>'}</div></div>
  <div class="lane"><div class="n">${t.S}${u.S}<small>${({len:'1mm ぼう',vol:'1dL カップ',pv:'1の ばら'})[q.k]}</small></div><div class="row" id="rowS">${sm||'<span class="empty">なし</span>'}</div></div>
  <div class="tools">
- <button class="btn${t.S>=10?' hot':''}" data-act="merge" ${t.S>=10?'':'disabled'}>10${u.S} → 1${u.B} にまとめる</button>
- <button class="btn" data-act="split" ${t.B>=1?'':'disabled'}>1${u.B} → 10${u.S} にばらす</button>
+ <button class="btn${t.S>=10?' hot':''}" data-act="merge" ${t.S>=10?'':'disabled'}>${nS(q.k,10)} → ${nB(q.k,1)} に まとめる</button>
+ <button class="btn" data-act="split" ${t.B>=1?'':'disabled'}>${nB(q.k,1)} → ${nS(q.k,10)} に ばらす</button>
  ${tk&&!t.taken?`<button class="btn hot" data-act="take">${fmt(q.k,tk[0],tk[1])} を とる</button>`:''}
  <button class="btn" data-act="reset">もとに もどす</button></div></div>`}
 
@@ -595,14 +596,14 @@ function solve(good){const q=cur();S.solved=true;S.res[S.i]=good&&S.tries===0;
  say(good?'ok':'ng',good?praise(q):`こたえは ${ansTxt(q)}。いっしょに たしかめよう。${similar(q)?'この あと「にた もんだいで もう1かい」が できるよ':''}`)}
 function hint(q,v){const u=U[q.k];
  if(q.k==='pv'&&q.kind!=='down'&&q.kind!=='up'){
-  if(v[0]*10+v[1]===q.ans[0]*10+q.ans[1]&&v[1]>=10)return `おしい！ いちの くらいが ${v[1]}。10こで 1たばに まとめて、じゅうの くらいへ`;
+  if(v[0]*10+v[1]===q.ans[0]*10+q.ans[1]&&v[1]>=10)return `おしい！ いちの くらいが ${v[1]}。10こで たば 1こに まとめて、じゅうの くらいへ`;
   if(q.kind==='add')return 'いちの くらいどうし、じゅうの くらいどうしを たそう。いちの くらいが 10を こえたら くりあがり！';
-  return q.a[1]<q.b[1]?'いちの くらいが たりないね。1たばを ばらして 10こに してから ひこう':'いちの くらいどうし、じゅうの くらいどうしを ひこう'}
- if(q.kind==='down')return v[0]===q.b+q.s?`おしい！ 1${u.B} は 10${u.S}。${q.b}${u.B} は 何${u.S}かな？`:`1${u.B} = 10${u.S}。「ばらす」で ためしてみよう`;
- if(v[0]*10+v[1]===q.ans[0]*10+q.ans[1]&&v[1]>=10)return `おしい！ ${v[1]}${u.S} は ${Math.floor(v[1]/10)}${u.B}${v[1]%10}${u.S}。10${u.S}で 1${u.B}に まとめよう`;
+  return q.a[1]<q.b[1]?'いちの くらいが たりないね。たば 1こを ばらして 10こに してから ひこう':'いちの くらいどうし、じゅうの くらいどうしを ひこう'}
+ if(q.kind==='down')return v[0]===q.b+q.s?`おしい！ ${nB(q.k,1)} は ${nS(q.k,10)}。${nB(q.k,q.b)} は 何${u.S}かな？`:`${nB(q.k,1)} = ${nS(q.k,10)}。「ばらす」で ためしてみよう`;
+ if(v[0]*10+v[1]===q.ans[0]*10+q.ans[1]&&v[1]>=10)return `おしい！ ${nS(q.k,v[1])} は ${nB(q.k,Math.floor(v[1]/10))} と ${nS(q.k,v[1]%10)}。${nS(q.k,10)}で ${nB(q.k,1)}に まとめよう`;
  if(q.kind==='add')return `${u.S}どうし、${u.B}どうしを たそう。${u.S}が 10を こえたら くりあがり！`;
  if(q.kind==='sub')return q.a[1]<q.b[1]?`${u.S}が たりないね。1${u.B}を ばらして 10${u.S}に してから ひこう`:`${u.S}どうし、${u.B}どうしを ひこう`;
- return `10${u.S}で 1${u.B}。「まとめる」を おしてみよう`}
+ return `${nS(q.k,10)}で ${nB(q.k,1)}。「まとめる」を おしてみよう`}
 function check(){const q=cur();if(S.solved)return;
  if(q.f.every(f=>S.inp[f]==='')){say('n','こたえを いれてね');return render()}
  const v=q.f.map(f=>parseInt(S.inp[f]||'0',10));
@@ -669,10 +670,10 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b
  if(a==='next'){S.i++;if(S.i>=S.qs.length){const mi=mainIdx(),n=mi.filter(i=>S.res[i]).length,s=stars(n,mi.length);S.stars[S.st]=Math.max(S.stars[S.st]||0,s);save();LOG.r.push({ts:Date.now(),d:today(),st:S.st,stars:s,n,rl:S.qs.map((_,i)=>S.rl[i]??0),asked:S.asked||0,again:S.again||0,againOk:S.qs.filter((x,i)=>x.bonus&&S.res[i]).length});LOG.r=LOG.r.slice(-200);saveLog();S.view='done'}else load();render();return scrollTo(0,0)}
  if(a==='pick'){const c=b.dataset.c;if(S.solved)return;if(c===q.ans)solve(true);else{S.tries++;S.wrong.push(c);if(S.wrong.length>=q.ch.length-1)solve(false);else say('ng',q.hint)}return render()}
  if(a==='inc'||a==='dec'){const f=b.dataset.f,v=parseInt(S.inp[f]||'0',10)+(a==='inc'?1:-1);S.inp[f]=String(Math.max(0,Math.min(999,v)));return render()}
- if(a==='merge'&&t.S>=10){S.did.merge=1;const g=document.querySelector('#rowS .grp.full');return flyThen(g?[g]:[],()=>{t.S-=10;t.B++;anim={B:1};say('n',`10${U[q.k].S} が 1${U[q.k].B} に なったよ！`);render()})}
- if(a==='split'&&t.B>=1){S.did.split=1}if(a==='split'&&t.B>=1)return flyThen(lastN('#rowB',1),()=>{t.B--;t.S+=10;anim={S:10};say('n',`1${U[q.k].B} を ばらすと 10${U[q.k].S}！`);render()});
+ if(a==='merge'&&t.S>=10){S.did.merge=1;const g=document.querySelector('#rowS .grp.full');return flyThen(g?[g]:[],()=>{t.S-=10;t.B++;anim={B:1};say('n',`${nS(q.k,10)} が ${nB(q.k,1)} に なったよ！`);render()})}
+ if(a==='split'&&t.B>=1){S.did.split=1}if(a==='split'&&t.B>=1)return flyThen(lastN('#rowB',1),()=>{t.B--;t.S+=10;anim={S:10};say('n',`${nB(q.k,1)} を ばらすと ${nS(q.k,10)}！`);render()});
  if(a==='take'&&t.take&&!t.taken){const[tb,ts]=t.take,u=U[q.k];
-  if(t.S<ts){say('ng',`${u.sn||u.S}が ${ts}こ いるけど ${t.S}こ しか ないよ。1${u.B}を ばらしてみよう`);return render()}
+  if(t.S<ts){say('ng',`${u.sn||u.S}が ${ts}こ いるけど ${t.S}こ しか ないよ。${nB(q.k,1)}を ばらしてみよう`);return render()}
   if(t.B<tb){say('ng',`${u.B}が たりないよ。${u.S}を まとめて もどそう`);return render()}
   S.did.take=1;return flyThen(lastN('#rowB',tb).concat(lastN('#rowS',ts)),()=>{t.B-=tb;t.S-=ts;t.taken=true;say('n',`とったよ！ のこりは いくつかな？`);render()})}
  if(a==='reset'){S.tray={...q.tray,taken:false};say('n','もとに もどしたよ');return render()}
