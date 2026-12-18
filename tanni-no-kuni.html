@@ -60,6 +60,8 @@ p{margin:0 0 10px}
 .sm.len{width:var(--u);height:40px;background:var(--mm);border-right:1px solid rgba(255,255,255,.7)}
 .bg.vol{width:52px;height:92px;border:3px solid #0b4f8a;border-radius:3px 3px 8px 8px;background:repeating-linear-gradient(0deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.6) calc(10% - 1px) 10%),linear-gradient(var(--wl),var(--w));display:grid;place-items:center;color:#fff;font-weight:900;text-shadow:0 1px 0 rgba(0,0,0,.35)}
 .sm.vol{width:22px;height:30px;margin-right:3px;border:2px solid #0b4f8a;border-top:0;border-radius:0 0 7px 7px;background:linear-gradient(transparent 25%,var(--wl) 25%,var(--w))}
+.bg.pv{width:calc(var(--u)*10);height:40px;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--u) - 1px),rgba(255,255,255,.55) calc(var(--u) - 1px) var(--u)),var(--ok);border-radius:4px;display:grid;place-items:center;font-size:14px;font-weight:900;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.sm.pv{width:var(--u);height:40px;background:#94d82d;border-right:1px solid rgba(255,255,255,.8)}
 .empty{color:var(--mute);font-size:15px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ans{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px}
@@ -67,6 +69,7 @@ p{margin:0 0 10px}
 .fld button{width:44px;height:50px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:22px;font-weight:900}
 .fld input{width:76px;height:58px;font:inherit;font-size:30px;font-weight:900;text-align:center;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink)}
 .fld .u{font-size:26px;font-weight:900;min-width:1.6em}
+.fld .u.lng{font-size:18px;white-space:nowrap}
 .say{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
 .say svg{width:54px;flex:none}
 .say p{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 14px;margin:0;font-weight:700;font-size:18px}
@@ -164,7 +167,8 @@ details li{margin-bottom:6px}
 {
 const app=document.getElementById('app');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const U={len:{B:'cm',S:'mm',r:10,more:'ながい'},vol:{B:'L',S:'dL',r:10,more:'おおい'}};
+const U={len:{B:'cm',S:'mm',r:10,more:'ながい'},vol:{B:'L',S:'dL',r:10,more:'おおい'},pv:{B:'たば',S:'こ',r:10,more:'おおい',fB:'じゅうの くらい',fS:'いちの くらい',sn:'ばら'}};
+const lab=(q,f)=>(q.lab&&q.lab[f])||U[q.k]['f'+f]||U[q.k][f];
 const STG=[
  {id:'l1',k:'len',reg:0,t:'mm と cm の なかま',g:'conv'},
  {id:'l2',k:'len',reg:0,t:'ながさの たしざん',g:'add'},
@@ -172,20 +176,63 @@ const STG=[
  {id:'v1',k:'vol',reg:1,t:'dL と L の なかま',g:'conv'},
  {id:'v2',k:'vol',reg:1,t:'かさの たしざん',g:'add'},
  {id:'v3',k:'vol',reg:1,t:'かさの ひきざん',g:'sub'},
+ {id:'p1',k:'pv',reg:3,t:'10の たばと ばら',g:'conv'},
+ {id:'p2',k:'pv',reg:3,t:'2けたの たしざん',g:'add'},
+ {id:'p3',k:'pv',reg:3,t:'2けたの ひきざん',g:'sub'},
+ {id:'p4',k:'pv',reg:3,t:'cm と おなじ？ くらべっこ',g:'link'},
  {id:'c1',k:'len',reg:2,t:'たんいの なぞ クイズ',g:'concept'}
 ];
 const REG=[
  {n:'ながさの もり',d:'1cm は 10mm。ものさしの木が ならぶ もり'},
  {n:'かさの みずうみ',d:'1L は 10dL。カップで 水を はかろう'},
- {n:'たんいの とう',d:'mm から km まで。たんいの ひみつを さがそう'}
+ {n:'たんいの とう',d:'mm から km まで。たんいの ひみつを さがそう'},
+ {n:'くらいの へや',d:'10の たばと ばら。じゅうの くらい・いちの くらいも おなじ しくみ'}
 ];
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const fmt=(k,b,s)=>{const u=U[k];return (b?b+u.B:'')+(s||!b?s+u.S:'')};
+const fmt=(k,b,s)=>{if(k==='pv')return String(b*10+s);const u=U[k];return (b?b+u.B:'')+(s||!b?s+u.S:'')};
 const ansTxt=q=>q.type==='ch'?q.ans:q.kind==='down'?q.ans[0]+U[q.k].S:fmt(q.k,q.ans[0],q.ans[1]);
 
 /* ---------- もんだい ---------- */
-function qConv(k,t){const u=U[k];
+function qConvP(t){
+ if(t==='up'){const n=R(11,59),a=Math.floor(n/10),b=n%10;
+  return{k:'pv',type:'num',kind:'up',text:`ばらが ${n}こ。10こずつ たばに すると？`,f:['B','S'],ans:[a,b],tray:{B:0,S:n},
+   intro:'「10こ まとめる」で たばを つくろう',
+   exp:['10こで 1たば',`${n}こ は 10の たばが ${a}こ と、ばらが ${b}こ`,`じゅうの くらいが ${a}、いちの くらいが ${b} で「${n}」`]}}
+ if(t==='down'){const b=R(1,6),s=R(1,9);
+  return{k:'pv',type:'num',kind:'down',text:`10の たばが ${b}こ と ばらが ${s}こ。ぜんぶで 何こ？`,f:['S'],lab:{S:'こ'},ans:[b*10+s],tray:{B:b,S:s},b,s,
+   intro:'「1たば ばらす」と 10こに なるよ',
+   exp:[`1たば ＝ 10こ だから、${b}たば ＝ ${b*10}こ`,`${b*10} ＋ ${s} ＝ ${b*10+s}`,`たばの かずが じゅうの くらい、ばらの かずが いちの くらい`]}}
+ const x=R(2,7);let d=0;while(!d)d=R(-8,8);const y=x*10+d,A=x+'たば',B=y+'こ',win=d<0?A:B;
+ return{k:'pv',type:'ch',text:`10の たば ${x}こ と ばら ${y}こ、おおいのは どっち？`,ch:shuf([A,B]),ans:win,
+  intro:'たばと ばら、そのままだと くらべにくいね',hint:`1たば ＝ 10こ。${x}たば は 何こかな？`,
+  exp:[`${x}たば ＝ ${x*10}こ`,`${x*10}こ と ${y}こ を くらべると…`,`${win} のほうが おおい！`]}}
+function qAddP(carry,pre){let a0=R(1,4),b0=R(1,4),a1,b1;
+ if(carry){a1=R(2,9);b1=R(10-a1,9)}else{a1=R(1,7);b1=R(1,9-a1)}
+ if(pre)[a0,a1,b0,b1]=pre;
+ const s=a1+b1,t=(a0+b0)*10+s,A=Math.floor(t/10),S2=t%10,na=a0*10+a1,nb=b0*10+b1;
+ return{k:'pv',type:'num',kind:'add',text:`${na} ＋ ${nb} は？`,f:['B','S'],ans:[A,S2],tray:{B:a0+b0,S:s},a:[a0,a1],b:[b0,b1],
+  cap:`${na} と ${nb} を ぜんぶ あわせたよ（たば ＝ 10、ばら ＝ 1）`,
+  intro:carry?'ばらが 10こ いじょう あるね。たばに できるかな？':'ばらどうし、たばどうしを かぞえよう',
+  exp:[`いちの くらい： ${a1} ＋ ${b1} ＝ ${s}`].concat(carry?[`${s} は 10が 1こ と ${s-10}（くりあがり！）`,`じゅうの くらい： ${a0} ＋ ${b0} ＋ 1 ＝ ${A}`]:[`じゅうの くらい： ${a0} ＋ ${b0} ＝ ${A}`],[`こたえ ${t}`])}}
+function qSubP(borrow,pre){let a0=R(3,8),b0=R(1,a0-1),a1,b1;
+ if(borrow){a1=R(0,7);b1=R(a1+1,9)}else{a1=R(2,9);b1=R(1,a1)}
+ if(pre)[a0,a1,b0,b1]=pre;
+ const na=a0*10+a1,nb=b0*10+b1,t=na-nb,A=Math.floor(t/10),S2=t%10;
+ return{k:'pv',type:'num',kind:'sub',text:`${na} − ${nb} は？`,f:['B','S'],ans:[A,S2],tray:{B:a0,S:a1,take:[b0,b1]},a:[a0,a1],b:[b0,b1],
+  cap:`${na} から ${nb} を とろう（たば ＝ 10、ばら ＝ 1）`,
+  intro:borrow?`ばらが ${b1}こ ないと とれないね。どうする？`:'「とる」を おしてみよう',
+  exp:(borrow?[`いちの くらい： ${a1} から ${b1} は ひけない`,`1たば ばらして 10こに → じゅうが ${a0-1}、いちが ${a1+10}`,`いちの くらい： ${a1+10} − ${b1} ＝ ${S2}`,`じゅうの くらい： ${a0-1} − ${b0} ＝ ${A}`]:[`いちの くらい： ${a1} − ${b1} ＝ ${S2}`,`じゅうの くらい： ${a0} − ${b0} ＝ ${A}`]).concat([`こたえ ${t}`])}}
+function qLink(){const out=[];
+ [['add',qAddP,qAdd,'＋'],['sub',qSubP,qSub,'−']].forEach(([kd,fp,fl,op])=>{const p=fp(true),d=[p.a[0],p.a[1],p.b[0],p.b[1]],l=fl('len',true,d);
+  p.intro='あれ？ さっきの もんだいと くらべてみて！';
+  p.exp=p.exp.concat([`さっきの ${fmt('len',d[0],d[1])} ${op} ${fmt('len',d[2],d[3])} と おなじ ならび！ cm が じゅうの くらい、mm が いちの くらい`]);
+  out.push(l,p)});
+ out.push({k:'pv',type:'ch',text:'cm と mm の けいさんと、2けたの けいさん。なんで おなじ こたえに なるの？',ch:shuf(['10こで ひとつ上に まとまる から','たまたま おなじ だった','すうじが にている から']),ans:'10こで ひとつ上に まとまる から',
+  intro:'ブロックの うごかしかたを おもいだしてみて',hint:'「まとめる」「ばらす」で、なんこで ひとつ上に いったかな？',
+  exp:['cm と mm も、じゅうの くらいと いちの くらいも、10こ あつまると ひとつ上へ。おなじ しくみ だから、こたえの かずも おなじに なるんだ！']});
+ return out}
+function qConv(k,t){if(k==='pv')return qConvP(t);const u=U[k];
  if(t==='up'){const n=R(11,59),a=Math.floor(n/10),b=n%10;
   return{k,type:'num',kind:'up',text:`${n}${u.S} は 何${u.B} 何${u.S}？`,f:['B','S'],ans:[a,b],tray:{B:0,S:n},
    intro:`「10こ まとめる」で ${u.S}を ${u.B}に かえてみよう`,
@@ -198,15 +245,17 @@ function qConv(k,t){const u=U[k];
  return{k,type:'ch',text:`${A} と ${B}、${u.more}のは どっち？`,ch:shuf([A,B]),ans:win,
   intro:`たんいが ちがうと くらべにくいね。そろえてみよう`,hint:`1${u.B} = 10${u.S}。${A} は 何${u.S}かな？`,
   exp:[`${A} = ${x*10}${u.S}`,`${x*10}${u.S} と ${y}${u.S} を くらべると…`,`${win} のほうが ${u.more}！`]}}
-function qAdd(k,carry){const u=U[k];let a0=R(1,5),b0=R(1,4),a1,b1;
+function qAdd(k,carry,pre){if(k==='pv')return qAddP(carry,pre);const u=U[k];let a0=R(1,5),b0=R(1,4),a1,b1;
  if(carry){a1=R(2,9);b1=R(10-a1,9)}else{a1=R(1,7);b1=R(1,9-a1)}
+ if(pre)[a0,a1,b0,b1]=pre;
  const s=a1+b1,t=(a0+b0)*10+s,A=Math.floor(t/10),S2=t%10;
  return{k,type:'num',kind:'add',text:`${fmt(k,a0,a1)} ＋ ${fmt(k,b0,b1)} は？`,f:['B','S'],ans:[A,S2],tray:{B:a0+b0,S:s},a:[a0,a1],b:[b0,b1],
   cap:`${fmt(k,a0,a1)} と ${fmt(k,b0,b1)} を ぜんぶ あわせたよ`,
   intro:carry?`${u.S}が 10こ いじょう あるね。まとめられるかな？`:`${u.S}どうし、${u.B}どうしを かぞえよう`,
   exp:[`${u.S}どうし： ${a1} ＋ ${b1} ＝ ${s}${u.S}`].concat(carry?[`${s}${u.S} は 1${u.B} と ${s-10}${u.S}（くりあがり！）`,`${u.B}どうし： ${a0} ＋ ${b0} ＋ 1 ＝ ${A}${u.B}`]:[`${u.B}どうし： ${a0} ＋ ${b0} ＝ ${A}${u.B}`],[`こたえ ${fmt(k,A,S2)}`])}}
-function qSub(k,borrow){const u=U[k];let a0=R(3,8),b0=R(1,a0-1),a1,b1;
+function qSub(k,borrow,pre){if(k==='pv')return qSubP(borrow,pre);const u=U[k];let a0=R(3,8),b0=R(1,a0-1),a1,b1;
  if(borrow){a1=R(0,7);b1=R(a1+1,9)}else{a1=R(2,9);b1=R(1,a1)}
+ if(pre)[a0,a1,b0,b1]=pre;
  const t=a0*10+a1-(b0*10+b1),A=Math.floor(t/10),S2=t%10;
  return{k,type:'num',kind:'sub',text:`${fmt(k,a0,a1)} − ${fmt(k,b0,b1)} は？`,f:['B','S'],ans:[A,S2],tray:{B:a0,S:a1,take:[b0,b1]},a:[a0,a1],b:[b0,b1],
   cap:`${fmt(k,a0,a1)} から ${fmt(k,b0,b1)} を とろう`,
@@ -228,13 +277,14 @@ function build(st){
  if(st.g==='conv')return shuf(['up','down','cmp','up','down']).map(t=>qConv(st.k,t));
  if(st.g==='add')return[qAdd(st.k,false),qAdd(st.k,true),qAdd(st.k,true),qAdd(st.k,true),qAdd(st.k,true)];
  if(st.g==='sub')return[qSub(st.k,false),qSub(st.k,true),qSub(st.k,true),qSub(st.k,true),qSub(st.k,true)];
+ if(st.g==='link')return qLink();
  return shuf(shuf(CON.slice()).slice(0,4).concat([qConv('len','cmp'),qConv('vol','cmp')]));
 }
 
 /* ---------- ふりかえり ---------- */
 const WAYS={num:['なんとなく','ブロックを うごかした','10の まとまりで かんがえた','あたまの なかで できた'],ch:['なんとなく','おぼえていた','たんいを そろえて くらべた']};
-const KN={up:'mm・dL → 大きい たんい',down:'大きい たんい → mm・dL',add:'たしざん',sub:'ひきざん',ch:'くらべる・クイズ'};
-const wk=q=>q.type==='ch'?'ch':'num',key=q=>q.type==='ch'?'ch':q.kind;
+const KN={up:'mm・dL → 大きい たんい',down:'大きい たんい → mm・dL',add:'たしざん',sub:'ひきざん',pup:'ばら → 10の たば',pdown:'10の たば → ばら',padd:'2けたの たしざん',psub:'2けたの ひきざん',ch:'くらべる・クイズ'};
+const wk=q=>q.type==='ch'?'ch':'num',key=q=>q.type==='ch'?'ch':(q.k==='pv'?'p':'')+q.kind;
 let LOG={q:[],r:[]};
 try{const l=JSON.parse(localStorage.getItem('tanni-log'));if(l&&l.q&&l.r)LOG=l}catch(e){}
 const saveLog=()=>{try{localStorage.setItem('tanni-log',JSON.stringify(LOG))}catch(e){}};
@@ -362,6 +412,9 @@ function sceneSVG(i){
   return `<svg viewBox="0 0 300 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="140" fill="#bfe6ff"/><circle cx="262" cy="26" r="15" fill="#ffd84d"/><path d="M0 98q60-30 120-8t110-6 70 10v46H0z" fill="#8fd16a"/>${t}<rect y="124" width="300" height="16" fill="#ffc83d"/>${r}</svg>`}
  if(i===1){let c='';[40,62,84].forEach(x=>c+=`<path d="M${x} 104h16l-2 20h-12z" fill="#74c0fc" stroke="#0b4f8a" stroke-width="2"/>`);
   return `<svg viewBox="0 0 300 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="140" fill="#d3efff"/><path d="M0 60q40-26 90-6t80-10 130 8v30H0z" fill="#a7d98a"/><path d="M0 76q75-14 150 0t150 0v64H0z" fill="#1c7ed6"/><path d="M20 96q10-6 20 0M230 92q10-6 20 0M150 124q10-6 20 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="translate(170 30) rotate(-6)"><rect width="46" height="62" rx="3" fill="#74c0fc" stroke="#0b4f8a" stroke-width="3"/><path d="M0 12h46M0 24h46M0 36h46M0 48h46" stroke="#fff" stroke-width="1.5" opacity=".7"/><text x="23" y="38" text-anchor="middle" font-size="20" font-weight="900" fill="#fff" font-family="sans-serif">1L</text></g>${c}</svg>`}
+ if(i===3){let t='';[46,68,90].forEach(x=>{t+=`<rect x="${x}" y="28" width="16" height="90" rx="2" fill="#2f9e44" stroke="#2b1d0e" stroke-width="2"/>`;for(let k=1;k<10;k++)t+=`<path d="M${x} ${28+k*9}h16" stroke="#fff" stroke-width="1" opacity=".6"/>`});
+  for(let k=0;k<5;k++)t+=`<rect x="${120+k*13}" y="105" width="11" height="11" rx="2" fill="#94d82d" stroke="#2b1d0e" stroke-width="1.5"/>`;
+  return `<svg viewBox="0 0 300 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="140" fill="#e3f7d9"/><rect y="118" width="300" height="22" fill="#c9a26b"/>${t}<text x="236" y="86" text-anchor="middle" font-size="60" font-weight="900" fill="#2b1d0e" font-family="sans-serif">35</text><text x="212" y="108" text-anchor="middle" font-size="12" font-weight="900" fill="#2f9e44" font-family="sans-serif">じゅう</text><text x="258" y="108" text-anchor="middle" font-size="12" font-weight="900" fill="#2f9e44" font-family="sans-serif">いち</text></svg>`}
  const bl=[['km',150,34,'#e5383b'],['m',110,28,'#1c7ed6'],['cm',74,24,'#ff8c1a'],['mm',44,20,'#ffc83d']];let y=126,t='';
  bl.forEach(([n,w,h,f])=>{y-=h;t+=`<rect x="${150-w/2}" y="${y}" width="${w}" height="${h}" rx="4" fill="${f}" stroke="#2b1d0e" stroke-width="2"/><text x="150" y="${y+h/2+6}" text-anchor="middle" font-size="${h*.62}" font-weight="900" fill="${f==='#ffc83d'?'#2b1d0e':'#fff'}" font-family="sans-serif">${n}</text>`});
  return `<svg viewBox="0 0 300 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="140" fill="#ffe2b8"/><circle cx="60" cy="40" r="22" fill="#ffb347"/><path d="M0 120q80-16 150 0t150 0v20H0z" fill="#e7b778"/>${t}<path d="M150 ${y}v-18" stroke="#2b1d0e" stroke-width="2"/><path d="M150 ${y-18}h22l-6 6 6 6h-22" fill="#e5383b"/></svg>`}
@@ -369,12 +422,13 @@ function sceneSVG(i){
 /* ---------- がめん ---------- */
 function vMap(){
  return `<div class="hero">${mas('ok')}<div><p>こんにちは、ぼく ハカルン！<br>きょうは どこへ いく？</p><button class="btn" data-act="note" style="margin-top:8px">ふりかえり ノート</button></div></div>
- <div class="regs">${REG.map((r,i)=>`<section class="reg">${sceneSVG(i)}<div><h2>${r.n}</h2><p class="mute">${r.d}</p>
+ <div class="regs">${[0,1,3,2].map(i=>{const r=REG[i];return `<section class="reg">${sceneSVG(i)}<div><h2>${r.n}</h2><p class="mute">${r.d}</p>
  ${STG.filter(s=>s.reg===i).map(s=>`<button class="sb" data-act="go" data-id="${s.id}"><span>${s.t}</span><small>${starStr(S.stars[s.id]||0)}</small></button>`).join('')}
- ${i===2?`<button class="sb" data-act="zukan"><span>たんいって なに？（たいけん）</span></button><button class="sb" data-act="why"><span>なんで？の かいだん</span><small style="color:inherit;-webkit-text-stroke:0;font-size:15px">${LOG.why.done}/${WHY.length}だん</small></button>`:''}</div></section>`).join('')}</div>
+ ${i===2?`<button class="sb" data-act="zukan"><span>たんいって なに？（たいけん）</span></button><button class="sb" data-act="why"><span>なんで？の かいだん</span><small style="color:inherit;-webkit-text-stroke:0;font-size:15px">${LOG.why.done}/${WHY.length}だん</small></button>`:''}</div></section>`}).join('')}</div>
  <details><summary>おうちの方へ</summary><ul>
  <li>単位のちがう計算は「同じ単位どうしで計算」→「小さい単位が10こ以上なら大きい単位に1つ繰り上げる」の2段です。ブロックの「10こ まとめる」「1こ ばらす」で、繰り上がり・繰り下がりを手で動かして確かめられます。</li>
  <li>3cm5mm＝35mm は、十の位が3・一の位が5の「35」と同じしくみです（「たんいって なに？」の最後で見られます）。位取りにつまずいている場合もここがつながります。</li>
+ <li>「くらいの へや」は、同じブロック操作で2けたのたし算・ひき算をします（たば＝十の位、ばら＝一の位）。最後の「くらべっこ」では cm・mm の問題のすぐあとに同じ数字の2けたの問題が出て、「同じしくみだ」と自分で気づけるようにしています。</li>
  <li>身近な目安：1円玉の直径は 2cm（20mm）、牛乳パックは 1L＝10dL、給食の牛乳は 200mL＝2dL。実物と並べると量の感覚がつきます。</li>
  <li>1問ごとに「どうやって かんがえた？」を選びます。前に同じ種類の問題を解いたときの選び方と比べて、考え方の変化をハカルンが言葉で返します。「ふりかえり ノート」で、問題の種類ごとに最初の考え方と今の考え方を並べて見られます。「なんとなく」から「10の まとまりで」に変わった日が、自分の考え方に気づけた日です。正解したかどうかより、そこをほめてあげてください。</li>
  <li>「なんで？の かいだん」は、単位の「なんで？」をたどって、10進法・位取り・「まとまったら上へ」という共通の構造、そして自分できまりを作るところまで5段で上がります。各段は「予想 → 試す → 気づきを選ぶ → 次の問い」の順で、ハカルンは答えを先に言いません。予想と結果のずれに気づくこと、自分の「なんで？」を書くことがメタ認知の練習になります。書いた言葉は「ふりかえり ノート」に残ります。</li>
@@ -382,12 +436,12 @@ function vMap(){
  <li>星は「1回目で正解した数」で決まります。3回まちがえると答えと考え方が出るので、そこを一緒に読んであげてください。星はこの端末だけに保存されます。</li></ul></details>`}
 
 function trayHTML(q,t){const u=U[q.k],nb=anim?.B||0,ns=anim?.S||0;
- let big='';for(let i=0;i<t.B;i++)big+=`<i class="bg ${q.k}${i>=t.B-nb?' pop':''}">1${u.B}</i>`;
+ let big='';for(let i=0;i<t.B;i++)big+=`<i class="bg ${q.k}${i>=t.B-nb?' pop':''}">${q.k==='pv'?'10':'1'+u.B}</i>`;
  let sm='',idx=0;for(let g=0;g<Math.ceil(t.S/10);g++){const n=Math.min(10,t.S-g*10);let c='';for(let j=0;j<n;j++,idx++)c+=`<i class="sm ${q.k}${idx>=t.S-ns?' pop':''}"></i>`;sm+=`<span class="grp${n===10?' full':''}" data-n="10">${c}</span>`}
  const tk=t.take;
  return `<div class="tray"><div class="cap">${q.cap||'ブロックを うごかして かんがえよう'}</div>
- <div class="lane"><div class="n">${t.B}${u.B}<small>${q.k==='len'?'1cm ブロック':'1L ます'}</small></div><div class="row" id="rowB">${big||'<span class="empty">なし</span>'}</div></div>
- <div class="lane"><div class="n">${t.S}${u.S}<small>${q.k==='len'?'1mm ぼう':'1dL カップ'}</small></div><div class="row" id="rowS">${sm||'<span class="empty">なし</span>'}</div></div>
+ <div class="lane"><div class="n">${t.B}${u.B}<small>${({len:'1cm ブロック',vol:'1L ます',pv:'10の たば'})[q.k]}</small></div><div class="row" id="rowB">${big||'<span class="empty">なし</span>'}</div></div>
+ <div class="lane"><div class="n">${t.S}${u.S}<small>${({len:'1mm ぼう',vol:'1dL カップ',pv:'1の ばら'})[q.k]}</small></div><div class="row" id="rowS">${sm||'<span class="empty">なし</span>'}</div></div>
  <div class="tools">
  <button class="btn${t.S>=10?' hot':''}" data-act="merge" ${t.S>=10?'':'disabled'}>10${u.S} → 1${u.B} にまとめる</button>
  <button class="btn" data-act="split" ${t.B>=1?'':'disabled'}>1${u.B} → 10${u.S} にばらす</button>
@@ -399,7 +453,7 @@ function vPlay(){const q=cur(),st=stg(),u=U[q.k],m=S.msg||{t:'n',x:q.intro};
  <div class="q">${q.text}</div>`;
  if(q.type==='num'){
   h+=trayHTML(q,S.tray);
-  h+=`<div class="ans">${q.f.map(f=>`<div class="fld"><button data-act="dec" data-f="${f}" aria-label="へらす" ${S.solved?'disabled':''}>−</button><input id="in-${f}" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="${u[f]}" value="${S.inp[f]}" ${S.solved?'disabled':''}><button data-act="inc" data-f="${f}" aria-label="ふやす" ${S.solved?'disabled':''}>＋</button><span class="u">${u[f]}</span></div>`).join('')}
+  h+=`<div class="ans">${q.f.map(f=>`<div class="fld"><button data-act="dec" data-f="${f}" aria-label="へらす" ${S.solved?'disabled':''}>−</button><input id="in-${f}" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="${lab(q,f)}" value="${S.inp[f]}" ${S.solved?'disabled':''}><button data-act="inc" data-f="${f}" aria-label="ふやす" ${S.solved?'disabled':''}>＋</button><span class="u${lab(q,f).length>3?' lng':''}">${lab(q,f)}</span></div>`).join('')}
   ${S.solved?'':'<button class="go" data-act="check">こたえる</button>'}</div>`;
  }else{
   h+=`<div class="chs">${q.ch.map(c=>`<button data-act="pick" data-c="${c}" class="${S.wrong.includes(c)?'x':''}${S.solved&&c===q.ans?'r':''}" ${S.solved||S.wrong.includes(c)?'disabled':''}>${c}</button>`).join('')}</div>`;
@@ -486,6 +540,10 @@ function say(t,x){S.msg={t,x}}
 function solve(good){const q=cur();S.solved=true;S.res[S.i]=good&&S.tries===0;
  say(good?'ok':'ng',good?(S.tries===0?'せいかい！ やったね！':'せいかい！ よく がんばった！'):`こたえは ${ansTxt(q)}。いっしょに たしかめよう`)}
 function hint(q,v){const u=U[q.k];
+ if(q.k==='pv'&&q.kind!=='down'&&q.kind!=='up'){
+  if(v[0]*10+v[1]===q.ans[0]*10+q.ans[1]&&v[1]>=10)return `おしい！ いちの くらいが ${v[1]}。10こで 1たばに まとめて、じゅうの くらいへ`;
+  if(q.kind==='add')return 'いちの くらいどうし、じゅうの くらいどうしを たそう。いちの くらいが 10を こえたら くりあがり！';
+  return q.a[1]<q.b[1]?'いちの くらいが たりないね。1たばを ばらして 10こに してから ひこう':'いちの くらいどうし、じゅうの くらいどうしを ひこう'}
  if(q.kind==='down')return v[0]===q.b+q.s?`おしい！ 1${u.B} は 10${u.S}。${q.b}${u.B} は 何${u.S}かな？`:`1${u.B} = 10${u.S}。「ばらす」で ためしてみよう`;
  if(v[0]*10+v[1]===q.ans[0]*10+q.ans[1]&&v[1]>=10)return `おしい！ ${v[1]}${u.S} は ${Math.floor(v[1]/10)}${u.B}${v[1]%10}${u.S}。10${u.S}で 1${u.B}に まとめよう`;
  if(q.kind==='add')return `${u.S}どうし、${u.B}どうしを たそう。${u.S}が 10を こえたら くりあがり！`;
@@ -554,7 +612,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b
  if(a==='merge'&&t.S>=10){const g=document.querySelector('#rowS .grp.full');return flyThen(g?[g]:[],()=>{t.S-=10;t.B++;anim={B:1};say('n',`10${U[q.k].S} が 1${U[q.k].B} に なったよ！`);render()})}
  if(a==='split'&&t.B>=1)return flyThen(lastN('#rowB',1),()=>{t.B--;t.S+=10;anim={S:10};say('n',`1${U[q.k].B} を ばらすと 10${U[q.k].S}！`);render()});
  if(a==='take'&&t.take&&!t.taken){const[tb,ts]=t.take,u=U[q.k];
-  if(t.S<ts){say('ng',`${u.S}が ${ts}こ いるけど ${t.S}こ しか ないよ。1${u.B}を ばらしてみよう`);return render()}
+  if(t.S<ts){say('ng',`${u.sn||u.S}が ${ts}こ いるけど ${t.S}こ しか ないよ。1${u.B}を ばらしてみよう`);return render()}
   if(t.B<tb){say('ng',`${u.B}が たりないよ。${u.S}を まとめて もどそう`);return render()}
   return flyThen(lastN('#rowB',tb).concat(lastN('#rowS',ts)),()=>{t.B-=tb;t.S-=ts;t.taken=true;say('n',`とったよ！ のこりは いくつかな？`);render()})}
  if(a==='reset'){S.tray={...q.tray,taken:false};say('n','もとに もどしたよ');return render()}
