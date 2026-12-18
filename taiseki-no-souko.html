@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>たいせきの そうこ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f1,#1c130c);--card:light-dark(#ffffff,#2a1d13);--ink:light-dark(#2b1d12,#fbeee0);--mute:light-dark(#7a5d48,#c9ad96);--line:light-dark(#f2d6bd,#4d3826);--c1:#c2410c;--c2:#8a2c06;--t1:light-dark(#ffe8cc,#7a4a22);--t2:light-dark(#ffc078,#9a5418);--t3:light-dark(#ffa94d,#6b3a10);--wat:light-dark(#74c0fc,#1c5f9a);--sun:#ffc83d;--ng:#e03131;--blue:#1c7ed6;--pa:light-dark(#b2f2bb,#2b6e3a);--pb:light-dark(#a5d8ff,#1f4f7a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+rt{font-size:.5em}
+.top{background:var(--c1);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:12px}
+.top svg{width:42px;height:42px;flex:none}
+.top h1{margin:0;font-size:clamp(22px,5vw,30px);font-weight:900;flex:1;letter-spacing:.04em}
+.pill{background:#fff;color:var(--c2);border-radius:99px;padding:2px 12px;font-weight:900}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 24px}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.hero>svg{width:70px;flex:none}
+.hero p{margin:0;font-weight:700;font-size:18px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.lvb{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 var(--ink);min-height:64px}
+.lvb b{font-size:18px}.lvb small{color:var(--mute);font-weight:700}
+.lvb .st{color:var(--sun);-webkit-text-stroke:.6px #7a5600;font-size:18px}
+.lvb.why{background:light-dark(#fff9db,#2e2a12)}
+details.home{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+details.home summary{font-weight:900;cursor:pointer}
+details.home li{margin:6px 0;font-size:15px}
+.btn,.go{border:2px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:700;background:var(--card);min-height:46px;box-shadow:0 3px 0 var(--ink)}
+.go{background:var(--c1);color:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2);font-weight:900}
+.btn:active:not(:disabled),.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qhead b{flex:1;font-size:17px}
+.q{font-size:clamp(18px,4.4vw,22px);font-weight:900;margin:0 0 10px;line-height:1.7}
+.figw{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;margin:0 0 10px;text-align:center}
+.fig{display:block;width:100%;max-width:440px;margin:0 auto}
+.bx{stroke:none}.bx.t,.cb.t{fill:var(--t1)}.bx.f,.cb.f{fill:var(--t2)}.bx.r,.cb.r{fill:var(--t3)}
+.cb{stroke:var(--c2);stroke-width:1.2;stroke-linejoin:round}
+.gl{stroke:var(--c2);stroke-width:.8;fill:none;opacity:.75}
+.gh{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.edge{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.slab.new{animation:drop .35s both}
+@keyframes drop{from{opacity:0;transform:translateY(-16px)}}
+.glass{fill:light-dark(#e7f5ff,#16283a);opacity:.7}
+.wat{fill:var(--wat);opacity:.75}.wat.t{opacity:.55}
+.stone{fill:light-dark(#868e96,#5c636a);stroke:var(--ink);stroke-width:1.5}
+.hole{fill:light-dark(#8a4b1d,#000);opacity:.35;stroke:var(--ink);stroke-width:1.5}
+.pa{fill:var(--pa)}.pb{fill:var(--pb)}
+.cut{fill:light-dark(#ffe3e3,#4a1d1d);fill-opacity:.55;stroke:var(--ng);stroke-width:2;stroke-dasharray:6 4}
+.dash{stroke:var(--ng);stroke-width:2.5;stroke-dasharray:7 5;fill:none}
+.lab{font:700 15px 'Zen Maru Gothic',sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.lab.in{font-size:17px;font-weight:900}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 12px}
+.ch button{border:2px solid var(--ink);border-radius:14px;background:var(--card);font-weight:900;font-size:19px;padding:8px;min-height:56px;box-shadow:0 3px 0 var(--ink)}
+.ch button.x{background:light-dark(#fff5f5,#3a1a1a);border-color:var(--ng);box-shadow:none;text-decoration:line-through}
+.ch button.o{background:light-dark(#ebfbee,#1d3322);border-color:#2f9e44}
+.ch.long button{font-size:16px;text-align:left;padding:10px 14px}
+.say{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.say>svg{width:50px;flex:none}
+.say p{margin:0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;flex:1}
+.say.ok p{border-color:#2f9e44}.say.ng p{border-color:var(--ng)}
+.exp{background:var(--card);border:2px solid var(--c1);border-radius:14px;padding:10px 14px 10px 36px;margin:0 0 12px;font-weight:700}
+.exp li{margin:2px 0}
+.exp h4{margin:0 0 4px -22px;font-size:16px}
+.helpbox{background:var(--card);border:3px dashed var(--blue);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.helpbox h3{margin:0 0 6px;font-size:18px}
+.helpbox ol{margin:0 0 10px;padding-left:24px;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 8px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.ways button{border:2px solid var(--ink);border-radius:12px;background:var(--card);font-weight:700;padding:8px;min-height:48px}
+.ways button[aria-pressed=true]{background:var(--sun);color:#2b1d0e}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.big{font-size:34px;font-weight:900;color:var(--sun);-webkit-text-stroke:1px #7a5600;margin:4px 0;text-align:center}
+.win{text-align:center;font-size:26px;font-weight:900;color:var(--c1);margin:4px 0 10px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.mute{color:var(--mute)}
+.lv{display:inline-block;border-radius:9px;padding:0 8px;font-size:14px;font-weight:900;white-space:nowrap;background:var(--line)}
+.lv.l1{background:#d0ebff;color:#0b4f8a}.lv.l2{background:#d3f9d8;color:#1b5e20}.lv.l3{background:var(--sun);color:#2b1d0e}
+textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 10px}
+.show>svg:first-child{width:80px;display:block;margin:0 auto}
+.facts{font-weight:700;padding-left:22px}
+.foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
+.amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 12L13 5H36L28 12Z" fill="#ffe8cc"/><path d="M28 12L36 5V28L28 36Z" fill="#ffc078"/><rect x="5" y="12" width="23" height="24" fill="#fff"/><circle cx="12" cy="22" r="2.4" fill="#2b1d12"/><circle cx="21" cy="22" r="2.4" fill="#2b1d12"/><path d="M12 28q4.5 4 9 0" stroke="#2b1d12" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+<h1>たいせきの そうこ</h1>
+<span class="pill" id="total">★ 0</span>
+</header>
+<main id="app"><p>よみこみちゅう…</p></main>
+<footer class="foot"><a class="amss-back" href="https://yattinams-design.github.io/amss-games/">← ゲーム一覧へ</a>
+<details class="fb" id="fb"><summary>感想を送る（テスターの方へ）</summary>
+<p class="fb-n">書いた感想をコピーして、いつもの部屋に貼ってください。<b>お子さんの名前や学校名は書かないでください。</b></p>
+<label for="fb-w">どこで</label><input id="fb-w" readonly>
+<label for="fb-t">感想・気になったところ</label><textarea id="fb-t" rows="4" maxlength="600" placeholder="例：ひきざんで ブロックが消えるのが早くて、子どもが目で追えなかった"></textarea>
+<div class="fb-a"><button type="button" id="fb-c">コピーする</button><span id="fb-m" aria-live="polite"></span></div>
+<textarea id="fb-o" rows="5" readonly hidden aria-label="コピー用の文"></textarea>
+</details></footer>
+<style>
+.fb{margin-top:14px;border:2px dashed light-dark(#c9b99a,#5a4a33);border-radius:14px;padding:8px 14px;font-size:15px}
+.fb summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.fb-n{margin:6px 0}
+.fb label{display:block;font-weight:700;margin-top:6px}
+.fb input,.fb textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;padding:6px 10px;box-sizing:border-box}
+.fb input{opacity:.75}
+.fb-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.fb-a button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+#fb-m{font-weight:700}
+</style>
+<script>
+{const fb=document.getElementById('fb'),w=document.getElementById('fb-w'),t=document.getElementById('fb-t'),o=document.getElementById('fb-o'),m=document.getElementById('fb-m');
+const where=()=>{const h=document.querySelector('#app .qhead b');return document.title+(h?'／'+h.textContent.trim():'／はじめの画面')};
+fb.addEventListener('toggle',()=>{if(fb.open)w.value=where()});
+document.getElementById('fb-c').addEventListener('click',async()=>{const x=t.value.trim();if(!x){m.textContent='感想を書いてから押してね';return}
+ const d=new Date(),txt=`【テスターの声】${where()}\n${d.getMonth()+1}/${d.getDate()}\n${x}`;w.value=where();
+ let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ if(!ok){o.hidden=false;o.value=txt;o.select();try{ok=document.execCommand('copy')}catch(e){}}
+ m.textContent=ok?'コピーしました。部屋に貼ってください':'コピーできませんでした。下の文を長押しでコピーしてください';if(!ok){o.hidden=false;o.value=txt}});}
+</script>
+<script>
+{
+const app=document.getElementById('app');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RUBY={'体積':'たいせき','容積':'ようせき','直方体':'ちょくほうたい','立方体':'りっぽうたい'};
+const rb=s=>String(s).replace(/体積|容積|直方体|立方体/g,m=>`<ruby>${m}<rt>${RUBY[m]}</rt></ruby>`);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const fmt=n=>n.toLocaleString('ja-JP');
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=o=>{const s=new Set();o.ch=shuf(o.ch.filter(c=>!s.has(c.t)&&s.add(c.t)));return o};
+
+/* ---------- え（見取図） ---------- */
+function iso(l,w,h,cap=36){const u=Math.max(5,Math.min(cap,Math.floor(240/(l+w*.6)),Math.floor(170/(h+w*.45)))),dx=u*.6,dy=u*.45,ox=62,by=16+w*dy+h*u;
+ const P=(x,y,z)=>[ox+x*u+y*dx,by-z*u-y*dy];
+ const pp=a=>'M'+a.map(p=>P(...p).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
+ const ln=(a,b)=>{const p=P(...a),q=P(...b);return `M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`};
+ const mid=(a,b)=>{const p=P(...a),q=P(...b);return[(p[0]+q[0])/2,(p[1]+q[1])/2]};
+ return {u,dx,dy,ox,by,P,pp,ln,mid}}
+function boxSVG(l,w,h,o={}){const g=iso(l,w,h),{pp,ln,mid}=g;let s='';
+ const faces=(z0,z1)=>({t:pp([[0,0,z1],[l,0,z1],[l,w,z1],[0,w,z1]]),f:pp([[0,0,z0],[l,0,z0],[l,0,z1],[0,0,z1]]),r:pp([[l,0,z0],[l,w,z0],[l,w,z1],[l,0,z1]])});
+ const grid=(z0,z1)=>{let d='';for(let i=1;i<l;i++)d+=ln([i,0,z0],[i,0,z1])+ln([i,0,z1],[i,w,z1]);for(let j=1;j<w;j++)d+=ln([l,j,z0],[l,j,z1])+ln([0,j,z1],[l,j,z1]);return d};
+ const F=faces(0,h);
+ if(o.grid){let gd='';for(let i=1;i<l;i++)gd+=ln([i,0,0],[i,0,h])+ln([i,0,h],[i,w,h]);for(let j=1;j<w;j++)gd+=ln([l,j,0],[l,j,h])+ln([0,j,h],[l,j,h]);for(let k=1;k<h;k++)gd+=ln([0,0,k],[l,0,k])+ln([l,0,k],[l,w,k]);
+  s+=`<path d="${gd}" class="gh"/>`;
+  for(let k=0;k<(o.fill||0);k++){const f=faces(k,k+1);s+=`<g class="slab${o.anim&&!RM&&k===o.fill-1?' new':''}"><path d="${f.t}" class="cb t"/><path d="${f.f}" class="cb f"/><path d="${f.r}" class="cb r"/><path d="${grid(k,k+1)}" class="gl"/></g>`}}
+ else if(o.tank){s+=`<path d="${F.t}${F.f}${F.r}" class="glass"/>`;
+  if(o.stone){const c=g.P(l*.4,w*.45,0);s+=`<path d="M${c[0]-g.u*4} ${c[1]}q${g.u*1} ${-g.u*5} ${g.u*4.5} ${-g.u*5.5}q${g.u*4} ${g.u*.5} ${g.u*4} ${g.u*5.5}z" class="stone"/>`}
+  if(o.water){const W=faces(0,o.water);s+=`<path d="${W.f}" class="wat"/><path d="${W.r}" class="wat"/><path d="${W.t}" class="wat t"/>`}
+  if(o.before!=null)s+=`<path d="${ln([0,0,o.before],[l,0,o.before])}${ln([l,0,o.before],[l,w,o.before])}" class="dash"/>`}
+ else{s+=`<path d="${F.t}" class="bx t"/><path d="${F.f}" class="bx f"/><path d="${F.r}" class="bx r"/>`;
+  if(o.open){const t=o.open;s+=`<path d="${pp([[t,t,h],[l-t,t,h],[l-t,w-t,h],[t,w-t,h]])}" class="hole"/>`}}
+ s+=`<path d="${F.t}${F.f}${F.r}" class="edge"/>`;
+ if(o.lab){const[a,b,c]=o.lab,A=mid([0,0,0],[l,0,0]),B=mid([l,0,0],[l,w,0]),C=mid([0,0,0],[0,0,h]);
+  s+=`<text x="${A[0]}" y="${A[1]+22}" class="lab">${a}</text><text x="${B[0]+8}" y="${B[1]+14}" class="lab" style="text-anchor:start">${b}</text>${c?`<text x="${C[0]-8}" y="${C[1]+5}" class="lab" style="text-anchor:end">${c}</text>`:''}`}
+ if(o.wl){const C=mid([0,0,0],[0,0,o.water]);s+=`<text x="${C[0]-8}" y="${C[1]+5}" class="lab" style="text-anchor:end;fill:var(--blue)">${o.wl}</text>`}
+ if(o.bl!=null){const C=g.P(0,0,o.before);s+=`<text x="${C[0]-8}" y="${C[1]+5}" class="lab" style="text-anchor:end;fill:var(--ng);font-size:13px">${o.bl}</text>`}
+ if(o.inner){const c=mid([0,0,0],[l,0,h]);s+=`<text x="${c[0]}" y="${c[1]+6}" class="lab in">${o.inner}</text>`}
+ const VW=g.ox+l*g.u+w*g.dx+(o.lab?90:24),VH=g.by+(o.lab?34:14);
+ return `<svg class="fig" viewBox="0 0 ${VW.toFixed(0)} ${VH.toFixed(0)}" role="img" aria-label="${o.aria||'直方体の 見取図'}">${s}</svg>`}
+function LPSVG(q,how){const{W,H,cw,nh,D}=q,a=W-cw,b=H-nh,g=iso(W,D,H,30),{pp,ln,mid,P}=g;let s='';
+ const tallT=pp([[0,0,H],[a,0,H],[a,D,H],[0,D,H]]),tallR=pp([[a,0,b],[a,D,b],[a,D,H],[a,0,H]]),shT=pp([[a,0,b],[W,0,b],[W,D,b],[a,D,b]]),shR=pp([[W,0,0],[W,D,0],[W,D,b],[W,0,b]]),front=pp([[0,0,0],[W,0,0],[W,0,b],[a,0,b],[a,0,H],[0,0,H]]);
+ if(how==='split')s+=`<path d="${tallT}${tallR}" class="pa" opacity=".8"/><path d="${shT}${shR}" class="pb" opacity=".8"/><path d="${pp([[0,0,0],[a,0,0],[a,0,H],[0,0,H]])}" class="pa"/><path d="${pp([[a,0,0],[W,0,0],[W,0,b],[a,0,b]])}" class="pb"/>`;
+ else if(how==='sub')s+=`<path d="${tallT}${tallR}${shT}${shR}" class="pa" opacity=".8"/><path d="${front}" class="pa"/>`;
+ else s+=`<path d="${tallT}" class="bx t"/><path d="${shT}" class="bx t"/><path d="${tallR}" class="bx r"/><path d="${shR}" class="bx r"/><path d="${front}" class="bx f"/>`;
+ s+=`<path d="${tallT}${tallR}${shT}${shR}${front}" class="edge"/>`;
+ if(how==='split')s+=`<path d="${ln([a,0,0],[a,0,b])}" class="dash"/>`;
+ if(how==='sub')s+=`<path d="${pp([[a,0,H],[W,0,H],[W,D,H],[a,D,H]])}${pp([[W,0,b],[W,D,b],[W,D,H],[W,0,H]])}${pp([[a,0,b],[W,0,b],[W,0,H],[a,0,H]])}" class="cut"/>`;
+ const f=v=>v.toFixed(1),t=(p,x,y,txt,an='middle')=>`<text x="${(p[0]+x).toFixed(1)}" y="${(p[1]+y).toFixed(1)}" class="lab" style="text-anchor:${an}">${txt}</text>`;
+ s+=t(mid([0,0,0],[W,0,0]),0,22,W+'cm')+t(mid([0,0,0],[0,0,H]),-8,5,H+'cm','end')+t(mid([0,0,H],[a,0,H]),0,20,a+'cm')+t(P(a,0,H-nh/2),6,5,nh+'cm','start')+t(P(W,D,b/2),8,5,b+'cm','start')+t(mid([W,0,0],[W,D,0]),8,14,D+'cm','start')+t(mid([a,0,b],[W,0,b]),0,20,cw+'cm');
+ if(how==='sub')s+=`<text x="${f(P(a+cw/2,D/2,H)[0])}" y="${f(P(a+cw/2,D/2,H)[1]+5)}" class="lab" style="fill:var(--ng)">ひく</text>`;
+ const VW=g.ox+W*g.u+D*g.dx+80,VH=g.by+34;
+ return `<svg class="fig" viewBox="0 0 ${VW.toFixed(0)} ${VH.toFixed(0)}" role="img" aria-label="直方体が くっついた 形">${s}</svg>`}
+function mas(t){const m=t==='ok'?'<path d="M11 28q5.5 6 11 0" fill="#ff8787" stroke="#2b1d12" stroke-width="2.2" stroke-linecap="round"/>':t==='ng'?'<ellipse cx="16.5" cy="30" rx="2.6" ry="3.2" fill="#2b1d12"/>':'<path d="M12 29q4.5 3 9 0" stroke="#2b1d12" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+ return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 12L13 5H36L28 12Z" fill="#ffe8cc" stroke="#8a2c06" stroke-width="1.6" stroke-linejoin="round"/><path d="M28 12L36 5V28L28 36Z" fill="#ffa94d" stroke="#8a2c06" stroke-width="1.6" stroke-linejoin="round"/><rect x="5" y="12" width="23" height="24" fill="#ffc078" stroke="#8a2c06" stroke-width="1.6"/><circle cx="12" cy="21" r="3" fill="#fff"/><circle cx="21" cy="21" r="3" fill="#fff"/><circle cx="12" cy="21" r="1.6" fill="#2b1d12"/><circle cx="21" cy="21" r="1.6" fill="#2b1d12"/>${m}</svg>`}
+
+/* ---------- もんだい ---------- */
+const G={
+ count(){const l=R(2,5),w=R(2,4),h=R(2,4),a=l*w*h,vis=a-(l-1)*(w-1)*(h-1);return mk({g:'count',l,w,h,tool:'stack',q:'1cm³のつみきで 直方体をつくったよ。体積は 何cm³？',
+  ch:[{t:a+'cm³',ok:1},{t:l*w+'cm³',why:'それは 1だん分。だんは いくつ ある？'},{t:vis+'cm³',why:'見えている つみきだけ 数えたかも。おくや 中にも つまっているよ'},{t:(l+w+h)+'cm³',why:'たし算に なっているよ。「1だん つむ」で たしかめよう'}],
+  exp:[`1だんに たて${w}こ × よこ${l}こ ＝ ${l*w}こ`,`それが ${h}だん`,`${l*w} × ${h} ＝ ${a}こ → ${a}cm³`],steps:['1cm³は、1ぺんが 1cmの 立方体 1こ分の 大きさだよ','「1だん つむ」を おして、1だんに 何こ あるか 見よう','1だんの こ数 × だんの数 で、ぜんぶの こ数が わかるよ']})},
+ concept(){return mk({g:'concept',long:1,q:'つみきを 1こずつ 数えないで、直方体の体積を もとめるには？',
+  ch:[{t:'たて × よこ × 高さ',ok:1},{t:'たて × よこ',why:'それは 1だん分（底の広さ）だけ だよ'},{t:'たて ＋ よこ ＋ 高さ',why:'たすと、ほんの少ししか ないよ'}],
+  exp:['1だんに「たて × よこ」こ ならぶ','それが「高さ」の数だけ つみかさなる','だから 直方体の体積 ＝ たて × よこ × 高さ'],steps:['さっきの「1だん つむ」を 思い出そう','1だんの こ数は、どうやって もとめた？','だんの数は、どの長さと 同じ？']})},
+ calc(){let l=R(3,9),w=R(2,7),h=R(2,8);if(l===w)l++;const a=l*w*h;return mk({g:'calc',l,w,h,q:`たて${w}cm、よこ${l}cm、高さ${h}cmの 直方体の体積は？`,
+  ch:[{t:a+'cm³',ok:1},{t:a+'cm²',why:'数は あってる！ でも 単位を見て。体積は cm³'},{t:l*w+'cm³',why:'それは 1だん分（底の広さ）だけ。高さの分 つみかさなるよ'},{t:(l+w+h)+'cm³',why:'たし算に なってるよ。1だんの つみきが 何だん？'}],
+  exp:['たて × よこ × 高さ',`${w} × ${l} × ${h} ＝ ${a}`,`体積は ${a}cm³`],steps:['1cm³の つみきが ならんでいると 考えよう',`1だんに ${w} × ${l} ＝ ${w*l}こ、それが ${h}だん`,'単位は cm³ だよ']})},
+ cube(){const s=R(2,10),a=s**3;return mk({g:'cube',l:s,w:s,h:s,q:`1ぺんが${s}cmの 立方体の体積は？`,
+  ch:[{t:a+'cm³',ok:1},{t:s*s+'cm³',why:'それは 1つの面の 面積。高さも かけよう'},{t:s*3+'cm³',why:'かけ算じゃなくて、たし算に なってるかな？'},{t:a+'cm²',why:'数は あってる！ 単位は cm³ だよ'}],
+  exp:['立方体は たて・よこ・高さが ぜんぶ同じ',`${s} × ${s} × ${s} ＝ ${a}`,`体積は ${a}cm³`],steps:['立方体も 直方体の なかま',`たても よこも 高さも ${s}cm`,'1ぺん × 1ぺん × 1ぺん だよ']})},
+ rev(){const l=R(3,8),w=R(2,6),h=R(2,9),a=l*w*h;return mk({g:'rev',l,w,h,a,q:`体積が${a}cm³、たて${w}cm、よこ${l}cmの 直方体。高さは 何cm？`,
+  ch:[{t:h+'cm',ok:1},{t:(a-l-w)+'cm',why:'ひき算で いいかな？ たて×よこ×高さ＝体積 だったね'},{t:a/l+'cm',why:'よこで だけ わったね。たても わすれずに'},{t:(h+1)+'cm',why:`${w}×${l}×${h+1} は ${w*l*(h+1)}。たしかめてみよう`}],
+  exp:[`1だん分：${w} × ${l} ＝ ${w*l}こ`,`高さ ＝ ${a} ÷ ${w*l} ＝ ${h}`,`たしかめ：${w} × ${l} × ${h} ＝ ${a}`],steps:['たて×よこ×高さ＝体積 の式を 書いてみよう',`${w} × ${l} × □ ＝ ${a}`,`まず 1だん分（${w}×${l}）を出して、わり算しよう`]})},
+ L(){const W=R(5,8),H=R(4,7),cw=R(2,W-2),nh=R(2,H-2),D=R(2,5),a=(W*H-cw*nh)*D;return mk({g:'L',W,H,cw,nh,D,a,tool:'how',q:'この形の体積は 何cm³？',
+  ch:[{t:a+'cm³',ok:1},{t:W*H*D+'cm³',why:'欠けている ところも 入れちゃったね'},{t:(W*H-cw*nh)+'cm³',why:'それは 前の面の 面積だね。おくゆきも かけよう'},{t:(W-cw)*H*D+'cm³',why:'1つの 直方体だけ だね。のこりも わすれずに'}],
+  steps:['このままでは たて×よこ×高さ が 使えないね','2つの 直方体に わけるか、大きい 直方体から 欠けたところを ひくか、えらんでみよう','それぞれの体積を出して、たすか ひくか しよう']})},
+ uL(){return mk({g:'uL',fig:'L',q:'1Lますは、うちのりが 1ぺん10cmの 立方体。1Lは 何cm³？',
+  ch:[{t:'1000cm³',ok:1},{t:'100cm³',why:'それは 1だん分（10×10）だけ。高さも 10cm あるよ'},{t:'30cm³',why:'たし算に なってるよ'},{t:'10cm³',why:'1ぺんの長さ だけだね'}],
+  exp:['1L ＝ 10cm × 10cm × 10cm','10 × 10 × 10 ＝ 1000','1L ＝ 1000cm³'],steps:['うちのりは、入れものの 内がわの長さ','1ぺん10cmの 立方体の体積は？','10 × 10 × 10 だよ']})},
+ udL(n=R(2,9)){return mk({g:'udL',n,fig:'dL',q:n===1?'たんいの くにで やった「1L ＝ 10dL」。では 1dLは 何cm³？':`${n}dLは 何cm³？`,
+  ch:[{t:n*100+'cm³',ok:1},{t:n*10+'cm³',why:'1L＝1000cm³ を 10こに わけると？'},{t:n*1000+'cm³',why:`それは ${n}Lの 大きさだよ`}],
+  exp:['1L ＝ 1000cm³','1L ＝ 10dL だから、1dL ＝ 1000 ÷ 10 ＝ 100cm³',...(n>1?[`${n}dL ＝ ${n*100}cm³`]:[]),'1Lますの 1だん分（10×10×1）が ちょうど 1dL！'],steps:['1L ＝ 1000cm³ だったね','1L ＝ 10dL','1000を 10こに わけると？']})},
+ umL(){const n=[200,350,500,180][R(0,3)];return mk({g:'umL',n,fig:'mL',q:`牛乳 ${n}mLは 何cm³？`,
+  ch:[{t:n+'cm³',ok:1},{t:n*10+'cm³',why:'1mLと 1cm³は 同じ大きさ だよ'},{t:n/10+'cm³',why:'1L＝1000mL、1L＝1000cm³ を くらべてみよう'}],
+  exp:['1L ＝ 1000mL','1L ＝ 1000cm³','だから 1mL ＝ 1cm³（同じ大きさ）',`${n}mL ＝ ${n}cm³`],steps:['1Lは 何mL？','1Lは 何cm³？','2つを くらべてみよう']})},
+ um3(){return mk({g:'um3',fig:'m3',q:'1m³は 何cm³？',
+  ch:[{t:'1000000cm³',ok:1},{t:'10000cm³',why:'1m²＝10000cm² と 同じに したね。体積は 高さも 100倍 だよ'},{t:'100cm³',why:'1m＝100cm。でも たて・よこ・高さ ぜんぶ 100cm'},{t:'1000cm³',why:'それは 1L。1m³は もっと 大きいよ'}],
+  exp:['1m ＝ 100cm','1m³ は 100cm × 100cm × 100cm','100 × 100 × 100 ＝ 1000000 → 1m³ ＝ 1000000cm³'],steps:['1m³は、1ぺんが 1mの 立方体の 体積','1mを cmに なおすと？','100 × 100 × 100 は 0が いくつ？']})},
+ um3L(){return mk({g:'um3L',fig:'m3',q:'1m³は 何L？',
+  ch:[{t:'1000L',ok:1},{t:'1000000L',why:'それは cm³の数。1L＝1000cm³ だよ'},{t:'100L',why:'1mは 10cmの 10倍。10×10×10 を 考えよう'},{t:'10L',why:'もっと ずっと 大きいよ'}],
+  exp:['1m³ ＝ 1000000cm³','1L ＝ 1000cm³','1000000 ÷ 1000 ＝ 1000 → 1m³ ＝ 1000L','おふろ（だいたい 200L）の 5はい分 くらい！'],steps:['1m³は 何cm³ だった？','1Lは 何cm³？','わり算で くらべよう']})},
+ yoseki(){const l=R(8,16),w=R(6,12),h=R(5,10),a=(l-2)*(w-2)*(h-1);return mk({g:'yoseki',l,w,h,a,q:`あつさ1cmの 板で つくった、ふたのない箱。外がわの長さは たて${w}cm、よこ${l}cm、高さ${h}cm。この箱の 容積（入る大きさ）は 何cm³？`,
+  ch:[{t:fmt(a)+'cm³',ok:1},{t:fmt(l*w*h)+'cm³',why:'それは 外がわの 大きさ。板の あつさの分 小さく なるよ'},{t:fmt((l-2)*(w-2)*(h-2))+'cm³',why:'ふたが ないから、高さは 底の板 1まい分だけ ひくよ'},{t:fmt((l-1)*(w-1)*(h-1))+'cm³',why:'たても よこも、板が 両がわに 2まい あるよ'}],
+  exp:['うちのり（内がわの長さ）で けいさんする',`たて：${w} − 2 ＝ ${w-2}（板が 両がわに 2まい）`,`よこ：${l} − 2 ＝ ${l-2}`,`高さ：${h} − 1 ＝ ${h-1}（ふたがないので 底の 1まいだけ）`,`${w-2} × ${l-2} × ${h-1} ＝ ${fmt(a)}cm³`],steps:['入る大きさは、内がわの長さで もとめるよ','たても よこも、両がわに 板が あるね','上は ふたが ない。高さから ひくのは 何まい分？']})},
+ water(){const d=[5,10,15,20][R(0,3)],v=600*d,L=v/1000;return mk({g:'water',d,q:`うちのりが たて20cm、よこ30cm、深さ25cmの 水そう。水を ${d}cmの深さまで 入れたよ。水は 何L？`,
+  ch:[{t:L+'L',ok:1},{t:v/100+'L',why:'1L＝100cm³ では ないよ。1L＝1000cm³'},{t:fmt(v)+'L',why:`${fmt(v)}は cm³の数。Lに なおそう`},{t:'15L',why:'それは 水そう いっぱいの とき。水の深さで けいさんしよう'}],
+  exp:[`水の体積：20 × 30 × ${d} ＝ ${fmt(v)}cm³`,'1L ＝ 1000cm³',`${fmt(v)} ÷ 1000 ＝ ${L} → ${L}L`],steps:['水も 直方体の 形を しているね','水の 高さは 水そうの 深さ？ それとも 水の 深さ？','cm³が 出たら、1L＝1000cm³ で なおそう']})},
+ stone(){const d=[10,15][R(0,1)],r=R(1,3),v=600*r;return mk({g:'stone',d,r,q:`うちのりが たて20cm、よこ30cmの 水そうに、水が ${d}cmの深さまで 入っている。石を しずめたら、水の深さが ${d+r}cmに なった。石の体積は 何cm³？`,
+  ch:[{t:fmt(v)+'cm³',ok:1},{t:fmt(600*(d+r))+'cm³',why:'それは 水と石を あわせた 体積。ふえた分 だけ 考えよう'},{t:'600cm³',why:'底の広さ だけだね。上がった 高さも かけよう'},{t:fmt(600*d)+'cm³',why:'それは はじめの 水の体積 だよ'}],
+  exp:[`水の深さが ${d+r} − ${d} ＝ ${r}cm 上がった`,`上がった分の 体積：20 × 30 × ${r} ＝ ${fmt(v)}cm³`,'これが 石の体積と 同じ（石が 水を おしのけた分）'],steps:['石を 入れたら、水面が 上がったね','上がった分の 水の かたまりを 考えよう','たて20 × よこ30 × 上がった高さ']})}
+};
+const NOSIM=new Set(['concept','uL','um3','um3L']);
+const ST=[
+ {t:'つみきで 数えよう',d:'1cm³の つみきで 体積を はかる',say:'なんで たて×よこ×高さ で わかるの？',make:()=>[G.count(),G.count(),G.concept(),G.count()]},
+ {t:'直方体と 立方体',d:'たて × よこ × 高さ',say:'なんで 単位が cm³ なの？',make:()=>[G.calc(),G.cube(),G.calc(),G.rev()]},
+ {t:'くっついた 形',d:'わけるか、ひくか',say:'どうやって わけたの？',make:()=>[G.L(),G.L(),G.L()]},
+ {t:'体積と かさ',d:'cm³・L・dL・mL・m³',say:'なんで 1Lは 1000cm³ なの？',make:()=>[G.uL(),G.udL(1),G.udL(),G.umL(),G.um3(),G.um3L()]},
+ {t:'入れものと 水',d:'容積と、水で 体積を はかる',say:'石の体積を 水で はかれるのは なんで？',make:()=>[G.yoseki(),G.water(),G.stone()]}
+];
+const WHY=[
+ {q:'なんで 直方体の体積は「たて × よこ × 高さ」なの？',ch:[['1だんに「たて×よこ」こ ならんで、それが「高さ」の数だけ つみかさなるから',1],['そう きまっているから',0],['たて・よこ・高さを たすと まわりに なるから',0]],a:'1だんの こ数 × だんの数。4年生の 面積（たて×よこ）に、高さが くわわったんだね。',fig:()=>boxSVG(4,3,3,{grid:true,fill:2})},
+ {q:'なんで 1m³は 100cm³ じゃなくて 1000000cm³ なの？',ch:[['たて・よこ・高さ ぜんぶ 100倍だから、100×100×100',1],['1mは 100cmだから、そのまま 100cm³',0],['m³の ほうが 新しい 単位だから',0]],a:'長さが 100倍なら、面積は 100×100＝10000倍、体積は 100×100×100＝1000000倍。かける長さの数だけ 100倍が ふえるんだ。'},
+ {q:'なんで 1Lは 1000cm³ なの？',ch:[['1Lますは 1ぺん10cmの 立方体だから、10×10×10',1],['1Lは 1000mLだから、なんとなく',0],['水は 1000倍に ふえるから',0]],a:'1Lますの中に 1cm³の つみきが 1000こ 入る。その 1だん分（100こ）が 1dL。たんいの くにの dLと Lが、ここで 体積と つながったね！',fig:()=>boxSVG(10,10,10,{grid:true,fill:1,lab:['10cm','10cm','10cm']})},
+ {q:'面積は cm²、体積は cm³。小さい数字の 2と3は なに？',ch:[['長さを かけた 回数（面積は 2つ、体積は 3つ）',1],['ただの かざり',0],['大きさの じゅんばん',0]],a:'cm² は「cm × cm」、cm³ は「cm × cm × cm」。長さを 何回 かけたかを あらわしているんだ。'},
+ {q:'石の体積を、水を使って はかれるのは なんで？',ch:[['石が 水を おしのけた分だけ、水面が 上がるから',1],['石が 水を すうから',0],['石が 重いから',0]],a:'石が しずむと、石の 大きさの分だけ 水が おしのけられて 水面が 上がる。上がった分の 水の体積 ＝ 石の体積。形が ふくざつでも はかれるんだ。',fig:()=>boxSVG(30,20,25,{tank:true,water:13,before:10,stone:true})}
+];
+
+/* ---------- きろく ---------- */
+const KEY='taiseki';
+const WAYS=['なんとなく','図を見て 考えた','わけたり くみあわせたり した','なんでか せつめい できる'];
+const SEEN=['みたよ！ すごいね！','みたよ！ せつめい わかりやすい！','みたよ！ こんど いっしょに はかろう'];
+let LOG={r:[],q:[],seen:[]};try{const l=JSON.parse(localStorage.getItem(KEY+'-log'));if(l&&l.r)LOG={...LOG,...l}}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(KEY+'-log',JSON.stringify(LOG))}catch(e){}};
+let S={view:'map',st:0,qs:[],i:0,tries:0,help:0,res:null,picked:[],fill:0,how:null,msg:null,stars:{},why:{},wi:null,wpick:null,refl:null,rmsg:'',praises:[],showR:null,showMsg:''};
+try{S.stars=JSON.parse(localStorage.getItem(KEY+'-stars'))||{}}catch(e){}
+try{S.why=JSON.parse(localStorage.getItem(KEY+'-why'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY+'-stars',JSON.stringify(S.stars));localStorage.setItem(KEY+'-why',JSON.stringify(S.why))}catch(e){}};
+const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const cur=()=>S.qs[S.i];
+
+/* ---------- がめん ---------- */
+function vMap(){const wd=Object.keys(S.why).length;
+ return `<div class="hero">${mas('ok')}<p>ぼく ハコロン。1cm³の つみきで できてるよ。<br>そうこの 箱や 水そうの 大きさを いっしょに はかろう！「なんで？」も いっしょに 考えよう。</p></div>
+ <div class="lvs">${ST.map((s,i)=>`<button class="lvb" data-act="go" data-i="${i}"><b>${i+1}. ${rb(s.t)}</b><small>${rb(s.d)}</small><span class="st">${starStr(S.stars[i]||0)}</span></button>`).join('')}
+ <button class="lvb why" data-act="why"><b>なんで？の いずみ</b><small>どうして そうなるの？を 考える</small><span class="mute" style="font-weight:700">${wd}/${WHY.length} こ</span></button></div>
+ <div class="acts"><button class="btn" data-act="note">ふりかえり ノート</button></div>
+ <details class="home"><summary>おうちの方へ</summary><ul>
+ <li>小学5年生の「体積」の単元です。1cm³のつみきを数えるところから始めて、「たて×よこ×高さ」が「なぜそうなるか」までをつなげます。4年生の面積（めんせきの はたけ）の続きです。</li>
+ <li>「体積とかさ」では、1L＝1000cm³、1dL＝100cm³を、1Lますの図で確かめます。たんいの くにで学んだdL・Lと、体積がつながるところです。</li>
+ <li>つまずきやすいところを、わざと選択肢に入れています。たとえば、cm²とcm³のとりちがえ、1だん分だけ数える、見えているつみきだけ数える、「1m³＝10000cm³」、ふたのない箱の高さです。まちがえたときは、どうしてそう考えたのかに合わせたヒントが出ます。</li>
+ <li>「くっついた形」は、分けてたす・大きい直方体からひく、の2つのやり方と、「前の面の面積×おくゆき」という見方を答えのあとに見せます。6年生の「底面積×高さ」につながる見方です。</li>
+ <li>「わからない」ボタンで、考えるための手がかりが少しずつ出ます。まちがえたあとは、にた問題でもう1回ためせます（星には入りません）。</li>
+ <li>記録はこの端末の中だけに保存されます。</li></ul></details>`}
+function unitFig(q){const show=S.res!=null||S.help>=2;
+ if(q.fig==='m3')return boxSVG(10,10,10,{lab:['1m（100cm）','1m','1m'],inner:show?'100×100×100':'',aria:'1ぺん 1mの 立方体'});
+ return boxSVG(10,10,10,{grid:true,fill:(q.fig==='dL'||show)?1:0,lab:['10cm','10cm','10cm'],aria:'1Lます'})}
+function figHTML(q){
+ if(q.g==='count')return boxSVG(q.l,q.w,q.h,{grid:true,fill:S.fill,anim:true,aria:'つみきで できた 直方体'});
+ if(q.g==='calc'||q.g==='cube')return boxSVG(q.l,q.w,q.h,{lab:[q.l+'cm',q.w+'cm',q.h+'cm'],inner:S.res==='ok'?q.l*q.w*q.h+'cm³':'?'});
+ if(q.g==='rev')return boxSVG(q.l,q.w,q.h,{lab:[q.l+'cm',q.w+'cm','? cm'],inner:q.a+'cm³'});
+ if(q.g==='L')return LPSVG(q,S.how);
+ if(q.fig)return unitFig(q);
+ if(q.g==='yoseki')return boxSVG(q.l,q.w,q.h,{open:1,lab:[q.l+'cm',q.w+'cm',q.h+'cm'],aria:'ふたのない箱'});
+ if(q.g==='water')return boxSVG(30,20,25,{tank:true,water:q.d,lab:['30cm','20cm',''],wl:q.d+'cm',aria:'水の入った 水そう'});
+ if(q.g==='stone')return boxSVG(30,20,25,{tank:true,water:q.d+q.r,before:q.d,stone:true,lab:['30cm','20cm',''],wl:(q.d+q.r)+'cm',bl:S.res||S.help>=2?'まえ '+q.d+'cm':'',aria:'石を しずめた 水そう'});
+ return ''}
+function lExp(q,how){const{W,H,cw,nh,D,a}=q,b=H-nh,x=W-cw;return how==='split'?['2つの 直方体に わける',`左：${x} × ${H} × ${D} ＝ ${x*H*D}`,`右：${cw} × ${b} × ${D} ＝ ${cw*b*D}`,`${x*H*D} ＋ ${cw*b*D} ＝ ${a}cm³`]:['大きい 直方体から 欠けたところを ひく',`大きい 直方体：${W} × ${H} × ${D} ＝ ${W*H*D}`,`欠けたところ：${cw} × ${nh} × ${D} ＝ ${cw*nh*D}`,`${W*H*D} － ${cw*nh*D} ＝ ${a}cm³`]}
+function lFace(q){const{W,H,cw,nh,D,a}=q;return [`前の面（L字）の 面積：${W} × ${H} − ${cw} × ${nh} ＝ ${W*H-cw*nh}cm²`,`それが おくゆき ${D}cm分 つづいている`,`${W*H-cw*nh} × ${D} ＝ ${a}cm³`]}
+const expBox=(lines,h)=>`<div class="exp">${h?`<h4>${rb(h)}</h4>`:''}<ol>${lines.map(l=>`<li>${rb(l)}</li>`).join('')}</ol></div>`;
+function vPlay(){const st=ST[S.st],q=cur(),n=S.qs.length;let h=`<div class="qhead"><b>${rb(st.t)}　${S.i+1} / ${n}${q.bonus?'（にた もんだい）':''}</b><button class="btn" data-act="map">マップへ</button></div><p class="q">${rb(q.q)}</p>`;
+ const fig=figHTML(q);if(fig)h+=`<div class="figw" id="fig">${fig}</div>`;
+ if(q.tool==='stack'&&!S.res)h+=`<div class="tools"><button class="btn" data-act="fill" ${S.fill>=q.h?'disabled':''}>1だん つむ</button>${S.fill?`<span style="font-weight:900">1だんに ${q.w}×${q.l}＝${q.w*q.l}こ × ${S.fill}だん ＝ ${q.w*q.l*S.fill}こ</span>`:''}</div>`;
+ if(q.tool==='how'&&!S.how)h+=`<div class="tools"><button class="go" data-act="how" data-h="split">2つの 直方体に わける</button><button class="go" data-act="how" data-h="sub">大きい 直方体から ひく</button></div>`;
+ if(q.ch&&(q.tool!=='how'||S.how))h+=`<div class="ch${q.long?' long':''}">${q.ch.map((c,k)=>{const x=S.picked.includes(k),o=S.res&&c.ok;return `<button data-act="ans" data-k="${k}" class="${x?'x':o?'o':''}" ${S.res||x?'disabled':''}>${c.t}</button>`}).join('')}</div>`;
+ if(S.msg&&!S.res)h+=`<div class="say ${S.msg.t}">${mas(S.msg.t)}<p>${rb(S.msg.x)}</p></div>`;
+ if(!S.res){if(S.help===0)h+=`<div class="tools"><button class="btn" data-act="help">わからない</button></div>`;
+  else{const k=Math.min(S.help,q.steps.length);h+=`<div class="helpbox"><h3>ハコロンと いっしょに</h3><ol>${q.steps.slice(0,k).map(s=>`<li>${rb(s)}</li>`).join('')}</ol>${k<q.steps.length?'<button class="btn" data-act="helpn">つぎの ヒント</button>':''}</div>`}}
+ if(S.res==='ok'){h+=`<div class="say ok">${mas('ok')}<p>せいかい！ ${rb(S.pr)}</p></div>`;
+  if(q.g==='L'){const o=S.how==='split'?'sub':'split';h+=expBox(lExp(q,S.how),'きみの やりかた')+`<div class="figw">${LPSVG(q,o)}</div>`+expBox(lExp(q,o),'もう1つの やりかたでも…同じ こたえ！')+expBox(lFace(q),'べつの 見かた：前の面 × おくゆき')}else h+=expBox(q.exp)}
+ if(S.res==='ng'){h+=`<div class="say ng">${mas('ng')}<p>おしい！ こたえと 考えかたを いっしょに 見よう。${!q.bonus&&!NOSIM.has(q.g)?'<br>そのあと、にた もんだいで もう1かい ためせるよ。':''}</p></div>`;
+  h+=q.g==='L'?expBox(lExp(q,S.how||'split'))+expBox(lFace(q),'べつの 見かた'):expBox([`こたえ：${q.ch.find(c=>c.ok).t}`,...q.exp])}
+ if(S.res){h+=`<div class="acts">${S.res==='ng'&&!q.bonus&&!NOSIM.has(q.g)&&!S.qs[S.i+1]?.bonus?'<button class="go" data-act="again">にた もんだいで もう1かい</button>':''}<button class="${S.res==='ok'?'go':'btn'}" data-act="next">${S.i+1<n?'つぎへ':'おわり'}</button></div>`}
+ return h}
+function vDone(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>${rb(st.t)}</b><button class="btn" data-act="map">マップへ</button></div><p class="win">そうこ クリア！</p><div class="big">${starStr(R2.stars)}</div>
+ <div class="say ok">${mas('ok')}<p>${R2.n}もん中 ${R2.ok}もん、1回で せいかい！${R2.grow}</p></div>`;
+ if(S.praises.length)h+=`<div class="card"><h3>きょうの よかった ところ</h3><ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')}</ul></div>`;
+ h+=`<div class="card"><h3>どうやって 考えた？</h3><div class="ways">${WAYS.map((w,i)=>`<button data-act="way" data-w="${i}" aria-pressed="${S.refl===i}" ${S.refl!=null?'disabled':''}>${w}</button>`).join('')}</div>${S.rmsg?`<div class="say" style="margin:10px 0 0">${mas('ok')}<p>${S.rmsg}</p></div>`:''}</div>
+ <div class="acts"><button class="go" data-act="show">おうちの ひとに みせる</button>${S.st+1<ST.length?`<button class="go" data-act="go" data-i="${S.st+1}">つぎ：${rb(ST[S.st+1].t)}</button>`:'<button class="go" data-act="why">なんで？の いずみへ</button>'}<button class="btn" data-act="go" data-i="${S.st}">もういちど</button></div>`;
+ return h}
+function vWhy(){let h=`<div class="qhead"><b>なんで？の いずみ</b><button class="btn" data-act="map">マップへ</button></div><div class="say">${mas('n')}<p>こたえが わかっても「なんで？」が 言えたら ほんもの。おうちの ひとにも せつめい してみよう。</p></div>`;
+ WHY.forEach((w,i)=>{const open=S.wi===i;h+=`<div class="card"><h3>${S.why[i]?'✅ ':''}${rb(w.q)}</h3>`;
+  if(!open)h+=`<button class="btn" data-act="wopen" data-i="${i}">${S.why[i]?'もういちど 見る':'考える'}</button>`;
+  else{h+=(w.fig?`<div class="figw">${w.fig()}</div>`:'')+`<div class="ch long">${w.ch.map((c,k)=>`<button data-act="wans" data-k="${k}" class="${S.wpick===k?(c[1]?'o':'x'):''}" ${S.wpick!=null&&w.ch[S.wpick][1]?'disabled':''}>${rb(c[0])}</button>`).join('')}</div>`;
+   if(S.wpick!=null)h+=w.ch[S.wpick][1]?`<div class="say ok">${mas('ok')}<p>${rb(w.a)}<br><b>おうちの ひとに、じぶんの ことばで せつめい してみよう！</b></p></div>`:`<div class="say ng">${mas('ng')}<p>ほんとうに そうかな？ 図や これまでの もんだいを 思い出して、もう1つ えらんでみよう。</p></div>`}
+  h+='</div>'});
+ return h}
+function vNote(){const rows=ST.map((s,i)=>{const xs=LOG.q.filter(x=>x.st===i);if(!xs.length)return '';const f=xs[0],z=xs[xs.length-1];return `<li><span><b>${i+1}. ${rb(s.t)}</b><br><span class="mute">${f.d}</span> <span class="lv l${f.w}">${WAYS[f.w]}</span> → <span class="mute">${z.d}</span> <span class="lv l${z.w}">${WAYS[z.w]}</span></span></li>`}).join('');
+ const rs=LOG.r.slice(-15).reverse();
+ return `<div class="qhead"><b>ふりかえり ノート</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card"><h3>考えかたの へんか</h3>${rows?`<ul class="rl">${rows}</ul>`:'<p>まだ きろくが ないよ。</p>'}</div>
+ <div class="card"><h3>なんで？の いずみ</h3><p style="margin:0;font-weight:700">${Object.keys(S.why).length} / ${WHY.length} こ 考えたよ</p></div>
+ ${LOG.seen.length?`<div class="card"><h3>みてもらった きろく</h3><ul class="rl">${LOG.seen.slice(-10).reverse().map(x=>`<li><span><b>${esc(x.d)}　${rb(esc(x.t))}</b><br>${SEEN[x.r]||''}${x.m?`「${esc(x.m)}」`:''}</span></li>`).join('')}</ul></div>`:''}
+ ${rs.length?`<div class="card"><h3>これまでの きろく</h3><ul class="rl">${rs.map(r=>`<li><span>${r.d}　${rb(esc(r.t))}<br><small class="mute">${r.n}もん中 ${r.ok}もん 1回で せいかい</small></span><span>${starStr(r.stars)}</span></li>`).join('')}</ul></div>`:''}`}
+function vShow(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>おうちの ひとに みせよう</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card show">${mas('ok')}<p class="win">みて！ みて！</p><p style="text-align:center;font-weight:900;font-size:20px;margin:0">「${rb(st.t)}」を クリアしたよ ${starStr(R2.stars)}</p>
+ <ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')||'<li>さいごまで やりきったよ</li>'}</ul>
+ <p style="font-weight:700;margin:0">せつめい してみよう：${rb(st.say)}</p></div>`;
+ if(S.showR==null)h+=`<div class="card"><h3>おうちの方へ</h3><p>お子さんの「見て！」です。上の「せつめい してみよう」を聞いてから、ひとこと声をかけて、どれか押してください。</p><label for="show-msg">ひとこと（なくても大丈夫。お子さんに読んであげてください）</label><textarea id="show-msg" rows="2" maxlength="60">${esc(S.showMsg||'')}</textarea><div class="acts">${SEEN.map((x,j)=>`<button class="${j===0?'go':'btn'}" data-act="seen" data-j="${j}">${x}</button>`).join('')}</div></div>`;
+ else h+=`<div class="say ok">${mas('ok')}<p>おうちの ひとが みてくれたよ！「${SEEN[S.showR]}」${S.showMsg?`<br>「${esc(S.showMsg)}」`:''}<br>ノートにも のこしたよ</p></div><div class="acts"><button class="go" data-act="map">マップへ</button><button class="btn" data-act="note">ふりかえり ノート</button></div>`;
+ return h}
+function render(){document.getElementById('total').textContent='★ '+Object.values(S.stars).reduce((a,b)=>a+b,0);
+ app.innerHTML=({play:vPlay,done:vDone,why:vWhy,note:vNote,show:vShow}[S.view]||vMap)()}
+
+/* ---------- うごき ---------- */
+function resetQ(){Object.assign(S,{tries:0,help:0,res:null,picked:[],fill:0,how:null,msg:null,pr:''})}
+function start(i){Object.assign(S,{view:'play',st:i,qs:ST[i].make(),i:0,praises:[],refl:null,rmsg:'',done:null});resetQ();render();scrollTo(0,0)}
+function praise(q){if(S.help>0)return '「わからない」から、いっしょに とけたね！ わからないって 言えるのは つよい！';
+ if(S.tries>0)return 'まちがいを 手がかりに して、なおせたね！';
+ if(q.g==='count'&&S.fill>0)return '1だんずつ つんで、しくみを たしかめたね！';
+ if(q.g==='L')return S.how==='split'?'2つの 直方体に わけて 考えたね！':'大きい 直方体から ひいて 考えたね！';
+ if(q.g==='uL'||q.g==='udL'||q.g==='umL')return 'Lと cm³を つなげられたね！';
+ if(q.g==='um3'||q.g==='um3L')return 'たて・よこ・高さ ぜんぶ 100倍、に 気づけたね！';
+ if(q.g==='yoseki')return '板の あつさまで 見ぬけたね！';
+ if(q.g==='water'||q.g==='stone')return '水の 深さから 体積を 考えられたね！';
+ if(q.g==='rev')return 'わり算で もどせたね！';
+ if(q.g==='calc'||q.g==='cube')return '単位の cm³ まで ばっちり！';
+ return '1回で せいかい！'}
+function hit(ok,why){const q=cur();if(S.res)return;
+ if(ok){S.res='ok';q.ok1=S.tries===0;S.pr=praise(q);if(!q.bonus||S.tries===0)S.praises.push(S.pr)}
+ else{S.tries++;S.msg={t:'ng',x:why||'もう1回 考えてみよう'};if(S.tries>=2){S.res='ng';q.ok1=false}}
+ render();if(S.res)document.querySelector('.say')?.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
+function finish(){const main=S.qs.filter(q=>!q.bonus),ok=main.filter(q=>q.ok1).length,n=main.length,stars=ok===n?3:ok>=n-1?2:1;
+ const prev=LOG.r.filter(r=>r.st===S.st).pop();S.stars[S.st]=Math.max(S.stars[S.st]||0,stars);save();
+ LOG.r.push({ts:Date.now(),d:today(),st:S.st,t:ST[S.st].t,n,ok,stars});LOG.r=LOG.r.slice(-200);saveLog();
+ S.done={n,ok,stars,grow:prev?(ok>prev.ok?`<br>まえ（${prev.d}）より ${ok-prev.ok}もん ふえた！ のびてるよ`:ok===prev.ok&&ok===n?'<br>こんども ぜんぶ 1回で せいかい！':''):''};S.view='done';render();scrollTo(0,0)}
+function reflect(w){const d=today(),past=LOG.q.filter(x=>x.st===S.st),prev=past.filter(x=>x.d!==d).pop()||past.pop();
+ LOG.q.push({d,st:S.st,w});LOG.q=LOG.q.slice(-300);saveLog();S.refl=w;
+ S.rmsg=!prev?(w===0?'なんとなく でも だいじょうぶ。つぎは 図を見て「どうして？」を 考えてみよう':`「${WAYS[w]}」って じぶんで 言えるのが すごい！`):w>prev.w?`まえは「${WAYS[prev.w]}」だったのに、いまは「${WAYS[w]}」！ 考えかたが レベルアップ したね`:w===prev.w?`まえと おなじ「${WAYS[w]}」。じぶんの やりかたが できてきたね`:w>0?`こんかいは「${WAYS[w]}」。やりかたを えらべるのも ちから だよ`:'こんかいは なんとなく。つぎは「わからない」の ヒントも 使ってみよう'}
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,q=S.view==='play'?cur():null;
+ if(a==='go')return start(+b.dataset.i);
+ if(a==='map'||a==='note'){S.view=a;render();return scrollTo(0,0)}
+ if(a==='why'){S.view='why';S.wi=null;S.wpick=null;render();return scrollTo(0,0)}
+ if(a==='fill'){if(S.fill<q.h)S.fill++;return render()}
+ if(a==='how'){S.how=b.dataset.h;S.msg={t:'n',x:S.how==='split'?'点線で 2つの 直方体に わけたよ。それぞれの 体積を たそう':'欠けたところも ふくめた 大きい 直方体から、欠けたところを ひこう'};return render()}
+ if(a==='ans'){const k=+b.dataset.k,c=q.ch[k];if(!c.ok)S.picked.push(k);return hit(!!c.ok,c.why)}
+ if(a==='help'){S.help=1;S.msg={t:'ok',x:'「わからない」って 言えたね。いっしょに 考えよう！'};return render()}
+ if(a==='helpn'){S.help++;return render()}
+ if(a==='again'){const nq=q.g in G?G[q.g]():null;if(nq){nq.bonus=true;S.qs.splice(S.i+1,0,nq)}return render()}
+ if(a==='next'){if(S.i+1>=S.qs.length)return finish();S.i++;resetQ();render();return scrollTo(0,0)}
+ if(a==='way'){if(S.refl==null)reflect(+b.dataset.w);return render()}
+ if(a==='show'){S.view='show';S.showR=null;S.showMsg='';render();return scrollTo(0,0)}
+ if(a==='seen'&&S.showR==null){S.showR=+b.dataset.j;S.showMsg=(document.getElementById('show-msg')?.value||'').trim().slice(0,60);LOG.seen.push({d:today(),t:ST[S.st].t,r:S.showR,m:S.showMsg});LOG.seen=LOG.seen.slice(-50);saveLog();return render()}
+ if(a==='wopen'){S.wi=+b.dataset.i;S.wpick=null;return render()}
+ if(a==='wans'){S.wpick=+b.dataset.k;if(WHY[S.wi].ch[S.wpick][1]){S.why[S.wi]=true;save()}return render()}
+});
+app.addEventListener('input',e=>{if(e.target.id==='show-msg')S.showMsg=e.target.value});
+
+const boot=d=>{if(d&&d.view&&d.qs){S={...S,...d}}render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
