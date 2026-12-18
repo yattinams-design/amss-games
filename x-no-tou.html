@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エックスの塔</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1fbf8,#0f1a18);--card:light-dark(#ffffff,#18272a);--ink:light-dark(#14302b,#e3f6f1);--mute:light-dark(#4f6f68,#9fc3ba);--line:light-dark(#c9ebe2,#2c4a45);--c1:#0b7a6b;--c2:#075c50;--ha:light-dark(#96f2d7,#1f6b5b);--hb:light-dark(#ffd8a8,#8a4b14);--t1:light-dark(#e6fcf5,#1d3934);--t2:light-dark(#c3fae8,#244a43);--sun:#ffc83d;--ng:#e03131;--blue:#1c7ed6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+rt{font-size:.5em}
+.top{background:var(--c1);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:12px}
+.top svg{width:42px;height:42px;flex:none}
+.top h1{margin:0;font-size:clamp(22px,5vw,30px);font-weight:900;flex:1;letter-spacing:.04em}
+.pill{background:#fff;color:var(--c2);border-radius:99px;padding:2px 12px;font-weight:900}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 24px}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.hero>svg{width:70px;flex:none}
+.hero p{margin:0;font-weight:700;font-size:17px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.lvb{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 var(--ink);min-height:64px}
+.lvb b{font-size:18px}.lvb small{color:var(--mute);font-weight:700}
+.lvb .gr{display:inline-block;font-size:12px;font-weight:900;background:var(--t2);color:var(--c2);border-radius:8px;padding:0 8px;margin-bottom:2px;align-self:flex-start}
+.lvb .st{color:var(--sun);-webkit-text-stroke:.6px #7a5600;font-size:18px}
+.lvb.why{background:light-dark(#fff9db,#2e2a12)}
+details.home{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+details.home summary{font-weight:900;cursor:pointer}
+details.home li{margin:6px 0;font-size:15px}
+.btn,.go{border:2px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:700;background:var(--card);min-height:46px;box-shadow:0 3px 0 var(--ink)}
+.go{background:var(--c1);color:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2);font-weight:900}
+.btn:active:not(:disabled),.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qhead b{flex:1;font-size:17px}
+.q{font-size:clamp(18px,4.3vw,21px);font-weight:900;margin:0 0 10px;line-height:1.75}
+.figw{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;margin:0 0 10px;text-align:center;overflow-x:auto}
+.fig{display:block;width:100%;max-width:440px;margin:0 auto}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.thin{stroke:var(--mute);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1;fill:none}
+.axis{stroke:var(--ink);stroke-width:1.6;fill:none}
+.curve{stroke:var(--c1);stroke-width:3;fill:none;stroke-linecap:round}
+.curve2{stroke:#e8590c;stroke-width:3;fill:none;stroke-linecap:round}
+.ghost{stroke:var(--mute);stroke-width:2;fill:none;stroke-dasharray:6 4}
+.dash{stroke:#e8590c;stroke-width:2;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--c1);stroke:var(--card);stroke-width:2}
+.pt2{fill:#e8590c;stroke:var(--card);stroke-width:2}
+.shapef{fill:var(--ha);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.plain{fill:var(--t1);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.hl{fill:var(--hb);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.arc{fill:none;stroke:var(--c2);stroke-width:2}
+.arc2{fill:none;stroke:#e8590c;stroke-width:2.5}
+.lab{font:700 15px 'Zen Maru Gothic',sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.lab.sm{font-size:12px}.lab.in{font-size:18px;font-weight:900}
+.lab.o{fill:#c2410c}.lab.p{fill:var(--c2)}.lab.b{fill:var(--blue)}
+.tbl{border-collapse:collapse;margin:4px auto;font-weight:900;font-size:17px}
+.tbl td,.tbl th{border:2px solid var(--line);padding:4px 10px;text-align:center;min-width:44px}
+.tbl th{background:var(--t1)}
+.tbl .d{border:none;color:#c2410c;font-size:14px}
+.tbl .qm{color:var(--c1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+.chips span{border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-weight:900;background:var(--t1)}
+.chips span.g{background:var(--hb)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}
+.slide{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.slide input{width:100%;height:44px;accent-color:var(--c1)}
+.slide p{margin:0;font-weight:900;text-align:center;font-size:18px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 12px}
+.ch button{border:2px solid var(--ink);border-radius:14px;background:var(--card);font-weight:900;font-size:19px;padding:8px;min-height:56px;box-shadow:0 3px 0 var(--ink)}
+.ch button.x{background:light-dark(#fff5f5,#3a1a1a);border-color:var(--ng);box-shadow:none;text-decoration:line-through}
+.ch button.o{background:light-dark(#ebfbee,#1d3322);border-color:#2f9e44}
+.ch.long button{font-size:16px;text-align:left;padding:10px 14px}
+.say{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.say>svg{width:50px;flex:none}
+.say p{margin:0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;flex:1}
+.say.ok p{border-color:#2f9e44}.say.ng p{border-color:var(--ng)}
+.exp{background:var(--card);border:2px solid var(--c1);border-radius:14px;padding:10px 14px 10px 36px;margin:0 0 12px;font-weight:700}
+.exp li{margin:2px 0}
+.helpbox{background:var(--card);border:3px dashed var(--blue);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.helpbox h3{margin:0 0 6px;font-size:18px}
+.helpbox ol{margin:0 0 10px;padding-left:24px;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 8px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.ways button{border:2px solid var(--ink);border-radius:12px;background:var(--card);font-weight:700;padding:8px;min-height:48px}
+.ways button[aria-pressed=true]{background:var(--sun);color:#2b1d0e}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.big{font-size:34px;font-weight:900;color:var(--sun);-webkit-text-stroke:1px #7a5600;margin:4px 0;text-align:center}
+.win{text-align:center;font-size:26px;font-weight:900;color:var(--c1);margin:4px 0 10px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.mute{color:var(--mute)}
+.lv{display:inline-block;border-radius:9px;padding:0 8px;font-size:14px;font-weight:900;white-space:nowrap;background:var(--line)}
+.lv.l1{background:#d0ebff;color:#0b4f8a}.lv.l2{background:#d3f9d8;color:#1b5e20}.lv.l3{background:var(--sun);color:#2b1d0e}
+textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 10px}
+.show>svg:first-child{width:80px;display:block;margin:0 auto}
+.facts{font-weight:700;padding-left:22px}
+.foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
+.amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="6" width="18" height="31" rx="2" fill="#fff"/><path d="M8 37h24" stroke="#fff" stroke-width="3"/><path d="M15 12l10 10M25 12L15 22" stroke="#0b7a6b" stroke-width="3" stroke-linecap="round"/><rect x="17" y="27" width="6" height="10" fill="#0b7a6b"/></svg>
+<h1>エックスの塔</h1>
+<span class="pill" id="total">★ 0</span>
+</header>
+<main id="app"><p>読みこみ中…</p></main>
+<footer class="foot"><a class="amss-back" href="https://yattinams-design.github.io/amss-games/">← ゲーム一覧へ</a>
+<details class="fb" id="fb"><summary>感想を送る（テスターの方へ）</summary>
+<p class="fb-n">書いた感想をコピーして、いつもの部屋に貼ってください。<b>お子さんの名前や学校名は書かないでください。</b></p>
+<label for="fb-w">どこで</label><input id="fb-w" readonly>
+<label for="fb-t">感想・気になったところ</label><textarea id="fb-t" rows="4" maxlength="600" placeholder="例：ひきざんで ブロックが消えるのが早くて、子どもが目で追えなかった"></textarea>
+<div class="fb-a"><button type="button" id="fb-c">コピーする</button><span id="fb-m" aria-live="polite"></span></div>
+<textarea id="fb-o" rows="5" readonly hidden aria-label="コピー用の文"></textarea>
+</details></footer>
+<style>
+.fb{margin-top:14px;border:2px dashed light-dark(#c9b99a,#5a4a33);border-radius:14px;padding:8px 14px;font-size:15px}
+.fb summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.fb-n{margin:6px 0}
+.fb label{display:block;font-weight:700;margin-top:6px}
+.fb input,.fb textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;padding:6px 10px;box-sizing:border-box}
+.fb input{opacity:.75}
+.fb-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.fb-a button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+#fb-m{font-weight:700}
+</style>
+<script>
+{const fb=document.getElementById('fb'),w=document.getElementById('fb-w'),t=document.getElementById('fb-t'),o=document.getElementById('fb-o'),m=document.getElementById('fb-m');
+const where=()=>{const h=document.querySelector('#app .qhead b');return document.title+(h?'／'+h.textContent.trim():'／はじめの画面')};
+fb.addEventListener('toggle',()=>{if(fb.open)w.value=where()});
+document.getElementById('fb-c').addEventListener('click',async()=>{const x=t.value.trim();if(!x){m.textContent='感想を書いてから押してね';return}
+ const d=new Date(),txt=`【テスターの声】${where()}\n${d.getMonth()+1}/${d.getDate()}\n${x}`;w.value=where();
+ let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ if(!ok){o.hidden=false;o.value=txt;o.select();try{ok=document.execCommand('copy')}catch(e){}}
+ m.textContent=ok?'コピーしました。部屋に貼ってください':'コピーできませんでした。下の文を長押しでコピーしてください';if(!ok){o.hidden=false;o.value=txt}});}
+</script>
+
+<script>
+{
+const app=document.getElementById('app');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=o=>{const s=new Set();o.ch=shuf(o.ch.filter(c=>c&&c.t!=null&&!s.has(c.t)&&s.add(c.t)));return o};
+const f1=v=>(+v).toFixed(1);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const sg=n=>n<0?'−'+(-n):String(n);
+const pn=n=>n<0?`(−${-n})`:String(n);
+const fr=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?sg(p):(p<0?'−':'')+Math.abs(p)+'/'+q};
+const isInt=x=>Number.isInteger(x);
+const rt=n=>{let k=1,m=n;for(let i=2;i*i<=m;i++)while(m%(i*i)===0){m/=i*i;k*=i}return m===1?String(k):(k===1?'':k)+'√'+m};
+let CID=0;
+/* グラフ（座標平面） */
+function plot(o){const[x0,x1]=o.xr,[y0,y1]=o.yr,u=o.u||Math.min(320/(x1-x0),280/(y1-y0)),ox=24-x0*u,oy=18+y1*u,W=(x1-x0)*u+44,H=(y1-y0)*u+36;
+ const X=x=>ox+x*u,Y=y=>oy-y*u,id='cp'+(++CID),tkx=o.tk||(x1-x0>12?2:1),tky=o.tk||(y1-y0>13?2:1);
+ let s=`<defs><clipPath id="${id}"><rect x="${f1(X(x0))}" y="${f1(Y(y1))}" width="${f1((x1-x0)*u)}" height="${f1((y1-y0)*u)}"/></clipPath></defs>`,g='';
+ if(o.grid!==false){for(let x=Math.ceil(x0);x<=x1;x+=o.gs||1)g+=`M${f1(X(x))} ${f1(Y(y0))}V${f1(Y(y1))}`;for(let y=Math.ceil(y0);y<=y1;y+=o.gs||1)g+=`M${f1(X(x0))} ${f1(Y(y))}H${f1(X(x1))}`;s+=`<path d="${g}" class="grid"/>`}
+ s+=`<path d="M${f1(X(x0))} ${f1(Y(0))}H${f1(X(x1)+6)}M${f1(X(0))} ${f1(Y(y0))}V${f1(Y(y1)-6)}" class="axis"/>`;
+ s+=`<text x="${f1(X(x1)+10)}" y="${f1(Y(0)+5)}" class="lab sm">x</text><text x="${f1(X(0)+10)}" y="${f1(Y(y1)-4)}" class="lab sm">y</text><text x="${f1(X(0)-8)}" y="${f1(Y(0)+15)}" class="lab sm">O</text>`;
+ for(let x=Math.ceil(x0/tkx)*tkx;x<=x1;x+=tkx)if(x)s+=`<text x="${f1(X(x))}" y="${f1(Y(0)+15)}" class="lab sm">${sg(x)}</text>`;
+ for(let y=Math.ceil(y0/tky)*tky;y<=y1;y+=tky)if(y)s+=`<text x="${f1(X(0)-6)}" y="${f1(Y(y)+4)}" class="lab sm" style="text-anchor:end">${sg(y)}</text>`;
+ let c='';for(const f of o.fns||[]){let d='',pen=false;const a=f.from??x0,b=f.to??x1;for(let i=0;i<=160;i++){const x=a+(b-a)*i/160,y=f.f(x);if(!isFinite(y)||y>y1+50||y<y0-50){pen=false;continue}d+=(pen?'L':'M')+f1(X(x))+' '+f1(Y(y));pen=true}c+=`<path d="${d}" class="${f.cls||'curve'}"/>`}
+ for(const sgm of o.segs||[])c+=`<path d="M${f1(X(sgm.a[0]))} ${f1(Y(sgm.a[1]))}L${f1(X(sgm.b[0]))} ${f1(Y(sgm.b[1]))}" class="${sgm.cls||'dash'}"/>`;
+ s+=`<g clip-path="url(#${id})">${c}</g>`;
+ for(const p of o.pts||[])s+=`<circle cx="${f1(X(p.x))}" cy="${f1(Y(p.y))}" r="5.5" class="${p.cls||'pt'}"/>`+(p.lab?`<text x="${f1(X(p.x)+(p.dx??8))}" y="${f1(Y(p.y)+(p.dy??-8))}" class="lab sm ${p.lc||''}" style="text-anchor:${p.a||'start'}">${p.lab}</text>`:'');
+ for(const t of o.txt||[])s+=`<text x="${f1(X(t.x)+(t.dx||0))}" y="${f1(Y(t.y)+(t.dy||0))}" class="lab ${t.cls||''}" style="text-anchor:${t.a||'middle'}">${t.t}</text>`;
+ return `<svg class="fig" viewBox="0 0 ${f1(W)} ${f1(H)}" style="max-width:${Math.round(Math.min(440,W*1.25,W*380/H))}px" role="img" aria-label="${o.aria||'グラフ'}">${s}</svg>`}
+/* 角の しるし：点Pで、Aの向きとBの向きの あいだ */
+function arcAt(P,A,B,lab,o={}){const r=o.r||22,t1=Math.atan2(A[1]-P[1],A[0]-P[0]),t2=Math.atan2(B[1]-P[1],B[0]-P[0]);let a=t1,d=t2-t1;while(d<0)d+=2*Math.PI;if(d>Math.PI){a=t2;d=2*Math.PI-d}
+ const e=a+d,pt=t=>`${f1(P[0]+r*Math.cos(t))} ${f1(P[1]+r*Math.sin(t))}`,m=a+d/2,L=o.L||r+16;
+ return `<path d="M${pt(a)}A${r} ${r} 0 0 1 ${pt(e)}" class="${o.cls||'arc'}"/>`+(lab?`<text x="${f1(P[0]+L*Math.cos(m))}" y="${f1(P[1]+L*Math.sin(m)+5)}" class="lab ${o.lc||''}">${lab}</text>`:'')}
+const tx=(x,y,t,c='',a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" class="lab ${c}" style="text-anchor:${a}">${t}</text>`;
+const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'?`<${c.h?'th':'td'} class="${c.c||''}">${c.t}</${c.h?'th':'td'}>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+
+const RUBY={'移項':'いこう','錯角':'さっかく','同位角':'どういかく','切片':'せっぺん','斜辺':'しゃへん'};
+const rb=s=>String(s).replace(/移項|錯角|同位角|切片|斜辺/g,m=>`<ruby>${m}<rt>${RUBY[m]}</rt></ruby>`);
+const CFG={key:'xtou',helpT:'エクスといっしょに',clear:'この階をクリア！',
+ hero:'ぼくはエクス。この塔には、1階ごとに数学の「なぜ？」が隠れているよ。答えを当てるだけじゃなく、どうしてそうなるのかを見つけながら、上の階を目指そう！',
+ ways:['なんとなく','図やグラフを見て考えた','式を変形して考えた','なぜそうなるか説明できる'],
+ seen:['聞いたよ！ わかりやすい！','聞いたよ！ なるほど！','聞いたよ！ もっと教えて'],
+ home:['中学1〜3年の数学から、「なぜ？」が見えやすい5つの単元（正負の数・方程式・一次関数・平行線と角・三平方の定理）を選んでいます。',
+  '公式や手順を覚える前に、数直線・てんびん・グラフ・図で「どうしてそうなるか」を確かめます。',
+  '選択肢には、よくあるまちがい（−3² と (−3)² の取りちがえ、移項の符号ミス、傾きと切片の取りちがえ、2辺をそのまま足す など）をわざと入れています。まちがえると、その考え方に合わせたヒントが出ます。',
+  '「わからない」を押すと、ヒントが少しずつ出ます。まちがえたあとは似た問題でもう1回ためせます（星には入りません）。',
+  '小学校のゲーム（たんいの くに〜まるの こうぼう）の続きです。教科書の会社によって、習う順番や言葉が少しちがうことがあります。',
+  '記録はこの端末の中だけに保存されます。']};
+function mas(t){const m=t==='ok'?'<path d="M14 27q6 5 12 0" fill="#ff8787" stroke="#0b3d33" stroke-width="2.2" stroke-linecap="round"/>':t==='ng'?'<ellipse cx="20" cy="28.5" rx="3" ry="3.4" fill="#0b3d33"/>':'<path d="M15 28h10" stroke="#0b3d33" stroke-width="2.4" stroke-linecap="round"/>';
+ return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9V4" stroke="#087f5b" stroke-width="2"/><path d="M17 1l6 6M23 1l-6 6" stroke="#e8590c" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="9" width="30" height="28" rx="9" fill="#96f2d7" stroke="#087f5b" stroke-width="2"/><circle cx="14" cy="20" r="3.2" fill="#fff"/><circle cx="26" cy="20" r="3.2" fill="#fff"/><circle cx="14" cy="20" r="1.7" fill="#0b3d33"/><circle cx="26" cy="20" r="1.7" fill="#0b3d33"/>${m}</svg>`}
+
+/* ---------- 図 ---------- */
+function arrow(x1,x2,y,c,t){if(x1===x2)return '';const d=x2>x1?1:-1;return `<path d="M${x1} ${y}H${x2-d*8}" stroke="${c}" stroke-width="4" fill="none"/><path d="M${x2} ${y}l${-d*11} -7v14Z" fill="${c}"/>`+(t?tx((x1+x2)/2,y-9,t,'sm'):'')}
+function nlSVG(q,show){const X=v=>20+(v+10)*18;let s=`<path d="M12 80H388" class="ln"/>`;
+ for(let v=-10;v<=10;v++){s+=`<path d="M${X(v)} ${v%5?75:70}V${v%5?85:90}" class="ln" stroke-width="${v?1.5:3}"/>`;if(v%2===0)s+=tx(X(v),106,sg(v),'sm')}
+ s+=arrow(X(0),X(q.a),56,'#1c7ed6',sg(q.a));
+ if(show)s+=arrow(X(q.a),X(q.r),30,'#e8590c',q.g==='nsub'?`−(−${q.b}) → ＋${q.b}`:(q.b<0?'':'＋')+sg(q.b));
+ if(S.res)s+=`<circle cx="${X(q.r)}" cy="80" r="7" fill="#e8590c"/>`;
+ return `<svg class="fig" viewBox="0 0 400 114" role="img" aria-label="数直線">${s}</svg>`}
+function balSVG(L,Rr){const by=50,py=150;let s=`<path d="M200 ${by}V190M168 190H232" class="ln" stroke-width="4"/><path d="M200 ${by-6}l-11 18h22Z" class="plain"/><path d="M40 ${by}H360" class="ln" stroke-width="5"/>`;
+ const side=(c,o)=>{let z=`<path d="M${c} ${by}L${c-80} ${py}M${c} ${by}L${c+80} ${py}" class="thin" style="stroke-dasharray:none"/><path d="M${c-88} ${py}Q${c} ${py+24} ${c+88} ${py}Z" class="hl"/>`;
+  const wn=o.n?(o.n>=10?44:36):0,W=o.x*27+(o.n?wn+4:0);let x=c-W/2;
+  for(let i=0;i<o.x;i++){z+=`<rect x="${x}" y="${py-26}" width="24" height="26" rx="4" class="shapef"/>`+tx(x+12,py-7,'x','in');x+=27}
+  if(o.n)z+=`<rect x="${x+2}" y="${py-30}" width="${wn}" height="30" rx="6" fill="var(--t2)" stroke="var(--ink)" stroke-width="2"/>`+tx(x+2+wn/2,py-10,o.n);
+  return z};
+ s+=side(108,L)+side(292,Rr);
+ return `<svg class="fig" viewBox="0 0 400 196" role="img" aria-label="つり合っている てんびん">${s}</svg>`}
+function patHTML(q,show){const m=q.m,rows=[3,2,1,0,-1].map(k=>[`${pn(k)} × (−${m})`,'＝',{t:k===-1?(show?sg(m):'?'):sg(-k*m),c:k===-1?'qm':''},{t:k===3?'':`＋${m}`,c:'d'}]);return tbl(rows)}
+function lineFig(q,o={}){const pts=(o.pts||[]).map((p,i)=>({x:p[0],y:p[1],lab:`(${sg(p[0])}, ${sg(p[1])})`,cls:i?'pt2':'pt'}));
+ return plot({xr:[-5,5],yr:[-5,5],fns:[{f:x=>q.a*x+q.b}],pts,segs:o.segs||[],aria:'直線のグラフ'})}
+function triPts(b,c,w=330,left=35){const B=b*Math.PI/180,C=c*Math.PI/180,h1=Math.sin(B)*Math.sin(C)/Math.sin(B+C),base=Math.min(w-60,150/h1),h=base*h1,ab=base*Math.sin(C)/Math.sin(B+C),x0=left+(w-60-base)/2,y0=180;
+ return {A:[x0+ab*Math.cos(B),y0-h],B:[x0,y0],C:[x0+base,y0]}}
+const poly=a=>'M'+a.map(p=>f1(p[0])+' '+f1(p[1])).join('L')+'Z';
+function angSVG(q,show){let s='';const X=show?q.ans+'°':'x';
+ if(q.g==='par'){const a=q.a*Math.PI/180,T=[150,60],B=[150+100/Math.tan(a),160],d=[Math.cos(a),Math.sin(a)],P1=[T[0]-d[0]*48,T[1]-d[1]*48],P2=[B[0]+d[0]*48,B[1]+d[1]*48];
+  s+=`<path d="M30 60H370M30 160H370" class="ln"/><path d="M330 53l9 7l-9 7M330 153l9 7l-9 7" class="ln"/><path d="M${f1(P1[0])} ${f1(P1[1])}L${f1(P2[0])} ${f1(P2[1])}" class="ln"/>`+tx(384,65,'ℓ')+tx(384,165,'m');
+  s+=arcAt(T,[T[0]+50,T[1]],[T[0]+d[0]*50,T[1]+d[1]*50],q.a+'°',{L:44});
+  const up=[B[0]-d[0]*50,B[1]-d[1]*50],dn=[B[0]+d[0]*50,B[1]+d[1]*50],lf=[B[0]-50,B[1]],rg=[B[0]+50,B[1]];
+  s+=q.k==='alt'?arcAt(B,lf,up,X,{cls:'arc2',lc:'o',L:44}):q.k==='cor'?arcAt(B,rg,dn,X,{cls:'arc2',lc:'o',L:44}):arcAt(B,rg,up,X,{cls:'arc2',lc:'o',L:40});
+  return `<svg class="fig" viewBox="0 0 400 210" role="img" aria-label="平行な2直線と、それに交わる直線">${s}</svg>`}
+ if(q.g==='tri'||q.g==='ext'){const ext=q.g==='ext',P=ext?triPts(q.b,180-q.a-q.b,290,20):triPts(q.b,q.c),{A,B,C}=P;
+  s+=`<path d="${poly([A,B,C])}" class="plain"/>`;if(ext)s+=`<path d="M${f1(C[0])} ${C[1]}H${f1(C[0]+95)}" class="ln"/>`;
+  s+=tx(A[0],A[1]-10,'A')+tx(B[0]-12,B[1]+6,'B')+tx(C[0]+(ext?0:12),C[1]+(ext?22:6),'C');
+  if(ext){s+=arcAt(A,B,C,q.a+'°',{r:24,L:42})+arcAt(B,A,C,q.b+'°',{r:26,L:46})+arcAt(C,[C[0]+60,C[1]],A,X,{cls:'arc2',lc:'o',r:24,L:44})}
+  else{s+=arcAt(B,A,C,q.b+'°',{r:26,L:46})+arcAt(C,A,B,q.c+'°',{r:26,L:46})+arcAt(A,B,C,X,{cls:'arc2',lc:'o',r:24,L:42})}
+  return `<svg class="fig" viewBox="0 0 ${ext?400:400} 200" role="img" aria-label="三角形">${s}</svg>`}
+ if(q.g==='poly'){const n=q.n,V=[...Array(n)].map((_,i)=>{const t=-Math.PI/2-Math.PI/n+2*Math.PI*i/n;return[200+86*Math.cos(t),104+86*Math.sin(t)]});
+  s+=`<path d="${poly(V)}" class="plain"/>`;if(S.res||S.help>=2)for(let i=2;i<n-1;i++)s+=`<path d="M${f1(V[0][0])} ${f1(V[0][1])}L${f1(V[i][0])} ${f1(V[i][1])}" class="dash"/>`;
+  return `<svg class="fig" viewBox="0 0 400 200" role="img" aria-label="${n}角形">${s}</svg>`}
+ return ''}
+function whyTriSVG(){const{A,B,C}=triPts(60,55);let s=`<path d="M40 ${f1(A[1])}H360" class="dash"/><path d="${poly([A,B,C])}" class="plain"/>`;
+ s+=arcAt(B,A,C,'●',{r:24,L:40,lc:'b'})+arcAt(C,A,B,'▲',{r:24,L:40,lc:'o'})+arcAt(A,B,C,'■',{r:20,L:34})+arcAt(A,[A[0]-60,A[1]],B,'●',{r:24,L:40,lc:'b'})+arcAt(A,[A[0]+60,A[1]],C,'▲',{r:24,L:40,lc:'o'});
+ return `<svg class="fig" viewBox="0 0 400 200" role="img" aria-label="頂点Aを通って底辺に平行な線をひいた三角形">${s}</svg>`}
+function sqGrid(P0,e1,e2,n,cls){let s=`<path d="${poly([P0,[P0[0]+n*e1[0],P0[1]+n*e1[1]],[P0[0]+n*e1[0]+n*e2[0],P0[1]+n*e1[1]+n*e2[1]],[P0[0]+n*e2[0],P0[1]+n*e2[1]]])}" class="${cls}"/>`,d='';
+ for(let i=1;i<n;i++)d+=`M${f1(P0[0]+i*e1[0])} ${f1(P0[1]+i*e1[1])}l${f1(n*e2[0])} ${f1(n*e2[1])}M${f1(P0[0]+i*e2[0])} ${f1(P0[1]+i*e2[1])}l${f1(n*e1[0])} ${f1(n*e1[1])}`;return s+`<path d="${d}" class="thin" style="stroke-dasharray:none;opacity:.7"/>`}
+function pconSVG(show){const u=18,C=[80,150],A=[152,150],B=[80,96];let s=sqGrid(C,[u,0],[0,u],4,'shapef')+sqGrid(C,[0,-u],[-u,0],3,'shapef')+sqGrid(A,[-14.4,-10.8],[10.8,-14.4],5,'hl');
+ s+=`<path d="${poly([A,B,C])}" class="plain"/><path d="M${C[0]} ${C[1]-10}h10v10" class="ln"/>`+tx(116,192,'16','in')+tx(53,129,'9','in')+tx(143,93,show?'25':'?','in');
+ return `<svg class="fig" viewBox="0 0 236 236" role="img" aria-label="直角三角形の3つの辺に、それぞれ正方形をかいた図">${s}</svg>`}
+function rtSVG(a,b,la,lb,lc){const k=Math.min(250/b,130/a),W=b*k,H=a*k,C=[70,165],A=[70+W,165],B=[70,165-H];
+ let s=`<path d="${poly([A,B,C])}" class="shapef"/><path d="M${C[0]} ${C[1]-12}h12v12" class="ln"/>`+tx(C[0]-8,C[1]-H/2+5,la,'','end')+tx(C[0]+W/2,C[1]+22,lb);
+ const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,nl=Math.hypot(W,H);s+=tx(mx+H/nl*16,my-W/nl*16+5,lc,'p','start');
+ return `<svg class="fig" viewBox="0 0 ${f1(W+150)} ${f1(H+62)}" role="img" aria-label="直角三角形">${s}</svg>`}
+function whyPySVG(){const u=22,a=3,b=4,o=20,L=(a+b)*u,P=[[o+b*u,o],[o+L,o+b*u],[o+a*u,o+L],[o,o+a*u]];
+ let s=`<rect x="${o}" y="${o}" width="${L}" height="${L}" class="shapef"/><path d="${poly(P)}" class="hl"/>`+tx(o+L/2,o+L/2+6,'c²','in')+tx(o+b*u/2,o-6,'b','sm')+tx(o+b*u+a*u/2,o-6,'a','sm')+tx(o-6,o+a*u/2+4,'a','sm','end')+tx(o-6,o+a*u+b*u/2+4,'b','sm','end');
+ return `<svg class="fig" viewBox="0 0 ${L+40} ${L+40}" role="img" aria-label="1辺 a＋b の正方形の中に、直角三角形4つと、1辺 c の正方形">${s}</svg>`}
+
+function figHTML(q){const show=!!S.res;
+ if(q.tool==='nl')return nlSVG(q,show||S.help>=2);
+ if(q.g==='npat')return patHTML(q,show);
+ if(q.bal)return balSVG(...q.bal);
+ if(q.g==='lrate'){const xs=[0,1,2,3,4];return tbl([[{t:'x',h:1},...xs],[{t:'y',h:1},...xs.map(x=>sg(q.a*x+q.b))],[{t:'',c:'d'},...xs.map((x,i)=>({t:i&&(show||S.help>=2)?`＋${q.a}`:'',c:'d'}))]])}
+ if(q.g==='lslope'){const[P,Q]=q.pts,st=show||S.help>=2;return lineFig(q,{pts:q.pts,segs:st?[{a:P,b:[Q[0],P[1]]},{a:[Q[0],P[1]],b:Q}]:[]})}
+ if(q.g==='lint'||q.g==='leq')return lineFig(q,{pts:show?[[0,q.b]]:[]});
+ if(['par','tri','ext','poly'].includes(q.g))return angSVG(q,show);
+ if(q.g==='pcon')return pconSVG(show);
+ if(q.g==='hyp')return rtSVG(q.a,q.b,q.a+'cm',q.b+'cm',show?q.c+'cm':'x');
+ if(q.g==='leg')return rtSVG(q.a,q.b,q.a+'cm',show?q.b+'cm':'x',q.c+'cm');
+ if(q.g==='root')return rtSVG(q.a,q.b,q.a+'cm',q.b+'cm',show?q.ans+'cm':'x');
+ if(q.g==='dist'){const[x1,y1,x2,y2]=q.p;return plot({xr:[-1,8],yr:[-1,7],pts:[{x:x1,y:y1,lab:'A'},{x:x2,y:y2,lab:'B',cls:'pt2'}],segs:[{a:[x1,y1],b:[x2,y2],cls:'curve'},...(show||S.help>=2?[{a:[x1,y1],b:[x2,y1]},{a:[x2,y1],b:[x2,y2]}]:[])],aria:'方眼の上の 2点A、B'})}
+ return ''}
+function slider(q){return null}
+
+/* ---------- 問題 ---------- */
+const lin=(a,b)=>{let s=a===1?'x':a===-1?'−x':sg(a)+'x';if(b)s+=b>0?' + '+b:' − '+(-b);return 'y = '+s};
+const xs=(a)=>a===1?'x':a+'x';
+const TRI=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]];
+function pickLine(){let a,b;do{a=pick([1,2,3,-1,-2,-3]);b=R(-3,3)}while(!b||a===b||a===-b);const cand=[];for(let x=-5;x<=5;x++){const y=a*x+b;if(y>=-5&&y<=5)cand.push([x,y])}return{a,b,cand}}
+const G={
+ nadd(){let a,b,r;do{a=R(-8,8);b=R(-8,8);r=a+b}while(!a||!b||!r||r<-10||r>10||(a>0&&b>0));
+  return mk({g:'nadd',tool:'nl',a,b,r,q:`${sg(a)} + ${pn(b)} は？`,
+  ch:[{t:sg(r),ok:1},{t:sg(a-b),why:`${pn(b)} をたすのに、ひいてしまったかな。数直線で${b<0?'左':'右'}へ ${Math.abs(b)} 進もう`},{t:sg(-r),why:'符号が逆。数直線のどちら側に着いたか見よう'},{t:sg(Math.abs(a)+Math.abs(b)),why:'符号を考えずに足したね。向きが反対の矢印は打ち消しあうよ'}],
+  exp:[`${sg(a)} の位置からスタート`,`${pn(b)} をたす → ${b<0?'左':'右'}へ ${Math.abs(b)}`,`着いたのは ${sg(r)}`],steps:['青い矢印の先がスタート地点',`${pn(b)} をたすのは、${b<0?'左':'右'}へ ${Math.abs(b)} 進むこと`,`${sg(a)} から ${Math.abs(b)} 目もり進むと？`]})},
+ nsub(){let a,b,r;do{a=R(-7,6);b=R(2,7);r=a+b}while(!a||r>10||r===0);
+  return mk({g:'nsub',tool:'nl',a,b,r,q:`${sg(a)} − (−${b}) は？`,
+  ch:[{t:sg(r),ok:1},{t:sg(a-b),why:'−(−'+b+') を −'+b+' にしてしまったね。「マイナスをひく」は「プラスをたす」と同じだよ'},{t:sg(-r),why:'符号が逆。数直線で考えてみよう'},{t:sg(-a-b),why:`${sg(a)} の符号まで変えてしまったね`}],
+  exp:['ひき算は「ひく数の符号を変えて、たす」',`−(−${b}) ＝ ＋${b}`,`${sg(a)} + ${b} ＝ ${sg(r)}`],steps:['ひき算は、反対向きのたし算になおせる',`−${b} をひく → ＋${b} をたす`,`${sg(a)} から右へ ${b}`]})},
+ npat(){const m=R(2,5);return mk({g:'npat',m,q:`表のきまりを続けると、(−1) × (−${m}) は？`,
+  ch:[{t:sg(m),ok:1},{t:sg(-m),why:`表を上から見よう。答えは ${m} ずつどう変わっている？`},{t:'0',why:'0 × (−'+m+') の次の段だよ。きまりを続けてみよう'}],
+  exp:[`かける数が 1 へるたびに、答えは ${m} ずつふえる`,`0 × (−${m}) ＝ 0 の次は 0 ＋ ${m}`,`だから (−1) × (−${m}) ＝ ＋${m}`],steps:['表の右の「＋」の数を見よう','上から下へ、答えはふえている？ へっている？',`0 の次は 0 ＋ ${m}`]})},
+ nmul(){const three=R(0,1),a=-R(2,6),b=pick([-1,1])*pick([2,3,4,5,6].filter(v=>v!==-a)),c=three?-R(2,3):1,r=a*b*c,ex=three?`${pn(a)} × ${pn(b)} × ${pn(c)}`:`${pn(a)} × ${pn(b)}`,neg=[a,b,c].filter(v=>v<0).length;
+  return mk({g:'nmul',r,q:`${ex} は？`,
+  ch:[{t:sg(r),ok:1},{t:sg(-r),why:'マイナスの数が何個あるか数えよう。偶数個なら＋、奇数個なら−'},{t:sg(three?a+b+c:a+b),why:'たし算になっているよ。かけ算だね'}],
+  exp:[`マイナスの数は ${neg} 個 → ${neg%2?'奇数個なので −':'偶数個なので ＋'}`,`大きさは ${[a,b,c].map(Math.abs).filter(v=>v!==1||!three).join(' × ')} ＝ ${Math.abs(r)}`,`答えは ${sg(r)}`],steps:['まず符号を決めよう','マイナスの数を数える','次に、数の大きさだけをかけよう']})},
+ nmix(){const k=R(3,6);return mk({g:'nmix',k,q:`−${k}² は？`,
+  ch:[{t:sg(-k*k),ok:1},{t:String(k*k),why:`それは (−${k})² だね。−${k}² は「${k}² にマイナスをつけたもの」`},{t:sg(-2*k),why:`² は2をかけるのではなく、同じ数を2回かけること`},{t:String(2*k),why:'² は同じ数を2回かけること。符号にも注意'}],
+  exp:[`² がかかっているのは ${k} だけ`,`${k}² ＝ ${k} × ${k} ＝ ${k*k}`,`それにマイナスをつけて ${sg(-k*k)}（(−${k})² ＝ ${k*k} とはちがう！）`],steps:[`² は、すぐ左の数だけにかかる`,`(−${k})² なら −${k} を2回かける。かっこがないと？`,`まず ${k}² を計算して、あとでマイナスをつけよう`]})},
+ econ(){const a=R(2,4),x=R(2,6),b=R(1,6),c=a*x+b;return mk({g:'econ',bal:[{x:a,n:b},{x:0,n:c}],long:1,q:`てんびんは ${xs(a)} + ${b} = ${c} でつり合っている。両方の皿から ${b} を取りのぞくと、どんな式になる？`,
+  ch:[{t:`${xs(a)} = ${c-b}`,ok:1},{t:`${xs(a)} = ${c+b}`,why:'右の皿からも同じ重さを取りのぞくよ。ふえるかな？'},{t:`${xs(a)} + ${b} = ${c-b}`,why:'左の皿からも取りのぞこう。片方だけだとかたむくよ'}],
+  exp:['両方の皿から同じ重さを取っても、つり合いはそのまま',`左：${xs(a)} + ${b} − ${b} ＝ ${xs(a)}`,`右：${c} − ${b} ＝ ${c-b}`],steps:['てんびんは、両方に同じことをすればつり合ったまま',`左の皿から ${b} を取ると？`,`右の皿からも ${b} を取ると？`]})},
+ eq1(){const a=R(2,5),x=R(1,9),b=R(1,9),c=a*x+b;return mk({g:'eq1',bal:[{x:a,n:b},{x:0,n:c}],q:`${xs(a)} + ${b} = ${c} を解くと？`,
+  ch:[{t:`x = ${x}`,ok:1},{t:`x = ${fr(c+b,a)}`,why:`${b} を右へ移すとき、符号を変えたかな？`},{t:`x = ${c-b}`,why:`${xs(a)} は x が ${a} 個。最後に ÷${a} をしよう`},{t:`x = ${fr(c,a)}`,why:`先に ${b} を取りのぞこう`}],
+  exp:[`両辺から ${b} をひく：${xs(a)} = ${c-b}`,`両辺を ${a} でわる：x = ${x}`,`たしかめ：${a} × ${x} + ${b} ＝ ${c}`],steps:['てんびんの両方から同じ重さを取ろう',`両辺から ${b} をひくと？`,`${xs(a)} = ${c-b}。x 1個分は？`]})},
+ eq2(){const x=R(1,6),a=R(3,5),c=R(1,a-1),b=R(1,6),d=(a-c)*x+b;return mk({g:'eq2',bal:[{x:a,n:b},{x:c,n:d}],q:`${xs(a)} + ${b} = ${xs(c)} + ${d} を解くと？`,
+  ch:[{t:`x = ${x}`,ok:1},{t:`x = ${fr(d-b,a+c)}`,why:`${xs(c)} を左へ移すと、符号は？ たすのではなく、ひくよ`},{t:`x = ${fr(d+b,a-c)}`,why:`${b} を右へ移すとき、符号を変えよう`},{t:`x = ${d-b}`,why:`x の数をそろえたあと、x の係数でわろう`}],
+  exp:[`両辺から ${xs(c)} をひく：${xs(a-c)} + ${b} = ${d}`,`両辺から ${b} をひく：${xs(a-c)} = ${d-b}`,`両辺を ${a-c} でわる：x = ${x}`].map(s=>s.replace(/ 1x/g,' x')),steps:['両方の皿から、同じ数の x の箱を取りのぞこう',`両辺から ${xs(c)} をひくと？`,'次に、数字の重りを取りのぞこう']})},
+ iko(){const a=R(3,7),c=R(1,a-1),b=R(1,9),d=R(1,9),L=`${xs(a)} − ${b} = ${xs(c)} + ${d}`;return mk({g:'iko',long:1,q:`${L} の文字の項を左辺に、数の項を右辺に移項した式は？`,
+  ch:[{t:`${xs(a)} − ${xs(c)} = ${d} + ${b}`,ok:1},{t:`${xs(a)} + ${xs(c)} = ${d} − ${b}`,why:'移項すると符号が変わるよ。両方とも確かめよう'},{t:`${xs(a)} − ${xs(c)} = ${d} − ${b}`,why:`−${b} を右辺へ移すと、符号は？`},{t:`${xs(a)} + ${xs(c)} = ${d} + ${b}`,why:`＋${xs(c)} を左辺へ移すと、符号は？`}],
+  exp:['移項 ＝「両辺から同じものをひく（たす）」をまとめた書き方',`＋${xs(c)} を左へ → 両辺から ${xs(c)} をひく → −${xs(c)}`,`−${b} を右へ → 両辺に ${b} をたす → ＋${b}`],steps:['移項すると、符号が変わる','それは、両辺に同じことをするから',`＋${xs(c)} → −${xs(c)}、−${b} → ＋${b}`]})},
+ word(){const n=R(3,6),x=R(8,15)*10,j=R(10,20)*10,T=n*x+j,w1=(T+j)/n,w2=T/n;return mk({g:'word',long:1,q:`1個 x 円のりんごを ${n} 個と、${j} 円のジュースを1本買ったら、代金は ${T} 円だった。x は？`,
+  ch:[{t:x+'円',ok:1},isInt(w1)?{t:w1+'円',why:`${n}x + ${j} = ${T}。${j} を右辺へ移すと符号が変わるよ`}:null,isInt(w2)?{t:w2+'円',why:'ジュースの代金をひくのを忘れたね'}:null,{t:(T-j)+'円',why:`それはりんご ${n} 個分の代金。1個分は？`},{t:(x+10)+'円',why:`たしかめよう：${n} × ${x+10} + ${j} ＝ ${n*(x+10)+j} になるよ`}],
+  exp:[`式：${n}x + ${j} = ${T}`,`${n}x = ${T} − ${j} = ${T-j}`,`x = ${T-j} ÷ ${n} = ${x}`],steps:['わからない数を x として、代金の式を作ろう',`りんご ${n} 個は ${n}x 円`,`${n}x + ${j} = ${T} を解こう`]})},
+ lrate(){const{a,b}=pickLine();return mk({g:'lrate',a,b,q:`${lin(a,b)} の表。x が 1 ふえると、y はどれだけふえる？`,
+  ch:[{t:sg(a),ok:1},{t:sg(b),why:`それは x = 0 のときの y の値（${'切片'}）だよ`},{t:sg(a+b),why:'それは x = 1 のときの y の値。ふえた分を見よう'},{t:sg(-a),why:'表の y の値を、左から順に見てみよう'}],
+  exp:[`表を見ると、y は ${sg(a)} ずつ変わる`,`それは x の係数 ${sg(a)} と同じ`,'この「x が1ふえたときの y のふえ方」を 変化の割合 という（＝傾き）'],steps:['表の y の値を、となりどうしでひき算しよう',`たとえば x = 1 と x = 2 の y の差は？`,'式の中のどの数と同じかな？']})},
+ lslope(){const{a,b,cand}=pickLine(),i=R(0,cand.length-2),P=cand[i],Q=cand[Math.min(cand.length-1,i+R(1,2))];return mk({g:'lslope',a,b,pts:[P,Q],q:'グラフの直線の傾きは？',
+  ch:[{t:sg(a),ok:1},{t:sg(-a),why:'右へ進むと、上がる？ 下がる？'},{t:fr(1,a),why:'たてとよこが逆。右へ1進んだとき、上へいくつ？'},{t:sg(b),why:`それは y 軸と交わる点（${'切片'}）だよ`}],
+  exp:[`2点 (${sg(P[0])}, ${sg(P[1])}) → (${sg(Q[0])}, ${sg(Q[1])})`,`右へ ${Q[0]-P[0]}、${a>0?'上':'下'}へ ${Math.abs(Q[1]-P[1])}`,`傾き ＝ ${sg(Q[1]-P[1])} ÷ ${Q[0]-P[0]} ＝ ${sg(a)}`],steps:['2つの点を見よう',`左の点から右の点へ、右へいくつ・上（下）へいくつ？`,'傾き ＝ y のふえた分 ÷ x のふえた分']})},
+ lint(){const{a,b}=pickLine();return mk({g:'lint',a,b,q:'グラフの直線の切片は？',
+  ch:[{t:sg(b),ok:1},{t:sg(-b),why:'y 軸と交わる点の y 座標を、そのまま読もう'},{t:sg(a),why:'それは傾き。切片は y 軸と交わるところだよ'},{t:fr(-b,a),why:'それは x 軸と交わる点。切片は y 軸のほう'}],
+  exp:['切片 ＝ 直線が y 軸と交わる点の y 座標',`グラフは (0, ${sg(b)}) を通る`,`だから切片は ${sg(b)}`],steps:['y 軸はたての軸','直線が y 軸と交わるのはどこ？','その点の y 座標を読もう']})},
+ leq(){const{a,b}=pickLine();return mk({g:'leq',a,b,q:'このグラフの直線の式は？',
+  ch:[{t:lin(a,b),ok:1},{t:lin(b,a),why:'傾きと切片が入れかわっているよ'},{t:lin(-a,b),why:'右へ進むと上がる？ 下がる？ 傾きの符号を見よう'},{t:lin(a,-b),why:'y 軸と交わる点を、もう一度見よう'}],
+  exp:[`y 軸と (0, ${sg(b)}) で交わる → 切片 ${sg(b)}`,`右へ1進むと ${a>0?'上':'下'}へ ${Math.abs(a)} → 傾き ${sg(a)}`,`式は ${lin(a,b)}`],steps:['y = (傾き)x + (切片) の形','まず y 軸と交わる点（切片）を読もう','次に、右へ1進むと上下にいくつ動く？']})},
+ lpts(){const a=pick([1,2,3,-1,-2,-3]),d=Math.abs(a)===1?R(2,3):R(1,3),x1=R(-3,2),x2=x1+d,y1=a>0?R(-6,6-a*d):R(-6-a*d,6),y2=y1+a*d;return mk({g:'lpts',a,q:`2点 (${sg(x1)}, ${sg(y1)})、(${sg(x2)}, ${sg(y2)}) を通る直線の傾きは？`,
+  ch:[{t:sg(a),ok:1},{t:fr(d,a*d),why:'わる順番が逆。y のふえた分 ÷ x のふえた分'},{t:sg(a*d),why:`それは y のふえた分。x は ${d} ふえているよ`},{t:sg(-a),why:'ひき算の順番をそろえよう（後の点 − 前の点）'}],
+  exp:[`x のふえた分：${sg(x2)} − ${pn(x1)} ＝ ${d}`,`y のふえた分：${sg(y2)} − ${pn(y1)} ＝ ${sg(a*d)}`,`傾き ＝ ${sg(a*d)} ÷ ${d} ＝ ${sg(a)}`],steps:['傾き ＝ y のふえた分 ÷ x のふえた分','x はいくつふえた？','y はいくつふえた？']})},
+ par(){const a=R(4,7)*10+pick([0,5]),k=pick(['alt','cor','co']),ans=k==='co'?180-a:a;return mk({g:'par',a,k,ans,q:`ℓ と m は平行。∠x は何度？`,
+  ch:[{t:ans+'°',ok:1},{t:(k==='co'?a:180-a)+'°',why:k==='co'?'2つの角は同じ側にあって、合わせると一直線…？':'平行線では、錯角・同位角は等しいよ'},{t:(90-a>0?90-a:a+10)+'°',why:'90° は関係ないよ。平行線の角の性質を使おう'},{t:(360-a)+'°',why:'一回りの角ではないよ'}],
+  exp:k==='alt'?['x と '+a+'° は 錯角 の位置','平行線の 錯角 は等しい',`x ＝ ${a}°`]:k==='cor'?['x と '+a+'° は 同位角 の位置','平行線の 同位角 は等しい',`x ＝ ${a}°`]:[`${a}° の 錯角 を下の直線に移すと、x のとなりにくる`,'その2つの角で一直線（180°）',`x ＝ 180° − ${a}° ＝ ${180-a}°`],steps:['平行線と交わる直線でできる角に注目','同じ大きさになる角はどこ？（同位角・錯角）','一直線は 180°']})},
+ tri(){let b,c;do{b=R(7,16)*5;c=R(7,16)*5}while(b+c>140||b===c);const x=180-b-c;return mk({g:'tri',b,c,ans:x,q:'∠x（∠A）は何度？',
+  ch:[{t:x+'°',ok:1},{t:(360-b-c)+'°',why:'三角形の内角の和は 360° ではないよ'},{t:(b+c)+'°',why:'それは外角の大きさ。内角は？'},{t:(90-Math.abs(b-c))+'°',why:'三角形の3つの角の和を使おう'}],
+  exp:['三角形の内角の和は 180°',`${b}° ＋ ${c}° ＝ ${b+c}°`,`x ＝ 180° − ${b+c}° ＝ ${x}°`],steps:['三角形の3つの角をたすと、何度？','わかっている2つの角をたそう','180° からひこう']})},
+ ext(){let a,b;do{a=R(7,16)*5;b=R(7,16)*5}while(a+b>130||a===b);const x=a+b;return mk({g:'ext',a,b,ans:x,q:'辺 BC をのばした。∠x は何度？',
+  ch:[{t:x+'°',ok:1},{t:(180-a-b)+'°',why:'それは ∠C（内角）。x はそのとなりの角だよ'},{t:(180-a)+'°',why:'∠B も使おう'},{t:(360-a-b)+'°',why:'一直線は 180°、三角形の内角の和も 180°'}],
+  exp:[`∠C ＝ 180° − ${a}° − ${b}° ＝ ${180-a-b}°`,`x ＝ 180° − ${180-a-b}° ＝ ${x}°`,`つまり x ＝ ${a}° ＋ ${b}°（となりにない2つの内角の和）`],steps:['まず ∠C を求めよう','∠C と x を合わせると一直線（180°）','実は、もっと速い方法も…（A と B の角を見比べよう）']})},
+ poly(){const n=R(5,8),s=(n-2)*180;return mk({g:'poly',n,q:`${n}角形の内角の和は？`,
+  ch:[{t:s+'°',ok:1},{t:n*180+'°',why:`1つの頂点から対角線をひくと、三角形は ${n} 個？ 数えてみよう`},{t:(n-1)*180+'°',why:'三角形の数を数え直そう'},{t:'360°',why:'360° は外角の和。内角の和は？'}],
+  exp:[`1つの頂点から対角線をひくと、三角形が ${n-2} 個できる`,'三角形1個の内角の和は 180°',`180° × ${n-2} ＝ ${s}°`],steps:['1つの頂点から、対角線をひいてみよう','三角形は何個できる？','三角形1個は 180°']})},
+ pcon(){return mk({g:'pcon',q:'直角三角形の3辺に正方形をかいた（1ます 1cm²）。いちばん大きい正方形の面積は？',
+  ch:[{t:'25cm²',ok:1},{t:'7cm²',why:'それは辺の長さ 3＋4。面積を考えよう'},{t:'49cm²',why:'1辺が 3＋4＝7 ではないよ。ななめの辺は 7 より短い'},{t:'12cm²',why:'3 × 4 は関係ないよ。小さい2つの正方形の面積を見よう'}],
+  exp:['小さい正方形：9cm² と 16cm²','9 ＋ 16 ＝ 25 → 大きい正方形は 25cm²（1辺 5cm）','a² ＋ b² ＝ c²（三平方の定理）'],steps:['大きい正方形の中のますを数えてみよう','小さい2つの正方形の面積は？','2つをたすと…？']})},
+ hyp(){const[a,b,c]=pick(TRI);return mk({g:'hyp',a,b,c,q:`直角をはさむ2辺が ${a}cm と ${b}cm。斜辺 x は？`,
+  ch:[{t:c+'cm',ok:1},{t:(a+b)+'cm',why:'2辺をたすと、遠回りの長さになるよ。斜辺は近道'},{t:(a*a+b*b)+'cm',why:`${a*a+b*b} は x² の値。x はその平方根`},{t:rt(a+b)+'cm',why:'2乗してからたそう'}],
+  exp:[`x² ＝ ${a}² ＋ ${b}² ＝ ${a*a} ＋ ${b*b} ＝ ${c*c}`,`x ＝ √${c*c} ＝ ${c}`,`斜辺は ${c}cm`],steps:['三平方の定理：a² ＋ b² ＝ c²',`${a}² と ${b}² を計算しよう`,'たした数は、何の2乗？']})},
+ leg(){const[a,b,c]=pick(TRI);return mk({g:'leg',a,b,c,q:`斜辺が ${c}cm、1辺が ${a}cm の直角三角形。残りの辺 x は？`,
+  ch:[{t:b+'cm',ok:1},{t:(c-a)+'cm',why:'辺どうしはそのままひけないよ。2乗してから考えよう'},{t:rt(c*c+a*a)+'cm',why:`${c}cm は斜辺。x² ＝ ${c}² − ${a}² だよ`},{t:(c*c-a*a)+'cm',why:`${c*c-a*a} は x² の値。x はその平方根`}],
+  exp:[`${a}² ＋ x² ＝ ${c}²`,`x² ＝ ${c*c} − ${a*a} ＝ ${b*b}`,`x ＝ ${b}cm`],steps:['いちばん長い辺（斜辺）はどれ？',`${a}² ＋ x² ＝ ${c}² の式を作ろう`,`x² ＝ ${c}² − ${a}²`]})},
+ root(){const[a,b]=pick([[1,1],[1,2],[1,3],[2,3],[2,4],[3,3]]),ans=rt(a*a+b*b);return mk({g:'root',a,b,ans,q:`直角をはさむ2辺が ${a}cm と ${b}cm。斜辺 x は？`,
+  ch:[{t:ans+'cm',ok:1},{t:(a+b)+'cm',why:'2辺をたすと、斜辺より長くなるよ'},{t:(a*a+b*b)+'cm',why:`${a*a+b*b} は x² の値。x はその平方根`},{t:rt(a+b)+'cm',why:'2乗してからたそう'},{t:Math.max(a,b)+'cm',why:'斜辺は、直角三角形でいちばん長い辺だよ'}],
+  exp:[`x² ＝ ${a}² ＋ ${b}² ＝ ${a*a+b*b}`,`x ＝ √${a*a+b*b}${ans!=='√'+(a*a+b*b)?' ＝ '+ans:''}`,'整数にならない長さも、√ を使えば表せる'],steps:['三平方の定理：a² ＋ b² ＝ c²',`x² ＝ ${a}² ＋ ${b}²`,'2乗して その数になる数 → √']})},
+ dist(){const[dx,dy]=pick([[3,4],[4,3],[4,4],[3,3],[2,5]]),x1=R(0,7-dx),y1=R(0,6-dy),x2=x1+dx,y2=y1+dy,d2=dx*dx+dy*dy,ans=rt(d2);return mk({g:'dist',p:[x1,y1,x2,y2],ans,q:`A(${x1}, ${y1})、B(${x2}, ${y2})。AB の長さは？`,
+  ch:[{t:ans,ok:1},{t:String(dx+dy),why:'たてとよこを足すと、遠回りの長さ。AB はななめの近道'},{t:String(d2),why:`${d2} は AB² の値`},{t:rt(dx+dy),why:'2乗してからたそう'}],
+  exp:[`よこ：${x2} − ${x1} ＝ ${dx}、たて：${y2} − ${y1} ＝ ${dy}`,`AB² ＝ ${dx}² ＋ ${dy}² ＝ ${d2}`,`AB ＝ ${ans}`],steps:['A と B を結ぶ線を斜辺にして、直角三角形を作ろう','よことたての長さは？','三平方の定理を使おう']})}
+};
+const NOSIM=new Set(['npat','econ','lrate','pcon']);
+const ST=[
+ {gr:'中1',t:'正負の数',d:'数直線で考える',say:'なんで マイナス×マイナス はプラスなの？',make:()=>[G.nadd(),G.nsub(),G.npat(),G.nmul(),G.nmix()]},
+ {gr:'中1',t:'方程式',d:'てんびんでつり合い',say:'なんで 移項すると符号が変わるの？',make:()=>[G.econ(),G.eq1(),G.eq2(),G.iko(),G.word()]},
+ {gr:'中2',t:'一次関数',d:'傾きと切片',say:'傾きは グラフのどこを見ればわかる？',make:()=>[G.lrate(),G.lslope(),G.lint(),G.leq(),G.lpts()]},
+ {gr:'中2',t:'平行線と角',d:'錯角・同位角・内角の和',say:'なんで 三角形の内角の和は180°なの？',make:()=>[G.par(),G.par(),G.tri(),G.ext(),G.poly()]},
+ {gr:'中3',t:'三平方の定理',d:'a² ＋ b² ＝ c²',say:'なんで a²＋b²＝c² になるの？',make:()=>[G.pcon(),G.hyp(),G.leg(),G.root(),G.dist()]}
+];
+const WHY=[
+ {q:'なんで マイナス × マイナス はプラスになるの？',ch:[['かける数を1ずつ減らすと答えが一定ずつ増える。そのきまりを続けると、0 の次はプラスになるから',1],['マイナスとマイナスで打ち消しあうと決まっているから',0],['マイナスが2つで、マイナスより大きくなるから',0]],a:'3×(−2)＝−6、2×(−2)＝−4、1×(−2)＝−2、0×(−2)＝0…と、2ずつ増える。だから次の (−1)×(−2) は ＋2。「反対向きの反対向き」は元の向き、とも考えられるよ。',fig:()=>patHTML({m:2},true)},
+ {q:'なんで 方程式は、両辺に同じことをしてもいいの？',ch:[['てんびんのように、両方に同じことをすれば、つり合い（＝）がくずれないから',1],['x を求めるためなら何をしてもいいから',0],['先生がそうやって解くから',0]],a:'＝ は「つり合っている」という意味。両方の皿に同じ重さを足したり取ったりしても、つり合いは変わらない。移項は、それを短く書いた方法なんだ。',fig:()=>balSVG({x:3,n:2},{x:0,n:11})},
+ {q:'なんで 一次関数の「傾き」と「変化の割合」は同じ数なの？',ch:[['どちらも「x が1ふえたとき y がどれだけふえるか」を表していて、グラフではそれが坂の急さになるから',1],['名前がちがうだけで、たまたま同じだから',0],['傾きは切片と同じだから',0]],a:'y ＝ ax ＋ b で x が1ふえると、y は a ふえる。グラフで右へ1進むと上へ a 上がる。だから表の変化の割合も、グラフの傾きも a なんだ。',fig:()=>lineFig({a:2,b:-1},{pts:[[1,1],[2,3]],segs:[{a:[1,1],b:[2,1]},{a:[2,1],b:[2,3]}]})},
+ {q:'なんで 三角形の内角の和は 180° なの？',ch:[['頂点を通って底辺に平行な線をひくと、錯角で3つの角が一直線上に集まるから',1],['三角形を何個もはかったら、だいたい180°だったから',0],['角が3つあって、1つが60°だから',0]],a:'平行線の錯角は等しいので、● と ▲ が頂点 A のところに移せる。● ＋ ■ ＋ ▲ で一直線（180°）。どんな形の三角形でも使えるから、「いつでも 180°」と言えるんだ。',fig:whyTriSVG},
+ {q:'なんで 直角三角形では a² ＋ b² ＝ c² になるの？',ch:[['1辺 a＋b の正方形を、直角三角形4つと1辺 c の正方形に分けて、面積の式を2通りで表すと出てくるから',1],['直角があるから、なんとなく',0],['3、4、5 の三角形でたしかめたから',0]],a:'大きい正方形 (a＋b)² ＝ 三角形4つ (2ab) ＋ c²。左を展開すると a² ＋ 2ab ＋ b²。両辺から 2ab をひくと a² ＋ b² ＝ c²。例だけでなく、いつでも成り立つと説明できるんだ。',fig:whyPySVG}
+];
+function praiseG(q){const g=q.g;
+ if(g==='nadd'||g==='nsub')return '数直線の向きで考えられたね！';
+ if(g==='nmix')return '−3² のワナを見ぬいたね！';
+ if(g==='nmul')return 'マイナスの数を数えて符号を決められたね！';
+ if(g==='eq2'||g==='iko')return '符号を変えるところ、ばっちり！';
+ if(g==='word')return '文章から式を作れたね！';
+ if(g==='lslope'||g==='lpts')return 'たてとよこの比べ方がわかってるね！';
+ if(g==='leq')return 'グラフから式が読めたね！';
+ if(g==='par')return '平行線の角の関係を見つけたね！';
+ if(g==='ext')return '外角の性質に気づけたかな？';
+ if(g==='poly')return '三角形に分けて考えられたね！';
+ if(g==='hyp'||g==='leg'||g==='root'||g==='dist')return '三平方の定理を使いこなしてるね！';
+ return ''}
+
+/* ---------- きろく ---------- */
+const KEY=CFG.key,WAYS=CFG.ways,SEEN=CFG.seen;
+WHY.forEach(w=>shuf(w.ch));
+let LOG={r:[],q:[],seen:[]};try{const l=JSON.parse(localStorage.getItem(KEY+'-log'));if(l&&l.r)LOG={...LOG,...l}}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(KEY+'-log',JSON.stringify(LOG))}catch(e){}};
+let S={view:'map',st:0,qs:[],i:0,tries:0,help:0,res:null,picked:[],sn:0,moved:false,msg:null,stars:{},why:{},wi:null,wpick:null,refl:null,rmsg:'',praises:[],showR:null,showMsg:''};
+try{S.stars=JSON.parse(localStorage.getItem(KEY+'-stars'))||{}}catch(e){}
+try{S.why=JSON.parse(localStorage.getItem(KEY+'-why'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY+'-stars',JSON.stringify(S.stars));localStorage.setItem(KEY+'-why',JSON.stringify(S.why))}catch(e){}};
+const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const cur=()=>S.qs[S.i];
+
+/* ---------- がめん ---------- */
+function vMap(){const wd=Object.keys(S.why).length;
+ return `<div class="hero">${mas('ok')}<p>${CFG.hero}</p></div>
+ <div class="lvs">${ST.map((s,i)=>`<button class="lvb" data-act="go" data-i="${i}">${s.gr?`<span class="gr">${s.gr}</span>`:''}<b>${i+1}. ${rb(s.t)}</b><small>${rb(s.d)}</small><span class="st">${starStr(S.stars[i]||0)}</span></button>`).join('')}
+ <button class="lvb why" data-act="why"><b>なぜ？の部屋</b><small>どうしてそうなるのかを考える</small><span class="mute" style="font-weight:700">${wd}/${WHY.length}</span></button></div>
+ <div class="acts"><button class="btn" data-act="note">ふりかえりノート</button></div>
+ <details class="home"><summary>使い方・保護者の方へ</summary><ul>${CFG.home.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
+const expBox=lines=>`<div class="exp"><ol>${lines.map(l=>`<li>${rb(l)}</li>`).join('')}</ol></div>`;
+function vPlay(){const st=ST[S.st],q=cur(),n=S.qs.length;let h=`<div class="qhead"><b>${rb(st.t)}　${S.i+1} / ${n}${q.bonus?'（似た問題）':''}</b><button class="btn" data-act="map">マップへ</button></div><p class="q">${rb(q.q)}</p>`;
+ const fig=figHTML(q);if(fig)h+=`<div class="figw" id="fig">${fig}</div>`;
+ const sl=slider(q);if(sl)h+=`<div class="slide"><label for="sn" style="font-weight:700">${sl.lab}</label><input id="sn" type="range" min="0" max="${sl.n-1}" step="1" value="${S.sn}"><p id="snv">${sl.txt(S.sn)}</p></div>`;
+ if(q.ch)h+=`<div class="ch${q.long?' long':''}">${q.ch.map((c,k)=>{const x=S.picked.includes(k),o=S.res&&c.ok;return `<button data-act="ans" data-k="${k}" class="${x?'x':o?'o':''}" ${S.res||x?'disabled':''}>${rb(c.t)}</button>`}).join('')}</div>`;
+ if(S.msg&&!S.res)h+=`<div class="say ${S.msg.t}">${mas(S.msg.t)}<p>${rb(S.msg.x)}</p></div>`;
+ if(!S.res){if(S.help===0)h+=`<div class="tools"><button class="btn" data-act="help">わからない</button></div>`;
+  else{const k=Math.min(S.help,q.steps.length);h+=`<div class="helpbox"><h3>${CFG.helpT}</h3><ol>${q.steps.slice(0,k).map(s=>`<li>${rb(s)}</li>`).join('')}</ol>${k<q.steps.length?'<button class="btn" data-act="helpn">次のヒント</button>':''}</div>`}}
+ if(S.res==='ok')h+=`<div class="say ok">${mas('ok')}<p>正解！ ${rb(S.pr)}</p></div>`+expBox(q.exp);
+ if(S.res==='ng'){h+=`<div class="say ng">${mas('ng')}<p>おしい！ 答えと考え方をいっしょに見よう。${!q.bonus&&!NOSIM.has(q.g)?'<br>そのあと、似た問題でもう1回ためせるよ。':''}</p></div>`+expBox([`答え：${q.ch.find(c=>c.ok).t}`,...q.exp])}
+ if(S.res){h+=`<div class="acts">${S.res==='ng'&&!q.bonus&&!NOSIM.has(q.g)&&!S.qs[S.i+1]?.bonus?'<button class="go" data-act="again">似た問題でもう1回</button>':''}<button class="${S.res==='ok'?'go':'btn'}" data-act="next">${S.i+1<n?'次へ':'おわり'}</button></div>`}
+ return h}
+function vDone(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>${rb(st.t)}</b><button class="btn" data-act="map">マップへ</button></div><p class="win">${CFG.clear}</p><div class="big">${starStr(R2.stars)}</div>
+ <div class="say ok">${mas('ok')}<p>${R2.n}問中 ${R2.ok}問、1回で正解！${R2.grow}</p></div>`;
+ if(S.praises.length)h+=`<div class="card"><h3>今日のよかったところ</h3><ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')}</ul></div>`;
+ h+=`<div class="card"><h3>どうやって考えた？</h3><div class="ways">${WAYS.map((w,i)=>`<button data-act="way" data-w="${i}" aria-pressed="${S.refl===i}" ${S.refl!=null?'disabled':''}>${w}</button>`).join('')}</div>${S.rmsg?`<div class="say" style="margin:10px 0 0">${mas('ok')}<p>${S.rmsg}</p></div>`:''}</div>
+ <div class="acts"><button class="go" data-act="show">だれかに説明する</button>${S.st+1<ST.length?`<button class="go" data-act="go" data-i="${S.st+1}">次：${rb(ST[S.st+1].t)}</button>`:'<button class="go" data-act="why">なぜ？の部屋へ</button>'}<button class="btn" data-act="go" data-i="${S.st}">もう一度</button></div>`;
+ return h}
+function vWhy(){let h=`<div class="qhead"><b>なぜ？の部屋</b><button class="btn" data-act="map">マップへ</button></div><div class="say">${mas('n')}<p>公式を覚えるだけでなく「なぜ？」を言えたら本物。家族や友だちに説明してみよう。</p></div>`;
+ WHY.forEach((w,i)=>{const open=S.wi===i;h+=`<div class="card"><h3>${S.why[i]?'✅ ':''}${rb(w.q)}</h3>`;
+  if(!open)h+=`<button class="btn" data-act="wopen" data-i="${i}">${S.why[i]?'もう一度見る':'考える'}</button>`;
+  else{h+=(w.fig?`<div class="figw">${w.fig()}</div>`:'')+`<div class="ch long">${w.ch.map((c,k)=>`<button data-act="wans" data-k="${k}" class="${S.wpick===k?(c[1]?'o':'x'):''}" ${S.wpick!=null&&w.ch[S.wpick][1]?'disabled':''}>${rb(c[0])}</button>`).join('')}</div>`;
+   if(S.wpick!=null)h+=w.ch[S.wpick][1]?`<div class="say ok">${mas('ok')}<p>${rb(w.a)}<br><b>自分の言葉で、だれかに説明してみよう！</b></p></div>`:`<div class="say ng">${mas('ng')}<p>本当にそうかな？ 図やこれまでの問題を思い出して、もう1つ選んでみよう。</p></div>`}
+  h+='</div>'});
+ return h}
+function vNote(){const rows=ST.map((s,i)=>{const xs=LOG.q.filter(x=>x.st===i);if(!xs.length)return '';const f=xs[0],z=xs[xs.length-1];return `<li><span><b>${i+1}. ${rb(s.t)}</b><br><span class="mute">${f.d}</span> <span class="lv l${f.w}">${WAYS[f.w]}</span> → <span class="mute">${z.d}</span> <span class="lv l${z.w}">${WAYS[z.w]}</span></span></li>`}).join('');
+ const rs=LOG.r.slice(-15).reverse();
+ return `<div class="qhead"><b>ふりかえりノート</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card"><h3>考え方の変化</h3>${rows?`<ul class="rl">${rows}</ul>`:'<p>まだ記録がないよ。</p>'}</div>
+ <div class="card"><h3>なぜ？の部屋</h3><p style="margin:0;font-weight:700">${Object.keys(S.why).length} / ${WHY.length} 考えたよ</p></div>
+ ${LOG.seen.length?`<div class="card"><h3>説明した記録</h3><ul class="rl">${LOG.seen.slice(-10).reverse().map(x=>`<li><span><b>${esc(x.d)}　${rb(esc(x.t))}</b><br>${SEEN[x.r]||''}${x.m?`「${esc(x.m)}」`:''}</span></li>`).join('')}</ul></div>`:''}
+ ${rs.length?`<div class="card"><h3>これまでの記録</h3><ul class="rl">${rs.map(r=>`<li><span>${r.d}　${rb(esc(r.t))}<br><small class="mute">${r.n}問中 ${r.ok}問 1回で正解</small></span><span>${starStr(r.stars)}</span></li>`).join('')}</ul></div>`:''}`}
+function vShow(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>だれかに説明しよう</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card show">${mas('ok')}<p class="win">聞いてほしい！</p><p style="text-align:center;font-weight:900;font-size:20px;margin:0">「${rb(st.t)}」をクリアしたよ ${starStr(R2.stars)}</p>
+ <ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')||'<li>最後までやりきったよ</li>'}</ul>
+ <p style="font-weight:700;margin:0">説明してみよう：${rb(st.say)}</p></div>`;
+ if(S.showR==null)h+=`<div class="card"><h3>聞いた人へ</h3><p>上の「説明してみよう」を聞いてから、ひとこと声をかけて、どれか押してください。</p><label for="show-msg">ひとこと（なくても大丈夫）</label><textarea id="show-msg" rows="2" maxlength="60">${esc(S.showMsg||'')}</textarea><div class="acts">${SEEN.map((x,j)=>`<button class="${j===0?'go':'btn'}" data-act="seen" data-j="${j}">${x}</button>`).join('')}</div></div>`;
+ else h+=`<div class="say ok">${mas('ok')}<p>聞いてもらえたね！「${SEEN[S.showR]}」${S.showMsg?`<br>「${esc(S.showMsg)}」`:''}<br>ノートにも残したよ</p></div><div class="acts"><button class="go" data-act="map">マップへ</button><button class="btn" data-act="note">ふりかえりノート</button></div>`;
+ return h}
+function render(){document.getElementById('total').textContent='★ '+Object.values(S.stars).reduce((a,b)=>a+b,0);
+ app.innerHTML=({play:vPlay,done:vDone,why:vWhy,note:vNote,show:vShow}[S.view]||vMap)()}
+
+/* ---------- うごき ---------- */
+function resetQ(){const q=cur();Object.assign(S,{tries:0,help:0,res:null,picked:[],moved:false,msg:null,pr:'',sn:q&&slider(q)?.start||0})}
+function start(i){Object.assign(S,{view:'play',st:i,qs:ST[i].make(),i:0,praises:[],refl:null,rmsg:'',done:null});resetQ();render();scrollTo(0,0)}
+function praise(q){if(S.help>0)return '「わからない」から、いっしょに解けたね！ わからないと言えるのは強い！';
+ if(S.tries>0)return 'まちがいを手がかりにして、直せたね！';
+ return praiseG(q)||'1回で正解！'}
+function hit(ok,why){const q=cur();if(S.res)return;
+ if(ok){S.res='ok';q.ok1=S.tries===0;S.pr=praise(q);if(!q.bonus||S.tries===0)S.praises.push(S.pr)}
+ else{S.tries++;S.msg={t:'ng',x:why||'もう1回考えてみよう'};if(S.tries>=2){S.res='ng';q.ok1=false}}
+ render();if(S.res)document.querySelector('.say')?.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
+function finish(){const main=S.qs.filter(q=>!q.bonus),ok=main.filter(q=>q.ok1).length,n=main.length,stars=ok===n?3:ok>=n-1?2:1;
+ const prev=LOG.r.filter(r=>r.st===S.st).pop();S.stars[S.st]=Math.max(S.stars[S.st]||0,stars);save();
+ LOG.r.push({ts:Date.now(),d:today(),st:S.st,t:ST[S.st].t,n,ok,stars});LOG.r=LOG.r.slice(-200);saveLog();
+ S.done={n,ok,stars,grow:prev?(ok>prev.ok?`<br>前（${prev.d}）より ${ok-prev.ok}問ふえた！ のびてるよ`:ok===prev.ok&&ok===n?'<br>今回も全部1回で正解！':''):''};S.view='done';render();scrollTo(0,0)}
+function reflect(w){const d=today(),past=LOG.q.filter(x=>x.st===S.st),prev=past.filter(x=>x.d!==d).pop()||past.pop();
+ LOG.q.push({d,st:S.st,w});LOG.q=LOG.q.slice(-300);saveLog();S.refl=w;
+ S.rmsg=!prev?(w===0?'なんとなくでも大丈夫。次は図やグラフを見て「どうして？」を考えてみよう':`「${WAYS[w]}」と自分で言えるのがすごい！`):w>prev.w?`前は「${WAYS[prev.w]}」だったのに、今は「${WAYS[w]}」！ 考え方がレベルアップしたね`:w===prev.w?`前と同じ「${WAYS[w]}」。自分のやり方ができてきたね`:w>0?`今回は「${WAYS[w]}」。やり方を選べるのも力だよ`:'今回はなんとなく。次は「わからない」のヒントも使ってみよう'}
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,q=S.view==='play'?cur():null;
+ if(a==='go')return start(+b.dataset.i);
+ if(a==='map'||a==='note'){S.view=a;render();return scrollTo(0,0)}
+ if(a==='why'){S.view='why';S.wi=null;S.wpick=null;render();return scrollTo(0,0)}
+ if(a==='ans'){const k=+b.dataset.k,c=q.ch[k];if(!c.ok)S.picked.push(k);return hit(!!c.ok,c.why)}
+ if(a==='help'){S.help=1;S.msg={t:'ok',x:'「わからない」と言えたね。いっしょに考えよう！'};return render()}
+ if(a==='helpn'){S.help++;return render()}
+ if(a==='again'){const nq=q.g in G?G[q.g]():null;if(nq){nq.bonus=true;S.qs.splice(S.i+1,0,nq)}return render()}
+ if(a==='next'){if(S.i+1>=S.qs.length)return finish();S.i++;resetQ();render();return scrollTo(0,0)}
+ if(a==='way'){if(S.refl==null)reflect(+b.dataset.w);return render()}
+ if(a==='show'){S.view='show';S.showR=null;S.showMsg='';render();return scrollTo(0,0)}
+ if(a==='seen'&&S.showR==null){S.showR=+b.dataset.j;S.showMsg=(document.getElementById('show-msg')?.value||'').trim().slice(0,60);LOG.seen.push({d:today(),t:ST[S.st].t,r:S.showR,m:S.showMsg});LOG.seen=LOG.seen.slice(-50);saveLog();return render()}
+ if(a==='wopen'){S.wi=+b.dataset.i;S.wpick=null;return render()}
+ if(a==='wans'){S.wpick=+b.dataset.k;if(WHY[S.wi].ch[S.wpick][1]){S.why[S.wi]=true;save()}return render()}
+});
+app.addEventListener('input',e=>{if(e.target.id==='sn'){S.sn=+e.target.value;S.moved=true;const q=cur(),f=document.getElementById('fig'),p=document.getElementById('snv');if(f)f.innerHTML=figHTML(q);if(p)p.textContent=slider(q).txt(S.sn)}if(e.target.id==='show-msg')S.showMsg=e.target.value});
+
+const boot=d=>{if(d&&d.view&&d.qs){S={...S,...d}}render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>
