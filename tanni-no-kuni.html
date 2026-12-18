@@ -355,7 +355,7 @@ const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
 const lvTag=(w,lv)=>`<span class="lv l${lv}">${WAYS[w][lv]}</span>`;
 const said=r=>r.rl.filter(x=>x>0).length;
 if(!LOG.why||!LOG.why.rec)LOG.why={done:0,rec:{}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&'+'amp;','<':'&'+'lt;','>':'&'+'gt;','"':'&'+'quot;',"'":'&'+'#39;'}[c]));
 
 /* ---------- なんで？の かいだん ---------- */
 const WHY=[
