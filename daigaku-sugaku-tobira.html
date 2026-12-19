@@ -212,6 +212,7 @@ function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>
  app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'5つ ぜんぶ クリア！ 大学の 教科書を ひらく 準備が できたね。':dn?`${dn}つ クリア！ つぎの とびらへ 進もう。`:'「大学数学の とびら」へ ようこそ！ 高校の 数学と 大学の 数学の あいだに ある 5つの とびらを、ゲームで ひらいて いこう。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${p.lab}</span></a></li>`}).join('')}</ol>
  <p class="sum">✓ は、5つの ステージを ぜんぶ 1回 クリアした しるし</p>
+ <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
  <li>大学1年の数学（数学科・理工系）で多くの人がつまずく5つのテーマを、ゲームで先に体験する連作です。高校生〜大学1年生向け。</li>
  <li>ε-δ（極限を確かめる）→ 集合と写像（大学数学のことば）→ 位相（近さのしくみ）→ 論理と証明（穴のない議論）→ 線形代数（ベクトルと基底）の順に、前のゲームの考えが次で使われます。どこからでも始められます。</li>
