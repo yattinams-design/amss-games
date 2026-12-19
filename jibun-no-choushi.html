@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>じぶんの ちょうし</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f9fb,#0b1517);--card:light-dark(#ffffff,#132125);--ink:light-dark(#11303a,#dcf0f5);--mute:light-dark(#4d6c76,#9cc1cc);--line:light-dark(#cde7ee,#253d44);--c1:#1098ad;--c2:#0c8599;--ha:light-dark(#99e9f2,#1b5a66);--hb:light-dark(#ffe066,#7a6210);--t1:light-dark(#ebf7fa,#16282d);--t2:light-dark(#d0eef4,#1d363d);--sun:#ffc83d;--ng:#e03131;--blue:#1c7ed6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+rt{font-size:.5em}
+.top{background:var(--c1);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:12px}
+.top svg{width:42px;height:42px;flex:none}
+.top h1{margin:0;font-size:clamp(22px,5vw,30px);font-weight:900;flex:1;letter-spacing:.04em}
+.pill{background:#fff;color:var(--c2);border-radius:99px;padding:2px 12px;font-weight:900}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 24px}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.hero>svg{width:70px;flex:none}
+.hero p{margin:0;font-weight:700;font-size:17px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.lvb{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 var(--ink);min-height:64px}
+.lvb b{font-size:18px}.lvb small{color:var(--mute);font-weight:700}
+.lvb .gr{display:inline-block;font-size:12px;font-weight:900;background:var(--t2);color:var(--c2);border-radius:8px;padding:0 8px;margin-bottom:2px;align-self:flex-start}
+.lvb .st{color:var(--sun);-webkit-text-stroke:.6px #7a5600;font-size:18px}
+.lvb.why{background:light-dark(#fff9db,#2e2a12)}
+details.home{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+details.home summary{font-weight:900;cursor:pointer}
+details.home li{margin:6px 0;font-size:15px}
+.btn,.go{border:2px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:700;background:var(--card);min-height:46px;box-shadow:0 3px 0 var(--ink)}
+.go{background:var(--c1);color:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2);font-weight:900}
+.btn:active:not(:disabled),.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qhead b{flex:1;font-size:17px}
+.q{font-size:clamp(18px,4.3vw,21px);font-weight:900;margin:0 0 10px;line-height:1.75}
+.figw{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;margin:0 0 10px;text-align:center;overflow-x:auto}
+.fig{display:block;width:100%;max-width:440px;margin:0 auto}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.thin{stroke:var(--mute);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1;fill:none}
+.axis{stroke:var(--ink);stroke-width:1.6;fill:none}
+.curve{stroke:var(--c1);stroke-width:3;fill:none;stroke-linecap:round}
+.curve2{stroke:#e8590c;stroke-width:3;fill:none;stroke-linecap:round}
+.ghost{stroke:var(--mute);stroke-width:2;fill:none;stroke-dasharray:6 4}
+.dash{stroke:#e8590c;stroke-width:2;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--c1);stroke:var(--card);stroke-width:2}
+.pt2{fill:#e8590c;stroke:var(--card);stroke-width:2}
+.shapef{fill:var(--ha);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.plain{fill:var(--t1);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.hl{fill:var(--hb);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.arc{fill:none;stroke:var(--c2);stroke-width:2}
+.arc2{fill:none;stroke:#e8590c;stroke-width:2.5}
+.lab{font:700 15px 'Zen Maru Gothic',sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.lab.sm{font-size:12px}.lab.in{font-size:18px;font-weight:900}
+.lab.o{fill:#c2410c}.lab.p{fill:var(--c2)}.lab.b{fill:var(--blue)}
+.tbl{border-collapse:collapse;margin:4px auto;font-weight:900;font-size:17px}
+.tbl td,.tbl th{border:2px solid var(--line);padding:4px 10px;text-align:center;min-width:44px}
+.tbl th{background:var(--t1)}
+.tbl .d{border:none;color:#c2410c;font-size:14px}
+.tbl .qm{color:var(--c1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+.chips span{border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-weight:900;background:var(--t1)}
+.chips span.g{background:var(--hb)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}
+.slide{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.slide input{width:100%;height:44px;accent-color:var(--c1)}
+.slide p{margin:0;font-weight:900;text-align:center;font-size:18px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 12px}
+.ch button{border:2px solid var(--ink);border-radius:14px;background:var(--card);font-weight:900;font-size:19px;padding:8px;min-height:56px;box-shadow:0 3px 0 var(--ink)}
+.ch button.x{background:light-dark(#fff5f5,#3a1a1a);border-color:var(--ng);box-shadow:none;text-decoration:line-through}
+.ch button.o{background:light-dark(#ebfbee,#1d3322);border-color:#2f9e44}
+.ch.long button{font-size:16px;text-align:left;padding:10px 14px}
+.say{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.say>svg{width:50px;flex:none}
+.say p{margin:0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;flex:1}
+.say.ok p{border-color:#2f9e44}.say.ng p{border-color:var(--ng)}
+.exp{background:var(--card);border:2px solid var(--c1);border-radius:14px;padding:10px 14px 10px 36px;margin:0 0 12px;font-weight:700}
+.exp li{margin:2px 0}
+.helpbox{background:var(--card);border:3px dashed var(--blue);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.helpbox h3{margin:0 0 6px;font-size:18px}
+.helpbox ol{margin:0 0 10px;padding-left:24px;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 8px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.ways button{border:2px solid var(--ink);border-radius:12px;background:var(--card);font-weight:700;padding:8px;min-height:48px}
+.ways button[aria-pressed=true]{background:var(--sun);color:#2b1d0e}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.big{font-size:34px;font-weight:900;color:var(--sun);-webkit-text-stroke:1px #7a5600;margin:4px 0;text-align:center}
+.win{text-align:center;font-size:26px;font-weight:900;color:var(--c1);margin:4px 0 10px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.mute{color:var(--mute)}
+.lv{display:inline-block;border-radius:9px;padding:0 8px;font-size:14px;font-weight:900;white-space:nowrap;background:var(--line)}
+.lv.l1{background:#d0ebff;color:#0b4f8a}.lv.l2{background:#d3f9d8;color:#1b5e20}.lv.l3{background:var(--sun);color:#2b1d0e}
+textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 10px}
+.show>svg:first-child{width:80px;display:block;margin:0 auto}
+.facts{font-weight:700;padding-left:22px}
+.foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
+.amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ch.long{grid-template-columns:1fr}
+.money{display:grid;grid-template-columns:auto auto;gap:4px 14px;justify-content:center;font-weight:700;background:var(--t1);border:2px solid var(--line);border-radius:14px;padding:8px 14px;width:max-content;max-width:100%;margin:4px auto 8px}
+.money b{text-align:right}
+.tl{display:flex;height:34px;border-radius:10px;overflow:hidden;border:2px solid var(--line);margin:6px auto 2px;max-width:420px}
+.tl span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden}
+.tl .w{background:var(--c1)}.tl .b{background:#f59f00}.tl .f{background:var(--t2);color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top">
+<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 30q0-13 13-13t13 13Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="11" r="6" fill="#fff"/><path d="M4 33h32" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+<h1>じぶんの ちょうし</h1>
+<span class="pill" id="total">★ 0</span>
+</header>
+<main id="app"><p>読みこみ中…</p></main>
+<footer class="foot"><a class="amss-back" href="https://yattinams-design.github.io/amss-games/">← ゲーム一覧へ</a>
+<details class="fb" id="fb"><summary>感想を送る（テスターの方へ）</summary>
+<p class="fb-n">書いた感想をコピーして、いつもの部屋に貼ってください。<b>お子さんの名前や学校名は書かないでください。</b></p>
+<label for="fb-w">どこで</label><input id="fb-w" readonly>
+<label for="fb-t">感想・気になったところ</label><textarea id="fb-t" rows="4" maxlength="600" placeholder="例：ひきざんで ブロックが消えるのが早くて、子どもが目で追えなかった"></textarea>
+<div class="fb-a"><button type="button" id="fb-c">コピーする</button><span id="fb-m" aria-live="polite"></span></div>
+<textarea id="fb-o" rows="5" readonly hidden aria-label="コピー用の文"></textarea>
+</details></footer>
+<style>
+.fb{margin-top:14px;border:2px dashed light-dark(#c9b99a,#5a4a33);border-radius:14px;padding:8px 14px;font-size:15px}
+.fb summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.fb-n{margin:6px 0}
+.fb label{display:block;font-weight:700;margin-top:6px}
+.fb input,.fb textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;padding:6px 10px;box-sizing:border-box}
+.fb input{opacity:.75}
+.fb-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.fb-a button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+#fb-m{font-weight:700}
+</style>
+<script>
+{const fb=document.getElementById('fb'),w=document.getElementById('fb-w'),t=document.getElementById('fb-t'),o=document.getElementById('fb-o'),m=document.getElementById('fb-m');
+const where=()=>{const h=document.querySelector('#app .qhead b');return document.title+(h?'／'+h.textContent.trim():'／はじめの画面')};
+fb.addEventListener('toggle',()=>{if(fb.open)w.value=where()});
+document.getElementById('fb-c').addEventListener('click',async()=>{const x=t.value.trim();if(!x){m.textContent='感想を書いてから押してね';return}
+ const d=new Date(),txt=`【テスターの声】${where()}\n${d.getMonth()+1}/${d.getDate()}\n${x}`;w.value=where();
+ let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ if(!ok){o.hidden=false;o.value=txt;o.select();try{ok=document.execCommand('copy')}catch(e){}}
+ m.textContent=ok?'コピーしました。部屋に貼ってください':'コピーできませんでした。下の文を長押しでコピーしてください';if(!ok){o.hidden=false;o.value=txt}});}
+</script>
+
+<script>
+{
+const app=document.getElementById('app');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=o=>{const s=new Set();o.ch=shuf(o.ch.filter(c=>c&&c.t!=null&&!s.has(c.t)&&s.add(c.t)));return o};
+const f1=v=>(+v).toFixed(1);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const sg=n=>n<0?'−'+(-n):String(n);
+const pn=n=>n<0?`(−${-n})`:String(n);
+const fr=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?sg(p):(p<0?'−':'')+Math.abs(p)+'/'+q};
+const isInt=x=>Number.isInteger(x);
+const rt=n=>{let k=1,m=n;for(let i=2;i*i<=m;i++)while(m%(i*i)===0){m/=i*i;k*=i}return m===1?String(k):(k===1?'':k)+'√'+m};
+let CID=0;
+/* グラフ（座標平面） */
+function plot(o){const[x0,x1]=o.xr,[y0,y1]=o.yr,u=o.u||Math.min(320/(x1-x0),280/(y1-y0)),ox=24-x0*u,oy=18+y1*u,W=(x1-x0)*u+44,H=(y1-y0)*u+36;
+ const X=x=>ox+x*u,Y=y=>oy-y*u,id='cp'+(++CID),tkx=o.tk||(x1-x0>12?2:1),tky=o.tk||(y1-y0>13?2:1);
+ let s=`<defs><clipPath id="${id}"><rect x="${f1(X(x0))}" y="${f1(Y(y1))}" width="${f1((x1-x0)*u)}" height="${f1((y1-y0)*u)}"/></clipPath></defs>`,g='';
+ if(o.grid!==false){for(let x=Math.ceil(x0);x<=x1;x+=o.gs||1)g+=`M${f1(X(x))} ${f1(Y(y0))}V${f1(Y(y1))}`;for(let y=Math.ceil(y0);y<=y1;y+=o.gs||1)g+=`M${f1(X(x0))} ${f1(Y(y))}H${f1(X(x1))}`;s+=`<path d="${g}" class="grid"/>`}
+ s+=`<path d="M${f1(X(x0))} ${f1(Y(0))}H${f1(X(x1)+6)}M${f1(X(0))} ${f1(Y(y0))}V${f1(Y(y1)-6)}" class="axis"/>`;
+ s+=`<text x="${f1(X(x1)+10)}" y="${f1(Y(0)+5)}" class="lab sm">x</text><text x="${f1(X(0)+10)}" y="${f1(Y(y1)-4)}" class="lab sm">y</text><text x="${f1(X(0)-8)}" y="${f1(Y(0)+15)}" class="lab sm">O</text>`;
+ for(let x=Math.ceil(x0/tkx)*tkx;x<=x1;x+=tkx)if(x)s+=`<text x="${f1(X(x))}" y="${f1(Y(0)+15)}" class="lab sm">${sg(x)}</text>`;
+ for(let y=Math.ceil(y0/tky)*tky;y<=y1;y+=tky)if(y)s+=`<text x="${f1(X(0)-6)}" y="${f1(Y(y)+4)}" class="lab sm" style="text-anchor:end">${sg(y)}</text>`;
+ let c='';for(const f of o.fns||[]){let d='',pen=false;const a=f.from??x0,b=f.to??x1;for(let i=0;i<=160;i++){const x=a+(b-a)*i/160,y=f.f(x);if(!isFinite(y)||y>y1+50||y<y0-50){pen=false;continue}d+=(pen?'L':'M')+f1(X(x))+' '+f1(Y(y));pen=true}c+=`<path d="${d}" class="${f.cls||'curve'}"/>`}
+ for(const sgm of o.segs||[])c+=`<path d="M${f1(X(sgm.a[0]))} ${f1(Y(sgm.a[1]))}L${f1(X(sgm.b[0]))} ${f1(Y(sgm.b[1]))}" class="${sgm.cls||'dash'}"/>`;
+ s+=`<g clip-path="url(#${id})">${c}</g>`;
+ for(const p of o.pts||[])s+=`<circle cx="${f1(X(p.x))}" cy="${f1(Y(p.y))}" r="5.5" class="${p.cls||'pt'}"/>`+(p.lab?`<text x="${f1(X(p.x)+(p.dx??8))}" y="${f1(Y(p.y)+(p.dy??-8))}" class="lab sm ${p.lc||''}" style="text-anchor:${p.a||'start'}">${p.lab}</text>`:'');
+ for(const t of o.txt||[])s+=`<text x="${f1(X(t.x)+(t.dx||0))}" y="${f1(Y(t.y)+(t.dy||0))}" class="lab ${t.cls||''}" style="text-anchor:${t.a||'middle'}">${t.t}</text>`;
+ return `<svg class="fig" viewBox="0 0 ${f1(W)} ${f1(H)}" style="max-width:${Math.round(Math.min(440,W*1.25,W*380/H))}px" role="img" aria-label="${o.aria||'グラフ'}">${s}</svg>`}
+/* 角の しるし：点Pで、Aの向きとBの向きの あいだ */
+function arcAt(P,A,B,lab,o={}){const r=o.r||22,t1=Math.atan2(A[1]-P[1],A[0]-P[0]),t2=Math.atan2(B[1]-P[1],B[0]-P[0]);let a=t1,d=t2-t1;while(d<0)d+=2*Math.PI;if(d>Math.PI){a=t2;d=2*Math.PI-d}
+ const e=a+d,pt=t=>`${f1(P[0]+r*Math.cos(t))} ${f1(P[1]+r*Math.sin(t))}`,m=a+d/2,L=o.L||r+16;
+ return `<path d="M${pt(a)}A${r} ${r} 0 0 1 ${pt(e)}" class="${o.cls||'arc'}"/>`+(lab?`<text x="${f1(P[0]+L*Math.cos(m))}" y="${f1(P[1]+L*Math.sin(m)+5)}" class="lab ${o.lc||''}">${lab}</text>`:'')}
+const tx=(x,y,t,c='',a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" class="lab ${c}" style="text-anchor:${a}">${t}</text>`;
+const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'?`<${c.h?'th':'td'} class="${c.c||''}">${c.t}</${c.h?'th':'td'}>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+
+const RUBY={};const rb=s=>String(s);
+const CFG={key:'jibun-choushi',helpT:'トトと いっしょに',clear:'じぶんの ちょうしを 守れたね！',
+ hero:'ぼく トト。ゆっくりだけど、まいにち すすむ カメだよ。<br><b>じぶんを 管理するって「じぶんの 体と 心と 時間の ようすに 気づいて、ちょうど よく ととのえる こと」</b>。がんばる ためには、ねる・たべる・休む も 大事な 仕事なんだ。',
+ ways:['なんとなく','じぶんの 1日を 思い出した','時こくや 時間を 書いて 確かめた','なぜ そう なるか 説明できる'],
+ seen:['聞いたよ！ わかりやすい！','聞いたよ！ なるほど！','聞いたよ！ じぶんの ちょうしの 名人だね'],
+ home:['シリーズ「考える力の みち」の8つめです。自分の体・心・時間を整える「自己管理」を、子どもの言葉で練習します。小学校中学年〜中高生向け。',
+  '① 体の サイン（すいみん時間・いらいらの 正体）② 時間の つかい方（のこり時間・見つもり・先に やる こと）③ 気持ちの 立てなおし（おこった とき・失敗した とき・くらべて 落ちこむ とき）④ 休むのも 仕事（集中と 休けいの くりかえし）⑤ つづける しくみ（小さく はじめる・きっかけ・記録・休んだ 次の日）と進みます。',
+  'つまずきやすい「ねる 時こくの 計算」「宿題に かかる 時間を 少なく 見つもる」「いらいらは 性格の せい と 思う」「スマホを 見るのが 休けい」「やる気が 出るまで 待つ」を、まちがいの選択肢として わざと入れています。',
+  '自分を整えることは、チームや お店を 長く つづける ことにも つながります（パンやの チーム・社長の まど）。AI の相棒「アムス」も、小さく 区切って、記録して、ふり返りながら 進みます。最後の「じぶんの マンダラ」で、自分の 目標に 使って みてください。',
+  '「わからない」を押すと ヒントが 少しずつ 出ます。記録は この端末の中だけに保存されます。']};
+function mas(t){const m=t==='ok'?'<path d="M15 20q5 4 10 0" stroke="#2b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>':t==='ng'?'<path d="M15 22q5-4 10 0" stroke="#2b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M16 21h8" stroke="#2b1d0e" stroke-width="2" stroke-linecap="round"/>';
+ return `<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="31" rx="16" ry="7" fill="#82c91e" stroke="#2b1d0e" stroke-width="1.8"/><path d="M8 31q0-12 12-12t12 12" fill="#5c940d" stroke="#2b1d0e" stroke-width="1.8"/><path d="M14 23l6 4 6-4M20 27v4" stroke="#2b1d0e" stroke-width="1.2" fill="none"/><circle cx="20" cy="16" r="10" fill="#a9e34b" stroke="#2b1d0e" stroke-width="1.8"/><circle cx="16" cy="15" r="1.8" fill="#2b1d0e"/><circle cx="24" cy="15" r="1.8" fill="#2b1d0e"/><circle cx="13" cy="19" r="1.6" fill="#ff8787" opacity=".7"/><circle cx="27" cy="19" r="1.6" fill="#ff8787" opacity=".7"/>${m}</svg>`}
+function tlHTML(segs){const T=segs.reduce((a,s)=>a+s[1],0);return `<div class="tl">${segs.map(([k,v,l])=>`<span class="${k}" style="width:${100*v/T}%">${l||''}</span>`).join('')}</div>`}
+function figHTML(q){let h='';if(q.money)h+=`<div class="money">${q.money.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')}</div>`;if(q.tl)h+=tlHTML(q.tl);return h}
+function slider(){return null}
+const D={};const draw=(k,pool)=>{if(!D[k]||!D[k].length)D[k]=shuf([...pool.keys()]);return pool[D[k].pop()]};
+function opts(ok,ws){const seen=new Set([String(ok)]),out=[{t:String(ok),ok:1}];for(const [t,why] of ws){const s=String(t);if(seen.has(s))continue;seen.add(s);out.push({t:s,why});if(out.length>=4)break}return out}
+const poolQ=(g,s)=>mk({g,q:s.q,long:true,ch:[{t:s.ok,ok:1},...s.w.map(([t,why])=>({t,why}))],steps:s.st,exp:s.exp});
+const tm=m=>{m=((m%1440)+1440)%1440;return `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
+const hm=m=>m>=60?`${Math.floor(m/60)}時間${m%60?` ${m%60}分`:''}`:`${m}分`;
+
+const P1=[
+ {q:'夕方、なんだか いらいら して 弟に きつく 言って しまった。まず 何を うたがう？',ok:'おなかが すいて いる・ねむい・つかれて いる など、体の ようす',w:[['じぶんは 性格が わるい','性格の せい に する 前に、体の サインを 見て みよう'],['弟が ぜんぶ わるい','相手の せい に する 前に、じぶんの ちょうしを 見よう'],['気に しない','気づくと、次は ふせげるよ']],st:['おなか・ねむけ・つかれ・さびしさ','体が こまって いると、心も とがる'],exp:['いらいらの うらに 体の サイン（はら・ねむ・つかれ）が ある ことが 多い','気づいたら：食べる・休む・ねる']},
+ {q:'朝 おきても 頭が ぼーっと する 日が つづく。いちばん 先に 見なおす ことは？',ok:'ねる 時こくと、ねる 前の すごし方（画面を 見て いないか）',w:[['もっと がんばって おきる','気合いより、すいみんの 量と しつを 見なおそう'],['朝ごはんを ぬく','朝ごはんは 頭の エネルギー。ぬくと もっと ぼーっと するよ'],['気の せい','つづく なら、体からの サイン だよ']],st:['何時間 ねて いる？','ねる 直前に 明るい 画面を 見て いない？'],exp:['すいみんは 体と 頭の じゅうでん','ねる 前は 画面を はなれると ねむりが 深く なる']}];
+const P2=[
+ {q:'今日 やる こと：あしたが しめきりの 宿題・まんがを 読む・来週の 自由研究。どれから？',ok:'あしたが しめきりの 宿題',w:[['まんがを 読む','楽しい ことは、やる ことの あとの ごほうびに しよう'],['来週の 自由研究','大事 だけど、しめきりが 近い ものから'],['気分で 決める','気分 だけで 決めると、しめきりに まにあわない ことが あるよ']],st:['しめきりが 近いのは？','大事で 急ぐ ものから'],exp:['大事で 急ぐ もの → 先に','大事で 急がない もの（自由研究）も、少しずつ 予定に 入れて おく']},
+ {q:'大きな 自由研究。しめきりまで 2週間。どう 進める？',ok:'小さく 分けて、まい日 少しずつ 予定に 入れる',w:[['さいごの 2日で 一気に やる','思ったより 時間が かかって、まにあわない ことが 多いよ'],['やる気が 出るまで 待つ','やる気は、やり はじめてから 出る ことが 多いよ'],['ぜんぶ 1日目に やる','つかれて しまうよ。分けて 進めよう']],st:['マンダラの にわ を 思い出そう','1日 どれくらい？'],exp:['大きな ことは 小さく 分ける（マンダラ）','まい日の 予定に 入れると、さいごが 楽']}];
+const P3=[
+ {q:'友だちに からかわれて、カッと なった。すぐ できる ことは？',ok:'まず ゆっくり 息を はいて、少し その場を はなれ、落ちついてから 話す',w:[['すぐに 言いかえす','カッと した ときの ことばは、あとで こうかい しやすいよ'],['がまんして だれにも 言わない','ずっと がまんすると 心が つかれるよ。落ちついたら 話そう'],['ものに あたる','ものや 人に あたると、もっと 大変に なるよ']],st:['怒りの 波は、少し 待つと 小さく なる','息を ゆっくり はく'],exp:['① 息を はく ② はなれる ③ 落ちついてから「いやだった」と ことばで 伝える','気持ちは わるくない。あつかい方が 大事']},
+ {q:'テストで 思ったより 点が 悪かった。どう 考える？',ok:'どこで まちがえたか（事実）を 見て、次に ためす 1つを 決める',w:[['じぶんは だめだ と 思う','1回の けっかは、じぶん 全部の ねうちでは ないよ'],['見ない ように して わすれる','まちがいは、次に のびる ための 地図 だよ'],['テストが わるい','まず じぶんで 直せる ところを さがそう']],st:['事実：どの 問題で？ なぜ？','次の 1歩は？'],exp:['失敗 → 事実 → 次の 1歩','「まだ できない」だけ。「できない」では ない']},
+ {q:'友だちが じぶんより ずっと 上手。落ちこんで しまう。どう 考える？',ok:'くらべる 相手を「前の じぶん」に して、のびた ところを 見る',w:[['もう やめる','人と くらべて やめると、もったいないよ'],['友だちの わるい ところを さがす','相手を 下げても、じぶんは のびないよ'],['ずっと 落ちこむ','気持ちは 受けとめて、見る ところを かえて みよう']],st:['1か月前の じぶんと くらべると？','友だちからは 学べる ことが ある'],exp:['くらべるのは 前の じぶん','上手な 人は、まねして 学べる お手本']},
+ {q:'あしたの 発表が しんぱいで ねむれない。どう する？',ok:'しんぱいな ことを 紙に 書き出し、できる 準備を 1つ して、あとは 休む',w:[['朝まで 練習する','ねないと、あしたの 力が 出ないよ'],['しんぱいを 考えない ように がんばる','考えない ように すると、かえって 考えて しまうよ。書き出そう'],['発表を 休む','にげる 前に、できる 準備を 1つ して みよう']],st:['頭の 中の しんぱいを 外に 出す','できる こと と できない こと を 分ける'],exp:['書き出す → できる 1つを する → ねる','しんぱいは、小さく 分けると 小さく なる']}];
+const P4=[
+ {q:'勉強の 休けいに、スマホの 動画を 見つづけた。休めた？',ok:'目と 頭は 休めて いない ことが 多い。体を 動かす・水を のむ・遠くを 見る ほうが 休まる',w:[['しっかり 休めた','画面を 見つづけると、目と 頭は 働いた ままだよ'],['休けいは いらない','休まないと、集中は だんだん 落ちるよ'],['動画を もっと 長く 見る','長く なるほど、もどるのが 大変に なるよ']],st:['目と 頭は 何を して いる？','体を 動かすと？'],exp:['休けい ＝ 使って いない ところを 使う・使って いた ところを 休める','のびをする・水・遠くを 見る']},
+ {q:'つかれて いる のに「休むのは なまけ」と 思って がんばりつづける。どう なる？',ok:'ミスが ふえ、けっきょく 時間が かかったり、体を こわしたり する',w:[['どんどん はかどる','つかれると、同じ ことに もっと 時間が かかるよ'],['休まない 人が えらい','休む ことも、つづける ための 大事な 仕事 だよ'],['何も かわらない','つかれは たまって いくよ']],st:['つかれて いる ときの 集中は？','スポーツ選手も 休む'],exp:['休むのは なまけ では なく、次に 力を 出す ための 準備','チームでも 同じ（社長の まど）']}];
+const P5=[
+ {q:'まい日 本を 読む 習慣を つけたい。いちばん つづきやすい はじめ方は？',ok:'「ねる 前に 1ページ」など、とても 小さく はじめる',w:[['まい日 2時間 読む と 決める','大きすぎると、すぐ つかれて やめやすいよ'],['気が むいた 日に 読む','気分 まかせ だと、わすれて しまうよ'],['まず 本を 30さつ 買う','準備より、1ページ 読む ほうが 大事']],st:['ぜったい できる 大きさは？','きっかけ（ねる 前）を 決める'],exp:['小さく はじめる ＋ きっかけを 決める','できたら 少しずつ ふやす']},
+ {q:'3日 つづけた のに、4日目に わすれて しまった。どう する？',ok:'次の 日に また もどる（2日 つづけて 休まない）',w:[['もう だめ だから やめる','1日 休んでも、それまでの 3日は 消えないよ'],['わすれた 日の ぶん、次の 日に 4倍 やる','むりを すると つづかないよ。いつもの 量で もどろう'],['じぶんを せめる','せめる より、もどる ほうが 大事']],st:['0か 100か で 考えない','1日 休んでも、また はじめれば いい'],exp:['休んだ 次の日に もどれば、習慣は つづく','記録を 見て、なぜ わすれたか ふり返る']},
+ {q:'やる 気が 出ない。どう する？',ok:'まず 2分 だけ やって みる（はじめると やる気が 出て くる）',w:[['やる気が 出るまで 待つ','やる気は、動き はじめた あとに 出て くる ことが 多いよ'],['ぜんぶ あした に する','あしたも 同じ 気分 かも しれないよ'],['できない じぶんを せめる','せめても やる気は 出ないよ。小さく 1歩']],st:['ほんの 少し だけ なら できる？','つくえに すわる だけ でも'],exp:['やる気は 待つ もの では なく、動くと 出る もの','「2分 だけ」から はじめよう']},
+ {q:'習慣を つづける ために、記録（できた しるし）を つけると？',ok:'のびが 目に 見えて うれしく、わすれた 日にも 気づける',w:[['記録は むだ','見える ように なると、つづける 力に なるよ'],['記録すると つかれる','かんたんな ○ だけ でも いいよ'],['記録は 先生に 見せる ため','じぶんの ための 記録 だよ']],st:['じぶんの マンダラの ふりかえり','○が ならぶと？'],exp:['記録 → ふり返り → 次の くふう','じぶんの マンダラ で、まいしゅう ためして みよう']}];
+
+const G={
+ body(){if(Math.random()<0.4)return poolQ('body',draw('p1',P1));
+  const w=pick([6*60,6*60+30,7*60,7*60+30]),s=pick([8,9,9,10]),b=w-s*60;
+  return mk({g:'body',money:[['あさ おきる 時こく',tm(w)],['ひつような すいみん',s+' 時間']],q:'夜 何時に ねれば いい？',
+   ch:opts(tm(b),[[tm(b+60),'1時間 たりなく なるよ。おきる 時こくから '+s+'時間 もどろう'],[tm(w+s*60),'おきる 時こくから「すすめる」のでは なく「もどる」よ'],[tm(b-60),'それだと 1時間 多いよ'],[tm(b+30),'30分 ずれて いるよ']]),
+   steps:[`${tm(w)} から ${s}時間 もどる`,'夜の 12時（0:00）を こえて もどる ときは 24時と 考える'],exp:[`${tm(w)} − ${s}時間 = ${tm(b)}`,'しょうがくせいは 9〜12時間、中高生は 8〜10時間の すいみんが めやす']})},
+ time(){const ty=R(0,2);
+  if(ty===0){const st=pick([15*60+30,16*60,16*60+30]),en=pick([18*60+30,19*60]),a=R(3,8)*5,b=R(2,6)*5,c=R(2,4)*10,f=en-st-a-b-c;
+   return mk({g:'time',money:[['家に 帰る',tm(st)],['夕ごはん',tm(en)],['宿題',a+' 分'],['ピアノの 練習',b+' 分'],['おふろ',c+' 分']],tl:[['w',a,'宿題'],['b',b,'練習'],['w',c,'ふろ'],['f',f,'自由']],q:'夕ごはんまでに、自由に つかえる 時間は？',
+    ch:opts(hm(f),[[hm(en-st),'宿題や 練習の 時間を 引こう'],[hm(f+c),'おふろの 時間も 引こう'],[hm(en-st-a),'練習と おふろも 引こう'],[hm(f-10),'計算を 確かめよう']]),
+    steps:[`${tm(st)} 〜 ${tm(en)} は ${hm(en-st)}`,`そこから ${a}＋${b}＋${c} 分を 引く`],exp:[`${en-st} − ${a+b+c} = ${f}分`,'先に やる ことを 入れて、のこりを 自由に。見える ように すると 安心']})}
+  if(ty===1){const e=R(2,6)*10,k=pick([1.5,2]),r=e*k;
+   return mk({g:'time',q:`宿題は いつも、思った 時間の ${k}倍 かかる。今日の 宿題は ${e}分で おわりそう と 思った。何分 とって おく？`,
+    ch:opts(r+' 分',[[e+' 分','いつも 思ったより かかるよ。じぶんの くせを 入れよう'],[(e+10)+' 分',`${k}倍 だよ`],[(e*3)+' 分','とりすぎると、ほかの ことが できなく なるよ']]),
+    steps:['人は かかる 時間を 少なく 見つもりがち',`${e} × ${k}`],exp:[`${e} × ${k} = ${r}分`,'じぶんの「見つもりの くせ」を 知ると、あわてなく なる','ふり返りで、かかった 時間を 記録しよう']})}
+  return poolQ('time',draw('p2',P2))},
+ mind(){return poolQ('mind',draw('p3',P3))},
+ rest(){if(Math.random()<0.35)return poolQ('rest',draw('p4',P4));
+  const w=pick([15,20,25,30]),b=pick([5,5,10]),k=R(2,4),T=(w+b)*k;
+  return mk({g:'rest',tl:Array.from({length:k},()=>[['w',w,'集中'],['b',b,'休']]).flat(),money:[['集中',w+' 分'],['休けい',b+' 分'],['これを くりかえす','ぜんぶで '+hm(T)]],q:`${hm(T)}の うち、集中して いる 時間は ぜんぶで 何分？`,
+   ch:opts(hm(w*k),[[hm(T),'休けいの 時間も ふくまれて いるよ'],[hm(w*(k+1)),'くりかえしは '+k+'回 だよ'],[hm(T-b),'休けいは 1回 では なく、くりかえしの たびに あるよ']]),
+   steps:[`集中 ＋ 休けい ＝ ${w+b}分 が 1セット`,`${T} ÷ ${w+b} = ${k}セット`],exp:[`${w} × ${k} = ${w*k}分 集中`,'休けいを はさむと、さいごまで 集中が つづきやすい','休けいの 時間は「むだ」では なく、集中の ための 時間']})},
+ keep(){return poolQ('keep',draw('p5',P5))}
+};
+const NOSIM=new Set();
+const ST=[
+ {t:'体の サイン',d:'ねる・たべる',say:'体が こまって いると、心も こまる。サインに 気づこう',make:()=>[G.body(),G.body(),G.body(),G.body(),G.body()]},
+ {t:'時間の つかい方',d:'のこり時間と 見つもり',say:'時間は 見える ように すると、つかいやすく なるよ',make:()=>[G.time(),G.time(),G.time(),G.time(),G.time()]},
+ {t:'気持ちの 立てなおし',d:'おこる・失敗・しんぱい',say:'気持ちは わるくない。どう あつかうか だよ',make:()=>[G.mind(),G.mind(),G.mind(),G.mind(),G.mind()]},
+ {t:'休むのも 仕事',d:'集中と 休けい',say:'休けいも、がんばる ための じかん だよ',make:()=>[G.rest(),G.rest(),G.rest(),G.rest(),G.rest()]},
+ {t:'つづける しくみ',d:'小さく・きっかけ・記録',say:'やる気に たよらず、しくみで つづけよう',make:()=>[G.keep(),G.keep(),G.keep(),G.keep(),G.keep()]}
+];
+const WHY=[
+ {q:'なんで ねる ことが そんなに 大事なの？',ch:[['ねて いる あいだに 体が なおり、おぼえた ことが 頭の 中で 整理される から',1],['ねると 時間が はやく すぎる から',0],['ねるのは 体が 小さい 人 だけ ひつよう',0]],a:'ねむりは 体と 頭の じゅうでん。昼に 勉強した ことは、ねて いる あいだに 整理されて おぼえやすく なる。ねる 時間を けずって 勉強すると、かえって 身に つきにくい。'},
+ {q:'なんで かかる 時間を 少なく 見つもって しまうの？',ch:[['うまく いった ときの ことを 思い出しやすく、じゃまや つかれを わすれがち だから',1],['時計が まちがって いる から',0],['だれも 見つもれない から',0]],a:'人は「すんなり いった 場合」を 思いうかべやすい。だから じぶんの くせを 記録して、少し 多めに とる。大人の 仕事でも 同じ。'},
+ {q:'なんで おこった とき、すぐ 言いかえさない ほうが いいの？',ch:[['怒りの 波は 少し 待つと 小さく なり、落ちついた ほうが 気持ちを ことばで 正しく 伝えられる から',1],['おこるのは わるい こと だから',0],['相手が いつも 正しい から',0]],a:'おこる 気持ちは 自然な もの。でも 波が 高い ときの ことばは、強く なりすぎる。息を はいて、少し はなれて、「いやだった」と 伝える ほうが 相手にも 伝わる（ことばの まど）。'},
+ {q:'なんで 休けいを とると、さいごまで がんばれるの？',ch:[['集中は ずっとは つづかないので、こまめに 回復すると 高い 集中を 何回も 出せる から',1],['休むと 宿題が へる から',0],['休けいは 意味が ない',0]],a:'スマホの 電池と 同じで、0に なるまで 使うと じゅうでんに 時間が かかる。こまめに 休むと、すぐ 回復して また 集中できる。'},
+ {q:'なんで やる気より「しくみ」で つづけるの？',ch:[['やる気は 日に よって かわるけど、小さく・決まった きっかけで・記録する しくみは 毎日 同じに はたらく から',1],['やる気は いらない から',0],['しくみを 作るのが 楽しい から',0]],a:'やる気が ある 日 だけ やると、ない 日に とまる。「ねる 前に 1ページ」「○を つける」と 決めて おけば、気分に かかわらず つづく。じぶんの マンダラで ためして みよう。'}
+];
+function praiseG(q){return {body:'体の サインに 気づけたね！',time:'時間を 上手に つかえたね！',mind:'気持ちを 立てなおせたね！',rest:'休けいも 上手！',keep:'つづける 名人だね！'}[q.g]||''}
+
+/* ---------- きろく ---------- */
+const KEY=CFG.key,WAYS=CFG.ways,SEEN=CFG.seen;
+WHY.forEach(w=>shuf(w.ch));
+let LOG={r:[],q:[],seen:[]};try{const l=JSON.parse(localStorage.getItem(KEY+'-log'));if(l&&l.r)LOG={...LOG,...l}}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(KEY+'-log',JSON.stringify(LOG))}catch(e){}};
+let S={view:'map',st:0,qs:[],i:0,tries:0,help:0,res:null,picked:[],sn:0,moved:false,msg:null,stars:{},why:{},wi:null,wpick:null,refl:null,rmsg:'',praises:[],showR:null,showMsg:''};
+try{S.stars=JSON.parse(localStorage.getItem(KEY+'-stars'))||{}}catch(e){}
+try{S.why=JSON.parse(localStorage.getItem(KEY+'-why'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY+'-stars',JSON.stringify(S.stars));localStorage.setItem(KEY+'-why',JSON.stringify(S.why))}catch(e){}};
+const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const cur=()=>S.qs[S.i];
+
+/* ---------- がめん ---------- */
+function vMap(){const wd=Object.keys(S.why).length;
+ return `<div class="hero">${mas('ok')}<p>${CFG.hero}</p></div>
+ <div class="lvs">${ST.map((s,i)=>`<button class="lvb" data-act="go" data-i="${i}">${s.gr?`<span class="gr">${s.gr}</span>`:''}<b>${i+1}. ${rb(s.t)}</b><small>${rb(s.d)}</small><span class="st">${starStr(S.stars[i]||0)}</span></button>`).join('')}
+ <button class="lvb why" data-act="why"><b>なぜ？の部屋</b><small>どうしてそうなるのかを考える</small><span class="mute" style="font-weight:700">${wd}/${WHY.length}</span></button></div>
+ <div class="acts"><button class="btn" data-act="note">ふりかえりノート</button></div>
+ <details class="home"><summary>使い方・保護者の方へ</summary><ul>${CFG.home.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
+const expBox=lines=>`<div class="exp"><ol>${lines.map(l=>`<li>${rb(l)}</li>`).join('')}</ol></div>`;
+function vPlay(){const st=ST[S.st],q=cur(),n=S.qs.length;let h=`<div class="qhead"><b>${rb(st.t)}　${S.i+1} / ${n}${q.bonus?'（似た問題）':''}</b><button class="btn" data-act="map">マップへ</button></div><p class="q">${rb(q.q)}</p>`;
+ const fig=figHTML(q);if(fig)h+=`<div class="figw" id="fig">${fig}</div>`;
+ const sl=slider(q);if(sl)h+=`<div class="slide"><label for="sn" style="font-weight:700">${sl.lab}</label><input id="sn" type="range" min="0" max="${sl.n-1}" step="1" value="${S.sn}"><p id="snv">${sl.txt(S.sn)}</p></div>`;
+ if(q.ch)h+=`<div class="ch${q.long?' long':''}">${q.ch.map((c,k)=>{const x=S.picked.includes(k),o=S.res&&c.ok;return `<button data-act="ans" data-k="${k}" class="${x?'x':o?'o':''}" ${S.res||x?'disabled':''}>${rb(c.t)}</button>`}).join('')}</div>`;
+ if(S.msg&&!S.res)h+=`<div class="say ${S.msg.t}">${mas(S.msg.t)}<p>${rb(S.msg.x)}</p></div>`;
+ if(!S.res){if(S.help===0)h+=`<div class="tools"><button class="btn" data-act="help">わからない</button></div>`;
+  else{const k=Math.min(S.help,q.steps.length);h+=`<div class="helpbox"><h3>${CFG.helpT}</h3><ol>${q.steps.slice(0,k).map(s=>`<li>${rb(s)}</li>`).join('')}</ol>${k<q.steps.length?'<button class="btn" data-act="helpn">次のヒント</button>':''}</div>`}}
+ if(S.res==='ok')h+=`<div class="say ok">${mas('ok')}<p>正解！ ${rb(S.pr)}</p></div>`+expBox(q.exp);
+ if(S.res==='ng'){h+=`<div class="say ng">${mas('ng')}<p>おしい！ 答えと考え方をいっしょに見よう。${!q.bonus&&!NOSIM.has(q.g)?'<br>そのあと、似た問題でもう1回ためせるよ。':''}</p></div>`+expBox([`答え：${q.ch.find(c=>c.ok).t}`,...q.exp])}
+ if(S.res){h+=`<div class="acts">${S.res==='ng'&&!q.bonus&&!NOSIM.has(q.g)&&!S.qs[S.i+1]?.bonus?'<button class="go" data-act="again">似た問題でもう1回</button>':''}<button class="${S.res==='ok'?'go':'btn'}" data-act="next">${S.i+1<n?'次へ':'おわり'}</button></div>`}
+ return h}
+function vDone(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>${rb(st.t)}</b><button class="btn" data-act="map">マップへ</button></div><p class="win">${CFG.clear}</p><div class="big">${starStr(R2.stars)}</div>
+ <div class="say ok">${mas('ok')}<p>${R2.n}問中 ${R2.ok}問、1回で正解！${R2.grow}</p></div>`;
+ if(S.praises.length)h+=`<div class="card"><h3>今日のよかったところ</h3><ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')}</ul></div>`;
+ h+=`<div class="card"><h3>どうやって考えた？</h3><div class="ways">${WAYS.map((w,i)=>`<button data-act="way" data-w="${i}" aria-pressed="${S.refl===i}" ${S.refl!=null?'disabled':''}>${w}</button>`).join('')}</div>${S.rmsg?`<div class="say" style="margin:10px 0 0">${mas('ok')}<p>${S.rmsg}</p></div>`:''}</div>
+ <div class="acts"><button class="go" data-act="show">だれかに説明する</button>${S.st+1<ST.length?`<button class="go" data-act="go" data-i="${S.st+1}">次：${rb(ST[S.st+1].t)}</button>`:'<button class="go" data-act="why">なぜ？の部屋へ</button>'}<button class="btn" data-act="go" data-i="${S.st}">もう一度</button></div>`;
+ return h}
+function vWhy(){let h=`<div class="qhead"><b>なぜ？の部屋</b><button class="btn" data-act="map">マップへ</button></div><div class="say">${mas('n')}<p>公式を覚えるだけでなく「なぜ？」を言えたら本物。家族や友だちに説明してみよう。</p></div>`;
+ WHY.forEach((w,i)=>{const open=S.wi===i;h+=`<div class="card"><h3>${S.why[i]?'✅ ':''}${rb(w.q)}</h3>`;
+  if(!open)h+=`<button class="btn" data-act="wopen" data-i="${i}">${S.why[i]?'もう一度見る':'考える'}</button>`;
+  else{h+=(w.fig?`<div class="figw">${w.fig()}</div>`:'')+`<div class="ch long">${w.ch.map((c,k)=>`<button data-act="wans" data-k="${k}" class="${S.wpick===k?(c[1]?'o':'x'):''}" ${S.wpick!=null&&w.ch[S.wpick][1]?'disabled':''}>${rb(c[0])}</button>`).join('')}</div>`;
+   if(S.wpick!=null)h+=w.ch[S.wpick][1]?`<div class="say ok">${mas('ok')}<p>${rb(w.a)}<br><b>自分の言葉で、だれかに説明してみよう！</b></p></div>`:`<div class="say ng">${mas('ng')}<p>本当にそうかな？ 図やこれまでの問題を思い出して、もう1つ選んでみよう。</p></div>`}
+  h+='</div>'});
+ return h}
+function vNote(){const rows=ST.map((s,i)=>{const xs=LOG.q.filter(x=>x.st===i);if(!xs.length)return '';const f=xs[0],z=xs[xs.length-1];return `<li><span><b>${i+1}. ${rb(s.t)}</b><br><span class="mute">${f.d}</span> <span class="lv l${f.w}">${WAYS[f.w]}</span> → <span class="mute">${z.d}</span> <span class="lv l${z.w}">${WAYS[z.w]}</span></span></li>`}).join('');
+ const rs=LOG.r.slice(-15).reverse();
+ return `<div class="qhead"><b>ふりかえりノート</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card"><h3>考え方の変化</h3>${rows?`<ul class="rl">${rows}</ul>`:'<p>まだ記録がないよ。</p>'}</div>
+ <div class="card"><h3>なぜ？の部屋</h3><p style="margin:0;font-weight:700">${Object.keys(S.why).length} / ${WHY.length} 考えたよ</p></div>
+ ${LOG.seen.length?`<div class="card"><h3>説明した記録</h3><ul class="rl">${LOG.seen.slice(-10).reverse().map(x=>`<li><span><b>${esc(x.d)}　${rb(esc(x.t))}</b><br>${SEEN[x.r]||''}${x.m?`「${esc(x.m)}」`:''}</span></li>`).join('')}</ul></div>`:''}
+ ${rs.length?`<div class="card"><h3>これまでの記録</h3><ul class="rl">${rs.map(r=>`<li><span>${r.d}　${rb(esc(r.t))}<br><small class="mute">${r.n}問中 ${r.ok}問 1回で正解</small></span><span>${starStr(r.stars)}</span></li>`).join('')}</ul></div>`:''}`}
+function vShow(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>だれかに説明しよう</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card show">${mas('ok')}<p class="win">聞いてほしい！</p><p style="text-align:center;font-weight:900;font-size:20px;margin:0">「${rb(st.t)}」をクリアしたよ ${starStr(R2.stars)}</p>
+ <ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')||'<li>最後までやりきったよ</li>'}</ul>
+ <p style="font-weight:700;margin:0">説明してみよう：${rb(st.say)}</p></div>`;
+ if(S.showR==null)h+=`<div class="card"><h3>聞いた人へ</h3><p>上の「説明してみよう」を聞いてから、ひとこと声をかけて、どれか押してください。</p><label for="show-msg">ひとこと（なくても大丈夫）</label><textarea id="show-msg" rows="2" maxlength="60">${esc(S.showMsg||'')}</textarea><div class="acts">${SEEN.map((x,j)=>`<button class="${j===0?'go':'btn'}" data-act="seen" data-j="${j}">${x}</button>`).join('')}</div></div>`;
+ else h+=`<div class="say ok">${mas('ok')}<p>聞いてもらえたね！「${SEEN[S.showR]}」${S.showMsg?`<br>「${esc(S.showMsg)}」`:''}<br>ノートにも残したよ</p></div><div class="acts"><button class="go" data-act="map">マップへ</button><button class="btn" data-act="note">ふりかえりノート</button></div>`;
+ return h}
+function render(){document.getElementById('total').textContent='★ '+Object.values(S.stars).reduce((a,b)=>a+b,0);
+ app.innerHTML=({play:vPlay,done:vDone,why:vWhy,note:vNote,show:vShow}[S.view]||vMap)()}
+
+/* ---------- うごき ---------- */
+function resetQ(){const q=cur();Object.assign(S,{tries:0,help:0,res:null,picked:[],moved:false,msg:null,pr:'',sn:q&&slider(q)?.start||0})}
+function start(i){Object.assign(S,{view:'play',st:i,qs:ST[i].make(),i:0,praises:[],refl:null,rmsg:'',done:null});resetQ();render();scrollTo(0,0)}
+function praise(q){if(S.help>0)return '「わからない」から、いっしょに解けたね！ わからないと言えるのは強い！';
+ if(S.tries>0)return 'まちがいを手がかりにして、直せたね！';
+ return praiseG(q)||'1回で正解！'}
+function hit(ok,why){const q=cur();if(S.res)return;
+ if(ok){S.res='ok';q.ok1=S.tries===0;S.pr=praise(q);if(!q.bonus||S.tries===0)S.praises.push(S.pr)}
+ else{S.tries++;S.msg={t:'ng',x:why||'もう1回考えてみよう'};if(S.tries>=2){S.res='ng';q.ok1=false}}
+ render();if(S.res)document.querySelector('.say')?.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
+function finish(){const main=S.qs.filter(q=>!q.bonus),ok=main.filter(q=>q.ok1).length,n=main.length,stars=ok===n?3:ok>=n-1?2:1;
+ const prev=LOG.r.filter(r=>r.st===S.st).pop();S.stars[S.st]=Math.max(S.stars[S.st]||0,stars);save();
+ LOG.r.push({ts:Date.now(),d:today(),st:S.st,t:ST[S.st].t,n,ok,stars});LOG.r=LOG.r.slice(-200);saveLog();
+ S.done={n,ok,stars,grow:prev?(ok>prev.ok?`<br>前（${prev.d}）より ${ok-prev.ok}問ふえた！ のびてるよ`:ok===prev.ok&&ok===n?'<br>今回も全部1回で正解！':''):''};S.view='done';render();scrollTo(0,0)}
+function reflect(w){const d=today(),past=LOG.q.filter(x=>x.st===S.st),prev=past.filter(x=>x.d!==d).pop()||past.pop();
+ LOG.q.push({d,st:S.st,w});LOG.q=LOG.q.slice(-300);saveLog();S.refl=w;
+ S.rmsg=!prev?(w===0?'なんとなくでも大丈夫。次は図やグラフを見て「どうして？」を考えてみよう':`「${WAYS[w]}」と自分で言えるのがすごい！`):w>prev.w?`前は「${WAYS[prev.w]}」だったのに、今は「${WAYS[w]}」！ 考え方がレベルアップしたね`:w===prev.w?`前と同じ「${WAYS[w]}」。自分のやり方ができてきたね`:w>0?`今回は「${WAYS[w]}」。やり方を選べるのも力だよ`:'今回はなんとなく。次は「わからない」のヒントも使ってみよう'}
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,q=S.view==='play'?cur():null;
+ if(a==='go')return start(+b.dataset.i);
+ if(a==='map'||a==='note'){S.view=a;render();return scrollTo(0,0)}
+ if(a==='why'){S.view='why';S.wi=null;S.wpick=null;render();return scrollTo(0,0)}
+ if(a==='ans'){const k=+b.dataset.k,c=q.ch[k];if(!c.ok)S.picked.push(k);return hit(!!c.ok,c.why)}
+ if(a==='help'){S.help=1;S.msg={t:'ok',x:'「わからない」と言えたね。いっしょに考えよう！'};return render()}
+ if(a==='helpn'){S.help++;return render()}
+ if(a==='again'){const nq=q.g in G?G[q.g]():null;if(nq){nq.bonus=true;S.qs.splice(S.i+1,0,nq)}return render()}
+ if(a==='next'){if(S.i+1>=S.qs.length)return finish();S.i++;resetQ();render();return scrollTo(0,0)}
+ if(a==='way'){if(S.refl==null)reflect(+b.dataset.w);return render()}
+ if(a==='show'){S.view='show';S.showR=null;S.showMsg='';render();return scrollTo(0,0)}
+ if(a==='seen'&&S.showR==null){S.showR=+b.dataset.j;S.showMsg=(document.getElementById('show-msg')?.value||'').trim().slice(0,60);LOG.seen.push({d:today(),t:ST[S.st].t,r:S.showR,m:S.showMsg});LOG.seen=LOG.seen.slice(-50);saveLog();return render()}
+ if(a==='wopen'){S.wi=+b.dataset.i;S.wpick=null;return render()}
+ if(a==='wans'){S.wpick=+b.dataset.k;if(WHY[S.wi].ch[S.wpick][1]){S.why[S.wi]=true;save()}return render()}
+});
+app.addEventListener('input',e=>{if(e.target.id==='sn'){S.sn=+e.target.value;S.moved=true;const q=cur(),f=document.getElementById('fig'),p=document.getElementById('snv');if(f)f.innerHTML=figHTML(q);if(p)p.textContent=slider(q).txt(S.sn)}if(e.target.id==='show-msg')S.showMsg=e.target.value});
+
+const boot=d=>{if(d&&d.view&&d.qs){S={...S,...d}}render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>
