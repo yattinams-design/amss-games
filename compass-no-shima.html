@@ -200,6 +200,7 @@ function figBox(n,r){const w=n*2*r,sc=Math.min(1,7/w),ww=w*sc,rr=r*sc;let s=`<re
 
 /* ---------- もんだい ---------- */
 function chQ(o){const n=o.ch.length,ord=shuf([...Array(n).keys()]);return{type:'ch',...o,ch:ord.map(i=>o.ch[i]),ans:ord.indexOf(o.ans||0)}}
+const CMPF=(()=>{const L=[['seg d1',3.2],['seg d1',3],['seg d2',4]];let g='';for(let x=0;x<=5;x++)g+=`<line x1="${X(x+.3)}" y1="${X(.2)}" x2="${X(x+.3)}" y2="${X(3)}" class="gl"/>`;for(let y=0;y<=3;y++)g+=`<line x1="${X(.3)}" y1="${X(y*.9+.2)}" x2="${X(5.3)}" y2="${X(y*.9+.2)}" class="gl"/>`;L.forEach(([c,l],i)=>g+=seg({x:.3,y:.65+i*.9},{x:.3+l,y:.65+i*.9},c));return fig(5.6,3.2,g,'せんを とり出して ならべた ず')})();
 const CQ=[
  ()=>{const r=R(2,6);return{type:'num',text:`はんけい ${r}cm の えんの ちょっけいは 何cm？`,ans:2*r,unit:'cm',fig:figC({rad:`${r}cm`,dia:'？cm'}),
   steps:['ちょっけいは、ちゅうしんを とおって まわりから まわりまで','はんけいが 2つ ならぶと ちょっけい'],exp:['ちょっけいは はんけいの 2つぶん',`${r} ＋ ${r} ＝ ${2*r}`,`こたえ ${2*r}cm`]}},
@@ -211,13 +212,13 @@ const CQ=[
  ()=>chQ({text:'ちゅうしんから まわりまで ひいた まっすぐな せん（オレンジ）を なんと いう？',ch:['はんけい','ちょっけい','ちゅうしん'],fig:figC({rad:''}),steps:['ちゅうしんから まわりまで、はんぶんの ながさ…'],exp:['ちゅうしんから まわりまでの せんは「はんけい」','コンパスの ひらきが はんけい']}),
  ()=>chQ({text:'ちゅうしんを とおって、まわりから まわりまで ひいた せん（あお）を なんと いう？',ch:['ちょっけい','はんけい','ちゅうしん'],fig:figC({dia:''}),steps:['はんけいが 2つ ならんで いるね'],exp:['ちゅうしんを とおる まわりから まわりまでの せんは「ちょっけい」','ちょっけいは はんけいの 2つぶん']}),
  ()=>chQ({text:'1つの えんに、はんけいは なんぼん ひける？',ch:['いくらでも ひける','2ほん','4ほん'],fig:figC({many:true}),steps:['ちゅうしんから、ななめの むきにも ひけるかな？'],exp:['ちゅうしんから まわりまで、どの むきにも ひける','しかも ぜんぶ おなじ ながさ！']}),
- ()=>chQ({text:'えんの まわりから まわりまで ひいた せんで、いちばん ながいのは？',ch:['ちょっけい（ちゅうしんを とおる せん）','ちゅうしんを とおらない せん','どれも おなじ'],fig:figC({dia:'',chords:true}),steps:['オレンジの せんと あおい せんを くらべてみよう'],exp:['ちゅうしんを とおる ちょっけいが いちばん ながい']})
+ ()=>chQ({text:'えんの まわりから まわりまで ひいた せんで、いちばん ながいのは？',ch:['ちょっけい（ちゅうしんを とおる せん）','ちゅうしんを とおらない せん','どれも おなじ'],fig:figC({dia:'',chords:true}),steps:['オレンジの せんと あおい せんを くらべてみよう',`3本の せんを とり出して、ます目の うえに はしを そろえて ならべてみると…${CMPF}`],exp:[`ならべると、あおい ちょっけいが いちばん ながい${CMPF}`,'ちゅうしんを とおる ちょっけいが いちばん ながい']})
 ];
 const G={
  goat(r){r=r||pick([2,2.5,3]);return{g:'goat',type:'goat',r,c:{x:5,y:4},
-  text:`ヤギが ${f1(r)}cm の ロープで くいに つながれて いるよ。ロープを ぴんと はって とどく ところに、はたを 6本 たてよう`,
+  text:`ヤギが ${f1(r)}cm の ロープで くいに つながれて いるよ。ロープを ぴんと はって とどく ところに、はたを 8本 たてよう`,
   intro:`ます目 1つは 1cm。くいから ちょうど ${f1(r)}cm の ところを タップ！`,
-  steps:[`くいから ${f1(r)}cm の ところを さがそう`,'まっすぐ よこや たてなら ます目で かぞえられるよ','ななめの むきにも とどく ところが あるよ。いろんな むきに たててみよう'],
+  steps:[`くいから ${f1(r)}cm の ところを さがそう`,'まず、たて・よこの 4つ。ます目で かぞえられるよ','つぎは ななめの 4つ。ます目では かぞえられないので、ロープの 長さの 数字を 見ながら さがそう','8本 たてると、どんな かたちに ならぶかな？'],
   exp:[`はたは みんな くいから ${f1(r)}cm`,'くいから おなじ きょりの ところを ぜんぶ つなぐと「えん」に なる',`くいが「ちゅうしん」、ロープの ながさ ${f1(r)}cm が「はんけい」`],
   ask:chQ({text:'はたを ぜんぶ つなぐと、どんな かたちに なりそう？',ch:['まる','しかく','さんかく'],hint:'くいから みんな おなじ きょり。どんな かたちに ならぶかな？'})}},
  cq(k){k=k??R(0,CQ.length-1);return{...CQ[k](),g:'cq',k}},
@@ -348,11 +349,12 @@ function boardHTML(q){const b=S.b;let s='';
  (q.pts||[]).forEach(p=>{s+=q.type==='tre'?`<text x="${X(p.x)-15}" y="${X(p.y)-2}" font-size="30">🌳</text>`+dot(p,5)+txt(p,p.n,8,24):dot(p,6)+txt(p,p.n,8,-10)});
  if(q.type==='tre'&&b.dig)s+=`<text x="${X(b.dig.x)-16}" y="${X(b.dig.y)+10}" font-size="30" class="pop">💎</text>`;
  if(b.needle&&!S.solved&&S.m==='needle'){const n=b.needle,e={x:n.x+S.cr,y:n.y};s+=`<line x1="${X(n.x)}" y1="${X(n.y)}" x2="${X(e.x)}" y2="${X(e.y)}" class="rope"/><circle cx="${X(e.x)}" cy="${X(e.y)}" r="5" fill="#ffc83d" stroke="#2b1d0e" stroke-width="2"/><path d="M${X(n.x)} ${X(n.y)}l-7 -18h14z" fill="#7048e8" stroke="#2b1d0e" stroke-width="2"/>`}
- return `<svg class="board" id="board" viewBox="-12 -12 ${X(W)+24} ${X(H)+24}" role="img" aria-label="さぎょうばん。タップして つかう">${s}</svg>`}
+ s+=`<text x="0" y="${X(H)+30}" class="lbl" style="font-size:17px">ます目 1つ ＝ 1cm</text>`;
+ return `<svg class="board" id="board" viewBox="-12 -12 ${X(W)+24} ${X(H)+52}" role="img" aria-label="さぎょうばん。タップして つかう">${s}</svg>`}
 function chHTML(c){return `<div class="chs">${c.ch.map((t,j)=>`<button data-act="pick" data-j="${j}" class="${S.wrong.includes(j)?'x':''}${S.solved&&j===c.ans?'r':''}" ${S.solved||S.wrong.includes(j)?'disabled':''}>${t}</button>`).join('')}</div>`}
-const chq=q=>q.type==='ch'?q:(q.type==='goat'&&S.b.flags.length>=6)||(q.type==='tri'&&S.tp===2)?q.ask:null;
+const chq=q=>q.type==='ch'?q:(q.type==='goat'&&S.b.flags.length>=8)||(q.type==='tri'&&S.tp===2)?q.ask:null;
 function playTools(q){let h='';const help=S.solved||S.help!=null?'':'<button class="btn" data-act="help">わからない</button>';
- if(q.type==='goat'){if(S.b.flags.length<6)return `<div class="tools"><p class="cnt">はた ${S.b.flags.length}/6</p>${help}</div>`;
+ if(q.type==='goat'){if(S.b.flags.length<8)return `<div class="tools"><p class="cnt">はた ${S.b.flags.length}/8</p>${help}</div>`;
   return `<p class="q" style="font-size:20px">${q.ask.text}</p>${chHTML(q.ask)}`}
  if(q.type==='tri'&&S.tp===0)return `<div class="tools"><p class="cnt">ものさしで ${q.a}cm</p>${help}${S.tries>=3?'<button class="btn" data-act="model">おてほんを みる</button>':''}</div>`;
  if(q.type==='tri'&&S.tp===2)return `<p class="q" style="font-size:20px">${q.ask.text}</p>${chHTML(q.ask)}`;
@@ -451,9 +453,9 @@ function reflect(lv){const q=cur(),k=q.g,d=today(),past=LOG.q.filter(x=>x.key===
 function similar(q){let n;for(let t=0;t<10;t++){n=q.g==='cq'?G.cq(q.k):q.g==='tri'?G.tri():G[q.g]();if(n.text!==q.text||q.g==='tri'&&n.a!==q.a)break}
  n.bonus=true;n.intro='さっきと にた もんだい。おしえて もらった やりかたで、じぶんで やってみよう！';return n}
 function onBoard(q,p,side){if(S.solved)return;const b=S.b;
- if(q.type==='goat'){if(b.flags.length>=6)return;const d=dist(p,q.c);b.rope={...p,d};
-  if(Math.abs(d-q.r)<=0.25){if(b.flags.some(f=>dist(f,p)<0.8))return say('n','そこには もう はたが あるよ。ちがう むきも さがそう');
-   b.flags.push({x:p.x,y:p.y});return say('ok',b.flags.length>=6?'6本 たてられた！ はたを よく みてみよう':`ぴったり ${f1(q.r)}cm！ はたを たてたよ（${b.flags.length}/6）`)}
+ if(q.type==='goat'){if(b.flags.length>=8)return;const d=dist(p,q.c);b.rope={...p,d};
+  if(Math.abs(d-q.r)<=0.3){if(b.flags.some(f=>dist(f,p)<0.8))return say('n','そこには もう はたが あるよ。ちがう むきも さがそう');
+   b.flags.push({x:p.x,y:p.y});return say('ok',b.flags.length>=8?'8本 たてられた！ はたを よく みてみよう':b.flags.length===4&&b.flags.every(f=>Math.abs(f.x-q.c.x)<0.01||Math.abs(f.y-q.c.y)<0.01)?'たて・よこ 4本 できた！ つぎは ななめの むき。ロープの 長さを 見ながら さがそう（4/8）':`ぴったり ${f1(q.r)}cm！ はたを たてたよ（${b.flags.length}/8）`)}
   return say('n',`くいから ${d.toFixed(1)}cm。${d<q.r?'もうすこし とおく':'もうすこし ちかく'}`)}
  if(q.tri){if(side!=null){b.meas[side]=true;say('n',`この へんは ${f1(q.sides[side])}cm`)}return}
  if(q.type==='tri'&&S.tp===0){const x=Math.min(W,Math.max(q.A.x+0.5,snap(p.x))),L=x-q.A.x;b.base={x,y:q.A.y,L};
