@@ -210,6 +210,7 @@ function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>
  app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'3つ ぜんぶ クリア！ チームの しくみ・経営者の 目・みんなで 決める 力が そろったね。':dn?`${dn}つ クリア！ つぎへ 進もう。`:'「組織と 経営の 目」へ ようこそ！ 小さな パンやを 舞台に、チームで はたらく しくみ → 社長の 目 → みんなで 決める 方法 を 3つの ゲームで 考えよう。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${p.lab}</span></a></li>`}).join('')}</ol>
  <p class="sum">✓ は、5つの ステージを ぜんぶ 1回 クリアした しるし</p>
+ <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
  <li>組織のしくみと経営者の視点を、身近なパンやの場面で考える3本の連作です。小学校高学年〜中高生向け。</li>
  <li>① チームで はたらく（分業・ボトルネック・情報の伝わり方・任せる・利益と損益分岐）→ ② 経営者の 目（売上のかけ算・差別化・常連・黒字倒産・ミッション）→ ③ みんなで 決める（多数決と過半数・事実と意見・基準と重み・少数意見・決めたあとのふり返り）の順に、前の考えが次で使われます。</li>
