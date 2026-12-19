@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>集合の ふくろ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fcf5f8,#170f13);--card:light-dark(#ffffff,#24181e);--ink:light-dark(#331d28,#f1e2e9);--mute:light-dark(#76596a,#c4a8b6);--line:light-dark(#eed5e0,#46303a);--c1:#c2255c;--c2:#8f1a44;--ha:light-dark(#fcc2d7,#5c2a3d);--hb:light-dark(#ffe066,#7a6210);--t1:light-dark(#fdf0f5,#2c1c23);--t2:light-dark(#fadbe7,#38242d);--sun:#ffc83d;--ng:#e03131;--blue:#1c7ed6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+rt{font-size:.5em}
+.top{background:var(--c1);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:12px}
+.top svg{width:42px;height:42px;flex:none}
+.top h1{margin:0;font-size:clamp(22px,5vw,30px);font-weight:900;flex:1;letter-spacing:.04em}
+.pill{background:#fff;color:var(--c2);border-radius:99px;padding:2px 12px;font-weight:900}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 24px}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.hero>svg{width:70px;flex:none}
+.hero p{margin:0;font-weight:700;font-size:17px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.lvb{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 var(--ink);min-height:64px}
+.lvb b{font-size:18px}.lvb small{color:var(--mute);font-weight:700}
+.lvb .gr{display:inline-block;font-size:12px;font-weight:900;background:var(--t2);color:var(--c2);border-radius:8px;padding:0 8px;margin-bottom:2px;align-self:flex-start}
+.lvb .st{color:var(--sun);-webkit-text-stroke:.6px #7a5600;font-size:18px}
+.lvb.why{background:light-dark(#fff9db,#2e2a12)}
+details.home{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+details.home summary{font-weight:900;cursor:pointer}
+details.home li{margin:6px 0;font-size:15px}
+.btn,.go{border:2px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:700;background:var(--card);min-height:46px;box-shadow:0 3px 0 var(--ink)}
+.go{background:var(--c1);color:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2);font-weight:900}
+.btn:active:not(:disabled),.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qhead b{flex:1;font-size:17px}
+.q{font-size:clamp(18px,4.3vw,21px);font-weight:900;margin:0 0 10px;line-height:1.75}
+.figw{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;margin:0 0 10px;text-align:center;overflow-x:auto}
+.fig{display:block;width:100%;max-width:440px;margin:0 auto}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.thin{stroke:var(--mute);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1;fill:none}
+.axis{stroke:var(--ink);stroke-width:1.6;fill:none}
+.curve{stroke:var(--c1);stroke-width:3;fill:none;stroke-linecap:round}
+.curve2{stroke:#e8590c;stroke-width:3;fill:none;stroke-linecap:round}
+.ghost{stroke:var(--mute);stroke-width:2;fill:none;stroke-dasharray:6 4}
+.dash{stroke:#e8590c;stroke-width:2;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--c1);stroke:var(--card);stroke-width:2}
+.pt2{fill:#e8590c;stroke:var(--card);stroke-width:2}
+.shapef{fill:var(--ha);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.plain{fill:var(--t1);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.hl{fill:var(--hb);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.arc{fill:none;stroke:var(--c2);stroke-width:2}
+.arc2{fill:none;stroke:#e8590c;stroke-width:2.5}
+.lab{font:700 15px 'Zen Maru Gothic',sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.lab.sm{font-size:12px}.lab.in{font-size:18px;font-weight:900}
+.lab.o{fill:#c2410c}.lab.p{fill:var(--c2)}.lab.b{fill:var(--blue)}
+.tbl{border-collapse:collapse;margin:4px auto;font-weight:900;font-size:17px}
+.tbl td,.tbl th{border:2px solid var(--line);padding:4px 10px;text-align:center;min-width:44px}
+.tbl th{background:var(--t1)}
+.tbl .d{border:none;color:#c2410c;font-size:14px}
+.tbl .qm{color:var(--c1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+.chips span{border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-weight:900;background:var(--t1)}
+.chips span.g{background:var(--hb)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}
+.slide{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.slide input{width:100%;height:44px;accent-color:var(--c1)}
+.slide p{margin:0;font-weight:900;text-align:center;font-size:18px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 12px}
+.ch button{border:2px solid var(--ink);border-radius:14px;background:var(--card);font-weight:900;font-size:19px;padding:8px;min-height:56px;box-shadow:0 3px 0 var(--ink)}
+.ch button.x{background:light-dark(#fff5f5,#3a1a1a);border-color:var(--ng);box-shadow:none;text-decoration:line-through}
+.ch button.o{background:light-dark(#ebfbee,#1d3322);border-color:#2f9e44}
+.ch.long button{font-size:16px;text-align:left;padding:10px 14px}
+.say{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.say>svg{width:50px;flex:none}
+.say p{margin:0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;flex:1}
+.say.ok p{border-color:#2f9e44}.say.ng p{border-color:var(--ng)}
+.exp{background:var(--card);border:2px solid var(--c1);border-radius:14px;padding:10px 14px 10px 36px;margin:0 0 12px;font-weight:700}
+.exp li{margin:2px 0}
+.helpbox{background:var(--card);border:3px dashed var(--blue);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.helpbox h3{margin:0 0 6px;font-size:18px}
+.helpbox ol{margin:0 0 10px;padding-left:24px;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 8px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.ways button{border:2px solid var(--ink);border-radius:12px;background:var(--card);font-weight:700;padding:8px;min-height:48px}
+.ways button[aria-pressed=true]{background:var(--sun);color:#2b1d0e}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.big{font-size:34px;font-weight:900;color:var(--sun);-webkit-text-stroke:1px #7a5600;margin:4px 0;text-align:center}
+.win{text-align:center;font-size:26px;font-weight:900;color:var(--c1);margin:4px 0 10px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.mute{color:var(--mute)}
+.lv{display:inline-block;border-radius:9px;padding:0 8px;font-size:14px;font-weight:900;white-space:nowrap;background:var(--line)}
+.lv.l1{background:#d0ebff;color:#0b4f8a}.lv.l2{background:#d3f9d8;color:#1b5e20}.lv.l3{background:var(--sun);color:#2b1d0e}
+textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 10px}
+.show>svg:first-child{width:80px;display:block;margin:0 auto}
+.facts{font-weight:700;padding-left:22px}
+.foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
+.amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ch.long{grid-template-columns:1fr}
+.ven .ca{fill:#f06595;opacity:.16;stroke:#c2255c;stroke-width:2.4}
+.ven .cb{fill:#339af0;opacity:.16;stroke:#1864ab;stroke-width:2.4}
+.ven .u{fill:none;stroke:var(--ink);stroke-width:1.6}
+.ven .num{font:900 17px 'Zen Maru Gothic',sans-serif;fill:var(--ink);text-anchor:middle}
+.ven .nm{font:900 16px 'Zen Maru Gothic',sans-serif;text-anchor:middle}
+.mp .dot{fill:var(--c1)}
+.mp .ov{fill:var(--t1);stroke:var(--line);stroke-width:2}
+.mp .ar{stroke:var(--c1);stroke-width:2.2;fill:none;marker-end:url(#ah)}
+.def{background:var(--t1);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;text-align:left;margin:0 auto;max-width:520px;font-size:18px}
+</style>
+</head>
+<body>
+<header class="top">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="20" r="11" fill="none" stroke="#fff" stroke-width="3"/><circle cx="25" cy="20" r="11" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 11.2a11 11 0 0 1 0 17.6a11 11 0 0 1 0-17.6Z" fill="#ffd43b"/></svg>
+<h1>集合の ふくろ</h1>
+<span class="pill" id="total">★ 0</span>
+</header>
+<main id="app"><p>読みこみ中…</p></main>
+<footer class="foot"><a class="amss-back" href="https://yattinams-design.github.io/amss-games/">← ゲーム一覧へ</a>
+<details class="fb" id="fb"><summary>感想を送る（テスターの方へ）</summary>
+<p class="fb-n">書いた感想をコピーして、いつもの部屋に貼ってください。<b>お子さんの名前や学校名は書かないでください。</b></p>
+<label for="fb-w">どこで</label><input id="fb-w" readonly>
+<label for="fb-t">感想・気になったところ</label><textarea id="fb-t" rows="4" maxlength="600" placeholder="例：ひきざんで ブロックが消えるのが早くて、子どもが目で追えなかった"></textarea>
+<div class="fb-a"><button type="button" id="fb-c">コピーする</button><span id="fb-m" aria-live="polite"></span></div>
+<textarea id="fb-o" rows="5" readonly hidden aria-label="コピー用の文"></textarea>
+</details></footer>
+<style>
+.fb{margin-top:14px;border:2px dashed light-dark(#c9b99a,#5a4a33);border-radius:14px;padding:8px 14px;font-size:15px}
+.fb summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.fb-n{margin:6px 0}
+.fb label{display:block;font-weight:700;margin-top:6px}
+.fb input,.fb textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;padding:6px 10px;box-sizing:border-box}
+.fb input{opacity:.75}
+.fb-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.fb-a button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+#fb-m{font-weight:700}
+</style>
+<script>
+{const fb=document.getElementById('fb'),w=document.getElementById('fb-w'),t=document.getElementById('fb-t'),o=document.getElementById('fb-o'),m=document.getElementById('fb-m');
+const where=()=>{const h=document.querySelector('#app .qhead b');return document.title+(h?'／'+h.textContent.trim():'／はじめの画面')};
+fb.addEventListener('toggle',()=>{if(fb.open)w.value=where()});
+document.getElementById('fb-c').addEventListener('click',async()=>{const x=t.value.trim();if(!x){m.textContent='感想を書いてから押してね';return}
+ const d=new Date(),txt=`【テスターの声】${where()}\n${d.getMonth()+1}/${d.getDate()}\n${x}`;w.value=where();
+ let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ if(!ok){o.hidden=false;o.value=txt;o.select();try{ok=document.execCommand('copy')}catch(e){}}
+ m.textContent=ok?'コピーしました。部屋に貼ってください':'コピーできませんでした。下の文を長押しでコピーしてください';if(!ok){o.hidden=false;o.value=txt}});}
+</script>
+
+<script>
+{
+const app=document.getElementById('app');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=o=>{const s=new Set();o.ch=shuf(o.ch.filter(c=>c&&c.t!=null&&!s.has(c.t)&&s.add(c.t)));return o};
+const f1=v=>(+v).toFixed(1);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const sg=n=>n<0?'−'+(-n):String(n);
+const pn=n=>n<0?`(−${-n})`:String(n);
+const fr=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?sg(p):(p<0?'−':'')+Math.abs(p)+'/'+q};
+const isInt=x=>Number.isInteger(x);
+const rt=n=>{let k=1,m=n;for(let i=2;i*i<=m;i++)while(m%(i*i)===0){m/=i*i;k*=i}return m===1?String(k):(k===1?'':k)+'√'+m};
+let CID=0;
+/* グラフ（座標平面） */
+function plot(o){const[x0,x1]=o.xr,[y0,y1]=o.yr,u=o.u||Math.min(320/(x1-x0),280/(y1-y0)),ox=24-x0*u,oy=18+y1*u,W=(x1-x0)*u+44,H=(y1-y0)*u+36;
+ const X=x=>ox+x*u,Y=y=>oy-y*u,id='cp'+(++CID),tkx=o.tk||(x1-x0>12?2:1),tky=o.tk||(y1-y0>13?2:1);
+ let s=`<defs><clipPath id="${id}"><rect x="${f1(X(x0))}" y="${f1(Y(y1))}" width="${f1((x1-x0)*u)}" height="${f1((y1-y0)*u)}"/></clipPath></defs>`,g='';
+ if(o.grid!==false){for(let x=Math.ceil(x0);x<=x1;x+=o.gs||1)g+=`M${f1(X(x))} ${f1(Y(y0))}V${f1(Y(y1))}`;for(let y=Math.ceil(y0);y<=y1;y+=o.gs||1)g+=`M${f1(X(x0))} ${f1(Y(y))}H${f1(X(x1))}`;s+=`<path d="${g}" class="grid"/>`}
+ s+=`<path d="M${f1(X(x0))} ${f1(Y(0))}H${f1(X(x1)+6)}M${f1(X(0))} ${f1(Y(y0))}V${f1(Y(y1)-6)}" class="axis"/>`;
+ s+=`<text x="${f1(X(x1)+10)}" y="${f1(Y(0)+5)}" class="lab sm">x</text><text x="${f1(X(0)+10)}" y="${f1(Y(y1)-4)}" class="lab sm">y</text><text x="${f1(X(0)-8)}" y="${f1(Y(0)+15)}" class="lab sm">O</text>`;
+ for(let x=Math.ceil(x0/tkx)*tkx;x<=x1;x+=tkx)if(x)s+=`<text x="${f1(X(x))}" y="${f1(Y(0)+15)}" class="lab sm">${sg(x)}</text>`;
+ for(let y=Math.ceil(y0/tky)*tky;y<=y1;y+=tky)if(y)s+=`<text x="${f1(X(0)-6)}" y="${f1(Y(y)+4)}" class="lab sm" style="text-anchor:end">${sg(y)}</text>`;
+ let c='';for(const f of o.fns||[]){let d='',pen=false;const a=f.from??x0,b=f.to??x1;for(let i=0;i<=160;i++){const x=a+(b-a)*i/160,y=f.f(x);if(!isFinite(y)||y>y1+50||y<y0-50){pen=false;continue}d+=(pen?'L':'M')+f1(X(x))+' '+f1(Y(y));pen=true}c+=`<path d="${d}" class="${f.cls||'curve'}"/>`}
+ for(const sgm of o.segs||[])c+=`<path d="M${f1(X(sgm.a[0]))} ${f1(Y(sgm.a[1]))}L${f1(X(sgm.b[0]))} ${f1(Y(sgm.b[1]))}" class="${sgm.cls||'dash'}"/>`;
+ s+=`<g clip-path="url(#${id})">${c}</g>`;
+ for(const p of o.pts||[])s+=`<circle cx="${f1(X(p.x))}" cy="${f1(Y(p.y))}" r="5.5" class="${p.cls||'pt'}"/>`+(p.lab?`<text x="${f1(X(p.x)+(p.dx??8))}" y="${f1(Y(p.y)+(p.dy??-8))}" class="lab sm ${p.lc||''}" style="text-anchor:${p.a||'start'}">${p.lab}</text>`:'');
+ for(const t of o.txt||[])s+=`<text x="${f1(X(t.x)+(t.dx||0))}" y="${f1(Y(t.y)+(t.dy||0))}" class="lab ${t.cls||''}" style="text-anchor:${t.a||'middle'}">${t.t}</text>`;
+ return `<svg class="fig" viewBox="0 0 ${f1(W)} ${f1(H)}" style="max-width:${Math.round(Math.min(440,W*1.25,W*380/H))}px" role="img" aria-label="${o.aria||'グラフ'}">${s}</svg>`}
+/* 角の しるし：点Pで、Aの向きとBの向きの あいだ */
+function arcAt(P,A,B,lab,o={}){const r=o.r||22,t1=Math.atan2(A[1]-P[1],A[0]-P[0]),t2=Math.atan2(B[1]-P[1],B[0]-P[0]);let a=t1,d=t2-t1;while(d<0)d+=2*Math.PI;if(d>Math.PI){a=t2;d=2*Math.PI-d}
+ const e=a+d,pt=t=>`${f1(P[0]+r*Math.cos(t))} ${f1(P[1]+r*Math.sin(t))}`,m=a+d/2,L=o.L||r+16;
+ return `<path d="M${pt(a)}A${r} ${r} 0 0 1 ${pt(e)}" class="${o.cls||'arc'}"/>`+(lab?`<text x="${f1(P[0]+L*Math.cos(m))}" y="${f1(P[1]+L*Math.sin(m)+5)}" class="lab ${o.lc||''}">${lab}</text>`:'')}
+const tx=(x,y,t,c='',a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" class="lab ${c}" style="text-anchor:${a}">${t}</text>`;
+const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'?`<${c.h?'th':'td'} class="${c.c||''}">${c.t}</${c.h?'th':'td'}>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+
+const RUBY={};const rb=s=>String(s);
+const CFG={key:'shugo-fukuro',helpT:'ポッケと いっしょに',clear:'ふくろの 整理、かんりょう！',
+ hero:'ぼく ポッケ。おなかの ふくろに、いろんな ものを 入れて 運ぶ カンガルーだよ。<br><b>集合は「ものの ふくろ」</b>。何が 入っているか、ふくろ どうしを 合わせたり 重ねたり、ふくろから ふくろへ 矢印を のばしたり。大学の 数学は、ぜんぶ この ことばで 書かれて いるんだ。',
+ ways:['なんとなく','ベン図を 思いうかべた','具体的な 要素で 確かめた','定義から 説明できる'],
+ seen:['聞いたよ！ わかりやすい！','聞いたよ！ なるほど！','聞いたよ！ 大学の 数学だね'],
+ home:['シリーズ「大学数学の とびら」の2つめです（1つめは「イプシロンの まと」）。高校の「集合と命題」から、大学1年の集合・写像へ つなぎます。高校生〜大学1年生向け。',
+  '① 要素と ∈（{2} と 2 の ちがい、内包表記）② ∪・∩・差・補集合（ベン図）③ ド・モルガンの法則 ④ 部分集合・空集合・部分集合の個数 2ⁿ ⑤ 写像の 単射・全射・全単射 と進みます。',
+  '大学の授業で つまずきやすい「∈ と ⊂ の 混同」「∅ も部分集合」「ド・モルガンで ∪ と ∩ を 入れかえ忘れる」「単射と全射の 取り違え」を、まちがいの選択肢として わざと入れています。',
+  '「わからない」を押すと ヒントが 少しずつ 出ます。記録は この端末の中だけに保存されます。']};
+function mas(t){const m=t==='ok'?'<path d="M17 25q3 2.5 6 0" stroke="#2b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>':t==='ng'?'<ellipse cx="20" cy="25.5" rx="1.8" ry="2.2" fill="#2b1d0e"/>':'<path d="M17.5 25.5h5" stroke="#2b1d0e" stroke-width="2" stroke-linecap="round"/>';
+ return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 10l-3-9 6 6M28 10l3-9-6 6" fill="#c08a52" stroke="#7a4f24" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="20" cy="18" rx="11" ry="10" fill="#d9a066" stroke="#7a4f24" stroke-width="2"/><ellipse cx="20" cy="33" rx="12" ry="7" fill="#d9a066" stroke="#7a4f24" stroke-width="2"/><path d="M12 31q8 7 16 0" fill="#f3d3a8" stroke="#7a4f24" stroke-width="1.6"/><circle cx="16" cy="16" r="2" fill="#2b1d0e"/><circle cx="24" cy="16" r="2" fill="#2b1d0e"/><ellipse cx="20" cy="21" rx="2.4" ry="1.6" fill="#2b1d0e"/>${m}</svg>`}
+
+/* ---------- 集合の 表示 ---------- */
+const st=a=>a.length?`{${[...a].sort((x,y)=>x-y).join(', ')}}`:'∅';
+const U=[1,2,3,4,5,6,7,8,9,10];
+const uni=(a,b)=>[...new Set([...a,...b])],cap=(a,b)=>a.filter(x=>b.includes(x)),dif=(a,b)=>a.filter(x=>!b.includes(x)),cmp=a=>dif(U,a);
+function ven(A,B){const W=320,H=220,ao=dif(A,B),bo=dif(B,A),ab=cap(A,B),out=cmp(uni(A,B));
+ const col=(xs,cx)=>xs.map((n,i)=>`<text x="${cx}" y="${f1(110-(xs.length-1)*12+i*24+6)}" class="num">${n}</text>`).join('');
+ const OP=[[22,26],[298,26],[58,206],[298,206],[22,116],[298,116],[160,212],[110,212],[210,212],[160,22]];
+ return `<svg class="fig ven" viewBox="0 0 ${W} ${H}" role="img" aria-label="ベン図"><rect x="4" y="4" width="${W-8}" height="${H-8}" rx="10" class="u"/><text x="14" y="${H-14}" class="lab sm" style="text-anchor:start">U</text><circle cx="125" cy="110" r="78" class="ca"/><circle cx="195" cy="110" r="78" class="cb"/><text x="70" y="40" class="nm" style="fill:#c2255c">A</text><text x="250" y="40" class="nm" style="fill:#1864ab">B</text>${col(ao,88)}${col(ab,160)}${col(bo,232)}${out.map((n,i)=>`<text x="${OP[i][0]}" y="${OP[i][1]+6}" class="num">${n}</text>`).join('')}</svg>`}
+function mapFig(n,m,f){const W=300,H=Math.max(n,m)*44+40,yx=i=>H/2+(i-(n-1)/2)*44,yy=j=>H/2+(j-(m-1)/2)*44,L='abcd';
+ let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--c1)"/></marker></defs><ellipse cx="60" cy="${H/2}" rx="44" ry="${f1(n*22+12)}" class="ov"/><ellipse cx="240" cy="${H/2}" rx="44" ry="${f1(m*22+12)}" class="ov"/><text x="60" y="16" class="lab">X</text><text x="240" y="16" class="lab">Y</text>`;
+ f.forEach((j,i)=>{s+=`<path d="M74 ${f1(yx(i))}L222 ${f1(yy(j))}" class="ar"/>`});
+ for(let i=0;i<n;i++)s+=`<circle cx="66" cy="${f1(yx(i))}" r="5" class="dot"/><text x="48" y="${f1(yx(i)+6)}" class="lab">${L[i]}</text>`;
+ for(let j=0;j<m;j++)s+=`<circle cx="234" cy="${f1(yy(j))}" r="5" class="dot"/><text x="256" y="${f1(yy(j)+6)}" class="lab">${j+1}</text>`;
+ return `<svg class="fig mp" viewBox="0 0 ${W} ${H}" role="img" aria-label="写像の 矢印図">${s}</svg>`}
+function figHTML(q){if(q.A)return ven(q.A,q.B);if(q.f)return mapFig(q.n,q.m,q.f);if(q.def)return `<div class="def">${q.def}</div>`;return ''}
+function slider(){return null}
+const D={};const draw=(k,pool)=>{if(!D[k]||!D[k].length)D[k]=shuf([...pool.keys()]);return pool[D[k].pop()]};
+const pool=(k,g=k)=>()=>{const s=draw(k,PP[k]);return mk({g,q:s.q,def:s.def,long:s.long,ch:[{t:s.ok,ok:1},...s.w.map(([t,why])=>({t,why}))],steps:s.st,exp:s.exp})};
+const PP={
+ elem:[
+  {q:'次の 集合を、要素を 並べて 書くと？',def:'A = { x | x は 10 以下の 正の 偶数 }',ok:'{2, 4, 6, 8, 10}',w:[['{0, 2, 4, 6, 8, 10}','0 は 正の数では ないよ'],['{2, 4, 6, 8}','「10 以下」なので 10 も 入るよ'],['{1, 3, 5, 7, 9}','偶数は 2 で 割り切れる 数だよ']],st:['「|」の 右が、入る ための 条件','正の 偶数で、10 以下'],exp:['{ x | 条件 } は「条件を みたす x を ぜんぶ 集めた ふくろ」','正の 偶数で 10 以下 → 2, 4, 6, 8, 10']},
+  {q:'次の 集合を、要素を 並べて 書くと？',def:'B = { x | x は 12 の 正の 約数 }',ok:'{1, 2, 3, 4, 6, 12}',w:[['{2, 3, 4, 6}','1 と 12 自身も 約数だよ'],['{12, 24, 36, …}','それは 12 の 倍数。約数は 12 を 割り切る 数'],['{1, 2, 3, 4, 5, 6, 12}','5 は 12 を 割り切れないよ']],st:['12 ÷ □ が 割り切れる □ を さがそう','1 と 12 も わすれずに'],exp:['12 を 割り切る 正の数：1, 2, 3, 4, 6, 12']},
+  {q:'次の 集合を、要素を 並べて 書くと？',def:'C = { x | x は 実数で、x² = 9 }',ok:'{−3, 3}',w:[['{3}','(−3)² = 9 なので −3 も 入るよ'],['{9}','x² = 9 を みたす x を 集めるよ。9 は x² の 値'],['∅','x = 3 で 3² = 9。ちゃんと 要素が あるよ']],st:['x² = 9 を 解こう','マイナスも 2乗すると プラス'],exp:['x² = 9 ⇔ x = 3 または x = −3','だから C = {−3, 3}']},
+  {q:'次の 集合を、要素を 並べて 書くと？',def:'D = { x | x は 実数で、x² = −1 }',ok:'∅（空集合）',w:[['{−1}','(−1)² = 1 で −1 では ないよ'],['{1, −1}','2乗して −1 に なる 実数は ないよ'],['{0}','0² = 0 で −1 では ないよ']],st:['実数を 2乗すると、マイナスに なる？','要素が 1つも ない 集合も ある'],exp:['実数の 2乗は 0 以上','x² = −1 を みたす 実数は ない → 空集合 ∅','∅ も りっぱな 集合（空の ふくろ）']},
+  {q:'A = {1, {2}, 3} の とき、正しいのは？',ok:'{2} ∈ A',w:[['2 ∈ A','ふくろに 入っているのは「2 が 入った ふくろ {2}」。2 そのものは 入っていないよ'],['{1, 3} ∈ A','{1, 3} は 要素 では なく 部分集合。{1, 3} ⊂ A なら 正しい'],['A の 要素は 4つ','要素は 1、{2}、3 の 3つだよ']],st:['A の ふくろに 入っている ものを、1つずつ 数えよう','{2} は「2 が 入った 小さな ふくろ」'],exp:['A の 要素は 1、{2}、3 の 3つ','{2} ∈ A（ふくろの 中に ふくろ）','2 ∉ A。{2} と 2 は ちがう もの']},
+  {q:'A = {1, 2, 3} の とき、まちがって いるのは？',ok:'{1} ∈ A',w:[['1 ∈ A','1 は A の 要素なので 正しいよ'],['{1} ⊂ A','{1} の 要素 1 は A に 入っているので、部分集合として 正しいよ'],['{1, 2, 3} ⊂ A','A 自身も A の 部分集合だよ']],st:['∈ は「要素として 入っている」','⊂ は「ふくろの 中みが ぜんぶ 入っている」'],exp:['A の 要素は 1, 2, 3（数そのもの）','{1} は A の 要素 では ない（{1} ∉ A）','でも {1} ⊂ A。∈ と ⊂ は 別もの']},
+  {q:'{1, 2, 2, 3} と {3, 1, 2} の 関係は？',ok:'同じ 集合',w:[['ちがう 集合（要素の 数が ちがう）','集合では、同じ 要素を 何回 書いても 1つと 数えるよ'],['ちがう 集合（並び順が ちがう）','集合は 並び順を 気に しないよ'],['{1, 2, 2, 3} の ほうが 大きい','同じ 要素を くりかえしても、ふくろの 中みは 変わらないよ']],st:['集合で 大事なのは「何が 入っているか」だけ','くりかえしや 順番は？'],exp:['集合は「入っているか、いないか」だけで 決まる','重複も 並び順も 関係ない','どちらも 中みは 1, 2, 3 → 同じ 集合']}],
+ dmc:[
+  {q:'(A ∪ B)ᶜ と いつも 等しいのは？',ok:'Aᶜ ∩ Bᶜ',w:[['Aᶜ ∪ Bᶜ','補集合を とると、∪ は ∩ に 入れかわるよ'],['A ∩ B','それは「A と B の 両方」。(A ∪ B)ᶜ は「どちらにも 入らない」'],['Aᶜ ∪ B','B の ほうも 補集合に するよ']],st:['(A ∪ B)ᶜ は「A にも B にも 入っていない」','「A に 入らない」かつ「B に 入らない」'],exp:['ド・モルガン：(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ','「A または B」の 否定 ＝「A でない かつ B でない」','補集合を くばると ∪ ↔ ∩ が 入れかわる']},
+  {q:'(A ∩ B)ᶜ と いつも 等しいのは？',ok:'Aᶜ ∪ Bᶜ',w:[['Aᶜ ∩ Bᶜ','補集合を とると、∩ は ∪ に 入れかわるよ'],['A ∪ B','A と B の 両方に 入っている ものも 入って しまうよ'],['Aᶜ ∩ B','A と B の 両方を 補集合に するよ']],st:['(A ∩ B)ᶜ は「両方には 入っていない」','「A に 入らない」または「B に 入らない」'],exp:['ド・モルガン：(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ','「A かつ B」の 否定 ＝「A でない または B でない」']},
+  {q:'「A でも B でもない」を 集合の 式で 書くと？',ok:'Aᶜ ∩ Bᶜ',w:[['Aᶜ ∪ Bᶜ','それは「A でないか、B でないか、どちらか」。両方に 入る ものだけ 除く 集合だよ'],['(A ∩ B)ᶜ','それは Aᶜ ∪ Bᶜ と 同じ。「両方には 入らない」の 意味'],['A ∩ B','それは「A でも B でも ある」']],st:['「A でない」かつ「B でない」','かつ ＝ ∩'],exp:['「A でも B でもない」＝ Aᶜ ∩ Bᶜ ＝ (A ∪ B)ᶜ','ベン図では、2つの 円の 外がわ']},
+  {q:'「すべての x について P(x)」の 否定は？',ok:'ある x について P(x) でない',w:[['すべての x について P(x) でない','否定に するには、1つでも 反例が あれば いいよ'],['ある x について P(x)','それは もとの 文より 弱い 文。否定では ないよ'],['P(x) で ない x は ない','それは もとの 文と 同じ 意味だよ']],st:['「全員 合格」の 否定は「全員 不合格」？','1人でも 不合格なら、「全員 合格」は うそ'],exp:['否定では「すべて」↔「ある」が 入れかわる','ド・モルガンの 法則の なかま','ε-δ の 否定（イプシロンの まと）でも 使ったね']}],
+ subc:[
+  {q:'{1, 2} の 部分集合を すべて 書くと？',ok:'∅, {1}, {2}, {1, 2}',w:[['{1}, {2}','空集合 ∅ と、{1, 2} 自身も 部分集合だよ'],['{1}, {2}, {1, 2}','空集合 ∅ も 部分集合だよ'],['∅, {1}, {2}','{1, 2} 自身も 部分集合だよ']],st:['「中みが ぜんぶ {1, 2} に 入っている」ふくろを さがそう','空の ふくろ と、ぜんぶ 入った ふくろ も'],exp:['部分集合：∅, {1}, {2}, {1, 2} の 4つ','∅ と 自分自身も 部分集合','4 = 2²（要素 2つ → 2² 個）']},
+  {q:'空集合 ∅ は、どんな 集合 A の 部分集合？',ok:'どんな A に対しても ∅ ⊂ A',w:[['A が 空集合の ときだけ','∅ には 要素が ないので、「∅ の 要素は ぜんぶ A に 入る」は いつも 成り立つよ'],['どんな A の 部分集合でも ない','∅ ⊂ A は いつも 正しい。反例（A に 入らない ∅ の 要素）が 作れないよ'],['A が 数の 集合の ときだけ','A が どんな 集合でも 成り立つよ']],st:['B ⊂ A は「B の 要素は ぜんぶ A に 入る」','∅ に 要素は ある？ 反例は 作れる？'],exp:['B ⊂ A の 反例 ＝ B に 入るのに A に 入らない 要素','∅ には 要素が ないので 反例が 作れない','だから いつでも ∅ ⊂ A（空の 主張は 正しい）']},
+  {q:'A ⊂ B かつ B ⊂ A なら？',ok:'A = B',w:[['A と B は 共通部分が ない','おたがいに 中みが ぜんぶ 入っているよ'],['A は B より 小さい','B ⊂ A なので、B も A に ふくまれるよ'],['なにも いえない','おたがいに ふくまれる → 中みが まったく 同じ']],st:['A の 要素は ぜんぶ B に、B の 要素は ぜんぶ A に','それなら 中みは？'],exp:['A ⊂ B かつ B ⊂ A ⇔ A = B','大学では、集合が 等しい ことを 示す ときに この 2つを 示す']}]
+};
+function twoSets(){for(;;){const s=shuf([...U]),na=R(3,5),nb=R(3,5),k=R(1,2),A=s.slice(0,na),B=[...s.slice(na-k,na),...s.slice(na,na+nb-k)];if(uni(A,B).length<=8)return [A,B]}}
+const OPS=[['A ∪ B',(A,B)=>uni(A,B)],['A ∩ B',(A,B)=>cap(A,B)],['A − B（A に あって B に ない）',(A,B)=>dif(A,B)],['B − A',(A,B)=>dif(B,A)],['Aᶜ（U = {1, …, 10}）',(A)=>cmp(A)]];
+const G={
+ elem:pool('elem'),
+ op(){for(;;){const[A,B]=twoSets(),i=R(0,4),[nm,fn]=OPS[i],t=st(fn(A,B));const others=OPS.filter((_,j)=>j!==i).map(([n2,f2])=>[n2,st(f2(A,B))]).filter(([,v])=>v!==t);
+  const seen=new Set(),w=[];for(const[n2,v]of shuf(others))if(!seen.has(v)){seen.add(v);w.push([n2,v])}if(w.length<3)continue;
+  return mk({g:'op',A,B,q:`ベン図を 見て答えよう。${nm.split('（')[0]} は？`,ch:[{t,ok:1},...w.slice(0,3).map(([n2,v])=>({t:v,why:`それは ${n2.split('（')[0]} だよ`}))],
+   steps:[{'A ∪ B':'∪ は「どちらかに 入っている」（2つの 円 ぜんぶ）','A ∩ B':'∩ は「両方に 入っている」（重なりだけ）','A − B（A に あって B に ない）':'A の 円の うち、重なりを のぞいた ところ','B − A':'B の 円の うち、重なりを のぞいた ところ','Aᶜ（U = {1, …, 10}）':'A の 円の 外がわ ぜんぶ（B だけの ところも 入る）'}[nm],'ベン図の その 場所の 数を 拾おう'],
+   exp:[`A = ${st(A)}、B = ${st(B)}`,`${nm.split('（')[0]} = ${t}`,'∪ ＝ または、∩ ＝ かつ、ᶜ ＝ でない']})}},
+ dm(){if(Math.random()<0.5)return pool('dmc','dm')();
+  for(;;){const[A,B]=twoSets(),t=st(cmp(uni(A,B))),c=[[st(cmp(cap(A,B))),'(A ∩ B)ᶜ ＝ Aᶜ ∪ Bᶜ。「両方には 入らない」なので、A だけ・B だけ の 数も 入るよ'],[st(cap(A,B)),'それは A ∩ B（両方に 入る）だよ'],[st(uni(A,B)),'それは A ∪ B。補集合を とる 前だよ']].filter(([v])=>v!==t);
+   if(new Set(c.map(x=>x[0])).size<2)continue;
+   return mk({g:'dm',A,B,q:'Aᶜ ∩ Bᶜ（A にも B にも 入らない 数）は？',ch:[{t,ok:1},...c.map(([v,why])=>({t:v,why}))],
+    steps:['Aᶜ ∩ Bᶜ ＝「A に 入らない」かつ「B に 入らない」','ベン図では、2つの 円の 外がわ'],
+    exp:[`Aᶜ ∩ Bᶜ = ${t}`,`(A ∪ B)ᶜ を 計算しても 同じ ${t}`,'ド・モルガン：Aᶜ ∩ Bᶜ = (A ∪ B)ᶜ']})}},
+ sub(){if(Math.random()<0.5)return pool('subc','sub')();const n=R(3,6),p=2**n;
+  return mk({g:'sub',q:`要素が ${n} 個の 集合の 部分集合は、ぜんぶで いくつ？（∅ と 自分自身も ふくむ）`,
+   ch:[{t:`${p} 個`,ok:1},{t:`${n*n} 個`,why:`1つ 1つの 要素に「入れる／入れない」の 2通り。${n} 回 かけるよ`},{t:`${2*n} 個`,why:'たし算では なく かけ算に なるよ（2 × 2 × …）'},{t:`${p-1} 個`,why:'∅ も 自分自身も 数えるよ'}],
+   steps:['各要素について「ふくろに 入れる／入れない」を 決める','2 × 2 × … を 要素の 数だけ'],
+   exp:[`要素ごとに 入れる／入れない の 2通り`,`2 を ${n} 回 かけて 2^${n} = ${p} 個`,'部分集合 ぜんぶの 集合を「べき集合」と いう']})},
+ map(){const ty=R(0,3);let n=3,m,f;
+  if(ty===0){m=3;f=shuf([0,1,2])}else if(ty===1){m=4;f=shuf([0,1,2,3]).slice(0,3)}else if(ty===2){n=4;m=3;f=shuf([0,1,2,R(0,2)])}else{m=3;const a=R(0,2),b=(a+R(1,2))%3;f=shuf([a,a,b])}
+  const T=['全単射（単射 かつ 全射）','単射だが 全射ではない','全射だが 単射ではない','単射でも 全射でもない'];
+  const W=[['単射 ＝ ちがう 要素は ちがう 先へ（矢印の 先が 重ならない）','全射 ＝ Y の どの 要素にも 矢印が 来る'],null,null,null];
+  const why=i=>{const inj=i<=1,sur=i===0||i===2,ainj=ty<=1,asur=ty===0||ty===2;return inj!==ainj?(ainj?'矢印の 先は 重なって いないよ。ちがう 要素は ちがう 先へ → 単射':'矢印の 先が 重なって いる ところが あるよ → 単射ではない'):(asur?'Y の どの 要素にも 矢印が 来ているよ → 全射':'矢印が 来ていない Y の 要素が あるよ → 全射ではない')};
+  return mk({g:'map',n,m,f,q:'矢印図の 写像 f : X → Y は どれ？',long:true,ch:[{t:T[ty],ok:1},...T.map((t,i)=>i===ty?null:{t,why:why(i)})],
+   steps:['単射：矢印の 先が 重なって いない？','全射：Y の 点 ぜんぶに 矢印が 来ている？'],
+   exp:['単射 ＝ x ≠ x′ なら f(x) ≠ f(x′)（先が 重ならない）','全射 ＝ Y の どの y にも f(x) = y と なる x が ある',`この 図は「${T[ty]}」`]})}
+};
+const NOSIM=new Set();
+const ST=[
+ {t:'要素と ∈',d:'ふくろの 中みを 見る',say:'ふくろの 中に、何が 入っている？',make:()=>[G.elem(),G.elem(),G.elem(),G.elem(),G.elem()]},
+ {t:'∪・∩・差・補集合',d:'ベン図で 読む',say:'2つの ふくろを 合わせたり、重ねたり しよう',make:()=>[G.op(),G.op(),G.op(),G.op(),G.op()]},
+ {t:'ド・モルガン',d:'否定で ∪ ↔ ∩',say:'「でない」を くばると、∪ と ∩ が 入れかわるよ',make:()=>[G.dm(),G.dm(),G.dm(),G.dm(),G.dm()]},
+ {t:'部分集合',d:'∅ と 2ⁿ',say:'ふくろの 中の、小さな ふくろを 数えよう',make:()=>[G.sub(),G.sub(),G.sub(),G.sub(),G.sub()]},
+ {t:'写像',d:'単射・全射',say:'ふくろから ふくろへ、矢印を のばそう',make:()=>[G.map(),G.map(),G.map(),G.map(),G.map()]}
+];
+const WHY=[
+ {q:'なんで {2} と 2 を 区別するの？',ch:[['{2} は「2 が 入った ふくろ」で、2 そのものとは ちがう もの だから',1],['{ } を つけると 数が 大きく なる から',0],['書き方が ちがう だけで 同じ もの',0]],a:'りんご 1個と、りんごが 1個 入った ふくろは ちがう。数学でも、ふくろの 中に ふくろを 入れる（集合の 集合）ことが よく あるので、∈ と ⊂、2 と {2} を はっきり 区別するよ。'},
+ {q:'なんで 空集合 ∅ は、どんな 集合の 部分集合に なるの？',ch:[['「∅ の 要素で A に 入らない もの」は 1つも 作れない ので、反例が ない から',1],['∅ は 0 と 同じ だから',0],['そう 決めた ほうが 便利な だけで、理由は ない',0]],a:'B ⊂ A を うそだと 言うには、「B に 入っていて A に 入っていない 要素」を 1つ 見せれば いい。∅ には 要素が ないので、それが 見せられない。だから いつも 正しい。'},
+ {q:'なんで ド・モルガンでは ∪ と ∩ が 入れかわるの？',ch:[['「A または B」が うそ ＝ どちらでも ない ＝「A でない かつ B でない」だから',1],['記号を 反対に する きまり だから',0],['補集合は ひっくり返す 操作 だから、記号も ひっくり返る',0]],a:'「赤か 青の ふくを 着ている」が うそなら、その 人は「赤でも ないし 青でも ない」。または の 否定は かつ、かつ の 否定は または。ことばで 考えると 自然に わかるよ。'},
+ {q:'なんで 部分集合の 個数は 2ⁿ なの？',ch:[['要素 1つごとに「入れる／入れない」の 2通りを 選ぶので、2 を n 回 かける から',1],['n を 2乗する から',0],['n 個から 2個 選ぶ から',0]],a:'部分集合を 作るのは、要素を 1つずつ 見て「ふくろに 入れる？ 入れない？」を 決める こと。全部 入れないと ∅、全部 入れると 自分自身。2 × 2 × … で 2ⁿ 通り。'},
+ {q:'なんで 単射・全射を 分けて 考えるの？',ch:[['「ちがう ものを 同じ 所に 送らない」と「全部の 行き先を うめる」は 別の 性質で、両方 そろうと 逆向きの 写像（もどす 矢印）が 作れる から',1],['単射と 全射は 同じ 意味だから',0],['矢印の 数を 数える ため',0]],a:'全単射なら、矢印を 逆向きに たどって もどれる（逆写像）。単射が 欠けると もどり先が 2つに、全射が 欠けると もどり先が ない 点が できる。「もどせる？の はし」と 同じ 考え方だね。'}
+];
+function praiseG(q){return {elem:'∈ と ⊂、ばっちり！',op:'ベン図が 読めたね！',dm:'ド・モルガン、つかめたね！',dmc:'ド・モルガン、つかめたね！',sub:'部分集合を 数えられたね！',subc:'部分集合の 考え方、ばっちり！',map:'単射・全射を 見分けられたね！'}[q.g]||''}
+
+/* ---------- きろく ---------- */
+const KEY=CFG.key,WAYS=CFG.ways,SEEN=CFG.seen;
+WHY.forEach(w=>shuf(w.ch));
+let LOG={r:[],q:[],seen:[]};try{const l=JSON.parse(localStorage.getItem(KEY+'-log'));if(l&&l.r)LOG={...LOG,...l}}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(KEY+'-log',JSON.stringify(LOG))}catch(e){}};
+let S={view:'map',st:0,qs:[],i:0,tries:0,help:0,res:null,picked:[],sn:0,moved:false,msg:null,stars:{},why:{},wi:null,wpick:null,refl:null,rmsg:'',praises:[],showR:null,showMsg:''};
+try{S.stars=JSON.parse(localStorage.getItem(KEY+'-stars'))||{}}catch(e){}
+try{S.why=JSON.parse(localStorage.getItem(KEY+'-why'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY+'-stars',JSON.stringify(S.stars));localStorage.setItem(KEY+'-why',JSON.stringify(S.why))}catch(e){}};
+const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const cur=()=>S.qs[S.i];
+
+/* ---------- がめん ---------- */
+function vMap(){const wd=Object.keys(S.why).length;
+ return `<div class="hero">${mas('ok')}<p>${CFG.hero}</p></div>
+ <div class="lvs">${ST.map((s,i)=>`<button class="lvb" data-act="go" data-i="${i}">${s.gr?`<span class="gr">${s.gr}</span>`:''}<b>${i+1}. ${rb(s.t)}</b><small>${rb(s.d)}</small><span class="st">${starStr(S.stars[i]||0)}</span></button>`).join('')}
+ <button class="lvb why" data-act="why"><b>なぜ？の部屋</b><small>どうしてそうなるのかを考える</small><span class="mute" style="font-weight:700">${wd}/${WHY.length}</span></button></div>
+ <div class="acts"><button class="btn" data-act="note">ふりかえりノート</button></div>
+ <details class="home"><summary>使い方・保護者の方へ</summary><ul>${CFG.home.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
+const expBox=lines=>`<div class="exp"><ol>${lines.map(l=>`<li>${rb(l)}</li>`).join('')}</ol></div>`;
+function vPlay(){const st=ST[S.st],q=cur(),n=S.qs.length;let h=`<div class="qhead"><b>${rb(st.t)}　${S.i+1} / ${n}${q.bonus?'（似た問題）':''}</b><button class="btn" data-act="map">マップへ</button></div><p class="q">${rb(q.q)}</p>`;
+ const fig=figHTML(q);if(fig)h+=`<div class="figw" id="fig">${fig}</div>`;
+ const sl=slider(q);if(sl)h+=`<div class="slide"><label for="sn" style="font-weight:700">${sl.lab}</label><input id="sn" type="range" min="0" max="${sl.n-1}" step="1" value="${S.sn}"><p id="snv">${sl.txt(S.sn)}</p></div>`;
+ if(q.ch)h+=`<div class="ch${q.long?' long':''}">${q.ch.map((c,k)=>{const x=S.picked.includes(k),o=S.res&&c.ok;return `<button data-act="ans" data-k="${k}" class="${x?'x':o?'o':''}" ${S.res||x?'disabled':''}>${rb(c.t)}</button>`}).join('')}</div>`;
+ if(S.msg&&!S.res)h+=`<div class="say ${S.msg.t}">${mas(S.msg.t)}<p>${rb(S.msg.x)}</p></div>`;
+ if(!S.res){if(S.help===0)h+=`<div class="tools"><button class="btn" data-act="help">わからない</button></div>`;
+  else{const k=Math.min(S.help,q.steps.length);h+=`<div class="helpbox"><h3>${CFG.helpT}</h3><ol>${q.steps.slice(0,k).map(s=>`<li>${rb(s)}</li>`).join('')}</ol>${k<q.steps.length?'<button class="btn" data-act="helpn">次のヒント</button>':''}</div>`}}
+ if(S.res==='ok')h+=`<div class="say ok">${mas('ok')}<p>正解！ ${rb(S.pr)}</p></div>`+expBox(q.exp);
+ if(S.res==='ng'){h+=`<div class="say ng">${mas('ng')}<p>おしい！ 答えと考え方をいっしょに見よう。${!q.bonus&&!NOSIM.has(q.g)?'<br>そのあと、似た問題でもう1回ためせるよ。':''}</p></div>`+expBox([`答え：${q.ch.find(c=>c.ok).t}`,...q.exp])}
+ if(S.res){h+=`<div class="acts">${S.res==='ng'&&!q.bonus&&!NOSIM.has(q.g)&&!S.qs[S.i+1]?.bonus?'<button class="go" data-act="again">似た問題でもう1回</button>':''}<button class="${S.res==='ok'?'go':'btn'}" data-act="next">${S.i+1<n?'次へ':'おわり'}</button></div>`}
+ return h}
+function vDone(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>${rb(st.t)}</b><button class="btn" data-act="map">マップへ</button></div><p class="win">${CFG.clear}</p><div class="big">${starStr(R2.stars)}</div>
+ <div class="say ok">${mas('ok')}<p>${R2.n}問中 ${R2.ok}問、1回で正解！${R2.grow}</p></div>`;
+ if(S.praises.length)h+=`<div class="card"><h3>今日のよかったところ</h3><ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')}</ul></div>`;
+ h+=`<div class="card"><h3>どうやって考えた？</h3><div class="ways">${WAYS.map((w,i)=>`<button data-act="way" data-w="${i}" aria-pressed="${S.refl===i}" ${S.refl!=null?'disabled':''}>${w}</button>`).join('')}</div>${S.rmsg?`<div class="say" style="margin:10px 0 0">${mas('ok')}<p>${S.rmsg}</p></div>`:''}</div>
+ <div class="acts"><button class="go" data-act="show">だれかに説明する</button>${S.st+1<ST.length?`<button class="go" data-act="go" data-i="${S.st+1}">次：${rb(ST[S.st+1].t)}</button>`:'<button class="go" data-act="why">なぜ？の部屋へ</button>'}<button class="btn" data-act="go" data-i="${S.st}">もう一度</button></div>`;
+ return h}
+function vWhy(){let h=`<div class="qhead"><b>なぜ？の部屋</b><button class="btn" data-act="map">マップへ</button></div><div class="say">${mas('n')}<p>公式を覚えるだけでなく「なぜ？」を言えたら本物。家族や友だちに説明してみよう。</p></div>`;
+ WHY.forEach((w,i)=>{const open=S.wi===i;h+=`<div class="card"><h3>${S.why[i]?'✅ ':''}${rb(w.q)}</h3>`;
+  if(!open)h+=`<button class="btn" data-act="wopen" data-i="${i}">${S.why[i]?'もう一度見る':'考える'}</button>`;
+  else{h+=(w.fig?`<div class="figw">${w.fig()}</div>`:'')+`<div class="ch long">${w.ch.map((c,k)=>`<button data-act="wans" data-k="${k}" class="${S.wpick===k?(c[1]?'o':'x'):''}" ${S.wpick!=null&&w.ch[S.wpick][1]?'disabled':''}>${rb(c[0])}</button>`).join('')}</div>`;
+   if(S.wpick!=null)h+=w.ch[S.wpick][1]?`<div class="say ok">${mas('ok')}<p>${rb(w.a)}<br><b>自分の言葉で、だれかに説明してみよう！</b></p></div>`:`<div class="say ng">${mas('ng')}<p>本当にそうかな？ 図やこれまでの問題を思い出して、もう1つ選んでみよう。</p></div>`}
+  h+='</div>'});
+ return h}
+function vNote(){const rows=ST.map((s,i)=>{const xs=LOG.q.filter(x=>x.st===i);if(!xs.length)return '';const f=xs[0],z=xs[xs.length-1];return `<li><span><b>${i+1}. ${rb(s.t)}</b><br><span class="mute">${f.d}</span> <span class="lv l${f.w}">${WAYS[f.w]}</span> → <span class="mute">${z.d}</span> <span class="lv l${z.w}">${WAYS[z.w]}</span></span></li>`}).join('');
+ const rs=LOG.r.slice(-15).reverse();
+ return `<div class="qhead"><b>ふりかえりノート</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card"><h3>考え方の変化</h3>${rows?`<ul class="rl">${rows}</ul>`:'<p>まだ記録がないよ。</p>'}</div>
+ <div class="card"><h3>なぜ？の部屋</h3><p style="margin:0;font-weight:700">${Object.keys(S.why).length} / ${WHY.length} 考えたよ</p></div>
+ ${LOG.seen.length?`<div class="card"><h3>説明した記録</h3><ul class="rl">${LOG.seen.slice(-10).reverse().map(x=>`<li><span><b>${esc(x.d)}　${rb(esc(x.t))}</b><br>${SEEN[x.r]||''}${x.m?`「${esc(x.m)}」`:''}</span></li>`).join('')}</ul></div>`:''}
+ ${rs.length?`<div class="card"><h3>これまでの記録</h3><ul class="rl">${rs.map(r=>`<li><span>${r.d}　${rb(esc(r.t))}<br><small class="mute">${r.n}問中 ${r.ok}問 1回で正解</small></span><span>${starStr(r.stars)}</span></li>`).join('')}</ul></div>`:''}`}
+function vShow(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>だれかに説明しよう</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card show">${mas('ok')}<p class="win">聞いてほしい！</p><p style="text-align:center;font-weight:900;font-size:20px;margin:0">「${rb(st.t)}」をクリアしたよ ${starStr(R2.stars)}</p>
+ <ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')||'<li>最後までやりきったよ</li>'}</ul>
+ <p style="font-weight:700;margin:0">説明してみよう：${rb(st.say)}</p></div>`;
+ if(S.showR==null)h+=`<div class="card"><h3>聞いた人へ</h3><p>上の「説明してみよう」を聞いてから、ひとこと声をかけて、どれか押してください。</p><label for="show-msg">ひとこと（なくても大丈夫）</label><textarea id="show-msg" rows="2" maxlength="60">${esc(S.showMsg||'')}</textarea><div class="acts">${SEEN.map((x,j)=>`<button class="${j===0?'go':'btn'}" data-act="seen" data-j="${j}">${x}</button>`).join('')}</div></div>`;
+ else h+=`<div class="say ok">${mas('ok')}<p>聞いてもらえたね！「${SEEN[S.showR]}」${S.showMsg?`<br>「${esc(S.showMsg)}」`:''}<br>ノートにも残したよ</p></div><div class="acts"><button class="go" data-act="map">マップへ</button><button class="btn" data-act="note">ふりかえりノート</button></div>`;
+ return h}
+function render(){document.getElementById('total').textContent='★ '+Object.values(S.stars).reduce((a,b)=>a+b,0);
+ app.innerHTML=({play:vPlay,done:vDone,why:vWhy,note:vNote,show:vShow}[S.view]||vMap)()}
+
+/* ---------- うごき ---------- */
+function resetQ(){const q=cur();Object.assign(S,{tries:0,help:0,res:null,picked:[],moved:false,msg:null,pr:'',sn:q&&slider(q)?.start||0})}
+function start(i){Object.assign(S,{view:'play',st:i,qs:ST[i].make(),i:0,praises:[],refl:null,rmsg:'',done:null});resetQ();render();scrollTo(0,0)}
+function praise(q){if(S.help>0)return '「わからない」から、いっしょに解けたね！ わからないと言えるのは強い！';
+ if(S.tries>0)return 'まちがいを手がかりにして、直せたね！';
+ return praiseG(q)||'1回で正解！'}
+function hit(ok,why){const q=cur();if(S.res)return;
+ if(ok){S.res='ok';q.ok1=S.tries===0;S.pr=praise(q);if(!q.bonus||S.tries===0)S.praises.push(S.pr)}
+ else{S.tries++;S.msg={t:'ng',x:why||'もう1回考えてみよう'};if(S.tries>=2){S.res='ng';q.ok1=false}}
+ render();if(S.res)document.querySelector('.say')?.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
+function finish(){const main=S.qs.filter(q=>!q.bonus),ok=main.filter(q=>q.ok1).length,n=main.length,stars=ok===n?3:ok>=n-1?2:1;
+ const prev=LOG.r.filter(r=>r.st===S.st).pop();S.stars[S.st]=Math.max(S.stars[S.st]||0,stars);save();
+ LOG.r.push({ts:Date.now(),d:today(),st:S.st,t:ST[S.st].t,n,ok,stars});LOG.r=LOG.r.slice(-200);saveLog();
+ S.done={n,ok,stars,grow:prev?(ok>prev.ok?`<br>前（${prev.d}）より ${ok-prev.ok}問ふえた！ のびてるよ`:ok===prev.ok&&ok===n?'<br>今回も全部1回で正解！':''):''};S.view='done';render();scrollTo(0,0)}
+function reflect(w){const d=today(),past=LOG.q.filter(x=>x.st===S.st),prev=past.filter(x=>x.d!==d).pop()||past.pop();
+ LOG.q.push({d,st:S.st,w});LOG.q=LOG.q.slice(-300);saveLog();S.refl=w;
+ S.rmsg=!prev?(w===0?'なんとなくでも大丈夫。次は図やグラフを見て「どうして？」を考えてみよう':`「${WAYS[w]}」と自分で言えるのがすごい！`):w>prev.w?`前は「${WAYS[prev.w]}」だったのに、今は「${WAYS[w]}」！ 考え方がレベルアップしたね`:w===prev.w?`前と同じ「${WAYS[w]}」。自分のやり方ができてきたね`:w>0?`今回は「${WAYS[w]}」。やり方を選べるのも力だよ`:'今回はなんとなく。次は「わからない」のヒントも使ってみよう'}
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,q=S.view==='play'?cur():null;
+ if(a==='go')return start(+b.dataset.i);
+ if(a==='map'||a==='note'){S.view=a;render();return scrollTo(0,0)}
+ if(a==='why'){S.view='why';S.wi=null;S.wpick=null;render();return scrollTo(0,0)}
+ if(a==='ans'){const k=+b.dataset.k,c=q.ch[k];if(!c.ok)S.picked.push(k);return hit(!!c.ok,c.why)}
+ if(a==='help'){S.help=1;S.msg={t:'ok',x:'「わからない」と言えたね。いっしょに考えよう！'};return render()}
+ if(a==='helpn'){S.help++;return render()}
+ if(a==='again'){const nq=q.g in G?G[q.g]():null;if(nq){nq.bonus=true;S.qs.splice(S.i+1,0,nq)}return render()}
+ if(a==='next'){if(S.i+1>=S.qs.length)return finish();S.i++;resetQ();render();return scrollTo(0,0)}
+ if(a==='way'){if(S.refl==null)reflect(+b.dataset.w);return render()}
+ if(a==='show'){S.view='show';S.showR=null;S.showMsg='';render();return scrollTo(0,0)}
+ if(a==='seen'&&S.showR==null){S.showR=+b.dataset.j;S.showMsg=(document.getElementById('show-msg')?.value||'').trim().slice(0,60);LOG.seen.push({d:today(),t:ST[S.st].t,r:S.showR,m:S.showMsg});LOG.seen=LOG.seen.slice(-50);saveLog();return render()}
+ if(a==='wopen'){S.wi=+b.dataset.i;S.wpick=null;return render()}
+ if(a==='wans'){S.wpick=+b.dataset.k;if(WHY[S.wi].ch[S.wpick][1]){S.why[S.wi]=true;save()}return render()}
+});
+app.addEventListener('input',e=>{if(e.target.id==='sn'){S.sn=+e.target.value;S.moved=true;const q=cur(),f=document.getElementById('fig'),p=document.getElementById('snv');if(f)f.innerHTML=figHTML(q);if(p)p.textContent=slider(q).txt(S.sn)}if(e.target.id==='show-msg')S.showMsg=e.target.value});
+
+const boot=d=>{if(d&&d.view&&d.qs){S={...S,...d}}render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>
