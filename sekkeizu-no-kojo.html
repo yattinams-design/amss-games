@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>せっけいずの こうじょう</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1faf7,#0c1613);--card:light-dark(#ffffff,#15221e);--ink:light-dark(#16302a,#ddf0ea);--mute:light-dark(#4f6d65,#9fc2b8);--line:light-dark(#cfe8e0,#273d36);--c1:#099268;--c2:#087f5b;--ha:light-dark(#96f2d7,#1d5a48);--hb:light-dark(#ffe066,#7a6210);--t1:light-dark(#ebf8f3,#18291f);--t2:light-dark(#d3f2e6,#1f3a30);--sun:#ffc83d;--ng:#e03131;--blue:#1c7ed6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+rt{font-size:.5em}
+.top{background:var(--c1);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:12px}
+.top svg{width:42px;height:42px;flex:none}
+.top h1{margin:0;font-size:clamp(22px,5vw,30px);font-weight:900;flex:1;letter-spacing:.04em}
+.pill{background:#fff;color:var(--c2);border-radius:99px;padding:2px 12px;font-weight:900}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 24px}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.hero>svg{width:70px;flex:none}
+.hero p{margin:0;font-weight:700;font-size:17px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.lvb{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 var(--ink);min-height:64px}
+.lvb b{font-size:18px}.lvb small{color:var(--mute);font-weight:700}
+.lvb .gr{display:inline-block;font-size:12px;font-weight:900;background:var(--t2);color:var(--c2);border-radius:8px;padding:0 8px;margin-bottom:2px;align-self:flex-start}
+.lvb .st{color:var(--sun);-webkit-text-stroke:.6px #7a5600;font-size:18px}
+.lvb.why{background:light-dark(#fff9db,#2e2a12)}
+details.home{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+details.home summary{font-weight:900;cursor:pointer}
+details.home li{margin:6px 0;font-size:15px}
+.btn,.go{border:2px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:700;background:var(--card);min-height:46px;box-shadow:0 3px 0 var(--ink)}
+.go{background:var(--c1);color:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2);font-weight:900}
+.btn:active:not(:disabled),.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qhead b{flex:1;font-size:17px}
+.q{font-size:clamp(18px,4.3vw,21px);font-weight:900;margin:0 0 10px;line-height:1.75}
+.figw{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;margin:0 0 10px;text-align:center;overflow-x:auto}
+.fig{display:block;width:100%;max-width:440px;margin:0 auto}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.thin{stroke:var(--mute);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1;fill:none}
+.axis{stroke:var(--ink);stroke-width:1.6;fill:none}
+.curve{stroke:var(--c1);stroke-width:3;fill:none;stroke-linecap:round}
+.curve2{stroke:#e8590c;stroke-width:3;fill:none;stroke-linecap:round}
+.ghost{stroke:var(--mute);stroke-width:2;fill:none;stroke-dasharray:6 4}
+.dash{stroke:#e8590c;stroke-width:2;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--c1);stroke:var(--card);stroke-width:2}
+.pt2{fill:#e8590c;stroke:var(--card);stroke-width:2}
+.shapef{fill:var(--ha);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.plain{fill:var(--t1);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.hl{fill:var(--hb);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.arc{fill:none;stroke:var(--c2);stroke-width:2}
+.arc2{fill:none;stroke:#e8590c;stroke-width:2.5}
+.lab{font:700 15px 'Zen Maru Gothic',sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.lab.sm{font-size:12px}.lab.in{font-size:18px;font-weight:900}
+.lab.o{fill:#c2410c}.lab.p{fill:var(--c2)}.lab.b{fill:var(--blue)}
+.tbl{border-collapse:collapse;margin:4px auto;font-weight:900;font-size:17px}
+.tbl td,.tbl th{border:2px solid var(--line);padding:4px 10px;text-align:center;min-width:44px}
+.tbl th{background:var(--t1)}
+.tbl .d{border:none;color:#c2410c;font-size:14px}
+.tbl .qm{color:var(--c1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+.chips span{border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-weight:900;background:var(--t1)}
+.chips span.g{background:var(--hb)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}
+.slide{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.slide input{width:100%;height:44px;accent-color:var(--c1)}
+.slide p{margin:0;font-weight:900;text-align:center;font-size:18px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 12px}
+.ch button{border:2px solid var(--ink);border-radius:14px;background:var(--card);font-weight:900;font-size:19px;padding:8px;min-height:56px;box-shadow:0 3px 0 var(--ink)}
+.ch button.x{background:light-dark(#fff5f5,#3a1a1a);border-color:var(--ng);box-shadow:none;text-decoration:line-through}
+.ch button.o{background:light-dark(#ebfbee,#1d3322);border-color:#2f9e44}
+.ch.long button{font-size:16px;text-align:left;padding:10px 14px}
+.say{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.say>svg{width:50px;flex:none}
+.say p{margin:0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;flex:1}
+.say.ok p{border-color:#2f9e44}.say.ng p{border-color:var(--ng)}
+.exp{background:var(--card);border:2px solid var(--c1);border-radius:14px;padding:10px 14px 10px 36px;margin:0 0 12px;font-weight:700}
+.exp li{margin:2px 0}
+.helpbox{background:var(--card);border:3px dashed var(--blue);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.helpbox h3{margin:0 0 6px;font-size:18px}
+.helpbox ol{margin:0 0 10px;padding-left:24px;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 8px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.ways button{border:2px solid var(--ink);border-radius:12px;background:var(--card);font-weight:700;padding:8px;min-height:48px}
+.ways button[aria-pressed=true]{background:var(--sun);color:#2b1d0e}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.big{font-size:34px;font-weight:900;color:var(--sun);-webkit-text-stroke:1px #7a5600;margin:4px 0;text-align:center}
+.win{text-align:center;font-size:26px;font-weight:900;color:var(--c1);margin:4px 0 10px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.mute{color:var(--mute)}
+.lv{display:inline-block;border-radius:9px;padding:0 8px;font-size:14px;font-weight:900;white-space:nowrap;background:var(--line)}
+.lv.l1{background:#d0ebff;color:#0b4f8a}.lv.l2{background:#d3f9d8;color:#1b5e20}.lv.l3{background:var(--sun);color:#2b1d0e}
+textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 10px}
+.show>svg:first-child{width:80px;display:block;margin:0 auto}
+.facts{font-weight:700;padding-left:22px}
+.foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
+.amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.code{list-style:none;margin:0 auto;padding:0;max-width:520px;display:grid;gap:4px;text-align:left;counter-reset:ln}
+.code li{counter-increment:ln;display:flex;gap:8px;align-items:flex-start;background:var(--t1);border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-size:16px;font-family:ui-monospace,Menlo,Consolas,'Zen Maru Gothic',monospace}
+.code li::before{content:counter(ln);flex:none;background:var(--c1);color:#fff;border-radius:7px;padding:0 7px;font-size:13px;margin-top:2px;font-family:'Zen Maru Gothic',sans-serif}
+.code li.in{margin-left:22px}
+.ch.long{grid-template-columns:1fr}
+.code li.def{background:var(--t2);border-color:var(--c1)}
+.objs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 8px}
+.objs .bp{border:3px dashed var(--c1);border-radius:14px;padding:6px 12px;font-weight:900;color:var(--c2);background:var(--t1)}
+.objs .ob{border:3px solid var(--c1);border-radius:14px;padding:6px 12px;font-weight:900;background:var(--card)}
+.objs small{display:block;font-weight:700;color:var(--mute);font-size:12px}
+.top h1{font-size:clamp(17px,4.6vw,30px);letter-spacing:0;white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="14" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="3 2"/><rect x="22" y="14" width="13" height="13" rx="3" fill="#fff"/><rect x="22" y="29" width="13" height="7" rx="2" fill="#fff" opacity=".7"/><path d="M19 17h3" stroke="#fff" stroke-width="2.4"/></svg>
+<h1>せっけいずの こうじょう</h1>
+<span class="pill" id="total">★ 0</span>
+</header>
+<main id="app"><p>読みこみ中…</p></main>
+<footer class="foot"><a class="amss-back" href="https://yattinams-design.github.io/amss-games/">← ゲーム一覧へ</a>
+<details class="fb" id="fb"><summary>感想を送る（テスターの方へ）</summary>
+<p class="fb-n">書いた感想をコピーして、いつもの部屋に貼ってください。<b>お子さんの名前や学校名は書かないでください。</b></p>
+<label for="fb-w">どこで</label><input id="fb-w" readonly>
+<label for="fb-t">感想・気になったところ</label><textarea id="fb-t" rows="4" maxlength="600" placeholder="例：ひきざんで ブロックが消えるのが早くて、子どもが目で追えなかった"></textarea>
+<div class="fb-a"><button type="button" id="fb-c">コピーする</button><span id="fb-m" aria-live="polite"></span></div>
+<textarea id="fb-o" rows="5" readonly hidden aria-label="コピー用の文"></textarea>
+</details></footer>
+<style>
+.fb{margin-top:14px;border:2px dashed light-dark(#c9b99a,#5a4a33);border-radius:14px;padding:8px 14px;font-size:15px}
+.fb summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.fb-n{margin:6px 0}
+.fb label{display:block;font-weight:700;margin-top:6px}
+.fb input,.fb textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;padding:6px 10px;box-sizing:border-box}
+.fb input{opacity:.75}
+.fb-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.fb-a button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+#fb-m{font-weight:700}
+</style>
+<script>
+{const fb=document.getElementById('fb'),w=document.getElementById('fb-w'),t=document.getElementById('fb-t'),o=document.getElementById('fb-o'),m=document.getElementById('fb-m');
+const where=()=>{const h=document.querySelector('#app .qhead b');return document.title+(h?'／'+h.textContent.trim():'／はじめの画面')};
+fb.addEventListener('toggle',()=>{if(fb.open)w.value=where()});
+document.getElementById('fb-c').addEventListener('click',async()=>{const x=t.value.trim();if(!x){m.textContent='感想を書いてから押してね';return}
+ const d=new Date(),txt=`【テスターの声】${where()}\n${d.getMonth()+1}/${d.getDate()}\n${x}`;w.value=where();
+ let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ if(!ok){o.hidden=false;o.value=txt;o.select();try{ok=document.execCommand('copy')}catch(e){}}
+ m.textContent=ok?'コピーしました。部屋に貼ってください':'コピーできませんでした。下の文を長押しでコピーしてください';if(!ok){o.hidden=false;o.value=txt}});}
+</script>
+
+<script>
+{
+const app=document.getElementById('app');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=o=>{const s=new Set();o.ch=shuf(o.ch.filter(c=>c&&c.t!=null&&!s.has(c.t)&&s.add(c.t)));return o};
+const f1=v=>(+v).toFixed(1);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const sg=n=>n<0?'−'+(-n):String(n);
+const pn=n=>n<0?`(−${-n})`:String(n);
+const fr=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?sg(p):(p<0?'−':'')+Math.abs(p)+'/'+q};
+const isInt=x=>Number.isInteger(x);
+const rt=n=>{let k=1,m=n;for(let i=2;i*i<=m;i++)while(m%(i*i)===0){m/=i*i;k*=i}return m===1?String(k):(k===1?'':k)+'√'+m};
+let CID=0;
+/* グラフ（座標平面） */
+function plot(o){const[x0,x1]=o.xr,[y0,y1]=o.yr,u=o.u||Math.min(320/(x1-x0),280/(y1-y0)),ox=24-x0*u,oy=18+y1*u,W=(x1-x0)*u+44,H=(y1-y0)*u+36;
+ const X=x=>ox+x*u,Y=y=>oy-y*u,id='cp'+(++CID),tkx=o.tk||(x1-x0>12?2:1),tky=o.tk||(y1-y0>13?2:1);
+ let s=`<defs><clipPath id="${id}"><rect x="${f1(X(x0))}" y="${f1(Y(y1))}" width="${f1((x1-x0)*u)}" height="${f1((y1-y0)*u)}"/></clipPath></defs>`,g='';
+ if(o.grid!==false){for(let x=Math.ceil(x0);x<=x1;x+=o.gs||1)g+=`M${f1(X(x))} ${f1(Y(y0))}V${f1(Y(y1))}`;for(let y=Math.ceil(y0);y<=y1;y+=o.gs||1)g+=`M${f1(X(x0))} ${f1(Y(y))}H${f1(X(x1))}`;s+=`<path d="${g}" class="grid"/>`}
+ s+=`<path d="M${f1(X(x0))} ${f1(Y(0))}H${f1(X(x1)+6)}M${f1(X(0))} ${f1(Y(y0))}V${f1(Y(y1)-6)}" class="axis"/>`;
+ s+=`<text x="${f1(X(x1)+10)}" y="${f1(Y(0)+5)}" class="lab sm">x</text><text x="${f1(X(0)+10)}" y="${f1(Y(y1)-4)}" class="lab sm">y</text><text x="${f1(X(0)-8)}" y="${f1(Y(0)+15)}" class="lab sm">O</text>`;
+ for(let x=Math.ceil(x0/tkx)*tkx;x<=x1;x+=tkx)if(x)s+=`<text x="${f1(X(x))}" y="${f1(Y(0)+15)}" class="lab sm">${sg(x)}</text>`;
+ for(let y=Math.ceil(y0/tky)*tky;y<=y1;y+=tky)if(y)s+=`<text x="${f1(X(0)-6)}" y="${f1(Y(y)+4)}" class="lab sm" style="text-anchor:end">${sg(y)}</text>`;
+ let c='';for(const f of o.fns||[]){let d='',pen=false;const a=f.from??x0,b=f.to??x1;for(let i=0;i<=160;i++){const x=a+(b-a)*i/160,y=f.f(x);if(!isFinite(y)||y>y1+50||y<y0-50){pen=false;continue}d+=(pen?'L':'M')+f1(X(x))+' '+f1(Y(y));pen=true}c+=`<path d="${d}" class="${f.cls||'curve'}"/>`}
+ for(const sgm of o.segs||[])c+=`<path d="M${f1(X(sgm.a[0]))} ${f1(Y(sgm.a[1]))}L${f1(X(sgm.b[0]))} ${f1(Y(sgm.b[1]))}" class="${sgm.cls||'dash'}"/>`;
+ s+=`<g clip-path="url(#${id})">${c}</g>`;
+ for(const p of o.pts||[])s+=`<circle cx="${f1(X(p.x))}" cy="${f1(Y(p.y))}" r="5.5" class="${p.cls||'pt'}"/>`+(p.lab?`<text x="${f1(X(p.x)+(p.dx??8))}" y="${f1(Y(p.y)+(p.dy??-8))}" class="lab sm ${p.lc||''}" style="text-anchor:${p.a||'start'}">${p.lab}</text>`:'');
+ for(const t of o.txt||[])s+=`<text x="${f1(X(t.x)+(t.dx||0))}" y="${f1(Y(t.y)+(t.dy||0))}" class="lab ${t.cls||''}" style="text-anchor:${t.a||'middle'}">${t.t}</text>`;
+ return `<svg class="fig" viewBox="0 0 ${f1(W)} ${f1(H)}" style="max-width:${Math.round(Math.min(440,W*1.25,W*380/H))}px" role="img" aria-label="${o.aria||'グラフ'}">${s}</svg>`}
+/* 角の しるし：点Pで、Aの向きとBの向きの あいだ */
+function arcAt(P,A,B,lab,o={}){const r=o.r||22,t1=Math.atan2(A[1]-P[1],A[0]-P[0]),t2=Math.atan2(B[1]-P[1],B[0]-P[0]);let a=t1,d=t2-t1;while(d<0)d+=2*Math.PI;if(d>Math.PI){a=t2;d=2*Math.PI-d}
+ const e=a+d,pt=t=>`${f1(P[0]+r*Math.cos(t))} ${f1(P[1]+r*Math.sin(t))}`,m=a+d/2,L=o.L||r+16;
+ return `<path d="M${pt(a)}A${r} ${r} 0 0 1 ${pt(e)}" class="${o.cls||'arc'}"/>`+(lab?`<text x="${f1(P[0]+L*Math.cos(m))}" y="${f1(P[1]+L*Math.sin(m)+5)}" class="lab ${o.lc||''}">${lab}</text>`:'')}
+const tx=(x,y,t,c='',a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" class="lab ${c}" style="text-anchor:${a}">${t}</text>`;
+const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'?`<${c.h?'th':'td'} class="${c.c||''}">${c.t}</${c.h?'th':'td'}>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+
+const RUBY={};const rb=s=>String(s);
+const CFG={key:'sekkeizu-kojo',helpT:'ネジと いっしょに',clear:'こうじょう かんせい！',
+ hero:'ぼく ネジ。せっけいずから モノを 作る こうじょうの 見習いだよ。<br><b>オブジェクトは「データ（もちもの）と 動き（できること）を ひとまとめに した モノ」</b>。1まいの せっけいず（クラス）から、モノ（インスタンス）を いくつでも 作れるんだ。',
+ ways:['なんとなく','モノを 1つずつ 思いうかべた','紙に 箱を 書いて 確かめた','なぜ そう なるか 説明できる'],
+ seen:['聞いたよ！ わかりやすい！','聞いたよ！ なるほど！','聞いたよ！ せっけい名人だね'],
+ home:['シリーズ「プログラミングの 考え方」の3つめです（1：ロボの てじゅん、2：関数の まほうばこ）。パソコンが なくても、オブジェクト指向の 考え方を 練習できます。小学校高学年〜中高生向け。',
+  '① せっけいずと モノ（クラスと インスタンス）② モノごとの データ（それぞれ べつの 中み）③ 決まりを 守る 入り口（カプセル化）④ うけつぐ（継承）⑤ よい せっけい（同じ よびかけで それぞれの 動き・役割分担）と進みます。',
+  'つまずきやすい「クラスも 1つの モノと 数える」「2つの モノの 中みが まざる」「中みを 直接 書きかえて 決まりを やぶる」「書いて いない 動きは 使えない と 思う」「何でも 継承する」を、まちがいの選択肢として わざと入れています。',
+  '役割と できる ことを 決めて、決まった 入り口から 頼む ── これは チームや 会社（組織）の しくみ、そして AI の相棒「アムス」の 役割分担とも 同じ 考え方です。',
+  '「わからない」を押すと ヒントが 少しずつ 出ます。記録は この端末の中だけに保存されます。']};
+function mas(t){const m=t==='ok'?'<path d="M15 27q5 4 10 0" stroke="#2b1d0e" stroke-width="2.2" fill="none" stroke-linecap="round"/>':t==='ng'?'<path d="M15 29q5-4 10 0" stroke="#2b1d0e" stroke-width="2.2" fill="none" stroke-linecap="round"/>':'<path d="M15.5 27.5h9" stroke="#2b1d0e" stroke-width="2.2" stroke-linecap="round"/>';
+ return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 13l3-8 5 6M32 13l-3-8-5 6" fill="#ffa94d" stroke="#2b1d0e" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="22" r="14" fill="#ffc078" stroke="#2b1d0e" stroke-width="2"/><path d="M6 15h28v-4q-14-6-28 0Z" fill="#ffd43b" stroke="#2b1d0e" stroke-width="1.8"/><circle cx="20" cy="10" r="2.2" fill="#868e96" stroke="#2b1d0e" stroke-width="1.2"/><circle cx="14" cy="21" r="2" fill="#2b1d0e"/><circle cx="26" cy="21" r="2" fill="#2b1d0e"/>${m}<path d="M4 22h5M4 25h5M31 22h5M31 25h5" stroke="#2b1d0e" stroke-width="1.2"/></svg>`}
+const code=(ls)=>`<ol class="code">${ls.map(l=>typeof l==='string'?`<li${/^クラス/.test(l)?' class="def"':''}>${l}</li>`:`<li class="in">${l.t}</li>`).join('')}</ol>`;
+function objsFig(o){return `<div class="objs"><span class="bp">${o.c}<small>せっけいず（クラス）</small></span>${o.list.map(x=>`<span class="ob">${x}<small>モノ</small></span>`).join('')}</div>`}
+function figHTML(q){let h='';if(q.objs)h+=objsFig(q.objs);if(q.code)h+=code(q.code);return h}
+function slider(){return null}
+const D={};const draw=(k,pool)=>{if(!D[k]||!D[k].length)D[k]=shuf([...pool.keys()]);return pool[D[k].pop()]};
+function opts(ok,ws){const seen=new Set([String(ok)]),out=[{t:String(ok),ok:1}];for(const [t,why] of ws){const s=String(t).replace(/-(\d)/g,'−$1');if(seen.has(s))continue;seen.add(s);out.push({t:s,why});if(out.length>=4)break}return out}
+const poolQ=(g,s)=>mk({g,q:s.q,long:true,ch:[{t:s.ok,ok:1},...s.w.map(([t,why])=>({t,why}))],steps:s.st,exp:s.exp});
+const CATS=[['タマ','しろ'],['クロ','くろ'],['ミケ','みけ'],['トラ','ちゃ'],['ハナ','はいいろ']];
+
+const P1=[
+ {q:'「クラス」と「インスタンス」の かんけいに いちばん 近いのは？',ok:'たいやきの 型 と、焼けた たいやき',w:[['たいやき と あんこ','あんこは たいやきの 中みの 1つ（もちもの）だよ'],['たいやき屋 と お客さん','作る 人と 買う 人の かんけい だね'],['たいやき 1こ と たいやき 2こ','どちらも 焼けた モノ（インスタンス）だよ']],st:['1つの 型から、いくつも 作れる ものは？','型 ＝ せっけいず'],exp:['クラス ＝ 型（せっけいず）、インスタンス ＝ 型から 作った モノ','1つの 型から、いくつでも 作れる']},
+ {q:'オブジェクトが ひとまとめに もって いる ものは？',ok:'データ（もちもの）と、それを あつかう 動き（できること）',w:[['データ だけ','動き（メソッド）も いっしょに もって いるよ'],['動き だけ','もちもの（データ）も もって いるよ'],['ほかの オブジェクト ぜんぶ','ひつような ものを もつ だけ だよ']],st:['ネコ クラスには「なまえ」と「なく()」が あった','もちもの ＋ できること'],exp:['データ ＋ 動き ＝ オブジェクト','関数の まほうばこ は 動き だけ。オブジェクトは データも いっしょ']},
+ {q:'ネコ クラスを 書いた だけで、まだ 1回も ネコ(…) と 作って いない。ネコは 何びき いる？',ok:'0ぴき（せっけいずが ある だけ）',w:[['1ぴき','クラスは せっけいず。まだ モノは 作って いないよ'],['なんびきでも いる','作った ぶん だけ いるよ'],['クラスの 行数 ぶん','行数とは 関係 ないよ']],st:['せっけいずを 書いたら、家は もう 建って いる？','作るのは「ネコ(…)」と 書いた とき'],exp:['クラスを 書く ＝ せっけいずを 用意する','モノが できるのは、ネコ(…) で 作った とき']}];
+const P3=[
+ {q:'ちょきんばこの「のこり」を、外から 直接 −30 に 書きかえられたら、何が こまる？',ok:'「足りなければ 出せない」決まりが やぶられ、ありえない 状態に なる',w:[['とくに こまらない','のこりが マイナスの ちょきんばこは、ありえないよね'],['速く なって 便利','便利そうでも、決まりを とおらない 変更は バグの もと'],['ちょきんばこが 2つに なる','モノの 数は かわらないよ']],st:['「だす()」には 何の 決まりが あった？','直接 書きかえると、その 決まりを とおる？'],exp:['中みは、決まりを 守る 入り口（メソッド）から だけ さわる','これを カプセル化 という']},
+ {q:'カプセル化（中みを 入り口から だけ さわる）の いい ところは？',ok:'中の しくみを 変えても、使う がわは 入り口の つかい方 だけ 知って いれば よい',w:[['中みが ぜったいに こわれない','ぜったいでは ないけど、こわれにくく なる'],['プログラムが 短く なる','短さの ためでは ないよ'],['だれも 使えなく なる','入り口から 使えるよ']],st:['自動はんばいきの 中の しくみ、知らなくても 使える？','ボタン と お金の 入れ口 ＝ 入り口'],exp:['使う がわは 入り口（ボタン）だけ 知れば いい','中の しくみを 直しても、使い方は かわらない']}];
+const P4=[
+ {q:'「うけつぐ（継承）」に して いちばん しぜんな のは？',ok:'イヌ は どうぶつ を うけつぐ',w:[['くるま は エンジン を うけつぐ','くるまは エンジン「で ある」ではなく、エンジンを「もって いる」。もちもの に しよう'],['ネコ は イヌ を うけつぐ','ネコは イヌの 一種 では ないよ'],['どうぶつ は イヌ を うけつぐ','親と 子が ぎゃく だよ']],st:['「○○ は △△ の 一種」と 言える？','「イヌ は どうぶつ の 一種」'],exp:['継承は「〜は 〜の 一種（is-a）」の とき','「〜を もって いる（has-a）」なら、もちもの に する']},
+ {q:'親クラスに「うごく()」を 書いて おく と、何が うれしい？',ok:'子クラス ぜんぶで、書かなくても 使え、ちがう ところ だけ 書きかえれば よい',w:[['子クラスでは 使えなく なる','子は 親の 動きを うけつぐ よ'],['子クラスは かならず 同じ 動きに なる','子で 書きかえる（上書き）ことも できるよ'],['親クラスしか 作れなく なる','子クラスも 作れるよ']],st:['イヌにも ネコにも「うごく()」を 書く？','共通の ところは 親に'],exp:['共通 → 親クラスに 1回 だけ','ちがう ところ → 子クラスで 上書き']}];
+const P5=[
+ {q:'イヌ・トリ・サカナを ならべて、ぜんぶに「なく()」と よびかけた。何が おこる？',ok:'それぞれが、じぶんの クラスに 書かれた なき方を する',w:[['ぜんぶ 同じ なき方に なる','同じ よびかけ でも、モノごとに 動きが ちがうよ'],['よびかけた 人が なき方を 決める','決めるのは モノの がわ だよ'],['エラーに なる','どうぶつを うけついで いれば、みんな なく() を もって いるよ']],st:['よびかける がわは、相手が イヌか トリか 知って いる？','動きを 決めるのは モノの がわ'],exp:['同じ よびかけで、それぞれの 動き（ポリモーフィズム）','よぶ がわは「なく()」とだけ 言えば いい']},
+ {q:'ゲームを 作る。「プレイヤー」「てき」「アイテム」…。クラスに するのは どれ？',ok:'登場する モノ（名詞）で、データと 動きを もつ もの',w:[['ぜんぶの 動詞','動詞は「できること（メソッド）」に なる ことが 多いよ'],['画面の 色','色は もちもの（データ）の 1つ だね'],['クラスは 1つ だけ に する','モノの 種類ごとに 分けると 整理しやすいよ']],st:['名詞 → クラス、動詞 → メソッド','プレイヤーの もちもの と できること は？'],exp:['名詞（モノ）→ クラス','その もちもの → データ、できること → メソッド']},
+ {q:'「なんでも できる 巨大な クラス」を 1つ 作った。よくない ところは？',ok:'役割が ぼやけて、1か所 なおすと 思わぬ ところが こわれやすい',w:[['よくない ところは ない','何でも 入って いると、どこを さわれば いいか わからなく なるよ'],['動かなく なる','動くけど、なおしにくく なるよ'],['名前が 長く なる','長さより 役割の 多さが 問題']],st:['1つの 関数に 1つの 仕事、を 思い出そう','クラスも 同じ'],exp:['1つの クラスに 1つの 役割','役割を 分けて、たがいに 入り口から 頼み合う']},
+ {q:'チームで 仕事を する ことと、オブジェクト指向の 共通点は？',ok:'それぞれに 役割と できる ことを 決め、決まった 入り口から 頼み合う',w:[['全員が 全部の 仕事を する','それだと 役割が ぶつかって まざって しまうよ'],['人の 仕事の 中みを 勝手に 書きかえる','中みは 本人（その モノ）の 入り口から 頼もう'],['共通点は ない','役割分担と 頼み方は とても よく にて いるよ']],st:['オブジェクト ＝ 役割を もった メンバー','メソッド ＝ その人への 頼み方'],exp:['役割・できること・頼み方（入り口）を 決める','会社の 組織も、AI の 相棒たちの 役割分担も 同じ 考え方']}];
+
+const G={
+ cls(){const ty=R(0,2);
+  if(ty===0){const k=R(2,4),cs=shuf(CATS).slice(0,k);
+   return mk({g:'cls',objs:{c:'ネコ',list:cs.map(c=>c[0])},code:['クラス ネコ：',{t:'もちもの：なまえ、いろ'},{t:'できること：なく() →「ニャー」'},...cs.map((c,i)=>`ネコ${i+1} を ネコ("${c[0]}", "${c[1]}") に する`)],q:'ネコ（モノ）は 何びき できた？',
+    ch:opts(k+' ひき',[[(k+1)+' ひき','クラス（せっけいず）は モノでは ないよ'],['1 ぴき','ネコ(…) と 作る たびに、新しい ネコが できるよ'],['2 ひき','もちもの の 数（なまえ・いろ）では ないよ'],['0 ぴき','ネコ(…) と 書いて 作って いるよ']]),
+    steps:['ネコ(…) と 書く たびに、1ぴき できる','クラス そのものは せっけいず'],exp:[`ネコ(…) を ${k}回 → ${k}ひき`,'1まいの せっけいずから、いくつでも 作れる']})}
+  if(ty===1){const cs=shuf(CATS).slice(0,3),i=R(0,2),who=['いろ','なまえ'][R(0,1)],val=who==='いろ'?cs[i][1]:cs[i][0];
+   const other=cs.filter((_,j)=>j!==i);
+   return mk({g:'cls',code:['クラス ネコ：',{t:'もちもの：なまえ、いろ'},...cs.map((c,j)=>`ネコ${j+1} を ネコ("${c[0]}", "${c[1]}") に する`),`ネコ${i+1}.${who} を いう`],q:'ロボは なんと いう？',
+    ch:opts(val,[[who==='いろ'?other[0][1]:other[0][0],`ネコ${i+1} の もちもの だけ 見よう`],[who,`「${who}」は もちもの の 名前。中みを いうよ`],[who==='いろ'?cs[i][0]:cs[i][1],`いうのは「${who}」の ほう だよ`],[who==='いろ'?other[1][1]:other[1][0],`ネコ${i+1} の もちもの だけ 見よう`]]),
+    steps:[`ネコ${i+1}.${who} ＝「ネコ${i+1} の ${who}」`,'モノごとに、もちもの の 中みが ちがう'],exp:[`ネコ${i+1}.${who} ＝ ${val}`,'「モノ.もちもの」で、その モノの データを 取り出せる']})}
+  return poolQ('cls',draw('p1',P1))},
+ state(){const p=R(2,9)*10,q=R(2,9)*10,x=R(1,5)*10,y=R(1,5)*10,z=R(1,Math.min(5,(p+x)/10))*10,ab=R(0,1);
+  const c=['クラス ちょきんばこ：',{t:'もちもの：のこり'},{t:'いれる(n)：のこり を のこり ＋ n に する'},{t:'だす(n)：のこり を のこり − n に する'},`a を ちょきんばこ(${p}) に する`,`b を ちょきんばこ(${q}) に する`,`a.いれる(${x})`,`b.いれる(${y})`,`a.だす(${z})`,`${ab?'a':'b'}.のこり を いう`];
+  if(ab){const r=p+x-z;return mk({g:'state',objs:{c:'ちょきんばこ',list:['a','b']},code:c,q:'ロボは いくつ と いう？（円）',
+   ch:opts(r,[[p+x+y-z,`b.いれる(${y}) は b の ちょきんばこ。a とは べつの 箱 だよ`],[p+q+x+y-z,'a と b は べつべつ。合計では ないよ'],[p+x,`a.だす(${z}) も わすれずに`],[p-z,`a.いれる(${x}) も わすれずに`]]),
+   steps:['a と b は、べつべつの ちょきんばこ','a に した ことだけ 追いかけよう'],exp:[`a：${p} → ＋${x} → −${z} = ${r}`,'同じ せっけいずでも、モノごとに 中みは べつ']})}
+  const r=q+y;return mk({g:'state',objs:{c:'ちょきんばこ',list:['a','b']},code:c,q:'ロボは いくつ と いう？（円）',
+   ch:opts(r,[[q+y-z,`a.だす(${z}) は a の ちょきんばこ だよ`],[q+y+x-z,'a に した ことは、b には ひびかないよ'],[q,`b.いれる(${y}) を わすれずに`],[p+q+x+y-z,'合計では ないよ']]),
+   steps:['a と b は、べつべつの ちょきんばこ','b に した ことだけ 追いかけよう'],exp:[`b：${q} → ＋${y} = ${r}`,'同じ せっけいずでも、モノごとに 中みは べつ']})},
+ caps(){if(Math.random()<0.3)return poolQ('caps',draw('p3',P3));
+  const p=R(2,6)*10,big=Math.random()<0.6,n=big?p+R(1,5)*10:R(1,p/10-1||1)*10;
+  const c=['クラス ちょきんばこ：',{t:'もちもの：のこり'},{t:'だす(n)：もし n ＞ のこり なら「たりないよ」と いう'},{t:'　　そうでなければ のこり を のこり − n に する'},`a を ちょきんばこ(${p}) に する`,`a.だす(${n})`,'a.のこり を いう'];
+  if(big)return mk({g:'caps',code:c,q:'ロボは 何と 何を いう？',long:true,
+   ch:opts(`「たりないよ」 → ${p}`,[[`${p-n}`,`${n} ＞ ${p} なので、だす() の 決まりで 出せないよ。のこりは マイナスに ならない`],[`「たりないよ」 → 0`,'出せなかったので、のこりは そのまま だよ'],[`「たりないよ」 → ${p-n}`,'「たりないよ」の ときは、のこりを へらさないよ']]),
+   steps:[`${n} ＞ ${p} は 正しい？`,'正しければ「たりないよ」で、のこりは へらない'],exp:[`${n} ＞ ${p} → 「たりないよ」、のこり ${p} の まま`,'決まりを 入り口（だす）に 書いて おくと、ありえない 状態を ふせげる']});
+  return mk({g:'caps',code:c,q:'ロボは 何を いう？',long:true,
+   ch:opts(`${p-n}`,[[`「たりないよ」 → ${p}`,`${n} ＞ ${p} は 正しくない。足りて いるよ`],[`${p}`,'足りて いるので、ちゃんと へるよ'],[`${p+n}`,'だす と へるよ']]),
+   steps:[`${n} ＞ ${p} は 正しい？`,'足りて いれば、のこりを へらす'],exp:[`${n} ≦ ${p} → ${p} − ${n} = ${p-n}`,'入り口を とおすと、いつも 決まりが 守られる']})},
+ inh(){if(Math.random()<0.3)return poolQ('inh',draw('p4',P4));
+  const T={どうぶつ:{なく:'「……」',うごく:'あるく'},イヌ:{なく:'「ワン」'},トリ:{なく:'「チュン」',うごく:'とぶ'},サカナ:{うごく:'およぐ'}};
+  const get=(k,m)=>T[k][m]||T.どうぶつ[m];
+  const k=pick(['イヌ','トリ','サカナ']),m=pick(['なく','うごく']),ans=get(k,m),own=!!T[k][m];
+  const vals=m==='なく'?['「……」','「ワン」','「チュン」']:['あるく','とぶ','およぐ'];
+  return mk({g:'inh',code:['クラス どうぶつ：',{t:'なく() →「……」'},{t:'うごく() → あるく'},'クラス イヌ（どうぶつを うけつぐ）：',{t:'なく() →「ワン」'},'クラス トリ（どうぶつを うけつぐ）：',{t:'なく() →「チュン」'},{t:'うごく() → とぶ'},'クラス サカナ（どうぶつを うけつぐ）：',{t:'うごく() → およぐ'},`${k}.${m}() は？`],q:`${k} の ${m}() は どう なる？`,
+   ch:opts(ans,[...vals.filter(v=>v!==ans).map(v=>[v,own?`${k} クラスに ${m}() が 書いて ある。じぶんの ほうが 先だよ`:`${k} クラスには ${m}() が ない。そういう ときは 親（どうぶつ）の ${m}() を うけつぐ よ`]),['エラー（書いて いない）','書いて いなくても、親から うけつぐ よ']]),
+   steps:[`まず ${k} クラスに ${m}() が ある？`,'なければ 親（どうぶつ）を 見る'],exp:[own?`${k} に ${m}() が ある → ${ans}（上書き）`:`${k} に ${m}() は ない → 親の ${m}() → ${ans}`,'子に あれば 子の、なければ 親の 動きを 使う']})},
+ design(){return poolQ('design',draw('p5',P5))}
+};
+const NOSIM=new Set();
+const ST=[
+ {t:'せっけいずと モノ',d:'クラスと インスタンス',say:'1まいの せっけいずから、モノは いくつ できる？',make:()=>[G.cls(),G.cls(),G.cls(),G.cls(),G.cls()]},
+ {t:'モノごとの データ',d:'それぞれ べつの 中み',say:'a に した ことは、b にも ひびく？',make:()=>[G.state(),G.state(),G.state(),G.state(),G.state()]},
+ {t:'決まりを 守る 入り口',d:'カプセル化',say:'中みは、決まりの ある 入り口から さわろう',make:()=>[G.caps(),G.caps(),G.caps(),G.caps(),G.caps()]},
+ {t:'うけつぐ',d:'継承と 上書き',say:'子に なければ、親を 見に いこう',make:()=>[G.inh(),G.inh(),G.inh(),G.inh(),G.inh()]},
+ {t:'よい せっけい',d:'役割分担',say:'それぞれの モノに、どんな 役割を まかせる？',make:()=>[G.design(),G.design(),G.design(),G.design(),G.design()]}
+];
+const WHY=[
+ {q:'なんで データと 動きを ひとまとめに するの？',ch:[['その データを あつかう 動きが そばに あると、どこを 見れば いいか すぐ わかる から',1],['プログラムが 速く なる から',0],['データが 消えなく なる から',0]],a:'ちょきんばこの「のこり」と「いれる・だす」は いつも セット。ばらばらに 置くと、どこで のこりが 変わったか 追いかけにくい。まとめれば、のこりを 変えるのは ちょきんばこ だけ。'},
+ {q:'なんで 同じ クラスの モノでも 中みが べつ なの？',ch:[['モノ（インスタンス）ごとに、じぶん だけの もちもの を もつ から',1],['クラスが 毎回 書きかわる から',0],['たまたま',0]],a:'同じ 型で 焼いた たいやきでも、1こ 食べても ほかの たいやきは へらない。a の ちょきんばこに 入れても、b は ふえない。'},
+ {q:'なんで 中みを 直接 さわらず、入り口（メソッド）を とおすの？',ch:[['入り口に 決まりを 書いて おけば、いつも 決まりが 守られる から',1],['直接 さわると 動かない から',0],['入り口の ほうが 短い から',0]],a:'「足りなければ 出せない」を だす() に 書いて おけば、だれが 使っても マイナスに ならない。自動はんばいきも、ボタンと 入れ口 だけ さわる から こわれない。'},
+ {q:'なんで 継承（うけつぐ）を つかうの？',ch:[['共通の ところを 親に 1回 書けば、子は ちがう ところ だけ 書けば いい から',1],['子クラスを ふやす ため',0],['親クラスを 消す ため',0]],a:'イヌにも トリにも サカナにも「うごく」を 書くのは たいへん。親（どうぶつ）に 書いて、トリと サカナだけ 上書き。ただし「〜は 〜の 一種」の ときだけ。'},
+ {q:'なんで オブジェクト指向は 組織や チームに にて いるの？',ch:[['どちらも、役割を 分けて、決まった 入り口から 頼み合う しくみ だから',1],['どちらも コンピューター だから',0],['にて いない',0]],a:'会社でも、経理の 人の 帳簿を ほかの 人が 勝手に 書きかえたら こまる。頼む ときは 決まった 入り口から。AI の 相棒「アムス」たちも、役割を 分けて 受け渡し して いる。'}
+];
+function praiseG(q){return {cls:'せっけいずと モノを 区別できたね！',state:'モノごとの 中み、ばっちり！',caps:'決まりを 守れたね！',inh:'うけつぎ名人！',design:'よい せっけいを 見ぬいたね！'}[q.g]||''}
+
+/* ---------- きろく ---------- */
+const KEY=CFG.key,WAYS=CFG.ways,SEEN=CFG.seen;
+WHY.forEach(w=>shuf(w.ch));
+let LOG={r:[],q:[],seen:[]};try{const l=JSON.parse(localStorage.getItem(KEY+'-log'));if(l&&l.r)LOG={...LOG,...l}}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(KEY+'-log',JSON.stringify(LOG))}catch(e){}};
+let S={view:'map',st:0,qs:[],i:0,tries:0,help:0,res:null,picked:[],sn:0,moved:false,msg:null,stars:{},why:{},wi:null,wpick:null,refl:null,rmsg:'',praises:[],showR:null,showMsg:''};
+try{S.stars=JSON.parse(localStorage.getItem(KEY+'-stars'))||{}}catch(e){}
+try{S.why=JSON.parse(localStorage.getItem(KEY+'-why'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY+'-stars',JSON.stringify(S.stars));localStorage.setItem(KEY+'-why',JSON.stringify(S.why))}catch(e){}};
+const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const cur=()=>S.qs[S.i];
+
+/* ---------- がめん ---------- */
+function vMap(){const wd=Object.keys(S.why).length;
+ return `<div class="hero">${mas('ok')}<p>${CFG.hero}</p></div>
+ <div class="lvs">${ST.map((s,i)=>`<button class="lvb" data-act="go" data-i="${i}">${s.gr?`<span class="gr">${s.gr}</span>`:''}<b>${i+1}. ${rb(s.t)}</b><small>${rb(s.d)}</small><span class="st">${starStr(S.stars[i]||0)}</span></button>`).join('')}
+ <button class="lvb why" data-act="why"><b>なぜ？の部屋</b><small>どうしてそうなるのかを考える</small><span class="mute" style="font-weight:700">${wd}/${WHY.length}</span></button></div>
+ <div class="acts"><button class="btn" data-act="note">ふりかえりノート</button></div>
+ <details class="home"><summary>使い方・保護者の方へ</summary><ul>${CFG.home.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
+const expBox=lines=>`<div class="exp"><ol>${lines.map(l=>`<li>${rb(l)}</li>`).join('')}</ol></div>`;
+function vPlay(){const st=ST[S.st],q=cur(),n=S.qs.length;let h=`<div class="qhead"><b>${rb(st.t)}　${S.i+1} / ${n}${q.bonus?'（似た問題）':''}</b><button class="btn" data-act="map">マップへ</button></div><p class="q">${rb(q.q)}</p>`;
+ const fig=figHTML(q);if(fig)h+=`<div class="figw" id="fig">${fig}</div>`;
+ const sl=slider(q);if(sl)h+=`<div class="slide"><label for="sn" style="font-weight:700">${sl.lab}</label><input id="sn" type="range" min="0" max="${sl.n-1}" step="1" value="${S.sn}"><p id="snv">${sl.txt(S.sn)}</p></div>`;
+ if(q.ch)h+=`<div class="ch${q.long?' long':''}">${q.ch.map((c,k)=>{const x=S.picked.includes(k),o=S.res&&c.ok;return `<button data-act="ans" data-k="${k}" class="${x?'x':o?'o':''}" ${S.res||x?'disabled':''}>${rb(c.t)}</button>`}).join('')}</div>`;
+ if(S.msg&&!S.res)h+=`<div class="say ${S.msg.t}">${mas(S.msg.t)}<p>${rb(S.msg.x)}</p></div>`;
+ if(!S.res){if(S.help===0)h+=`<div class="tools"><button class="btn" data-act="help">わからない</button></div>`;
+  else{const k=Math.min(S.help,q.steps.length);h+=`<div class="helpbox"><h3>${CFG.helpT}</h3><ol>${q.steps.slice(0,k).map(s=>`<li>${rb(s)}</li>`).join('')}</ol>${k<q.steps.length?'<button class="btn" data-act="helpn">次のヒント</button>':''}</div>`}}
+ if(S.res==='ok')h+=`<div class="say ok">${mas('ok')}<p>正解！ ${rb(S.pr)}</p></div>`+expBox(q.exp);
+ if(S.res==='ng'){h+=`<div class="say ng">${mas('ng')}<p>おしい！ 答えと考え方をいっしょに見よう。${!q.bonus&&!NOSIM.has(q.g)?'<br>そのあと、似た問題でもう1回ためせるよ。':''}</p></div>`+expBox([`答え：${q.ch.find(c=>c.ok).t}`,...q.exp])}
+ if(S.res){h+=`<div class="acts">${S.res==='ng'&&!q.bonus&&!NOSIM.has(q.g)&&!S.qs[S.i+1]?.bonus?'<button class="go" data-act="again">似た問題でもう1回</button>':''}<button class="${S.res==='ok'?'go':'btn'}" data-act="next">${S.i+1<n?'次へ':'おわり'}</button></div>`}
+ return h}
+function vDone(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>${rb(st.t)}</b><button class="btn" data-act="map">マップへ</button></div><p class="win">${CFG.clear}</p><div class="big">${starStr(R2.stars)}</div>
+ <div class="say ok">${mas('ok')}<p>${R2.n}問中 ${R2.ok}問、1回で正解！${R2.grow}</p></div>`;
+ if(S.praises.length)h+=`<div class="card"><h3>今日のよかったところ</h3><ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')}</ul></div>`;
+ h+=`<div class="card"><h3>どうやって考えた？</h3><div class="ways">${WAYS.map((w,i)=>`<button data-act="way" data-w="${i}" aria-pressed="${S.refl===i}" ${S.refl!=null?'disabled':''}>${w}</button>`).join('')}</div>${S.rmsg?`<div class="say" style="margin:10px 0 0">${mas('ok')}<p>${S.rmsg}</p></div>`:''}</div>
+ <div class="acts"><button class="go" data-act="show">だれかに説明する</button>${S.st+1<ST.length?`<button class="go" data-act="go" data-i="${S.st+1}">次：${rb(ST[S.st+1].t)}</button>`:'<button class="go" data-act="why">なぜ？の部屋へ</button>'}<button class="btn" data-act="go" data-i="${S.st}">もう一度</button></div>`;
+ return h}
+function vWhy(){let h=`<div class="qhead"><b>なぜ？の部屋</b><button class="btn" data-act="map">マップへ</button></div><div class="say">${mas('n')}<p>公式を覚えるだけでなく「なぜ？」を言えたら本物。家族や友だちに説明してみよう。</p></div>`;
+ WHY.forEach((w,i)=>{const open=S.wi===i;h+=`<div class="card"><h3>${S.why[i]?'✅ ':''}${rb(w.q)}</h3>`;
+  if(!open)h+=`<button class="btn" data-act="wopen" data-i="${i}">${S.why[i]?'もう一度見る':'考える'}</button>`;
+  else{h+=(w.fig?`<div class="figw">${w.fig()}</div>`:'')+`<div class="ch long">${w.ch.map((c,k)=>`<button data-act="wans" data-k="${k}" class="${S.wpick===k?(c[1]?'o':'x'):''}" ${S.wpick!=null&&w.ch[S.wpick][1]?'disabled':''}>${rb(c[0])}</button>`).join('')}</div>`;
+   if(S.wpick!=null)h+=w.ch[S.wpick][1]?`<div class="say ok">${mas('ok')}<p>${rb(w.a)}<br><b>自分の言葉で、だれかに説明してみよう！</b></p></div>`:`<div class="say ng">${mas('ng')}<p>本当にそうかな？ 図やこれまでの問題を思い出して、もう1つ選んでみよう。</p></div>`}
+  h+='</div>'});
+ return h}
+function vNote(){const rows=ST.map((s,i)=>{const xs=LOG.q.filter(x=>x.st===i);if(!xs.length)return '';const f=xs[0],z=xs[xs.length-1];return `<li><span><b>${i+1}. ${rb(s.t)}</b><br><span class="mute">${f.d}</span> <span class="lv l${f.w}">${WAYS[f.w]}</span> → <span class="mute">${z.d}</span> <span class="lv l${z.w}">${WAYS[z.w]}</span></span></li>`}).join('');
+ const rs=LOG.r.slice(-15).reverse();
+ return `<div class="qhead"><b>ふりかえりノート</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card"><h3>考え方の変化</h3>${rows?`<ul class="rl">${rows}</ul>`:'<p>まだ記録がないよ。</p>'}</div>
+ <div class="card"><h3>なぜ？の部屋</h3><p style="margin:0;font-weight:700">${Object.keys(S.why).length} / ${WHY.length} 考えたよ</p></div>
+ ${LOG.seen.length?`<div class="card"><h3>説明した記録</h3><ul class="rl">${LOG.seen.slice(-10).reverse().map(x=>`<li><span><b>${esc(x.d)}　${rb(esc(x.t))}</b><br>${SEEN[x.r]||''}${x.m?`「${esc(x.m)}」`:''}</span></li>`).join('')}</ul></div>`:''}
+ ${rs.length?`<div class="card"><h3>これまでの記録</h3><ul class="rl">${rs.map(r=>`<li><span>${r.d}　${rb(esc(r.t))}<br><small class="mute">${r.n}問中 ${r.ok}問 1回で正解</small></span><span>${starStr(r.stars)}</span></li>`).join('')}</ul></div>`:''}`}
+function vShow(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>だれかに説明しよう</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card show">${mas('ok')}<p class="win">聞いてほしい！</p><p style="text-align:center;font-weight:900;font-size:20px;margin:0">「${rb(st.t)}」をクリアしたよ ${starStr(R2.stars)}</p>
+ <ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')||'<li>最後までやりきったよ</li>'}</ul>
+ <p style="font-weight:700;margin:0">説明してみよう：${rb(st.say)}</p></div>`;
+ if(S.showR==null)h+=`<div class="card"><h3>聞いた人へ</h3><p>上の「説明してみよう」を聞いてから、ひとこと声をかけて、どれか押してください。</p><label for="show-msg">ひとこと（なくても大丈夫）</label><textarea id="show-msg" rows="2" maxlength="60">${esc(S.showMsg||'')}</textarea><div class="acts">${SEEN.map((x,j)=>`<button class="${j===0?'go':'btn'}" data-act="seen" data-j="${j}">${x}</button>`).join('')}</div></div>`;
+ else h+=`<div class="say ok">${mas('ok')}<p>聞いてもらえたね！「${SEEN[S.showR]}」${S.showMsg?`<br>「${esc(S.showMsg)}」`:''}<br>ノートにも残したよ</p></div><div class="acts"><button class="go" data-act="map">マップへ</button><button class="btn" data-act="note">ふりかえりノート</button></div>`;
+ return h}
+function render(){document.getElementById('total').textContent='★ '+Object.values(S.stars).reduce((a,b)=>a+b,0);
+ app.innerHTML=({play:vPlay,done:vDone,why:vWhy,note:vNote,show:vShow}[S.view]||vMap)()}
+
+/* ---------- うごき ---------- */
+function resetQ(){const q=cur();Object.assign(S,{tries:0,help:0,res:null,picked:[],moved:false,msg:null,pr:'',sn:q&&slider(q)?.start||0})}
+function start(i){Object.assign(S,{view:'play',st:i,qs:ST[i].make(),i:0,praises:[],refl:null,rmsg:'',done:null});resetQ();render();scrollTo(0,0)}
+function praise(q){if(S.help>0)return '「わからない」から、いっしょに解けたね！ わからないと言えるのは強い！';
+ if(S.tries>0)return 'まちがいを手がかりにして、直せたね！';
+ return praiseG(q)||'1回で正解！'}
+function hit(ok,why){const q=cur();if(S.res)return;
+ if(ok){S.res='ok';q.ok1=S.tries===0;S.pr=praise(q);if(!q.bonus||S.tries===0)S.praises.push(S.pr)}
+ else{S.tries++;S.msg={t:'ng',x:why||'もう1回考えてみよう'};if(S.tries>=2){S.res='ng';q.ok1=false}}
+ render();if(S.res)document.querySelector('.say')?.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
+function finish(){const main=S.qs.filter(q=>!q.bonus),ok=main.filter(q=>q.ok1).length,n=main.length,stars=ok===n?3:ok>=n-1?2:1;
+ const prev=LOG.r.filter(r=>r.st===S.st).pop();S.stars[S.st]=Math.max(S.stars[S.st]||0,stars);save();
+ LOG.r.push({ts:Date.now(),d:today(),st:S.st,t:ST[S.st].t,n,ok,stars});LOG.r=LOG.r.slice(-200);saveLog();
+ S.done={n,ok,stars,grow:prev?(ok>prev.ok?`<br>前（${prev.d}）より ${ok-prev.ok}問ふえた！ のびてるよ`:ok===prev.ok&&ok===n?'<br>今回も全部1回で正解！':''):''};S.view='done';render();scrollTo(0,0)}
+function reflect(w){const d=today(),past=LOG.q.filter(x=>x.st===S.st),prev=past.filter(x=>x.d!==d).pop()||past.pop();
+ LOG.q.push({d,st:S.st,w});LOG.q=LOG.q.slice(-300);saveLog();S.refl=w;
+ S.rmsg=!prev?(w===0?'なんとなくでも大丈夫。次は図やグラフを見て「どうして？」を考えてみよう':`「${WAYS[w]}」と自分で言えるのがすごい！`):w>prev.w?`前は「${WAYS[prev.w]}」だったのに、今は「${WAYS[w]}」！ 考え方がレベルアップしたね`:w===prev.w?`前と同じ「${WAYS[w]}」。自分のやり方ができてきたね`:w>0?`今回は「${WAYS[w]}」。やり方を選べるのも力だよ`:'今回はなんとなく。次は「わからない」のヒントも使ってみよう'}
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,q=S.view==='play'?cur():null;
+ if(a==='go')return start(+b.dataset.i);
+ if(a==='map'||a==='note'){S.view=a;render();return scrollTo(0,0)}
+ if(a==='why'){S.view='why';S.wi=null;S.wpick=null;render();return scrollTo(0,0)}
+ if(a==='ans'){const k=+b.dataset.k,c=q.ch[k];if(!c.ok)S.picked.push(k);return hit(!!c.ok,c.why)}
+ if(a==='help'){S.help=1;S.msg={t:'ok',x:'「わからない」と言えたね。いっしょに考えよう！'};return render()}
+ if(a==='helpn'){S.help++;return render()}
+ if(a==='again'){const nq=q.g in G?G[q.g]():null;if(nq){nq.bonus=true;S.qs.splice(S.i+1,0,nq)}return render()}
+ if(a==='next'){if(S.i+1>=S.qs.length)return finish();S.i++;resetQ();render();return scrollTo(0,0)}
+ if(a==='way'){if(S.refl==null)reflect(+b.dataset.w);return render()}
+ if(a==='show'){S.view='show';S.showR=null;S.showMsg='';render();return scrollTo(0,0)}
+ if(a==='seen'&&S.showR==null){S.showR=+b.dataset.j;S.showMsg=(document.getElementById('show-msg')?.value||'').trim().slice(0,60);LOG.seen.push({d:today(),t:ST[S.st].t,r:S.showR,m:S.showMsg});LOG.seen=LOG.seen.slice(-50);saveLog();return render()}
+ if(a==='wopen'){S.wi=+b.dataset.i;S.wpick=null;return render()}
+ if(a==='wans'){S.wpick=+b.dataset.k;if(WHY[S.wi].ch[S.wpick][1]){S.why[S.wi]=true;save()}return render()}
+});
+app.addEventListener('input',e=>{if(e.target.id==='sn'){S.sn=+e.target.value;S.moved=true;const q=cur(),f=document.getElementById('fig'),p=document.getElementById('snv');if(f)f.innerHTML=figHTML(q);if(p)p.textContent=slider(q).txt(S.sn)}if(e.target.id==='show-msg')S.showMsg=e.target.value});
+
+const boot=d=>{if(d&&d.view&&d.qs){S={...S,...d}}render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>
