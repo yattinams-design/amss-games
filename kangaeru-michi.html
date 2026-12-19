@@ -219,6 +219,7 @@ function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>
  app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'ぜんぶ クリア！ これからは「じぶんの マンダラ」で、まいしゅう ふりかえろう。':dn?`${dn}つ クリア！ つぎの みちへ すすもう。`:'「考える力の みち」へ ようこそ！ 8つの ゲームを じゅんばんに すすむと、考えて、たしかめて、さいごまで やりきる 力が つくよ。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${p.lab}</span></a></li>`}).join('')}</ol>
  <p class="sum">✓ は、ステージを ぜんぶ 1回 クリア（じぶんの マンダラは 1回 ふりかえり）した しるし</p>
+ <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>保護者・先生の方へ</summary><ul>
  <li>AI の相棒「アムス」の基本の考え方（目標を決める → 分ける → 事実を確かめる → 戻せないことは先に聞く → 察して確かめ、受け渡す → 伝え方と見え方のちがい → 自分の体・心・時間を整える → 自分でやりきって振り返る）を、子どもの言葉で順に練習するシリーズです。小学校中学年〜中高生向け。</li>
  <li>1〜7はクイズ形式（各5ステージ・星3つまで）、最後の「じぶんの マンダラ」は自分の目標を書き込む道具です。どこからでも始められますが、順番に進むと前のゲームの考えが次で使われます。</li>
