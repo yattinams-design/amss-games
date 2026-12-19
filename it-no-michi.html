@@ -210,6 +210,7 @@ function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>
  app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'3つ ぜんぶ クリア！ パソコンの しくみから 資格の 土台まで、ひととおり そろったね。':dn?`${dn}つ クリア！ つぎへ 進もう。`:'「ITの みち」へ ようこそ！ パソコンと ネットの しくみ → ITパスポート → 基本情報技術者 と、3つの ゲームで 少しずつ 進もう。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${p.lab}</span></a></li>`}).join('')}</ol>
  <p class="sum">✓ は、5つの ステージを ぜんぶ 1回 クリアした しるし</p>
+ <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
  <li>パソコンとネットワークの基本から、IPA の ITパスポート試験・基本情報技術者試験の出題分野を参考にした練習まで、順に進む3本の連作です。小学校高学年〜大人向け。</li>
  <li>② と ③ は独自の練習問題で、IPA の公式アプリではありません。過去問題を写したものでもありません。受験の前には、IPA が公開している試験要綱・シラバス・公開問題で最新の範囲を確かめてください。</li>
