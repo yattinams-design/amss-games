@@ -200,20 +200,22 @@ const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='
 
 const M=[
  {a:'<a href="denshi-no-machi.html">',k:'denshi-machi',t:'でんしの まち',s:'部品と 単位・0と1・ネット・身の まもり方・切り分け',c:'#3b5bdb'},
+ {a:'<a href="it-kotoba.html">',k:'it-kotoba',t:'ITことばの しくみ',s:'テーブル・サーバー・クラウドって なに？ たとえで わかる',c:'#0c8599'},
  {a:'<a href="itpass-renshu.html">',k:'itpass-renshu',t:'ITパスポート れんしゅう帳',s:'経営・管理・技術の 3分野を 計算と 用語で',c:'#5c940d'},
- {a:'<a href="kihon-renshu.html">',k:'kihon-renshu',t:'基本情報 れんしゅう帳',s:'2の補数・トレース・キャッシュ・SQL・攻撃と 対策',c:'#1864ab'}];
+ {a:'<a href="kihon-renshu.html">',k:'kihon-renshu',t:'基本情報 れんしゅう帳',s:'2の補数・トレース・キャッシュ・SQL・攻撃と 対策',c:'#1864ab'},
+ {a:'<a href="genba-kimari.html">',k:'genba-kimari',t:'システム現場の きまり帳',s:'工程・見積もり・報連相・本番の 作法・障害対応',c:'#c2410c'}];
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 function prog(m){const s=rd(m.k+'-stars')||{};let n=0;for(let i=0;i<5;i++)n+=Math.min(3,s[i]||0);const cl=[0,1,2,3,4].filter(i=>(s[i]||0)>0).length;return {n,max:15,lab:`★ ${n} / 15`,done:cl===5}}
 function mas(){return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="20" rx="3" fill="#dbe4ff" stroke="#1c2638" stroke-width="1.8"/><path d="M14 33h12M20 27v6" stroke="#1c2638" stroke-width="2.4" stroke-linecap="round"/><path d="M10 21l5-6 4 4 6-7 5 3" stroke="#3b5bdb" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="15" r="2.4" fill="#fab005"/></svg>`}
 function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>p.done).length;
  document.getElementById('total').textContent=`✓ ${dn} / ${M.length}`;
- app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'3つ ぜんぶ クリア！ パソコンの しくみから 資格の 土台まで、ひととおり そろったね。':dn?`${dn}つ クリア！ つぎへ 進もう。`:'「ITの みち」へ ようこそ！ パソコンと ネットの しくみ → ITパスポート → 基本情報技術者 と、3つの ゲームで 少しずつ 進もう。'}</p></div>
+ app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?`${M.length}つ ぜんぶ クリア！ パソコンの しくみから 資格の 土台まで、ひととおり そろったね。`:dn?`${dn}つ クリア！ つぎへ 進もう。`:'「ITの みち」へ ようこそ！ パソコンと ネットの しくみ → ITの ことば → ITパスポート → 基本情報技術者 → 現場の きまり と、5つの ゲームで 少しずつ 進もう。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${p.lab}</span></a></li>`}).join('')}</ol>
  <p class="sum">✓ は、5つの ステージを ぜんぶ 1回 クリアした しるし</p>
  <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
- <li>パソコンとネットワークの基本から、IPA の ITパスポート試験・基本情報技術者試験の出題分野を参考にした練習まで、順に進む3本の連作です。小学校高学年〜大人向け。</li>
- <li>② と ③ は独自の練習問題で、IPA の公式アプリではありません。過去問題を写したものでもありません。受験の前には、IPA が公開している試験要綱・シラバス・公開問題で最新の範囲を確かめてください。</li>
+ <li>パソコンとネットワークの基本から、IPA の ITパスポート試験・基本情報技術者試験の出題分野を参考にした練習まで、順に進む5本の連作です。小学校高学年〜大人向け。② は IT の ことばを 身近な たとえで、⑤ は 情報システムの 仕事の 現場の きまりを、その理由と いっしょに 学びます。仕事で 情報システムに 関わり始めた方は、② と ⑤ から始めても大丈夫です。</li>
+ <li>③ と ④ は独自の練習問題で、IPA の公式アプリではありません。過去問題を写したものでもありません。受験の前には、IPA が公開している試験要綱・シラバス・公開問題で最新の範囲を確かめてください。</li>
  <li>単位をそろえる（MB と Mb、GB と MB）、手で追う（2進数・擬似コード）、分けて しぼる（切り分け）など、ほかのシリーズで練習した考え方がそのまま使われます。</li>
  <li>プログラムの考え方そのものは、<a href="programming-no-kangaekata.html">プログラミングの 考え方</a>（ロボの てじゅん → 関数 → オブジェクト）で練習できます。</li>
  <li>進み具合は、この端末の中の各ゲームの記録から読み取って表示しています。どこにも送られません。</li></ul></details>`}
