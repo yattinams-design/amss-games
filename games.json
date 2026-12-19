@@ -404,6 +404,13 @@
       "desc": "基本情報の5分野を独自問題で。2の補数・トレース・SQLなど（非公式）",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "it-no-michi.html",
+      "name": "ITの みち",
+      "desc": "でんしの まち・ITパスポート・基本情報。3本の入口ページ",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
