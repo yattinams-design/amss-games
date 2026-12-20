@@ -104,6 +104,24 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 .foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lvb.mock{background:light-dark(#e7f5ff,#12263a);border-color:var(--c1)}
+.ch button.sel{background:var(--ha);outline:3px solid var(--c1);outline-offset:1px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.mtime{font-weight:900;font-size:20px;font-variant-numeric:tabular-nums;background:var(--t2);border-radius:10px;padding:2px 10px}
+.mgrid{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.mgrid button{min-width:36px;min-height:36px;border-radius:9px;border:2px solid var(--line);background:var(--card);font-weight:900;color:var(--ink)}
+.mgrid button.a{background:var(--t2);border-color:var(--c2)}
+.mgrid button.c{outline:3px solid var(--c1)}
+.mscore{text-align:center;font-weight:900;font-size:40px;margin:6px 0}
+.mscore small{font-size:20px;color:var(--mute)}
+.mst{list-style:none;margin:0;padding:0}
+.mst li{display:grid;grid-template-columns:1fr 80px 52px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.mst .bar{height:8px;border-radius:4px;background:var(--t2);overflow:hidden}.mst .bar i{display:block;height:100%;background:var(--c1)}.mst .bar i.w{background:var(--ng)}
+.mwr{list-style:none;margin:0;padding:0}.mwr li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.mwr details summary{cursor:pointer;color:var(--c2);font-weight:700}
+.mhead b{font-size:15px;white-space:nowrap}
+.mhead .mtime{font-size:16px;white-space:nowrap;padding:2px 8px}
+.mhead .btn{white-space:nowrap;min-width:auto;padding-left:12px;padding-right:12px}
 .ages{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 14px}
 .ages button{font:inherit;font-weight:800;font-size:15px;min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
 .ages button[aria-pressed="true"]{background:var(--c1);color:#fff;border-color:var(--c1)}
@@ -208,7 +226,7 @@ const SR=[
  {a:'<a class="ser" href="daigaku-sugaku-tobira.html"',t:'大学数学の とびら',n:'5本',c:'#7048e8',ag:[0,0,0,1,1],who:'高校生〜大人',d:'大学1年でつまずきやすい ε-δ・集合・位相・証明・線形代数を、手を動かしながら。',lk:'数学の 一本道 の 先'},
  {a:'<a class="ser" href="programming-no-kangaekata.html"',t:'プログラミングの 考え方',n:'3本',c:'#099268',ag:[1,1,1,1,0],who:'小学校中学年〜中高生',d:'パソコンなしで、手順 → 関数 → オブジェクト指向。プログラマーの頭の使い方を練習。',lk:'ITの みち（基本情報の 擬似コード）に つながる'},
  {a:'<a class="ser" href="keiei-no-me.html"',t:'組織と 経営の 目',n:'3本',c:'#e67700',ag:[0,1,1,1,1],who:'小学校高学年〜大人',d:'パンやを舞台に、チームのしくみ・社長の目・みんなで決める方法を考える。',lk:'考える力の みち の 先'},
- {a:'<a class="ser" href="it-no-michi.html"',t:'ITの みち',n:'3本',c:'#3b5bdb',ag:[0,1,1,1,1],who:'小学校高学年〜大人',d:'パソコンとネットのしくみから、ITパスポート・基本情報技術者の練習（独自問題・非公式）まで。',lk:'プログラミングの 考え方 と あわせて'}];
+ {a:'<a class="ser" href="it-no-michi.html"',t:'ITの みち',n:'12本',c:'#3b5bdb',ag:[0,1,1,1,1],who:'小学校高学年〜大人',d:'パソコンとネットのしくみ・ITのことばから、ITパスポート・セキュマネ・基本情報・応用情報の練習（独自問題・非公式）、情シスと現場のきまりまで。用語カード・にがてナビ・模擬テストつき。',lk:'プログラミングの 考え方 と あわせて'}];
 const getAge=()=>{try{const v=+localStorage.getItem('chizu-age');return v>=0&&v<=AG.length?v:AG.length}catch(e){return AG.length}};
 let age=getAge();
 function mas(){return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9l10-4 12 4 10-4v26l-10 4-12-4-10 4Z" fill="#fff3bf" stroke="#2b1d0e" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 5v26M26 9v26" stroke="#2b1d0e" stroke-width="1.4"/><path d="M8 26q6-10 12-4t12-10" stroke="#e03131" stroke-width="2.2" fill="none" stroke-dasharray="3 3" stroke-linecap="round"/><circle cx="31" cy="12" r="2.8" fill="#e03131"/></svg>`}
