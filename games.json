@@ -488,6 +488,13 @@
       "desc": "IT資格によく出る用語163語を、間をあけてくり返し覚えるカード",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "shikaku-sukima.html",
+      "name": "資格の すきま帳",
+      "desc": "会計・品質、企画と標準、生成AI、画像と音、確率と統計。IT資格の手薄な分野",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
