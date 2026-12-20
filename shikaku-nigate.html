@@ -228,13 +228,14 @@ const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='
 
 const EX=[
  {f:'itpass-renshu',k:'itpass-renshu',t:'ITパスポート れんしゅう帳',c:'#5c940d',st:['企業と 法務','経営の 計算','マネジメント','テクノロジの 計算','セキュリティと ネット']},
+ {f:'shikaku-sukima',k:'sukima-renshu',t:'資格の すきま帳',c:'#d6336c',st:['会計と 品質','企画と 標準','ビジネスと 新しい 技術','画面と マルチメディア','確率と 統計']},
  {f:'sg-renshu',k:'sg-renshu',t:'セキュマネ れんしゅう帳',c:'#2b8a3e',st:['脅威と 攻撃','守る 技術','セキュリティ管理','法律と きまり','職場の 事例']},
  {f:'kihon-renshu',k:'kihon-renshu',t:'基本情報 れんしゅう帳（科目A）',c:'#1864ab',st:['基礎理論','アルゴリズム','コンピュータシステム','データベースと ネット','セキュリティ']},
  {f:'kihon-kamokub',k:'kamokub-renshu',t:'基本情報 科目B れんしゅう',c:'#0b7285',st:['代入と 条件','くり返し','配列・探索・整列','関数・再帰・データ構造','情報セキュリティ']},
  {f:'ouyou-renshu',k:'ouyou-renshu',t:'応用情報 れんしゅう帳（午前）',c:'#5f3dc4',st:['理論','システム構成','データベースと ネットワーク','セキュリティ','マネジメントと 戦略']},
  {f:'ouyou-gogo',k:'gogo-renshu',t:'応用情報 午後 れんしゅう',c:'#7048e8',st:['情報セキュリティ','ネットワーク','データベース','プロジェクトマネジメント','サービスマネジメント']},
  {f:'ouyou-gogo2',k:'gogo2-renshu',t:'応用情報 午後 れんしゅう２',c:'#9c36b5',st:['経営戦略','システムアーキテクチャ','プログラミング','組込みシステム','システム監査']}];
-const MOCK={'itpass-renshu':'20問・24分','sg-renshu':'20問・40分','kihon-renshu':'20問・30分','kihon-kamokub':'10問・50分','ouyou-renshu':'20問・38分'};
+const MOCK={'itpass-renshu':'20問・24分','shikaku-sukima':'20問・24分','sg-renshu':'20問・40分','kihon-renshu':'20問・30分','kihon-kamokub':'10問・50分','ouyou-renshu':'20問・38分'};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const WEAK=0.8;
 let FIL='all';
