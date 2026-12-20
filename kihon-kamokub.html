@@ -378,13 +378,13 @@ const S4={
   const okS=sim(1),okQ=sim(0),ok=mode?okS:okQ,other=mode?okQ:okS,name=mode?'スタック（後入れ先出し）':'キュー（先入れ先出し）';
   const sc=H(name)+C(ops.join('\n'))+'push は 入れる、pop は 1つ 取り出して 出力する。';
   return Q('fn',sc,`${name}で実行したとき、出力される順番は？`,ok,[[other,mode?'それは キューの 順':'それは スタックの 順'],[[v[0],v[1],v[2]].join(', '),'入れた 順に 3つ 並べた だけ'],[ok.split(', ').reverse().join(', '),'出力した 順に 並べよう'],[[v[2],v[3],v[4]].join(', '),'1回ずつ たどろう']],[mode?'最後に 入れた ものから 出る':'最初に 入れた ものから 出る','中身を 書きながら 追う'],[`出力：${ok}`,mode?'スタック：元に 戻す 機能、関数の 呼び出し':'キュー：印刷待ち、受付順の 処理'])},
- list(){const L='ABCDE'.split(''),ord=(()=>{let o;do{o=shuf([0,1,2,3,4])}while(o.join()==='0,1,2,3,4');return o})(),nx=Array(5).fill(0);for(let i=0;i<4;i++)nx[ord[i]]=ord[i+1]+1;nx[ord[4]]=0;const head=ord[0]+1,ok=ord.map(i=>L[i]).join(' → ');
+ list(){const L='ABCDE'.split(''),ord=(()=>{let o;do{o=shuf([0,1,2,3,4])}while(o.join()==='0,1,2,3,4'||o.join()==='4,3,2,1,0');return o})(),nx=Array(5).fill(0);for(let i=0;i<4;i++)nx[ord[i]]=ord[i+1]+1;nx[ord[4]]=0;const head=ord[0]+1,ok=ord.map(i=>L[i]).join(' → ');
   const sc=H('単方向リスト')+TB(['番号','値','次'],L.map((x,i)=>[i+1,x,nx[i]]))+C(`整数型: p ← ${head}   /* 先頭 */
 while (p ≠ 0)
   値[p] を出力する
   p ← 次[p]
 endwhile`);
-  return Q('fn',sc,'出力される順番は？',ok,[[L.join(' → '),'表の 上から 順では ない。「次」を たどる'],[[...ord].reverse().map(i=>L[i]).join(' → '),'逆向きに なって いる'],[shuf([...ord]).map(i=>L[i]).join(' → '),'「次」の 番号を 1つずつ たどろう']],[`先頭は ${head}番（${L[head-1]}）`,'「次」の 番号へ 進む。0 で 終わり'],[`${ok}`,'リストは 並び順を「次」で つなぐ。入れる・消すが 楽'])},
+  return Q('fn',sc,'出力される順番は？',ok,[[L.join(' → '),'表の 上から 順では ない。「次」を たどる'],[[...ord].reverse().map(i=>L[i]).join(' → '),'逆向きに なって いる'],[[...ord.slice(1),ord[0]].map(i=>L[i]).join(' → '),'先頭は 表の いちばん 上では なく、p の 最初の 値（'+head+'番）']],[`先頭は ${head}番（${L[head-1]}）`,'「次」の 番号へ 進む。0 で 終わり'],[`${ok}`,'リストは 並び順を「次」で つなぐ。入れる・消すが 楽'])},
  gcd(){let a,b,g;do{g=R(2,9);a=g*R(2,12);b=g*R(2,12)}while(a===b);const gg=(x,y)=>y?gg(y,x%y):x;const G0=gg(a,b),sc=H('ユークリッドの 互除法')+C(`整数型: a ← ${a}, b ← ${b}, t
 while (b ≠ 0)
   t ← a mod b
@@ -526,7 +526,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)re
 });
 app.addEventListener('input',e=>{if(e.target.id==='sn'){S.sn=+e.target.value;S.moved=true;const q=cur(),f=document.getElementById('fig'),p=document.getElementById('snv');if(f)f.innerHTML=figHTML(q);if(p)p.textContent=slider(q).txt(S.sn)}if(e.target.id==='show-msg')S.showMsg=e.target.value});
 
-const boot=d=>{if(d&&d.view&&d.qs){S={...S,...d}}render()};
+const boot=d=>{if(d&&d.view&&d.qs){S={...S,...d};return render()}const m=/^#st([1-9])$/.exec(location.hash);if(m&&ST[m[1]-1]){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return start(+m[1]-1)}render()};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 
