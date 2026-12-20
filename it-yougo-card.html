@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT用語 おぼえカード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f4fd,#0d0f19);--card:light-dark(#ffffff,#171a2b);--ink:light-dark(#1a2140,#e0e5f8);--mute:light-dark(#545e85,#a9b2d6);--line:light-dark(#d8ddf5,#2c3252);--c1:#1098ad;--c2:#2b44a8;--ha:light-dark(#bac8ff,#2b3a7a);--hb:light-dark(#ffe066,#7a6210);--t1:light-dark(#eef1fc,#1d2136);--t2:light-dark(#dde3fa,#252a45);--sun:#ffc83d;--ng:#e03131;--blue:#1c7ed6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+rt{font-size:.5em}
+.top{background:var(--c1);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:12px}
+.top svg{width:42px;height:42px;flex:none}
+.top h1{margin:0;font-size:clamp(22px,5vw,30px);font-weight:900;flex:1;letter-spacing:.04em}
+.pill{background:#fff;color:var(--c2);border-radius:99px;padding:2px 12px;font-weight:900}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 24px}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.hero>svg{width:70px;flex:none}
+.hero p{margin:0;font-weight:700;font-size:17px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.lvb{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 var(--ink);min-height:64px}
+.lvb b{font-size:18px}.lvb small{color:var(--mute);font-weight:700}
+.lvb .gr{display:inline-block;font-size:12px;font-weight:900;background:var(--t2);color:var(--c2);border-radius:8px;padding:0 8px;margin-bottom:2px;align-self:flex-start}
+.lvb .st{color:var(--sun);-webkit-text-stroke:.6px #7a5600;font-size:18px}
+.lvb.why{background:light-dark(#fff9db,#2e2a12)}
+details.home{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+details.home summary{font-weight:900;cursor:pointer}
+details.home li{margin:6px 0;font-size:15px}
+.btn,.go{border:2px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:700;background:var(--card);min-height:46px;box-shadow:0 3px 0 var(--ink)}
+.go{background:var(--c1);color:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2);font-weight:900}
+.btn:active:not(:disabled),.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qhead b{flex:1;font-size:17px}
+.q{font-size:clamp(18px,4.3vw,21px);font-weight:900;margin:0 0 10px;line-height:1.75}
+.figw{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;margin:0 0 10px;text-align:center;overflow-x:auto}
+.fig{display:block;width:100%;max-width:440px;margin:0 auto}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.thin{stroke:var(--mute);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1;fill:none}
+.axis{stroke:var(--ink);stroke-width:1.6;fill:none}
+.curve{stroke:var(--c1);stroke-width:3;fill:none;stroke-linecap:round}
+.curve2{stroke:#e8590c;stroke-width:3;fill:none;stroke-linecap:round}
+.ghost{stroke:var(--mute);stroke-width:2;fill:none;stroke-dasharray:6 4}
+.dash{stroke:#e8590c;stroke-width:2;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--c1);stroke:var(--card);stroke-width:2}
+.pt2{fill:#e8590c;stroke:var(--card);stroke-width:2}
+.shapef{fill:var(--ha);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.plain{fill:var(--t1);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.hl{fill:var(--hb);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.arc{fill:none;stroke:var(--c2);stroke-width:2}
+.arc2{fill:none;stroke:#e8590c;stroke-width:2.5}
+.lab{font:700 15px 'Zen Maru Gothic',sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.lab.sm{font-size:12px}.lab.in{font-size:18px;font-weight:900}
+.lab.o{fill:#c2410c}.lab.p{fill:var(--c2)}.lab.b{fill:var(--blue)}
+.tbl{border-collapse:collapse;margin:4px auto;font-weight:900;font-size:17px}
+.tbl td,.tbl th{border:2px solid var(--line);padding:4px 10px;text-align:center;min-width:44px}
+.tbl th{background:var(--t1)}
+.tbl .d{border:none;color:#c2410c;font-size:14px}
+.tbl .qm{color:var(--c1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+.chips span{border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-weight:900;background:var(--t1)}
+.chips span.g{background:var(--hb)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}
+.slide{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.slide input{width:100%;height:44px;accent-color:var(--c1)}
+.slide p{margin:0;font-weight:900;text-align:center;font-size:18px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 12px}
+.ch button{border:2px solid var(--ink);border-radius:14px;background:var(--card);font-weight:900;font-size:19px;padding:8px;min-height:56px;box-shadow:0 3px 0 var(--ink)}
+.ch button.x{background:light-dark(#fff5f5,#3a1a1a);border-color:var(--ng);box-shadow:none;text-decoration:line-through}
+.ch button.o{background:light-dark(#ebfbee,#1d3322);border-color:#2f9e44}
+.ch.long button{font-size:16px;text-align:left;padding:10px 14px}
+.say{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.say>svg{width:50px;flex:none}
+.say p{margin:0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;flex:1}
+.say.ok p{border-color:#2f9e44}.say.ng p{border-color:var(--ng)}
+.exp{background:var(--card);border:2px solid var(--c1);border-radius:14px;padding:10px 14px 10px 36px;margin:0 0 12px;font-weight:700}
+.exp li{margin:2px 0}
+.helpbox{background:var(--card);border:3px dashed var(--blue);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.helpbox h3{margin:0 0 6px;font-size:18px}
+.helpbox ol{margin:0 0 10px;padding-left:24px;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 8px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.ways button{border:2px solid var(--ink);border-radius:12px;background:var(--card);font-weight:700;padding:8px;min-height:48px}
+.ways button[aria-pressed=true]{background:var(--sun);color:#2b1d0e}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.big{font-size:34px;font-weight:900;color:var(--sun);-webkit-text-stroke:1px #7a5600;margin:4px 0;text-align:center}
+.win{text-align:center;font-size:26px;font-weight:900;color:var(--c1);margin:4px 0 10px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.mute{color:var(--mute)}
+.lv{display:inline-block;border-radius:9px;padding:0 8px;font-size:14px;font-weight:900;white-space:nowrap;background:var(--line)}
+.lv.l1{background:#d0ebff;color:#0b4f8a}.lv.l2{background:#d3f9d8;color:#1b5e20}.lv.l3{background:var(--sun);color:#2b1d0e}
+textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 10px}
+.show>svg:first-child{width:80px;display:block;margin:0 auto}
+.facts{font-weight:700;padding-left:22px}
+.foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
+.amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lvb.mock{background:light-dark(#e7f5ff,#12263a);border-color:var(--c1)}
+.ch button.sel{background:var(--ha);outline:3px solid var(--c1);outline-offset:1px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.mtime{font-weight:900;font-size:20px;font-variant-numeric:tabular-nums;background:var(--t2);border-radius:10px;padding:2px 10px}
+.mgrid{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.mgrid button{min-width:36px;min-height:36px;border-radius:9px;border:2px solid var(--line);background:var(--card);font-weight:900;color:var(--ink)}
+.mgrid button.a{background:var(--t2);border-color:var(--c2)}
+.mgrid button.c{outline:3px solid var(--c1)}
+.mscore{text-align:center;font-weight:900;font-size:40px;margin:6px 0}
+.mscore small{font-size:20px;color:var(--mute)}
+.mst{list-style:none;margin:0;padding:0}
+.mst li{display:grid;grid-template-columns:1fr 80px 52px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.mst .bar{height:8px;border-radius:4px;background:var(--t2);overflow:hidden}.mst .bar i{display:block;height:100%;background:var(--c1)}.mst .bar i.w{background:var(--ng)}
+.mwr{list-style:none;margin:0;padding:0}.mwr li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.mwr details summary{cursor:pointer;color:var(--c2);font-weight:700}
+.mhead b{font-size:15px;white-space:nowrap}
+.mhead .mtime{font-size:16px;white-space:nowrap;padding:2px 8px}
+.mhead .btn{white-space:nowrap;min-width:auto;padding-left:12px;padding-right:12px}
+.decks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 14px}
+.decks button{font:inherit;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 12px;cursor:pointer;min-height:52px}
+.decks button b{display:block;font-size:16px}.decks button small{color:var(--mute);font-weight:700}
+.decks button.on{border-color:var(--c1);background:var(--ha);outline:2px solid var(--c1)}
+.decks.cats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.decks.cats button{min-height:36px;padding:4px 10px;font-size:13px;font-weight:900;border-radius:999px}
+.meter{display:flex;height:12px;border-radius:6px;background:var(--t2);overflow:hidden}
+.meter i,.legend i{display:block}.m3{background:#2f9e44}.m1{background:#f59f00}.m0{background:var(--t2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0;font-weight:700;font-size:14px}
+.legend span{display:flex;align-items:center;gap:4px}.legend i{width:12px;height:12px;border-radius:3px;border:1px solid var(--line)}
+.fc{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:16px;box-shadow:0 4px 0 var(--ink);margin:6px 0 14px;min-height:180px}
+.fc .term{font-size:30px;font-weight:900;text-align:center;margin:18px 0 8px;word-break:break-word}
+.fc .mean{font-size:18px;font-weight:700;line-height:1.7;margin:10px 0}
+.fc hr{border:0;border-top:2px dashed var(--line);margin:10px 0}
+.fc .hint{color:var(--mute);font-weight:700;text-align:center;margin:14px 0 0}
+.cat{display:inline-block;font-size:12px;font-weight:900;border-radius:8px;padding:1px 8px;background:var(--t2);color:var(--c2)}
+.bx{font-size:12px;letter-spacing:1px;color:#2f9e44;font-weight:900}.bx.b0{color:var(--mute)}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gr button{font:inherit;font-weight:900;font-size:17px;min-height:60px;border-radius:14px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);cursor:pointer;color:#1a1a1a}
+.gr .g0{background:#ffc9c9}.gr .g1{background:#ffec99}.gr .g2{background:#b2f2bb}
+.ql{list-style:none;margin:0;padding:0}.ql li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.ql li.x b{color:var(--ng)}.ql small{color:var(--mute);font-weight:700}
+.find{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-top:4px}
+.mscore{text-align:center;font-weight:900;font-size:40px;margin:6px 0}.mscore small{font-size:20px;color:var(--mute)}
+.sw{font-weight:700;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.sum{text-align:center;font-weight:900;margin:8px 0}
+</style>
+</head>
+<body>
+<header class="top">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="22" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2.6" transform="rotate(-8 17 18)"/><rect x="12" y="14" width="22" height="16" rx="3" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="2.6"/><path d="M17 22h12" stroke="#ffd43b" stroke-width="2.6" stroke-linecap="round"/></svg>
+<h1>IT用語 おぼえカード</h1>
+<span class="pill" id="total">★ 0</span>
+</header>
+<main id="app"><p>読みこみ中…</p></main>
+<footer class="foot"><a class="amss-back" href="https://yattinams-design.github.io/amss-games/">← ゲーム一覧へ</a>
+<details class="fb" id="fb"><summary>感想を送る（テスターの方へ）</summary>
+<p class="fb-n">書いた感想をコピーして、いつもの部屋に貼ってください。<b>お子さんの名前や学校名は書かないでください。</b></p>
+<label for="fb-w">どこで</label><input id="fb-w" readonly>
+<label for="fb-t">感想・気になったところ</label><textarea id="fb-t" rows="4" maxlength="600" placeholder="例：ひきざんで ブロックが消えるのが早くて、子どもが目で追えなかった"></textarea>
+<div class="fb-a"><button type="button" id="fb-c">コピーする</button><span id="fb-m" aria-live="polite"></span></div>
+<textarea id="fb-o" rows="5" readonly hidden aria-label="コピー用の文"></textarea>
+</details></footer>
+<style>
+.fb{margin-top:14px;border:2px dashed light-dark(#c9b99a,#5a4a33);border-radius:14px;padding:8px 14px;font-size:15px}
+.fb summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.fb-n{margin:6px 0}
+.fb label{display:block;font-weight:700;margin-top:6px}
+.fb input,.fb textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;padding:6px 10px;box-sizing:border-box}
+.fb input{opacity:.75}
+.fb-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.fb-a button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+#fb-m{font-weight:700}
+</style>
+<script>
+{const fb=document.getElementById('fb'),w=document.getElementById('fb-w'),t=document.getElementById('fb-t'),o=document.getElementById('fb-o'),m=document.getElementById('fb-m');
+const where=()=>{const h=document.querySelector('#app .qhead b');return document.title+(h?'／'+h.textContent.trim():'／はじめの画面')};
+fb.addEventListener('toggle',()=>{if(fb.open)w.value=where()});
+document.getElementById('fb-c').addEventListener('click',async()=>{const x=t.value.trim();if(!x){m.textContent='感想を書いてから押してね';return}
+ const d=new Date(),txt=`【テスターの声】${where()}\n${d.getMonth()+1}/${d.getDate()}\n${x}`;w.value=where();
+ let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ if(!ok){o.hidden=false;o.value=txt;o.select();try{ok=document.execCommand('copy')}catch(e){}}
+ m.textContent=ok?'コピーしました。部屋に貼ってください':'コピーできませんでした。下の文を長押しでコピーしてください';if(!ok){o.hidden=false;o.value=txt}});}
+</script>
+
+<script>
+{
+const app=document.getElementById('app');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=o=>{const s=new Set();o.ch=shuf(o.ch.filter(c=>c&&c.t!=null&&!s.has(c.t)&&s.add(c.t)));return o};
+const f1=v=>(+v).toFixed(1);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const sg=n=>n<0?'−'+(-n):String(n);
+const pn=n=>n<0?`(−${-n})`:String(n);
+const fr=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?sg(p):(p<0?'−':'')+Math.abs(p)+'/'+q};
+const isInt=x=>Number.isInteger(x);
+const rt=n=>{let k=1,m=n;for(let i=2;i*i<=m;i++)while(m%(i*i)===0){m/=i*i;k*=i}return m===1?String(k):(k===1?'':k)+'√'+m};
+let CID=0;
+/* グラフ（座標平面） */
+function plot(o){const[x0,x1]=o.xr,[y0,y1]=o.yr,u=o.u||Math.min(320/(x1-x0),280/(y1-y0)),ox=24-x0*u,oy=18+y1*u,W=(x1-x0)*u+44,H=(y1-y0)*u+36;
+ const X=x=>ox+x*u,Y=y=>oy-y*u,id='cp'+(++CID),tkx=o.tk||(x1-x0>12?2:1),tky=o.tk||(y1-y0>13?2:1);
+ let s=`<defs><clipPath id="${id}"><rect x="${f1(X(x0))}" y="${f1(Y(y1))}" width="${f1((x1-x0)*u)}" height="${f1((y1-y0)*u)}"/></clipPath></defs>`,g='';
+ if(o.grid!==false){for(let x=Math.ceil(x0);x<=x1;x+=o.gs||1)g+=`M${f1(X(x))} ${f1(Y(y0))}V${f1(Y(y1))}`;for(let y=Math.ceil(y0);y<=y1;y+=o.gs||1)g+=`M${f1(X(x0))} ${f1(Y(y))}H${f1(X(x1))}`;s+=`<path d="${g}" class="grid"/>`}
+ s+=`<path d="M${f1(X(x0))} ${f1(Y(0))}H${f1(X(x1)+6)}M${f1(X(0))} ${f1(Y(y0))}V${f1(Y(y1)-6)}" class="axis"/>`;
+ s+=`<text x="${f1(X(x1)+10)}" y="${f1(Y(0)+5)}" class="lab sm">x</text><text x="${f1(X(0)+10)}" y="${f1(Y(y1)-4)}" class="lab sm">y</text><text x="${f1(X(0)-8)}" y="${f1(Y(0)+15)}" class="lab sm">O</text>`;
+ for(let x=Math.ceil(x0/tkx)*tkx;x<=x1;x+=tkx)if(x)s+=`<text x="${f1(X(x))}" y="${f1(Y(0)+15)}" class="lab sm">${sg(x)}</text>`;
+ for(let y=Math.ceil(y0/tky)*tky;y<=y1;y+=tky)if(y)s+=`<text x="${f1(X(0)-6)}" y="${f1(Y(y)+4)}" class="lab sm" style="text-anchor:end">${sg(y)}</text>`;
+ let c='';for(const f of o.fns||[]){let d='',pen=false;const a=f.from??x0,b=f.to??x1;for(let i=0;i<=160;i++){const x=a+(b-a)*i/160,y=f.f(x);if(!isFinite(y)||y>y1+50||y<y0-50){pen=false;continue}d+=(pen?'L':'M')+f1(X(x))+' '+f1(Y(y));pen=true}c+=`<path d="${d}" class="${f.cls||'curve'}"/>`}
+ for(const sgm of o.segs||[])c+=`<path d="M${f1(X(sgm.a[0]))} ${f1(Y(sgm.a[1]))}L${f1(X(sgm.b[0]))} ${f1(Y(sgm.b[1]))}" class="${sgm.cls||'dash'}"/>`;
+ s+=`<g clip-path="url(#${id})">${c}</g>`;
+ for(const p of o.pts||[])s+=`<circle cx="${f1(X(p.x))}" cy="${f1(Y(p.y))}" r="5.5" class="${p.cls||'pt'}"/>`+(p.lab?`<text x="${f1(X(p.x)+(p.dx??8))}" y="${f1(Y(p.y)+(p.dy??-8))}" class="lab sm ${p.lc||''}" style="text-anchor:${p.a||'start'}">${p.lab}</text>`:'');
+ for(const t of o.txt||[])s+=`<text x="${f1(X(t.x)+(t.dx||0))}" y="${f1(Y(t.y)+(t.dy||0))}" class="lab ${t.cls||''}" style="text-anchor:${t.a||'middle'}">${t.t}</text>`;
+ return `<svg class="fig" viewBox="0 0 ${f1(W)} ${f1(H)}" style="max-width:${Math.round(Math.min(440,W*1.25,W*380/H))}px" role="img" aria-label="${o.aria||'グラフ'}">${s}</svg>`}
+/* 角の しるし：点Pで、Aの向きとBの向きの あいだ */
+function arcAt(P,A,B,lab,o={}){const r=o.r||22,t1=Math.atan2(A[1]-P[1],A[0]-P[0]),t2=Math.atan2(B[1]-P[1],B[0]-P[0]);let a=t1,d=t2-t1;while(d<0)d+=2*Math.PI;if(d>Math.PI){a=t2;d=2*Math.PI-d}
+ const e=a+d,pt=t=>`${f1(P[0]+r*Math.cos(t))} ${f1(P[1]+r*Math.sin(t))}`,m=a+d/2,L=o.L||r+16;
+ return `<path d="M${pt(a)}A${r} ${r} 0 0 1 ${pt(e)}" class="${o.cls||'arc'}"/>`+(lab?`<text x="${f1(P[0]+L*Math.cos(m))}" y="${f1(P[1]+L*Math.sin(m)+5)}" class="lab ${o.lc||''}">${lab}</text>`:'')}
+const tx=(x,y,t,c='',a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" class="lab ${c}" style="text-anchor:${a}">${t}</text>`;
+const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'?`<${c.h?'th':'td'} class="${c.c||''}">${c.t}</${c.h?'th':'td'}>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+
+/* 用語：[用語, 意味, レベル(1=ITパス 2=基本 3=応用), 分野] 意味は すべて オリジナルの 短い 説明 */
+const CAT={st:'経営・戦略',ma:'マネジメント',tc:'コンピュータ',db:'データベース',nw:'ネットワーク',sec:'セキュリティ',law:'法律・きまり'};
+const RAW=`st|ROI|投資した金額に対して、どれだけ利益が出たかの割合|1
+st|SWOT分析|自社の強み・弱み（内部）と、機会・脅威（外部）を整理する手法|1
+st|PPM|市場の成長率と占有率で、事業を「花形・金のなる木・問題児・負け犬」に分けて考える手法|1
+st|バランススコアカード|財務・顧客・業務プロセス・学習と成長の4つの視点で、目標と成果を管理する手法|1
+st|KPI|目標の達成に向けた進み具合を測るための指標|1
+st|KGI|最終的に達成したい目標を数値で表した指標|1
+st|CRM|顧客との関係を記録・管理し、長く良い関係を築くための考え方やしくみ|1
+st|SCM|調達から生産・販売までの、ものの流れ全体を最適にする管理|1
+st|ERP|会計・人事・生産・販売などの基幹業務を統合して管理する考え方やシステム|1
+st|BPR|業務の流れを根本から見直して作り直すこと|1
+st|SaaS|ソフトウェアの機能を、インターネット経由のサービスとして利用する形態|1
+st|PaaS|アプリを動かすための土台（OS・ミドルウェアなど）をサービスとして利用する形態|1
+st|IaaS|サーバーやストレージなどの基盤をサービスとして利用する形態|1
+st|損益分岐点|売上と費用が等しくなり、利益がちょうどゼロになる売上高（販売数量）|1
+st|ロングテール|1つ1つは少ししか売れない商品でも、種類が多いと合計で大きな売上になる現象|1
+st|コアコンピタンス|他社がまねできない、自社の中核となる強み|1
+st|アウトソーシング|業務の一部を外部の専門企業に任せること|1
+st|RPA|パソコンでの定型作業を、ソフトウェアのロボットで自動化すること|1
+st|DX|デジタル技術を使って、ビジネスや組織のあり方そのものを変えること|1
+st|ABC分析|売上などの大きい順に並べ、重要度でA・B・Cに分けて管理する手法|1
+st|4P|製品・価格・流通・販売促進の4つの要素で、マーケティングを考える枠組み|1
+st|ベンチマーキング|優れた他社のやり方と比べて、自社の改善に役立てること|2
+st|コンカレントエンジニアリング|設計や生産準備などの工程を並行して進め、開発期間を短くする手法|2
+st|正味現在価値（NPV）|将来の収入を現在の価値に直した合計から、投資額を引いた値|3
+ma|WBS|プロジェクトの作業を、管理しやすい大きさまで階層的に分解したもの|1
+ma|クリティカルパス|プロジェクトの中で最も時間がかかる作業の経路。ここが遅れると全体が遅れる|1
+ma|ガントチャート|作業ごとの予定と実績を、横棒で表した工程表|1
+ma|SLA|サービスの提供者と利用者の間で、サービスの品質の水準を合意した文書|1
+ma|インシデント管理|サービスの中断などを、できるだけ早く元に戻すための管理|1
+ma|問題管理|インシデントの根本原因を見つけて、再発を防ぐための管理|2
+ma|変更管理|システムの変更を、評価・承認してから安全に行うための管理|2
+ma|サービスデスク|利用者からの問い合わせを、一つの窓口で受け付ける機能|1
+ma|システム監査|独立した立場の監査人が、情報システムを点検・評価して助言すること|1
+ma|ウォーターフォールモデル|要件定義・設計・開発・テストと、工程を順番に進める開発手法|1
+ma|アジャイル開発|短い期間で区切り、作って確かめることをくり返す開発手法|1
+ma|スクラム|アジャイル開発の手法の一つ。スプリントと呼ぶ短い期間をくり返す|2
+ma|ブラックボックステスト|内部の構造を見ずに、入力と出力が仕様どおりかを確かめるテスト|1
+ma|ホワイトボックステスト|プログラムの内部構造に注目し、命令や分岐を通るように確かめるテスト|1
+ma|回帰テスト|変更によって、それまで正しく動いていた部分に不具合が出ていないかを確かめるテスト|2
+ma|EVM|出来高（できあがった成果の価値）を使って、進み具合とコストを管理する手法|3
+ma|PDCAサイクル|計画・実行・評価・改善をくり返して、業務を良くし続ける考え方|1
+ma|ITIL|ITサービスマネジメントのよい実践例をまとめたガイドライン|2
+ma|ファンクションポイント法|画面や帳票などの機能の数と複雑さから、ソフトウェアの規模を見積もる手法|2
+ma|内部統制|業務を適正に行うために、組織の中に作るルールやしくみ|1
+ma|職務の分離|一人に権限を集めず、作業と承認などの役割を分けて、不正や誤りを防ぐこと|2
+tc|CPU|命令を読み取って、計算や制御を行うコンピュータの中心となる装置|1
+tc|主記憶（メインメモリ）|CPUが直接読み書きする記憶装置。電源を切ると内容が消える|1
+tc|キャッシュメモリ|CPUと主記憶の速さの差を埋めるため、よく使うデータを置く高速なメモリ|1
+tc|クロック周波数|CPUが動作するタイミングの速さ。1秒あたりの信号の回数で表す|1
+tc|SSD|フラッシュメモリを使った記憶装置。HDDより速く、動く部品がない|1
+tc|RAID|複数のディスクを組み合わせて、速さや信頼性を高める技術|2
+tc|RAID1（ミラーリング）|同じデータを2台のディスクに書き込み、1台が壊れても読めるようにする方式|2
+tc|RAID5|データと誤り訂正用の情報（パリティ）を分散して書き込み、1台の故障に耐える方式|2
+tc|OS|ハードウェアを管理し、アプリが動く土台となる基本ソフトウェア|1
+tc|ミドルウェア|OSとアプリの間で、共通の機能を提供するソフトウェア（DBMSなど）|2
+tc|OSS|ソースコードが公開され、利用・改変・再配布が認められたソフトウェア|1
+tc|仮想化|1台の物理的なコンピュータの上で、複数のコンピュータが動いているように見せる技術|1
+tc|稼働率|システムが正常に動いている時間の割合。MTBF ÷（MTBF ＋ MTTR）|1
+tc|MTBF|故障が直ってから、次に故障するまでの平均時間（平均故障間隔）|1
+tc|MTTR|故障してから直るまでの平均時間（平均修理時間）|1
+tc|フェールセーフ|故障したときに、安全な側に止まるように設計すること|1
+tc|フォールトトレランス|故障が起きても、システム全体は動き続けられるようにする考え方|2
+tc|フールプルーフ|人が誤った操作をしても、事故にならないように設計すること|1
+tc|スループット|一定時間あたりに処理できる仕事の量|2
+tc|ターンアラウンドタイム|処理を依頼してから、結果がすべて返ってくるまでの時間|2
+tc|スタック|最後に入れたデータを最初に取り出す（後入れ先出し）データ構造|2
+tc|キュー|最初に入れたデータを最初に取り出す（先入れ先出し）データ構造|2
+tc|再帰|関数の中で、自分自身を呼び出すこと|2
+tc|二分探索|整列済みのデータの真ん中と比べて、探す範囲を半分ずつ絞る探索方法|2
+tc|コンパイラ|プログラム全体を、まとめて機械語に翻訳するソフトウェア|2
+tc|IoT|さまざまな「もの」がインターネットにつながり、情報をやりとりするしくみ|1
+tc|機械学習|データからコンピュータがパターンを学び、予測や判断に使う技術|1
+tc|ディープラーニング|多層のニューラルネットワークを使う機械学習の手法|1
+tc|ブロックチェーン|取引の記録をつないで多数の参加者で共有し、改ざんを難しくする技術|1
+tc|GPU|画像の処理や、大量の並列計算を得意とする演算装置|1
+db|データベース|データを整理して保存し、多くの人やアプリで共有できるようにしたもの|1
+db|主キー|表の中で1行を特定するための列。値が重ならず、空にならない|1
+db|外部キー|別の表の主キーを参照する列。存在しない値を入れられないようにできる|1
+db|正規化|データの重複をなくすように、表を分けて整理すること|1
+db|SQL|データベースを操作するための言語|1
+db|トランザクション|一連の処理を「全部成功か、全部取り消しか」の一つのまとまりとして扱う単位|2
+db|コミット|トランザクションの処理を確定させること|2
+db|ロールバック|トランザクションの処理を取り消して、元の状態に戻すこと|2
+db|排他制御|同じデータを同時に更新して矛盾が起きないよう、ほかの処理を待たせること|2
+db|デッドロック|2つ以上の処理が、互いに相手のロックの解除を待って止まってしまう状態|2
+db|インデックス|検索を速くするために、データの位置を整理した索引|2
+db|ACID特性|トランザクションに求められる原子性・一貫性・独立性・耐久性の4つの性質|3
+db|ビッグデータ|量が大きく、種類が多く、発生が速いため、従来の方法では扱いにくいデータ|1
+db|データウェアハウス|分析のために、さまざまなシステムのデータを時系列で集めたデータベース|2
+nw|IPアドレス|ネットワーク上の機器を識別するための番号|1
+nw|DNS|ドメイン名とIPアドレスを対応づける（名前解決する）しくみ|1
+nw|DHCP|機器にIPアドレスなどのネットワークの設定を、自動で割り当てるしくみ|1
+nw|NAT|プライベートIPアドレスとグローバルIPアドレスを変換するしくみ|2
+nw|ルーター|異なるネットワークの間で、データの送り先を決めて転送する機器|1
+nw|ファイアウォール|ネットワークの境目で、許可した通信だけを通すしくみ|1
+nw|プロキシサーバー|利用者の代わりにインターネットへアクセスする中継用のサーバー|1
+nw|TCP|データが確実に届くように、確認や再送を行う通信の約束ごと（プロトコル）|2
+nw|UDP|確認や再送をせず、速さを優先して送る通信のプロトコル|2
+nw|HTTPS|Webページのやりとりを暗号化して行うプロトコル|1
+nw|SMTP|メールを送信・転送するためのプロトコル|1
+nw|IMAP|メールをサーバー上に置いたまま管理して受信するプロトコル|1
+nw|bps|1秒あたりに送れるビット数。通信速度の単位|1
+nw|LAN|建物の中など、限られた範囲のネットワーク|1
+nw|VPN|インターネットなどの上に、暗号化した仮想の専用回線をつくる技術|1
+nw|MACアドレス|ネットワーク機器ごとに割り当てられた識別番号|2
+nw|サブネットマスク|IPアドレスのうち、どこまでがネットワークを表す部分かを示す値|2
+nw|デフォルトゲートウェイ|ほかのネットワークへ通信するとき、最初の送り先となる機器|2
+nw|OSI参照モデル|通信の機能を7つの層に分けて整理したモデル|2
+nw|5G|高速・大容量、低遅延、多数同時接続を特徴とする移動通信の規格|1
+sec|機密性|許可された人だけが情報を見られること|1
+sec|完全性|情報が正確で、改ざんされていないこと|1
+sec|可用性|必要なときに、情報やシステムを使えること|1
+sec|マルウェア|ウイルスなど、悪意のあるソフトウェアの総称|1
+sec|ランサムウェア|データを暗号化して使えなくし、元に戻す代わりに金銭を要求するマルウェア|1
+sec|フィッシング|本物そっくりの偽のメールやサイトで、IDやパスワードなどをだまし取る手口|1
+sec|標的型攻撃|特定の組織を狙い、業務に見せかけたメールなどで侵入する攻撃|1
+sec|ソーシャルエンジニアリング|人の心理やすきを利用して、パスワードなどの情報を盗む手口|1
+sec|SQLインジェクション|入力欄に不正なSQL文を入れて、データベースを不正に操作する攻撃|1
+sec|クロスサイトスクリプティング|Webページに悪意のあるスクリプトを埋め込み、閲覧者のブラウザで実行させる攻撃|2
+sec|DDoS攻撃|多数の機器から大量の通信を送り、サービスを使えなくする攻撃|1
+sec|ゼロデイ攻撃|脆弱性の修正プログラムが提供される前に、その脆弱性を突く攻撃|1
+sec|脆弱性|ソフトウェアなどにある、セキュリティ上の弱点|1
+sec|共通鍵暗号方式|暗号化と復号に、同じ鍵を使う方式|1
+sec|公開鍵暗号方式|公開鍵と秘密鍵のペアを使い、一方で暗号化したものをもう一方で復号する方式|1
+sec|デジタル署名|送信者の秘密鍵で作り、本人が送ったことと改ざんがないことを確かめるしくみ|1
+sec|ハッシュ関数|データから決まった長さの値を作る関数。元のデータには戻せない|2
+sec|認証局（CA）|公開鍵が本人のものであることを証明する、電子証明書を発行する機関|2
+sec|多要素認証|知識・所持・生体のうち、異なる種類の要素を組み合わせて本人を確かめる認証|1
+sec|生体認証|指紋・顔・静脈など、体の特徴を使う認証|1
+sec|ワンタイムパスワード|一度だけ使える、使い捨てのパスワード|1
+sec|シングルサインオン|一度の認証で、複数のシステムを利用できるようにするしくみ|1
+sec|DMZ|インターネットと社内LANの間に置く、公開サーバー用の区域|1
+sec|WAF|Webアプリケーションへの攻撃を、通信の内容から見つけて防ぐしくみ|2
+sec|IPS|不正な通信を見つけて、自動で遮断するしくみ（見つけて知らせるだけのものはIDS）|2
+sec|ISMS|組織として情報セキュリティを計画・運用・改善し続ける管理のしくみ|1
+sec|リスクアセスメント|リスクを洗い出し、その大きさを分析・評価すること|1
+sec|リスク移転|保険や外部委託などで、損失の負担を他者に移すこと|1
+sec|リスク回避|リスクの原因となる活動そのものをやめること|1
+sec|リスク低減|対策によって、リスクの起こりやすさや影響を小さくすること|1
+sec|リスク受容|リスクを理解したうえで、特別な対策をせずに受け入れること|1
+sec|CSIRT|セキュリティの事故に対応するための、組織の中のチーム|1
+sec|ペネトレーションテスト|実際の攻撃の手法を使って、侵入できるかどうかを試すテスト|2
+sec|ログ|システムの操作や出来事を、時刻とともに記録したもの|1
+sec|情報セキュリティポリシー|組織の情報セキュリティの方針と、対策のルールをまとめたもの|1
+sec|最小権限の原則|利用者には、業務に必要な最小限の権限だけを与えること|1
+sec|シャドーIT|会社が許可していない機器やサービスを、社員が業務に使うこと|1
+sec|ビジネスメール詐欺（BEC）|取引先や経営者になりすましたメールで、偽の口座に送金させる詐欺|2
+sec|ゼロトラスト|社内か社外かを問わず、すべての通信を信頼せずに確認するという考え方|2
+law|個人情報|生存する個人に関する情報で、特定の個人を識別できるもの|1
+law|要配慮個人情報|病歴や犯罪歴など、不当な差別につながらないよう特に配慮が必要な個人情報|1
+law|不正アクセス禁止法|他人のIDやパスワードを無断で使ったログインなどを禁止する法律|1
+law|著作権|著作物を作った人が持つ、無断で複製などをさせない権利。登録しなくても発生する|1
+law|特許権|発明を一定期間、独占的に使える権利。出願して登録されることが必要|1
+law|産業財産権|特許権・実用新案権・意匠権・商標権をまとめた呼び名|1
+law|不正競争防止法|営業秘密を不正に取得・使用することなどを禁止する法律|1
+law|営業秘密|秘密として管理され、事業に役立ち、世間に知られていない情報|1
+law|労働者派遣|派遣元に雇われた人が、派遣先の指揮命令を受けて働く形態|1
+law|請負契約|仕事の完成を約束し、その結果に対して報酬が支払われる契約|1
+law|準委任契約|仕事の完成ではなく、作業を行うこと自体を約束する契約|2
+law|PL法（製造物責任法）|製品の欠陥で被害が出たとき、製造業者などが賠償責任を負うことを定めた法律|1
+law|オプトイン|事前に同意した人にだけ、広告メールなどを送る方式|1
+law|コンプライアンス|法令や社会のルールを守ること|1
+law|コーポレートガバナンス|経営者の判断が適正に行われるよう、企業を監視・統制するしくみ|1`;
+const CARDS=RAW.split('\n').map(l=>{const [c,t,m,lv]=l.split('|');return {c,t,m,l:+lv}});
+const DECK=[
+ {id:'P',t:'ITパスポート',s:'まずは ここから。経営・管理・技術の 基本',f:c=>c.l===1},
+ {id:'S',t:'セキュマネ',s:'セキュリティと 法律・きまり',f:c=>c.c==='sec'||c.c==='law'},
+ {id:'K',t:'基本情報',s:'ITパスポートの 用語 ＋ 技術の しくみ',f:c=>c.l<=2},
+ {id:'O',t:'応用情報',s:'ぜんぶの 用語',f:c=>true}];
+const IV=[0,1,3,7,14,30],NEWMAX=10,SESMAX=20,LK='it-yougo-card';
+const cShuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dayN=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
+let D={b:{},deck:'P',rev:false,days:{}};try{const x=JSON.parse(localStorage.getItem(LK));if(x&&typeof x==='object'&&x.b)D={...D,...x}}catch(e){}
+const sv=()=>{try{localStorage.setItem(LK,JSON.stringify(D))}catch(e){}};
+let V={v:'home',q:[],i:0,flip:false,res:{ok:0,ng:0,so:0},quiz:null,cat:'all',find:''};
+const deck=()=>DECK.find(d=>d.id===D.deck)||DECK[0];
+const cards=()=>CARDS.filter(deck().f);
+const st=c=>D.b[c.t];
+const due=c=>{const s=st(c);return s&&s.d<=dayN()};
+function counts(){const cs=cards();let nw=0,lr=0,ok=0,du=0;for(const c of cs){const s=st(c);if(!s)nw++;else{if(s.b>=3)ok++;else lr++;if(s.d<=dayN())du++}}return {n:cs.length,nw,lr,ok,du}}
+function grade(c,g){if(!st(c)){D.nw=D.nw&&D.nw.d===dayN()?D.nw:{d:dayN(),n:0};D.nw.n++}const s=st(c)||{b:0,d:0};let b=s.b;if(g===2)b=Math.min(5,b+1);else if(g===1)b=Math.max(1,b);else b=0;
+ D.b[c.t]={b,d:dayN()+(g===0?0:IV[b])};const k=dayN();D.days[k]=(D.days[k]||0)+1;const ks=Object.keys(D.days).sort((a,b)=>a-b);while(ks.length>40)delete D.days[ks.shift()];sv()}
+const newLeft=()=>Math.max(0,NEWMAX-(D.nw&&D.nw.d===dayN()?D.nw.n:0));
+function session(){const cs=cards(),du=cShuf(cs.filter(due)).sort((a,b)=>st(a).b-st(b).b),nw=cs.filter(c=>!st(c));
+ return [...du.slice(0,SESMAX),...nw.slice(0,Math.max(0,Math.min(newLeft(),SESMAX-du.length)))]}
+function quizQ(){const cs=cards(),seen=cs.filter(st),pool=seen.length>=10?seen:cs;const qs=cShuf([...pool]).slice(0,10);
+ return qs.map(c=>{const same=cShuf(cs.filter(x=>x.c===c.c&&x.t!==c.t)),other=cShuf(cs.filter(x=>x.c!==c.c));const ws=[...same,...other].slice(0,3);return {c,ch:cShuf([c,...ws]),pick:null}})}
+const chip=c=>`<span class="cat c-${c.c}">${CAT[c.c]}</span>`;
+const lvS=c=>{const s=st(c);if(!s)return '<span class="bx b0">未</span>';return `<span class="bx b${s.b}">${'●'.repeat(s.b)}${'○'.repeat(5-s.b)}</span>`};
+function vHome(){const k=counts(),sess=session(),dn=D.days[dayN()]||0;
+ const msg=!Object.keys(D.b).length?'ペン先生です。試験に よく 出る IT用語を、カードで 覚えよう。<b>見て → 思い出して → うらを 見る</b>。思い出す ときに 頭に 残るよ。':sess.length?`今日の カードは ${sess.length}まい。${dn?`もう ${dn}まい やったね！`:'少しずつで 大丈夫。'}`:'今日の 分は おわり！ また 明日。4択で たしかめるのも いいよ。';
+ return `<div class="hero">${mas('')}<p>${msg}</p></div>
+ <div class="decks">${DECK.map(d=>`<button data-deck="${d.id}" class="${D.deck===d.id?'on':''}"><b>${d.t}</b><small>${CARDS.filter(d.f).length}語</small></button>`).join('')}</div>
+ <div class="card"><h3>${deck().t}の 用語（${k.n}語）</h3><p class="mute" style="margin:0 0 6px;font-weight:700">${deck().s}</p>
+ <div class="meter"><i class="m3" style="width:${100*k.ok/k.n}%"></i><i class="m1" style="width:${100*k.lr/k.n}%"></i></div>
+ <p class="legend"><span><i class="m3"></i>おぼえた ${k.ok}</span><span><i class="m1"></i>学習中 ${k.lr}</span><span><i class="m0"></i>まだ ${k.nw}</span></p></div>
+ <div class="acts"><button class="go" data-a="start" ${sess.length?'':'disabled'}>今日の カード（${sess.length}まい）</button><button class="go" data-a="quiz">4択で たしかめる</button><button class="btn" data-a="list">用語の 一覧</button></div>
+ <p class="sum"><label class="sw"><input type="checkbox" data-a="rev" ${D.rev?'checked':''}> 意味 → 用語 の 向きで 出す</label></p>
+ <p class="sum"><a href="shikaku-nigate.html" style="color:inherit">🎯 資格 にがて ナビ</a>　<a href="it-no-michi.html" style="color:inherit">ITの みち</a></p>
+ <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
+ <li>IPA の ITパスポート・情報セキュリティマネジメント・基本情報・応用情報の 試験で よく 使われる 用語 ${CARDS.length}語を、カードで 覚える ページです。説明は すべて オリジナルの 短い 文で、IPA の 公式の 定義では ありません。</li>
+ <li>「おぼえた」を 押した カードは、1日後 → 3日後 → 7日後 → 14日後 → 30日後 と、間を あけて もう一度 出ます。「わすれた」は 今日中に もう一度 出ます。忘れかけた ころに 思い出すと、長く 覚えて いられます。</li>
+ <li>1日に 出す 新しい カードは ${NEWMAX}まい まで、合わせて ${SESMAX}まい までに して います。</li>
+ <li>4択は、覚えた かを たしかめる ためのもの。まちがえた 用語は「わすれた」と 同じ あつかいに なります。</li>
+ <li>記録は この端末の中だけに保存されます。用語の 正確な 意味や 最新の 出題範囲は、IPA の シラバスで 確かめて ください。</li></ul></details>`}
+function vCard(){const c=V.q[V.i],n=V.q.length;const front=D.rev?`<p class="mean">${esc(c.m)}</p>`:`<p class="term">${esc(c.t)}</p>`,back=D.rev?`<p class="term">${esc(c.t)}</p>`:`<p class="mean">${esc(c.m)}</p>`;
+ return `<div class="qhead"><b>今日の カード　${V.i+1} / ${n}</b><button class="btn" data-a="home">もどる</button></div>
+ <div class="fc${V.flip?' fl':''}">${chip(c)} ${lvS(c)}<div class="face">${front}</div>${V.flip?`<hr>${back}`:`<p class="hint">${D.rev?'この 説明の 用語は？ 声に 出して みよう':'意味を 思い出して から、うらを 見よう'}</p>`}</div>
+ ${V.flip?`<div class="gr"><button data-g="0" class="g0">わすれた</button><button data-g="1" class="g1">あやしい</button><button data-g="2" class="g2">おぼえた</button></div>`:'<div class="acts"><button class="go" data-a="flip">うらを 見る</button></div>'}`}
+function vDone(){const r=V.res;return `<div class="qhead"><b>今日の カード おわり</b><button class="btn" data-a="home">もどる</button></div>
+ <div class="say ok">${mas('ok')}<p>${r.ok+r.so+r.ng}まい やったね！<br>おぼえた ${r.ok}・あやしい ${r.so}・わすれた ${r.ng}${r.ng?'<br>わすれた カードは、もう一度 出るよ。':''}</p></div>
+ <div class="acts">${session().length?`<button class="go" data-a="start">つづける（${session().length}まい）</button>`:''}<button class="go" data-a="quiz">4択で たしかめる</button><button class="btn" data-a="home">もどる</button></div>`}
+function vQuiz(){const Z=V.quiz,q=Z.qs[Z.i];if(!q){const ok=Z.qs.filter(x=>x.pick===x.c.t).length;return `<div class="qhead"><b>4択の けっか</b><button class="btn" data-a="home">もどる</button></div>
+ <div class="mscore">${ok} <small>/ ${Z.qs.length}</small></div><div class="card"><ul class="ql">${Z.qs.map(x=>`<li class="${x.pick===x.c.t?'o':'x'}"><b>${esc(x.c.t)}</b>　${x.pick===x.c.t?'○':'×（えらんだ：'+esc(x.pick)+'）'}<br><small>${esc(x.c.m)}</small></li>`).join('')}</ul></div>
+ <div class="acts"><button class="go" data-a="quiz">もう一度</button><button class="btn" data-a="home">もどる</button></div>`}
+ const done=q.pick!=null,okp=q.pick===q.c.t;
+ return `<div class="qhead"><b>4択　${Z.i+1} / ${Z.qs.length}</b><button class="btn" data-a="home">もどる</button></div>
+ <p class="q">この 説明に あう 用語は？</p><div class="fc">${chip(q.c)}<p class="mean">${esc(q.c.m)}</p></div>
+ <div class="ch long">${q.ch.map(x=>`<button data-p="${esc(x.t)}" class="${done?(x.t===q.c.t?'o':x.t===q.pick?'x':''):''}" ${done?'disabled':''}>${esc(x.t)}</button>`).join('')}</div>
+ ${done?`<div class="say ${okp?'ok':'ng'}">${mas(okp?'ok':'ng')}<p>${okp?'正解！':`答えは「${esc(q.c.t)}」。${esc(q.pick)}は「${esc((CARDS.find(c=>c.t===q.pick)||{}).m||'')}」`}</p></div><div class="acts"><button class="go" data-a="qnext">${Z.i+1<Z.qs.length?'次へ':'けっかを 見る'}</button></div>`:''}`}
+function vList(){const f=V.find.trim().toLowerCase(),cs=cards().filter(c=>(V.cat==='all'||c.c===V.cat)&&(!f||c.t.toLowerCase().includes(f)||c.m.toLowerCase().includes(f)));
+ return `<div class="qhead"><b>用語の 一覧（${deck().t}）</b><button class="btn" data-a="home">もどる</button></div>
+ <label for="find" class="mute" style="font-weight:700">さがす</label><input id="find" class="find" type="search" value="${esc(V.find)}" placeholder="用語や 説明の 言葉">
+ <div class="decks cats">${[['all','ぜんぶ'],...Object.entries(CAT)].map(([k,t])=>`<button data-cat="${k}" class="${V.cat===k?'on':''}">${t}</button>`).join('')}</div>
+ <ul class="ql">${cs.map(c=>`<li><b>${esc(c.t)}</b> ${chip(c)} ${lvS(c)}<br><small>${esc(c.m)}</small></li>`).join('')||'<li class="mute">見つからなかったよ</li>'}</ul>`}
+function render(){const T=document.getElementById('total');if(T)T.textContent=`✓ ${CARDS.filter(c=>(st(c)||{}).b>=3).length}`;
+ app.innerHTML=({card:vCard,done:vDone,quiz:vQuiz,list:vList}[V.v]||vHome)()}
+const go=v=>{V.v=v;render();scrollTo(0,0)};
+app.addEventListener('click',e=>{const b=e.target.closest('button,input');if(!b)return;
+ if(b.dataset.deck){D.deck=b.dataset.deck;sv();return render()}
+ if(b.dataset.cat){V.cat=b.dataset.cat;return render()}
+ const a=b.dataset.a;
+ if(a==='rev'){D.rev=b.checked;sv();return}
+ if(a==='home')return go('home');
+ if(a==='list'){V.find='';V.cat='all';return go('list')}
+ if(a==='start'){V.q=session();V.i=0;V.flip=false;V.res={ok:0,ng:0,so:0};return V.q.length?go('card'):go('home')}
+ if(a==='flip'){V.flip=true;return render()}
+ if(b.dataset.g!=null&&V.v==='card'){const g=+b.dataset.g,c=V.q[V.i];grade(c,g);V.res[['ng','so','ok'][g]]++;if(g===0&&V.q.filter(x=>x===c).length<2)V.q.push(c);V.i++;V.flip=false;if(V.i>=V.q.length)return go('done');render();return scrollTo(0,0)}
+ if(a==='quiz'){V.quiz={qs:quizQ(),i:0};return go('quiz')}
+ if(b.dataset.p!=null&&V.v==='quiz'){const q=V.quiz.qs[V.quiz.i];if(q.pick!=null)return;q.pick=b.dataset.p;if(q.pick!==q.c.t)grade(q.c,0);return render()}
+ if(a==='qnext'){V.quiz.i++;render();return scrollTo(0,0)}
+});
+app.addEventListener('input',e=>{if(e.target.id==='find'){V.find=e.target.value;const p=e.target.selectionStart;render();const f=document.getElementById('find');if(f){f.focus();try{f.setSelectionRange(p,p)}catch(x){}}}});
+addEventListener('pageshow',render);render();
+function mas(t){const m=t==='ok'?'<path d="M17 29q3 3 6 0" stroke="#2b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>':t==='ng'?'<path d="M17 31q3-3 6 0" stroke="#2b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M17 30h6" stroke="#2b1d0e" stroke-width="2" stroke-linecap="round"/>';
+ return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 22q0-16 12-16t12 16q0 14-12 14T8 22Z" fill="#343a40" stroke="#2b1d0e" stroke-width="2"/><path d="M12 24q0-10 8-10t8 10q0 9-8 10t-8-10Z" fill="#fff"/><circle cx="16.5" cy="20" r="3.2" fill="none" stroke="#1864ab" stroke-width="1.4"/><circle cx="23.5" cy="20" r="3.2" fill="none" stroke="#1864ab" stroke-width="1.4"/><circle cx="16.5" cy="20" r="1.6" fill="#2b1d0e"/><circle cx="23.5" cy="20" r="1.6" fill="#2b1d0e"/><path d="M18 23.5l2 2.5 2-2.5Z" fill="#fab005"/>${m}<path d="M12 9l8-4 8 4-8 3Z" fill="#1864ab" stroke="#2b1d0e" stroke-width="1.4" stroke-linejoin="round"/></svg>`}
+
+
+}
+</script>
+</body>
+</html>
