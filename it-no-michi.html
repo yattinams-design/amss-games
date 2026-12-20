@@ -234,23 +234,25 @@ const M=[
  {a:'<a href="ouyou-renshu.html">',g:'D',k:'ouyou-renshu',t:'応用情報 れんしゅう帳',s:'待ち行列・稼働率・サブネット設計・攻撃と 対策・EVM',c:'#5f3dc4'},
  {a:'<a href="ouyou-gogo.html">',g:'D',k:'gogo-renshu',t:'応用情報 午後 れんしゅう',s:'事例を 読んで 記述で 答える：セキュリティ・NW・DB・PM・SM',c:'#7048e8'},
  {a:'<a href="ouyou-gogo2.html">',g:'D',k:'gogo2-renshu',t:'応用情報 午後 れんしゅう２',s:'選択分野：経営戦略・アーキテクチャ・プログラミング・組込み・監査',c:'#9c36b5'},
+ {a:'<a href="koudo-tobira.html">',g:'F',k:'koudo-renshu',t:'高度試験の とびら',s:'ネットワーク・データベース・セキュリティの 専門家への 入口',c:'#087f5b'},
  {a:'<a href="joshisu-no-ichinichi.html">',g:'E',k:'joshisu-ichinichi',t:'情シスの 一日',s:'問い合わせ・アカウント・ライセンス・バックアップ・お知らせ',c:'#5f7d2b'},
  {a:'<a href="genba-kimari.html">',g:'E',k:'genba-kimari',t:'システム現場の きまり帳',s:'工程・見積もり・報連相・本番の 作法・障害対応',c:'#c2410c'}];
-const GH={A:['まず ここから','パソコン・ネットの しくみと ITの ことば'],B:['ITパスポート・セキュマネ','IT の 入門資格。社会人の 基本'],C:['基本情報','技術者の 入口。科目A（知識）と 科目B（プログラム・セキュリティ）'],D:['応用情報','午前（知識）と 午後（事例を 読んで 書く）'],E:['仕事の 現場','情シスと 開発・運用の きまり']};
+const GH={A:['まず ここから','パソコン・ネットの しくみと ITの ことば'],B:['ITパスポート・セキュマネ','IT の 入門資格。社会人の 基本'],C:['基本情報','技術者の 入口。科目A（知識）と 科目B（プログラム・セキュリティ）'],D:['応用情報','午前（知識）と 午後（事例を 読んで 書く）'],F:['高度試験','専門家への 入口（ネスペ・デスペ・支援士）'],E:['仕事の 現場','情シスと 開発・運用の きまり']};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 function prog(m){const s=rd(m.k+'-stars')||{};let n=0;for(let i=0;i<5;i++)n+=Math.min(3,s[i]||0);const cl=[0,1,2,3,4].filter(i=>(s[i]||0)>0).length;return {n,max:15,lab:`★ ${n} / 15`,done:cl===5}}
 function mas(){return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="20" rx="3" fill="#dbe4ff" stroke="#1c2638" stroke-width="1.8"/><path d="M14 33h12M20 27v6" stroke="#1c2638" stroke-width="2.4" stroke-linecap="round"/><path d="M10 21l5-6 4 4 6-7 5 3" stroke="#3b5bdb" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="15" r="2.4" fill="#fab005"/></svg>`}
 function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>p.done).length;
  document.getElementById('total').textContent=`✓ ${dn} / ${M.length}`;
- app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?`${M.length}つ ぜんぶ クリア！ パソコンの しくみから 資格の 土台まで、ひととおり そろったね。`:dn?`${dn}つ クリア！ つぎへ 進もう。`:'「ITの みち」へ ようこそ！ パソコンと ネットの しくみ → ITの ことば → ITパスポート・セキュマネ（＋すきま帳）→ 基本情報（科目A・B）→ 応用情報（午前・午後）→ 情シスの 仕事 → 現場の きまり と、12の ゲームで 少しずつ 進もう。'}</p></div>
+ app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?`${M.length}つ ぜんぶ クリア！ パソコンの しくみから 資格の 土台まで、ひととおり そろったね。`:dn?`${dn}つ クリア！ つぎへ 進もう。`:'「ITの みち」へ ようこそ！ パソコンと ネットの しくみ → ITの ことば → ITパスポート・セキュマネ（＋すきま帳）→ 基本情報（科目A・B）→ 応用情報（午前・午後）→ 高度試験の とびら → 情シスの 仕事 → 現場の きまり と、13の ゲームで 少しずつ 進もう。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `${i===0||M[i-1].g!==m.g?`<li class="gh"><b>${GH[m.g][0]}</b><small>${GH[m.g][1]}</small></li>`:''}<li class="${p.done?'done':''}${i===nx?' next':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${p.lab}</span></a></li>`}).join('')}</ol>
  <p class="sum">✓ は、5つの ステージを ぜんぶ 1回 クリアした しるし</p>
  <div class="tools"><b>べんりな 道具</b><a href="it-yougo-card.html">🃏 IT用語 おぼえカード<small>試験に よく 出る 用語を 毎日 少しずつ</small></a><a href="shikaku-nigate.html">🎯 資格 にがて ナビ<small>にがてな ステージ・模擬テストへ すぐ 行ける</small></a></div>
  <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
- <li>パソコンとネットワークの基本から、IPA の ITパスポート試験・情報セキュリティマネジメント試験・基本情報技術者試験・応用情報技術者試験の出題分野を参考にした練習まで、順に進む12本の連作です。小学校高学年〜大人向け。② は IT の ことばを 身近な たとえで、⑪ は 情シス（情報システム部門）の 日々の 仕事を、⑫ は 開発・運用の 現場の きまりを、その理由と いっしょに 学びます。仕事で 情報システムに 関わり始めた方は、② → ⑪ → ⑫ から始めても大丈夫です。</li>
+ <li>パソコンとネットワークの基本から、IPA の ITパスポート試験・情報セキュリティマネジメント試験・基本情報技術者試験・応用情報技術者試験の出題分野を参考にした練習まで、順に進む13本の連作です。小学校高学年〜大人向け。② は IT の ことばを 身近な たとえで、⑫ は 情シス（情報システム部門）の 日々の 仕事を、⑬ は 開発・運用の 現場の きまりを、その理由と いっしょに 学びます。仕事で 情報システムに 関わり始めた方は、② → ⑫ → ⑬ から始めても大丈夫です。</li>
  <li>④ 資格の すきま帳は、③⑤〜⑩ で 少なかった 分野（会計・品質、企画と 標準、新しい ビジネス・生成AI、画像と 音、確率と 統計）を まとめた ものです。</li>
- <li>③〜⑩ は独自の練習問題で、IPA の公式アプリではありません。過去問題を写したものでもありません。受験の前には、IPA が公開している試験要綱・シラバス・公開問題で最新の範囲を確かめてください。</li>
+ <li>⑪ 高度試験の とびらは、ネットワークスペシャリスト・データベーススペシャリスト・情報処理安全確保支援士の 入口です。本番は 午後の 記述が 中心で、ここより ずっと 深い 内容です。</li>
+ <li>③〜⑪ は独自の練習問題で、IPA の公式アプリではありません。過去問題を写したものでもありません。受験の前には、IPA が公開している試験要綱・シラバス・公開問題で最新の範囲を確かめてください。</li>
  <li>単位をそろえる（MB と Mb、GB と MB）、手で追う（2進数・擬似コード）、分けて しぼる（切り分け）など、ほかのシリーズで練習した考え方がそのまま使われます。</li>
  <li>プログラムの考え方そのものは、<a href="programming-no-kangaekata.html">プログラミングの 考え方</a>（ロボの てじゅん → 関数 → オブジェクト）で練習できます。</li>
  <li>進み具合は、この端末の中の各ゲームの記録から読み取って表示しています。どこにも送られません。</li></ul></details>`}
