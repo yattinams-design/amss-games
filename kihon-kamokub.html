@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基本情報 科目B れんしゅう</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0f6fc,#0b1219);--card:light-dark(#ffffff,#141e29);--ink:light-dark(#122a40,#dde9f5);--mute:light-dark(#4e6880,#a2b9cf);--line:light-dark(#d0e2f2,#26384a);--c1:#0b7285;--c2:#104a80;--ha:light-dark(#a5d8ff,#1d4268);--hb:light-dark(#ffe066,#7a6210);--t1:light-dark(#ebf3fb,#172432);--t2:light-dark(#d5e7f7,#1e3045);--sun:#ffc83d;--ng:#e03131;--blue:#1c7ed6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+rt{font-size:.5em}
+.top{background:var(--c1);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:12px}
+.top svg{width:42px;height:42px;flex:none}
+.top h1{margin:0;font-size:clamp(22px,5vw,30px);font-weight:900;flex:1;letter-spacing:.04em}
+.pill{background:#fff;color:var(--c2);border-radius:99px;padding:2px 12px;font-weight:900}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 24px}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.hero>svg{width:70px;flex:none}
+.hero p{margin:0;font-weight:700;font-size:17px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.lvb{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 var(--ink);min-height:64px}
+.lvb b{font-size:18px}.lvb small{color:var(--mute);font-weight:700}
+.lvb .gr{display:inline-block;font-size:12px;font-weight:900;background:var(--t2);color:var(--c2);border-radius:8px;padding:0 8px;margin-bottom:2px;align-self:flex-start}
+.lvb .st{color:var(--sun);-webkit-text-stroke:.6px #7a5600;font-size:18px}
+.lvb.why{background:light-dark(#fff9db,#2e2a12)}
+details.home{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+details.home summary{font-weight:900;cursor:pointer}
+details.home li{margin:6px 0;font-size:15px}
+.btn,.go{border:2px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:700;background:var(--card);min-height:46px;box-shadow:0 3px 0 var(--ink)}
+.go{background:var(--c1);color:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2);font-weight:900}
+.btn:active:not(:disabled),.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qhead b{flex:1;font-size:17px}
+.q{font-size:clamp(18px,4.3vw,21px);font-weight:900;margin:0 0 10px;line-height:1.75}
+.figw{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;margin:0 0 10px;text-align:center;overflow-x:auto}
+.fig{display:block;width:100%;max-width:440px;margin:0 auto}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.thin{stroke:var(--mute);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1;fill:none}
+.axis{stroke:var(--ink);stroke-width:1.6;fill:none}
+.curve{stroke:var(--c1);stroke-width:3;fill:none;stroke-linecap:round}
+.curve2{stroke:#e8590c;stroke-width:3;fill:none;stroke-linecap:round}
+.ghost{stroke:var(--mute);stroke-width:2;fill:none;stroke-dasharray:6 4}
+.dash{stroke:#e8590c;stroke-width:2;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--c1);stroke:var(--card);stroke-width:2}
+.pt2{fill:#e8590c;stroke:var(--card);stroke-width:2}
+.shapef{fill:var(--ha);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.plain{fill:var(--t1);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.hl{fill:var(--hb);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.arc{fill:none;stroke:var(--c2);stroke-width:2}
+.arc2{fill:none;stroke:#e8590c;stroke-width:2.5}
+.lab{font:700 15px 'Zen Maru Gothic',sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.lab.sm{font-size:12px}.lab.in{font-size:18px;font-weight:900}
+.lab.o{fill:#c2410c}.lab.p{fill:var(--c2)}.lab.b{fill:var(--blue)}
+.tbl{border-collapse:collapse;margin:4px auto;font-weight:900;font-size:17px}
+.tbl td,.tbl th{border:2px solid var(--line);padding:4px 10px;text-align:center;min-width:44px}
+.tbl th{background:var(--t1)}
+.tbl .d{border:none;color:#c2410c;font-size:14px}
+.tbl .qm{color:var(--c1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+.chips span{border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-weight:900;background:var(--t1)}
+.chips span.g{background:var(--hb)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}
+.slide{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.slide input{width:100%;height:44px;accent-color:var(--c1)}
+.slide p{margin:0;font-weight:900;text-align:center;font-size:18px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 12px}
+.ch button{border:2px solid var(--ink);border-radius:14px;background:var(--card);font-weight:900;font-size:19px;padding:8px;min-height:56px;box-shadow:0 3px 0 var(--ink)}
+.ch button.x{background:light-dark(#fff5f5,#3a1a1a);border-color:var(--ng);box-shadow:none;text-decoration:line-through}
+.ch button.o{background:light-dark(#ebfbee,#1d3322);border-color:#2f9e44}
+.ch.long button{font-size:16px;text-align:left;padding:10px 14px}
+.say{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.say>svg{width:50px;flex:none}
+.say p{margin:0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;flex:1}
+.say.ok p{border-color:#2f9e44}.say.ng p{border-color:var(--ng)}
+.exp{background:var(--card);border:2px solid var(--c1);border-radius:14px;padding:10px 14px 10px 36px;margin:0 0 12px;font-weight:700}
+.exp li{margin:2px 0}
+.helpbox{background:var(--card);border:3px dashed var(--blue);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.helpbox h3{margin:0 0 6px;font-size:18px}
+.helpbox ol{margin:0 0 10px;padding-left:24px;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 8px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.ways button{border:2px solid var(--ink);border-radius:12px;background:var(--card);font-weight:700;padding:8px;min-height:48px}
+.ways button[aria-pressed=true]{background:var(--sun);color:#2b1d0e}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.big{font-size:34px;font-weight:900;color:var(--sun);-webkit-text-stroke:1px #7a5600;margin:4px 0;text-align:center}
+.win{text-align:center;font-size:26px;font-weight:900;color:var(--c1);margin:4px 0 10px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.mute{color:var(--mute)}
+.lv{display:inline-block;border-radius:9px;padding:0 8px;font-size:14px;font-weight:900;white-space:nowrap;background:var(--line)}
+.lv.l1{background:#d0ebff;color:#0b4f8a}.lv.l2{background:#d3f9d8;color:#1b5e20}.lv.l3{background:var(--sun);color:#2b1d0e}
+textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 10px}
+.show>svg:first-child{width:80px;display:block;margin:0 auto}
+.facts{font-weight:700;padding-left:22px}
+.foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
+.amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ch.long{grid-template-columns:1fr}
+.tbl{border-collapse:collapse;margin:4px auto 8px;font-weight:700;background:var(--t1);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{border:2px solid var(--line);padding:6px 10px;text-align:center}
+.tbl th{background:var(--t2);white-space:nowrap}
+.bits{display:flex;gap:6px;justify-content:center;margin:4px 0 8px}
+.bits span{display:grid;gap:2px;text-align:center;font-weight:700}
+.bits small{color:var(--mute);font-size:12px}
+.bits b{width:38px;height:38px;display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;background:var(--t1);font-size:20px}
+.bits b.on{background:var(--c1);color:#fff;border-color:var(--c2)}
+.note{text-align:center;font-weight:700;color:var(--c1);margin:0 0 6px}
+.top h1{font-size:clamp(17px,4.6vw,28px);letter-spacing:0;white-space:nowrap}
+.code{list-style:none;margin:0 auto;padding:0;max-width:520px;display:grid;gap:4px;text-align:left;counter-reset:ln}
+.code li{counter-increment:ln;display:flex;gap:8px;align-items:flex-start;background:var(--t1);border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-size:16px;font-family:ui-monospace,Menlo,Consolas,'Zen Maru Gothic',monospace}
+.code li::before{content:counter(ln);flex:none;background:var(--c1);color:#fff;border-radius:7px;padding:0 7px;font-size:13px;margin-top:2px;font-family:'Zen Maru Gothic',sans-serif}
+.code li.in{margin-left:22px}
+.code{margin-bottom:8px}
+.scen{text-align:left;background:var(--t1);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.85;margin:0 0 10px}
+.scen b.h{display:block;color:var(--c1);margin-bottom:4px}
+.scen u{text-decoration-color:var(--c1);text-decoration-thickness:2px;text-underline-offset:3px}
+.scen .tb{margin:6px 0}
+.scen .cd{font-family:ui-monospace,monospace;font-size:14px;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;white-space:pre;overflow-x:auto;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="top">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="5" width="24" height="30" rx="3" fill="none" stroke="#fff" stroke-width="3"/><path d="M13 12h9M13 18h14M16 24h11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M22 28l3 3 6-7" stroke="#ffd43b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1>基本情報 科目B れんしゅう</h1>
+<span class="pill" id="total">★ 0</span>
+</header>
+<main id="app"><p>読みこみ中…</p></main>
+<footer class="foot"><a class="amss-back" href="https://yattinams-design.github.io/amss-games/">← ゲーム一覧へ</a>
+<details class="fb" id="fb"><summary>感想を送る（テスターの方へ）</summary>
+<p class="fb-n">書いた感想をコピーして、いつもの部屋に貼ってください。<b>お子さんの名前や学校名は書かないでください。</b></p>
+<label for="fb-w">どこで</label><input id="fb-w" readonly>
+<label for="fb-t">感想・気になったところ</label><textarea id="fb-t" rows="4" maxlength="600" placeholder="例：ひきざんで ブロックが消えるのが早くて、子どもが目で追えなかった"></textarea>
+<div class="fb-a"><button type="button" id="fb-c">コピーする</button><span id="fb-m" aria-live="polite"></span></div>
+<textarea id="fb-o" rows="5" readonly hidden aria-label="コピー用の文"></textarea>
+</details></footer>
+<style>
+.fb{margin-top:14px;border:2px dashed light-dark(#c9b99a,#5a4a33);border-radius:14px;padding:8px 14px;font-size:15px}
+.fb summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.fb-n{margin:6px 0}
+.fb label{display:block;font-weight:700;margin-top:6px}
+.fb input,.fb textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;padding:6px 10px;box-sizing:border-box}
+.fb input{opacity:.75}
+.fb-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.fb-a button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+#fb-m{font-weight:700}
+</style>
+<script>
+{const fb=document.getElementById('fb'),w=document.getElementById('fb-w'),t=document.getElementById('fb-t'),o=document.getElementById('fb-o'),m=document.getElementById('fb-m');
+const where=()=>{const h=document.querySelector('#app .qhead b');return document.title+(h?'／'+h.textContent.trim():'／はじめの画面')};
+fb.addEventListener('toggle',()=>{if(fb.open)w.value=where()});
+document.getElementById('fb-c').addEventListener('click',async()=>{const x=t.value.trim();if(!x){m.textContent='感想を書いてから押してね';return}
+ const d=new Date(),txt=`【テスターの声】${where()}\n${d.getMonth()+1}/${d.getDate()}\n${x}`;w.value=where();
+ let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ if(!ok){o.hidden=false;o.value=txt;o.select();try{ok=document.execCommand('copy')}catch(e){}}
+ m.textContent=ok?'コピーしました。部屋に貼ってください':'コピーできませんでした。下の文を長押しでコピーしてください';if(!ok){o.hidden=false;o.value=txt}});}
+</script>
+
+<script>
+{
+const app=document.getElementById('app');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=o=>{const s=new Set();o.ch=shuf(o.ch.filter(c=>c&&c.t!=null&&!s.has(c.t)&&s.add(c.t)));return o};
+const f1=v=>(+v).toFixed(1);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const sg=n=>n<0?'−'+(-n):String(n);
+const pn=n=>n<0?`(−${-n})`:String(n);
+const fr=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?sg(p):(p<0?'−':'')+Math.abs(p)+'/'+q};
+const isInt=x=>Number.isInteger(x);
+const rt=n=>{let k=1,m=n;for(let i=2;i*i<=m;i++)while(m%(i*i)===0){m/=i*i;k*=i}return m===1?String(k):(k===1?'':k)+'√'+m};
+let CID=0;
+/* グラフ（座標平面） */
+function plot(o){const[x0,x1]=o.xr,[y0,y1]=o.yr,u=o.u||Math.min(320/(x1-x0),280/(y1-y0)),ox=24-x0*u,oy=18+y1*u,W=(x1-x0)*u+44,H=(y1-y0)*u+36;
+ const X=x=>ox+x*u,Y=y=>oy-y*u,id='cp'+(++CID),tkx=o.tk||(x1-x0>12?2:1),tky=o.tk||(y1-y0>13?2:1);
+ let s=`<defs><clipPath id="${id}"><rect x="${f1(X(x0))}" y="${f1(Y(y1))}" width="${f1((x1-x0)*u)}" height="${f1((y1-y0)*u)}"/></clipPath></defs>`,g='';
+ if(o.grid!==false){for(let x=Math.ceil(x0);x<=x1;x+=o.gs||1)g+=`M${f1(X(x))} ${f1(Y(y0))}V${f1(Y(y1))}`;for(let y=Math.ceil(y0);y<=y1;y+=o.gs||1)g+=`M${f1(X(x0))} ${f1(Y(y))}H${f1(X(x1))}`;s+=`<path d="${g}" class="grid"/>`}
+ s+=`<path d="M${f1(X(x0))} ${f1(Y(0))}H${f1(X(x1)+6)}M${f1(X(0))} ${f1(Y(y0))}V${f1(Y(y1)-6)}" class="axis"/>`;
+ s+=`<text x="${f1(X(x1)+10)}" y="${f1(Y(0)+5)}" class="lab sm">x</text><text x="${f1(X(0)+10)}" y="${f1(Y(y1)-4)}" class="lab sm">y</text><text x="${f1(X(0)-8)}" y="${f1(Y(0)+15)}" class="lab sm">O</text>`;
+ for(let x=Math.ceil(x0/tkx)*tkx;x<=x1;x+=tkx)if(x)s+=`<text x="${f1(X(x))}" y="${f1(Y(0)+15)}" class="lab sm">${sg(x)}</text>`;
+ for(let y=Math.ceil(y0/tky)*tky;y<=y1;y+=tky)if(y)s+=`<text x="${f1(X(0)-6)}" y="${f1(Y(y)+4)}" class="lab sm" style="text-anchor:end">${sg(y)}</text>`;
+ let c='';for(const f of o.fns||[]){let d='',pen=false;const a=f.from??x0,b=f.to??x1;for(let i=0;i<=160;i++){const x=a+(b-a)*i/160,y=f.f(x);if(!isFinite(y)||y>y1+50||y<y0-50){pen=false;continue}d+=(pen?'L':'M')+f1(X(x))+' '+f1(Y(y));pen=true}c+=`<path d="${d}" class="${f.cls||'curve'}"/>`}
+ for(const sgm of o.segs||[])c+=`<path d="M${f1(X(sgm.a[0]))} ${f1(Y(sgm.a[1]))}L${f1(X(sgm.b[0]))} ${f1(Y(sgm.b[1]))}" class="${sgm.cls||'dash'}"/>`;
+ s+=`<g clip-path="url(#${id})">${c}</g>`;
+ for(const p of o.pts||[])s+=`<circle cx="${f1(X(p.x))}" cy="${f1(Y(p.y))}" r="5.5" class="${p.cls||'pt'}"/>`+(p.lab?`<text x="${f1(X(p.x)+(p.dx??8))}" y="${f1(Y(p.y)+(p.dy??-8))}" class="lab sm ${p.lc||''}" style="text-anchor:${p.a||'start'}">${p.lab}</text>`:'');
+ for(const t of o.txt||[])s+=`<text x="${f1(X(t.x)+(t.dx||0))}" y="${f1(Y(t.y)+(t.dy||0))}" class="lab ${t.cls||''}" style="text-anchor:${t.a||'middle'}">${t.t}</text>`;
+ return `<svg class="fig" viewBox="0 0 ${f1(W)} ${f1(H)}" style="max-width:${Math.round(Math.min(440,W*1.25,W*380/H))}px" role="img" aria-label="${o.aria||'グラフ'}">${s}</svg>`}
+/* 角の しるし：点Pで、Aの向きとBの向きの あいだ */
+function arcAt(P,A,B,lab,o={}){const r=o.r||22,t1=Math.atan2(A[1]-P[1],A[0]-P[0]),t2=Math.atan2(B[1]-P[1],B[0]-P[0]);let a=t1,d=t2-t1;while(d<0)d+=2*Math.PI;if(d>Math.PI){a=t2;d=2*Math.PI-d}
+ const e=a+d,pt=t=>`${f1(P[0]+r*Math.cos(t))} ${f1(P[1]+r*Math.sin(t))}`,m=a+d/2,L=o.L||r+16;
+ return `<path d="M${pt(a)}A${r} ${r} 0 0 1 ${pt(e)}" class="${o.cls||'arc'}"/>`+(lab?`<text x="${f1(P[0]+L*Math.cos(m))}" y="${f1(P[1]+L*Math.sin(m)+5)}" class="lab ${o.lc||''}">${lab}</text>`:'')}
+const tx=(x,y,t,c='',a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" class="lab ${c}" style="text-anchor:${a}">${t}</text>`;
+const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'?`<${c.h?'th':'td'} class="${c.c||''}">${c.t}</${c.h?'th':'td'}>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+
+const RUBY={};const rb=s=>String(s);
+const CFG={key:'kamokub-renshu',helpT:'ペン先生と いっしょに',clear:'プログラムが 読める！ 科目B、こわくない！',
+ hero:'ペン先生です。今日は 基本情報の「科目B」の 練習。<br><b>科目Bは、短い プログラム（擬似言語）を 読んで 動きを 答える 問題と、セキュリティの 事例問題</b>。コツは、頭の 中で 想像せず、変数の 値を 1行ずつ 紙に 書いて たどる こと。<br><small>※ IPA の 公式アプリでは ありません。問題は すべて オリジナルで、過去問題を 写した ものでは ありません。</small>',
+ ways:['なんとなく','頭の 中で たどった','変数の 値を 書いて たどった','なぜ その 答えか 説明できる'],
+ seen:['見たよ！ トレース ばっちり！','見たよ！ プログラムが 読めたね！','見たよ！ 本番も 落ち着いて'],
+ home:['IPA の 基本情報技術者試験の「科目B」の 出題分野を 参考に、オリジナルの 問題を 解く ゲームです。IPA の 公式アプリでは なく、過去問題を 写した ものでも ありません。プログラムの 書き方は 試験の 擬似言語に 似せた ものですが、細かい 記法は 同じでは ありません。',
+  '① 代入と 条件 ② くり返し ③ 配列・探索・整列 ④ 関数・再帰・データ構造 ⑤ 情報セキュリティ の 5つの ステージが あります。①〜④ は 遊ぶ たびに 配列や 数値が 変わるので、答えを 覚えても 解けません。たどる 力が つきます。',
+  'おすすめの 解き方：変数ごとに 列を 作った 表を 書き、1行 実行する たびに 値を 書き足します（トレース表）。くり返しは「何回目か」も 書きます。',
+  '用語や 計算は「基本情報 れんしゅう帳」で 練習できます。受験の 前には、IPA が 公開して いる 試験要綱・擬似言語の 記述形式・サンプル問題で 最新の 形式を 確かめて ください。',
+  '「わからない」を押すと ヒントが 少しずつ 出ます。記録は この端末の中だけに保存されます。']};
+function mas(t){const m=t==='ok'?'<path d="M17 29q3 3 6 0" stroke="#2b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>':t==='ng'?'<path d="M17 31q3-3 6 0" stroke="#2b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M17 30h6" stroke="#2b1d0e" stroke-width="2" stroke-linecap="round"/>';
+ return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 22q0-16 12-16t12 16q0 14-12 14T8 22Z" fill="#343a40" stroke="#2b1d0e" stroke-width="2"/><path d="M12 24q0-10 8-10t8 10q0 9-8 10t-8-10Z" fill="#fff"/><circle cx="16.5" cy="20" r="3.2" fill="none" stroke="#1864ab" stroke-width="1.4"/><circle cx="23.5" cy="20" r="3.2" fill="none" stroke="#1864ab" stroke-width="1.4"/><circle cx="16.5" cy="20" r="1.6" fill="#2b1d0e"/><circle cx="23.5" cy="20" r="1.6" fill="#2b1d0e"/><path d="M18 23.5l2 2.5 2-2.5Z" fill="#fab005"/>${m}<path d="M12 9l8-4 8 4-8 3Z" fill="#1864ab" stroke="#2b1d0e" stroke-width="1.4" stroke-linejoin="round"/></svg>`}
+function figHTML(q){let h='';if(q.sc)h+=`<div class="scen">${q.sc}</div>`;if(q.note)h+=`<p class="note">${q.note}</p>`;return h}
+function slider(){return null}
+const nf=n=>String(Math.round(n*1000)/1000);
+function opts(ok,ws){const seen=new Set([ok]),out=[{t:ok,ok:1}];for(const [t,why] of ws){if(seen.has(t))continue;seen.add(t);out.push({t,why});if(out.length>=4)break}return out}
+const ln=t=>[...t].length;
+const kj=t=>`${t}（${ln(t)}字）`;
+const Q=(g,sc,q,ok,ws,st,exp,note)=>mk({g,sc,q,note:note||'',long:true,ch:opts(ok,ws),steps:st,exp});
+function K(g,sc,q,lim,ok,ws,st,exp){if(ln(ok)>lim)throw new Error('ok too long '+ok);
+ return Q(g,sc,`${q}（${lim}字以内）`,kj(ok),ws.map(([t,why])=>[kj(t),ln(t)>lim?`${lim}字を 超えて いる（${ln(t)}字）。中身が 正しくても、字数オーバーは 点に ならない`:why]),st,exp,'まず 自分なら 何と 書くか 考えてから えらぼう')}
+const TB=(head,rows)=>`<table class="tbl tb"><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+const C=s=>`<div class="cd">${s}</div>`;
+const A=a=>`{${a.join(', ')}}`;
+function Qn(g,sc,q,ok,ws,st,exp){const f=[[ok+1,'1つ ずれて いる。くり返しの 回数や 境目を 確かめよう'],[ok-1,'1つ ずれて いる。くり返しの 回数や 境目を 確かめよう'],[ok+2,'もう一度 1行ずつ たどろう'],[ok*2+1,'もう一度 1行ずつ たどろう']];
+ return Q(g,sc,q,String(ok),[...ws,...f].filter(([t])=>String(t)!==String(ok)).map(([t,w])=>[String(t),w]),st,exp)}
+const dist=(n,lo,hi)=>shuf([...Array(hi-lo+1).keys()].map(i=>i+lo)).slice(0,n);
+const H=t=>`<b class="h">${t}</b>`;
+
+/* ① 代入と条件 */
+const S1={
+ swap(){const p=R(2,9);let q=R(2,9);while(q===p)q=R(2,9);const sc=H('値の 入れかえ')+C(`整数型: a ← ${p}, b ← ${q}, t
+t ← a
+a ← b
+b ← t
+a ← a − b`);
+  return Qn('cond',sc,'最後の a の値は？',q-p,[[p-q,'引き算の 順番が 逆。最後の 行では a は もう 入れかわって いる'],[q,'最後の 行（a ← a − b）を 実行して いない'],[p,'入れかえの 後の 値で 計算しよう']],['t に a の 値を 預けて から 入れかえる',`入れかえ後：a ＝ ${q}、b ＝ ${p}`],[`a ← ${q} − ${p} ＝ ${q-p}`,'t（作業用の 変数）が ないと、a の 値が 消えて しまう'])},
+ grade(){const s=pick([59,60,79,80,R(30,100),R(30,100)]),ok=s>=80?'"A"':s>=60?'"B"':'"C"',sc=H('点数の 判定')+C(`整数型: s ← ${s}
+文字列型: 結果
+if (s ≧ 80)
+  結果 ← "A"
+elseif (s ≧ 60)
+  結果 ← "B"
+else
+  結果 ← "C"
+endif`);
+  return Q('cond',sc,'結果 に入る値は？',ok,[['"A"','s ≧ 80 は '+(s>=80?'真':'偽')],['"B"','上から 順に 調べ、最初に 真に なった ところ だけ 実行'],['"C"','どれも 偽の ときだけ else'],['"A" と "B" の両方','if 〜 elseif は 1つ だけ 実行される']],['≧ は「以上」（その 数を ふくむ）','上から 順に、最初に 真に なった ところ'],[`s ＝ ${s}：${s>=80?'s ≧ 80 が 真 → "A"':s>=60?'s ≧ 80 は 偽、s ≧ 60 が 真 → "B"':'どちらも 偽 → "C"'}`,'境目（59・60・79・80）で まちがえやすい'])},
+ logic(){const cond=(x,y,z)=>(x>3&&y<5)||z===0;let T=null;const F=[];while(!T||F.length<3){const v=[R(0,7),R(0,7),R(0,3)];if(cond(...v)){if(!T)T=v}else if(F.length<3&&!F.some(f=>f+''===v+''))F.push(v)}
+  const fmt=v=>`x ＝ ${v[0]}、y ＝ ${v[1]}、z ＝ ${v[2]}`,why=v=>`x ＞ 3 は ${v[0]>3?'真':'偽'}、y ＜ 5 は ${v[1]<5?'真':'偽'}、z ＝ 0 は ${v[2]===0?'真':'偽'}。（真 and 真）か z ＝ 0 が 必要`,sc=H('条件の 組み合わせ')+C(`if ((x ＞ 3) and (y ＜ 5)) or (z ＝ 0)
+  "OK" を出力する
+endif`);
+  return Q('cond',sc,'"OK" が出力される組み合わせは？',fmt(T),F.map(v=>[fmt(v),why(v)]),['and：両方 真で 真','or：どちらか 真で 真'],[why(T).replace('。（真 and 真）か z ＝ 0 が 必要','')+' → 真','かっこの 中から 先に 判定する'])},
+ divmod(){const y=R(3,9),x=R(20,99),q=Math.floor(x/y),r=x%y,sc=H('商と 余り')+C(`整数型: x ← ${x}, y ← ${y}
+整数型: q ← x ÷ y   /* 商（小数点以下は 切り捨て） */
+整数型: r ← x mod y  /* 余り */
+r × 10 ＋ q を出力する`);
+  return Qn('cond',sc,'出力される値は？',r*10+q,[[q*10+r,'q と r が 逆'],[r+q,'r × 10 を 忘れて いる'],[(r+1)*10+q,'余りを 確かめよう']],[`${x} ÷ ${y} ＝ ${q} 余り ${r}`,'mod は 余りを 求める 演算'],[`${r} × 10 ＋ ${q} ＝ ${r*10+q}`,'mod は「偶数か」「何で 割り切れるか」の 判定に よく 使う'])},
+ max3(){const sc=H('3つの 中で いちばん 大きい 値')+C(`max ← a
+if (b ＞ max)
+  max ← b
+endif
+if (［ ア ］)
+  max ← c
+endif
+max を出力する`);
+  return Q('cond',sc,'a, b, c のうち最大の値を出力するとき、［ア］に入るものは？','c ＞ max',[['c ＞ a','b の ほうが 大きい とき、c が b より 小さくても max に なって しまう'],['c ＜ max','小さい ときに 入れかえる ことに なる'],['max ＞ b','c と 比べて いない']],['max には「ここまでで いちばん 大きい 値」が 入って いる','c と 比べる 相手は？'],['これまでの 最大（max）と 比べる','a=1, b=5, c=3 で ためすと c ＞ a は まちがい と わかる'])}
+};
+/* ② くり返し */
+const S2={
+ sum(){const n=R(10,20),k=pick([2,3]);let s=0;for(let i=1;i<=n;i+=k)s+=i;const all=n*(n+1)/2,cnt=Math.ceil(n/k),sc=H('飛ばしながら 足す')+C(`整数型: s ← 0
+for (i を 1 から ${n} まで ${k} ずつ 増やす)
+  s ← s ＋ i
+endfor
+s を出力する`);
+  return Qn('loop',sc,'出力される値は？',s,[[all,`1 から ${n} まで 全部 足して いる。${k} ずつ 増える`],[cnt,'くり返した 回数に なって いる'],[s+n,`i が ${n} を 超えたら 終わる`]],[`i は 1, ${1+k}, ${1+2*k}, … と 増える`,`${n} 以下の 間だけ くり返す`],[`${Array.from({length:cnt},(_,j)=>1+j*k).join(' ＋ ')} ＝ ${s}`,'i の 値を 先に 全部 書き出すと 速い'])},
+ half(){const N=R(20,200);let x=N,c=0;while(x>1){x=Math.floor(x/2);c++}const sc=H('半分に して いく')+C(`整数型: x ← ${N}, c ← 0
+while (x ＞ 1)
+  x ← x ÷ 2   /* 小数点以下は 切り捨て */
+  c ← c ＋ 1
+endwhile
+c を出力する`);
+  return Qn('loop',sc,'出力される値は？',c,[[Math.floor(N/2),'それは 1回目の x の 値'],[c+1,'x ＝ 1 に なったら 条件が 偽で 終わる']],['x の 値を 順に 書く',`${N} → ${Math.floor(N/2)} → …`],[(()=>{let v=N,a=[v];while(v>1){v=Math.floor(v/2);a.push(v)}return a.join(' → ')})()+` で ${c}回`,'半分に する 回数 ≒ log₂ N（二分探索の 回数と 同じ 考え方）'])},
+ nest(){const n=R(4,8),ok=n*(n+1)/2,sc=H('二重の くり返し')+C(`整数型: c ← 0
+for (i を 1 から ${n} まで 1 ずつ 増やす)
+  for (j を i から ${n} まで 1 ずつ 増やす)
+    c ← c ＋ 1
+  endfor
+endfor
+c を出力する`);
+  return Qn('loop',sc,'出力される値は？',ok,[[n*n,'内側は j ＝ i から。毎回 '+n+'回 では ない'],[n*(n-1)/2,'j ＝ i の ときも 1回 数える']],['i ＝ 1 の とき 内側は 何回？',`i ＝ 1：${n}回、i ＝ 2：${n-1}回、…`],[`${Array.from({length:n},(_,j)=>n-j).join(' ＋ ')} ＝ ${ok}`,'1 から n までの 和 ＝ n(n＋1)÷2'])},
+ digit(){const N=R(100,9999),ds=String(N).split('').map(Number),s=ds.reduce((a,b)=>a+b,0),sc=H('各けたの 和')+C(`整数型: n ← ${N}, s ← 0
+while (n ＞ 0)
+  s ← s ＋ (n mod 10)
+  n ← n ÷ 10   /* 小数点以下は 切り捨て */
+endwhile
+s を出力する`);
+  return Qn('loop',sc,'出力される値は？',s,[[ds.length,'それは けたの 数'],[N%10,'1回目 だけで 止めて いる'],[s-ds[0],'最後の けた（いちばん 上）まで 足そう']],['n mod 10 は 1の位','n ÷ 10 で 1けた 右に ずれる'],[`${[...ds].reverse().join(' ＋ ')} ＝ ${s}`,'mod 10 と ÷ 10 の 組み合わせは よく 出る'])},
+ even(){const a=dist(6,1,30),c=a.filter(x=>x%2===0).length,sc=H('偶数を 数える')+C(`整数型の配列: a ← ${A(a)}
+整数型: c ← 0
+for (i を 1 から aの要素数 まで 1 ずつ 増やす)
+  if (［ ア ］)
+    c ← c ＋ 1
+  endif
+endfor
+c を出力する`)+`配列 a の中の偶数の個数（この例では ${c}）を出力したい。`;
+  return Q('loop',sc,'［ア］に入るものは？','a[i] mod 2 ＝ 0',[['i mod 2 ＝ 0','それは「偶数番目」を 数えて いる。値では なく 位置'],['a[i] mod 2 ＝ 1','奇数を 数えて しまう'],['a[i] ÷ 2 ＝ 0','÷ は 商。余りを 見るのは mod']],['調べたいのは 位置（i）？ 値（a[i]）？','偶数 ＝ 2で 割った 余りが 0'],['a[i] が 値、i は 何番目か','i と a[i] の 取りちがえは、科目Bで いちばん 多い まちがい'])}
+};
+/* ③ 配列・探索・整列 */
+const S3={
+ maxi(){const a=dist(6,1,50),m=a.indexOf(Math.max(...a))+1,mi=a.indexOf(Math.min(...a))+1,sc=H('いちばん 大きい 値の 位置')+C(`整数型の配列: a ← ${A(a)}
+整数型: m ← 1
+for (i を 2 から aの要素数 まで 1 ずつ 増やす)
+  if (a[i] ＞ a[m])
+    m ← i
+  endif
+endfor
+m を出力する`)+'<small>配列の 番号は 1 から 始まる。</small>';
+  return Qn('arr',sc,'出力される値は？',m,[[Math.max(...a),'m に 入るのは 値では なく 位置（番号）'],[mi,'それは いちばん 小さい 値の 位置'],[m-1,'番号は 1 から 数える']],['m は「いちばん 大きい 値の 番号」','a[m] が 今の 最大値'],[`最大値 ${Math.max(...a)} は ${m}番目`,'値（a[m]）と 位置（m）を 区別する'])},
+ bubble(){let a,b;do{a=dist(5,1,9);b=[...a];for(let i=0;i<4;i++)if(b[i]>b[i+1])[b[i],b[i+1]]=[b[i+1],b[i]]}while(A(b)===A(a)||A(b)===A([...a].sort((x,y)=>x-y)));const srt=[...a].sort((x,y)=>x-y),c3=[...a];for(let i=0;i<3;i++)if(c3[i]>c3[i+1])[c3[i],c3[i+1]]=[c3[i+1],c3[i]];
+  const sc=H('となり 同士を 比べて 入れかえる')+C(`整数型の配列: a ← ${A(a)}
+for (i を 1 から aの要素数 − 1 まで 1 ずつ 増やす)
+  if (a[i] ＞ a[i ＋ 1])
+    a[i] と a[i ＋ 1] の値を入れかえる
+  endif
+endfor`);
+  return Q('arr',sc,'実行後の配列 a は？',A(b),[[A(srt),'1回 通した だけでは、全部は 並ばない ことが 多い。たしかなのは 最大値が 最後に 来る こと'],[A(c3),'最後の 比べ（4番目と 5番目）も 行う'],[A(a),'入れかえを 行って いない'],[A([...b].reverse()),'大きい ほうを 後ろに 送る']],['1番目と 2番目、2番目と 3番目、…と 順に 比べる','入れかえた 後の 配列で 次を 比べる'],[`→ ${A(b)}`,'バブルソートの 1回目：最大値が いちばん 後ろへ'])},
+ lin(){const a=dist(8,10,60),p=R(2,8),t=a[p-1],sc=H('先頭から 順に 探す')+C(`整数型の配列: a ← ${A(a)}
+整数型: c ← 0
+for (i を 1 から aの要素数 まで 1 ずつ 増やす)
+  c ← c ＋ 1
+  if (a[i] ＝ ${t})
+    c を出力して 終了する
+  endif
+endfor`);
+  return Qn('arr',sc,'出力される値は？',p,[[8,'見つかったら そこで 終わる'],[t,'c は 比べた 回数。値では ない']],[`${t} は 何番目？`,'見つかった ところで 終了'],[`${t} は ${p}番目 → ${p}回 比べる`,'線形探索の 比較回数：最大 n回、平均 約 n÷2回'])},
+ bin(){const a=dist(7,1,60).sort((x,y)=>x-y),ti=R(0,6),t=a[ti];let lo=1,hi=7,c=0,tr=[];while(lo<=hi){const m=Math.floor((lo+hi)/2);c++;tr.push(`${m}番目（${a[m-1]}）`);if(a[m-1]===t)break;if(a[m-1]<t)lo=m+1;else hi=m-1}
+  const sc=H('二分探索')+C(`整数型の配列: a ← ${A(a)}  /* 小さい順 */
+整数型: lo ← 1, hi ← aの要素数, c ← 0
+while (lo ≦ hi)
+  整数型: m ← (lo ＋ hi) ÷ 2   /* 切り捨て */
+  c ← c ＋ 1
+  if (a[m] ＝ ${t})
+    c を出力して 終了する
+  elseif (a[m] ＜ ${t})
+    lo ← m ＋ 1
+  else
+    hi ← m − 1
+  endif
+endwhile`);
+  return Qn('arr',sc,'出力される値は？',c,[[ti+1,`それは ${t} の 位置。c は 比べた 回数`],[7,'半分ずつ 捨てるので 全部は 比べない']],['最初の m ＝（1 ＋ 7）÷ 2 ＝ 4','真ん中より 大きいか 小さいかで 半分を 捨てる'],[`比べた 順：${tr.join(' → ')} で ${c}回`,'7個なら 最大 3回'])},
+ rev(){const a=dist(6,1,9),sc=H('配列を 逆順に する')+C(`整数型の配列: a ← ${A(a)}
+for (i を 1 から ［ ア ］ まで 1 ずつ 増やす)
+  a[i] と a[aの要素数 − i ＋ 1] の値を入れかえる
+endfor`)+`実行後に a を ${A([...a].reverse())} に したい。`;
+  return Q('arr',sc,'［ア］に入るものは？','aの要素数 ÷ 2',[['aの要素数','後半で もう一度 入れかわり、元に 戻って しまう'],['aの要素数 − 1','半分を 過ぎて 入れかえるので 元に 戻る 部分が 出る'],['1','1組しか 入れかわらない']],['i ＝ 1 なら 1番目と 6番目','何組 入れかえれば いい？'],['6個なら 1↔6、2↔5、3↔4 の 3組 ＝ 要素数 ÷ 2','回しすぎると 入れかえが 2回 起きて 元どおり'])}
+};
+/* ④ 関数・再帰・データ構造 */
+const S4={
+ rec(){if(R(0,1)){const n=R(4,9),ok=n*(n+1)/2,sc=H('自分を 呼ぶ 関数')+C(`○整数型: f(整数型: n)
+  if (n ≦ 1)
+    return 1
+  endif
+  return n ＋ f(n − 1)`);
+   return Qn('fn',sc,`f(${n}) の戻り値は？`,ok,[[[1,1,2,6,24,120,720,5040,40320,362880][n],'かけ算では なく 足し算'],[ok-n,`それは f(${n-1})`]],[`f(${n}) ＝ ${n} ＋ f(${n-1})`,'f(1) ＝ 1 で 止まる'],[`${Array.from({length:n},(_,i)=>n-i).join(' ＋ ')} ＝ ${ok}`,'止まる 条件（n ≦ 1）が ないと 終わらない'])}
+  const n=R(5,9),fb=[0,1,1,2,3,5,8,13,21,34],sc=H('2回 呼ぶ 関数')+C(`○整数型: g(整数型: n)
+  if (n ≦ 2)
+    return 1
+  endif
+  return g(n − 1) ＋ g(n − 2)`);
+  return Qn('fn',sc,`g(${n}) の戻り値は？`,fb[n],[[fb[n-1],`それは g(${n-1})`],[fb[n+1]||fb[n]+fb[n-1]+fb[n-2],`それは g(${n+1})`]],['g(1) ＝ 1、g(2) ＝ 1','小さい ほうから 順に 求める'],[`1, 1, 2, 3, 5, … と 前の 2つを 足す → g(${n}) ＝ ${fb[n]}`,'フィボナッチ数。下から 表に 書くと 速い'])},
+ sq(){const v=dist(5,1,9),mode=R(0,1);const ops=[`push(${v[0]})`,`push(${v[1]})`,`push(${v[2]})`,'pop()',`push(${v[3]})`,'pop()',`push(${v[4]})`,'pop()'];
+  const sim=lifo=>{const s=[],o=[];let k=0;for(const op of ops){if(op==='pop()')o.push(lifo?s.pop():s.shift());else s.push(v[k++])}return o.join(', ')};
+  const okS=sim(1),okQ=sim(0),ok=mode?okS:okQ,other=mode?okQ:okS,name=mode?'スタック（後入れ先出し）':'キュー（先入れ先出し）';
+  const sc=H(name)+C(ops.join('\n'))+'push は 入れる、pop は 1つ 取り出して 出力する。';
+  return Q('fn',sc,`${name}で実行したとき、出力される順番は？`,ok,[[other,mode?'それは キューの 順':'それは スタックの 順'],[[v[0],v[1],v[2]].join(', '),'入れた 順に 3つ 並べた だけ'],[ok.split(', ').reverse().join(', '),'出力した 順に 並べよう'],[[v[2],v[3],v[4]].join(', '),'1回ずつ たどろう']],[mode?'最後に 入れた ものから 出る':'最初に 入れた ものから 出る','中身を 書きながら 追う'],[`出力：${ok}`,mode?'スタック：元に 戻す 機能、関数の 呼び出し':'キュー：印刷待ち、受付順の 処理'])},
+ list(){const L='ABCDE'.split(''),ord=(()=>{let o;do{o=shuf([0,1,2,3,4])}while(o.join()==='0,1,2,3,4');return o})(),nx=Array(5).fill(0);for(let i=0;i<4;i++)nx[ord[i]]=ord[i+1]+1;nx[ord[4]]=0;const head=ord[0]+1,ok=ord.map(i=>L[i]).join(' → ');
+  const sc=H('単方向リスト')+TB(['番号','値','次'],L.map((x,i)=>[i+1,x,nx[i]]))+C(`整数型: p ← ${head}   /* 先頭 */
+while (p ≠ 0)
+  値[p] を出力する
+  p ← 次[p]
+endwhile`);
+  return Q('fn',sc,'出力される順番は？',ok,[[L.join(' → '),'表の 上から 順では ない。「次」を たどる'],[[...ord].reverse().map(i=>L[i]).join(' → '),'逆向きに なって いる'],[shuf([...ord]).map(i=>L[i]).join(' → '),'「次」の 番号を 1つずつ たどろう']],[`先頭は ${head}番（${L[head-1]}）`,'「次」の 番号へ 進む。0 で 終わり'],[`${ok}`,'リストは 並び順を「次」で つなぐ。入れる・消すが 楽'])},
+ gcd(){let a,b,g;do{g=R(2,9);a=g*R(2,12);b=g*R(2,12)}while(a===b);const gg=(x,y)=>y?gg(y,x%y):x;const G0=gg(a,b),sc=H('ユークリッドの 互除法')+C(`整数型: a ← ${a}, b ← ${b}, t
+while (b ≠ 0)
+  t ← a mod b
+  a ← b
+  b ← t
+endwhile
+a を出力する`);
+  const tr=[];{let x=a,y=b;while(y){tr.push(`(${x}, ${y})`);[x,y]=[y,x%y]}tr.push(`(${x}, 0)`)}
+  return Qn('fn',sc,'出力される値は？',G0,[[Math.min(a,b),'最後まで くり返そう'],[a*b/G0,'それは 最小公倍数'],[G0*2,'もう一度 たどろう']],['t は a を b で 割った 余り','b が 0 に なったら 終わり'],[`(a, b) ＝ ${tr.join(' → ')} → ${G0}`,'最大公約数を 求める 有名な アルゴリズム'])}
+};
+/* ⑤ 情報セキュリティ */
+const SEC=[
+ ()=>Q('sec',H('事例：取引先を名乗るメール')+'経理担当のAさんに、取引先を名乗って「振込先の口座が変わりました」というメールが届いた。差出人の名前は いつもの担当者だが、メールアドレスが1文字ちがっていた。','Aさんがとるべき行動として最も適切なものは？','メールの返信ではなく、以前から知っている電話番号で取引先に確認する',[['メールに返信して本当か確認する','偽の 相手に 確認する ことに なる'],['急いで新しい口座に振り込む','ビジネスメール詐欺の 典型'],['メールを削除して誰にも言わない','組織で 共有し、ほかの 人の 被害を 防ぐ']],['差出人の アドレスが ちがう','別の 経路で 確かめる'],['ビジネスメール詐欺（BEC）：既知の 連絡先で 確認','上司・情報システム部門にも 報告']),
+ ()=>Q('sec',H('事例：ソフトウェアの更新')+'B社のWebサーバーで使っているソフトウェアに、外部から操作される脆弱性が見つかったと公表された。修正版も公開されている。','B社の対応として最も適切なものは？','影響を確認し、検証したうえで速やかに修正版を適用する',[['攻撃されてから考える','公表後は 攻撃が 急に 増える'],['サーバーのパスワードを変えるだけにする','脆弱性は 残る'],['修正版を検証せずに本番へ入れる','動かなく なる おそれ。検証してから']],['公表 ＝ 攻撃者も 知る','修正版（パッチ）'],['脆弱性管理：情報収集 → 影響確認 → 検証 → 適用','すぐ 適用できない ときは 回避策を']),
+ ()=>Q('sec',H('事例：アクセス権')+'C社では、新しく入った社員に、作業が楽になるように全部のフォルダへの書き込み権限を与えている。','この運用の問題点と改善として最も適切なものは？','業務に必要な範囲だけに権限を絞る（最小権限）',[['全員を管理者にしてもっと楽にする','被害が 広がる'],['権限は問題ないのでパスワードを長くする','問題は 権限の 広さ'],['新人だけフォルダを使えないようにする','業務が できない']],['必要 以上の 権限','誤操作・不正・乗っ取り'],['最小権限の 原則：必要な 分だけ','異動・退職の ときの 見直しも']),
+ ()=>Q('sec',H('事例：メールの誤送信')+'D社の社員が、顧客100人への案内メールを、全員のアドレスが見える「宛先（To）」に入れて送ってしまった。','再発防止策として最も適切なものは？','一斉送信はBCCや配信サービスを使い、送信前に確認する手順を設ける',[['宛先をCCにする','CC も 全員に 見える'],['送信を1日に1回にする','解決に ならない'],['顧客に気にしないよう頼む','漏えいは 漏えい']],['見えては いけない ものは？','BCC'],['BCC：ほかの 受信者に アドレスが 見えない','送信の 一時保留・上長確認も 有効']),
+ ()=>Q('sec',H('事例：拾ったUSBメモリ')+'E社の駐車場に、社名ラベルの貼られたUSBメモリが落ちていた。拾った社員は持ち主を調べようとしている。','最も適切な行動は？','自分のPCに挿さず、情報システム部門に届ける',[['自分のPCに挿して中身を確かめる','マルウェアが 仕込まれて いる おそれ'],['家のPCで確かめる','家の PC も 危ない'],['ごみ箱に捨てる','情報漏えいの おそれ。届け出る']],['わざと 落とす 攻撃が ある','挿すだけで 感染する ことも'],['不審な 媒体は 挿さない・届ける','ソーシャルエンジニアリングの 一種']),
+ ()=>Q('sec',H('事例：ログの確認')+'F社のサーバーで、深夜に普段使われない管理者IDでのログインが記録されていた。担当者は「たまたまだろう」と考えている。','最も適切な対応は？','誰の操作か確認し、不正の可能性があればパスワード変更などの対処を行う',[['たまたまなので放置する','不正アクセスの 兆候'],['ログを削除する','証拠が 消える'],['ログの記録を止める','気づけなく なる']],['いつもと ちがう','兆候を 見のがさない'],['ログは「気づく」ための もの','定期的な 確認と、異常の 通知の しくみ']),
+ ()=>Q('sec',H('事例：パスワードの使い回し')+'G社の社員が、会社のシステムと個人で使う通販サイトで同じパスワードを使っていた。通販サイトからパスワードが漏えいした。','会社のシステムで起こりうることとして最も適切なものは？','漏えいしたIDとパスワードで不正にログインされる',[['会社のPCが故障する','関係ない'],['特に影響はない','使い回して いる ので 危ない'],['通販サイトの注文が止まる','会社の システムの 話']],['同じ パスワード','パスワードリスト攻撃'],['使い回しは 1か所の 漏えいが 全部に 広がる','対策：使い回さない・多要素認証']),
+ ()=>Q('sec',H('事例：バックアップ')+'H社では、ファイルサーバーのバックアップを、同じサーバーの別のフォルダに毎日保存している。','この方法の問題点として最も適切なものは？','サーバーの故障やランサムウェアでバックアップも一緒に失われる',[['毎日は多すぎる','頻度の 問題では ない'],['フォルダ名が長い','関係ない'],['問題はない','同じ 場所は 危ない']],['元の データと 同じ 場所','壊れる ときは 一緒'],['3-2-1：3つの コピー・2種類の 媒体・1つは 別の 場所','戻せるか ときどき 試す']),
+];
+const D={};const draw=(k,pool)=>{if(!D[k]||!D[k].length)D[k]=shuf([...pool.keys()]);return pool[D[k].pop()]};
+const G={
+ cond(){return pick(Object.values(S1))()},loop(){return pick(Object.values(S2))()},arr(){return pick(Object.values(S3))()},fn(){return pick(Object.values(S4))()},
+ sec(){return draw('sec',SEC)()}
+};
+const NOSIM=new Set();
+const all5=o=>shuf(Object.values(o)).map(f=>f());
+const ST=[
+ {t:'代入と 条件',d:'入れかえ・if・and/or・mod',say:'変数の 値を 1行ずつ 書こう',make:()=>all5(S1)},
+ {t:'くり返し',d:'for・while・二重ループ',say:'何回目か も 書いて たどろう',make:()=>all5(S2)},
+ {t:'配列・探索・整列',d:'最大値・線形探索・二分探索・バブルソート',say:'i（位置）と a[i]（値）を 区別',make:()=>all5(S3)},
+ {t:'関数・再帰・データ構造',d:'再帰・スタック・キュー・リスト・互除法',say:'中身を 絵に 描きながら 追おう',make:()=>[...shuf(Object.values(S4)).map(f=>f()),G.fn()]},
+ {t:'情報セキュリティ',d:'事例で 判断する 4択',say:'いちばん 被害が 広がらない 行動は？',make:()=>[0,1,2,3,4].map(()=>G.sec())}
+];
+const WHY=[
+ {q:'なんで プログラムは 頭の 中より「紙に 書いて」たどる ほうが いいの？',ch:[['変数が 増えると 覚えきれず、思いこみで まちがえる から',1],['字の 練習に なる から',0],['試験の 決まり だから',0]],a:'人の 頭が 一度に 覚えて おける ことは 少ない。変数ごとに 列を 作り、1行ずつ 値を 書けば、まちがえた 場所も 後から 見つけられる。'},
+ {q:'なんで 入れかえに 作業用の 変数 t が いるの？',ch:[['a ← b を した 瞬間に、元の a の 値が 消えて しまう から',1],['プログラムが 速く なる から',0],['決まり だから',0]],a:'コップ 2つの 中身を 入れかえるには、空の コップが もう1つ いる。t は その 空の コップ。'},
+ {q:'なんで 二分探索は 速いの？',ch:[['1回 比べる たびに、探す 範囲が 半分に なる から',1],['真ん中から 探すと 運が いい から',0],['配列が 短く なる から',0]],a:'1000個でも 約10回、100万個でも 約20回で 見つかる。ただし 小さい 順に 並んで いる ことが 前提。'},
+ {q:'なんで 再帰の 関数には「止まる 条件」が 必要なの？',ch:[['ないと 自分を 呼び続けて 終わらない から',1],['見た目が きれいに なる から',0],['速く なる から',0]],a:'f(n) が f(n−1) を 呼び、それが f(n−2) を 呼び…。どこかで「ここは すぐ 答えを 返す」が ないと、最後には メモリが あふれる。'},
+ {q:'なんで 科目Bに セキュリティの 事例問題が あるの？',ch:[['技術者は、知識を 実際の 場面で 正しく 使える ことが 求められる から',1],['プログラムが 簡単 だから',0],['用語を 覚える ため だけ',0]],a:'「パスワードリスト攻撃」と 知って いても、使い回しに 気づいて 止められなければ 意味が ない。場面で 判断する 力を 見て いる。'}
+];
+function praiseG(q){return {cond:'条件が 読めて いるね！',loop:'くり返しが 追えて いるね！',arr:'配列 ばっちり！',fn:'データ構造 ばっちり！',sec:'判断 ばっちり！'}[q.g]||''}
+
+/* ---------- きろく ---------- */
+const KEY=CFG.key,WAYS=CFG.ways,SEEN=CFG.seen;
+WHY.forEach(w=>shuf(w.ch));
+let LOG={r:[],q:[],seen:[]};try{const l=JSON.parse(localStorage.getItem(KEY+'-log'));if(l&&l.r)LOG={...LOG,...l}}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(KEY+'-log',JSON.stringify(LOG))}catch(e){}};
+let S={view:'map',st:0,qs:[],i:0,tries:0,help:0,res:null,picked:[],sn:0,moved:false,msg:null,stars:{},why:{},wi:null,wpick:null,refl:null,rmsg:'',praises:[],showR:null,showMsg:''};
+try{S.stars=JSON.parse(localStorage.getItem(KEY+'-stars'))||{}}catch(e){}
+try{S.why=JSON.parse(localStorage.getItem(KEY+'-why'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY+'-stars',JSON.stringify(S.stars));localStorage.setItem(KEY+'-why',JSON.stringify(S.why))}catch(e){}};
+const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const cur=()=>S.qs[S.i];
+
+/* ---------- がめん ---------- */
+function vMap(){const wd=Object.keys(S.why).length;
+ return `<div class="hero">${mas('ok')}<p>${CFG.hero}</p></div>
+ <div class="lvs">${ST.map((s,i)=>`<button class="lvb" data-act="go" data-i="${i}">${s.gr?`<span class="gr">${s.gr}</span>`:''}<b>${i+1}. ${rb(s.t)}</b><small>${rb(s.d)}</small><span class="st">${starStr(S.stars[i]||0)}</span></button>`).join('')}
+ <button class="lvb why" data-act="why"><b>なぜ？の部屋</b><small>どうしてそうなるのかを考える</small><span class="mute" style="font-weight:700">${wd}/${WHY.length}</span></button></div>
+ <div class="acts"><button class="btn" data-act="note">ふりかえりノート</button></div>
+ <details class="home"><summary>使い方・保護者の方へ</summary><ul>${CFG.home.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
+const expBox=lines=>`<div class="exp"><ol>${lines.map(l=>`<li>${rb(l)}</li>`).join('')}</ol></div>`;
+function vPlay(){const st=ST[S.st],q=cur(),n=S.qs.length;let h=`<div class="qhead"><b>${rb(st.t)}　${S.i+1} / ${n}${q.bonus?'（似た問題）':''}</b><button class="btn" data-act="map">マップへ</button></div><p class="q">${rb(q.q)}</p>`;
+ const fig=figHTML(q);if(fig)h+=`<div class="figw" id="fig">${fig}</div>`;
+ const sl=slider(q);if(sl)h+=`<div class="slide"><label for="sn" style="font-weight:700">${sl.lab}</label><input id="sn" type="range" min="0" max="${sl.n-1}" step="1" value="${S.sn}"><p id="snv">${sl.txt(S.sn)}</p></div>`;
+ if(q.ch)h+=`<div class="ch${q.long?' long':''}">${q.ch.map((c,k)=>{const x=S.picked.includes(k),o=S.res&&c.ok;return `<button data-act="ans" data-k="${k}" class="${x?'x':o?'o':''}" ${S.res||x?'disabled':''}>${rb(c.t)}</button>`}).join('')}</div>`;
+ if(S.msg&&!S.res)h+=`<div class="say ${S.msg.t}">${mas(S.msg.t)}<p>${rb(S.msg.x)}</p></div>`;
+ if(!S.res){if(S.help===0)h+=`<div class="tools"><button class="btn" data-act="help">わからない</button></div>`;
+  else{const k=Math.min(S.help,q.steps.length);h+=`<div class="helpbox"><h3>${CFG.helpT}</h3><ol>${q.steps.slice(0,k).map(s=>`<li>${rb(s)}</li>`).join('')}</ol>${k<q.steps.length?'<button class="btn" data-act="helpn">次のヒント</button>':''}</div>`}}
+ if(S.res==='ok')h+=`<div class="say ok">${mas('ok')}<p>正解！ ${rb(S.pr)}</p></div>`+expBox(q.exp);
+ if(S.res==='ng'){h+=`<div class="say ng">${mas('ng')}<p>おしい！ 答えと考え方をいっしょに見よう。${!q.bonus&&!NOSIM.has(q.g)?'<br>そのあと、似た問題でもう1回ためせるよ。':''}</p></div>`+expBox([`答え：${q.ch.find(c=>c.ok).t}`,...q.exp])}
+ if(S.res){h+=`<div class="acts">${S.res==='ng'&&!q.bonus&&!NOSIM.has(q.g)&&!S.qs[S.i+1]?.bonus?'<button class="go" data-act="again">似た問題でもう1回</button>':''}<button class="${S.res==='ok'?'go':'btn'}" data-act="next">${S.i+1<n?'次へ':'おわり'}</button></div>`}
+ return h}
+function vDone(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>${rb(st.t)}</b><button class="btn" data-act="map">マップへ</button></div><p class="win">${CFG.clear}</p><div class="big">${starStr(R2.stars)}</div>
+ <div class="say ok">${mas('ok')}<p>${R2.n}問中 ${R2.ok}問、1回で正解！${R2.grow}</p></div>`;
+ if(S.praises.length)h+=`<div class="card"><h3>今日のよかったところ</h3><ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')}</ul></div>`;
+ h+=`<div class="card"><h3>どうやって考えた？</h3><div class="ways">${WAYS.map((w,i)=>`<button data-act="way" data-w="${i}" aria-pressed="${S.refl===i}" ${S.refl!=null?'disabled':''}>${w}</button>`).join('')}</div>${S.rmsg?`<div class="say" style="margin:10px 0 0">${mas('ok')}<p>${S.rmsg}</p></div>`:''}</div>
+ <div class="acts"><button class="go" data-act="show">だれかに説明する</button>${S.st+1<ST.length?`<button class="go" data-act="go" data-i="${S.st+1}">次：${rb(ST[S.st+1].t)}</button>`:'<button class="go" data-act="why">なぜ？の部屋へ</button>'}<button class="btn" data-act="go" data-i="${S.st}">もう一度</button></div>`;
+ return h}
+function vWhy(){let h=`<div class="qhead"><b>なぜ？の部屋</b><button class="btn" data-act="map">マップへ</button></div><div class="say">${mas('n')}<p>公式を覚えるだけでなく「なぜ？」を言えたら本物。家族や友だちに説明してみよう。</p></div>`;
+ WHY.forEach((w,i)=>{const open=S.wi===i;h+=`<div class="card"><h3>${S.why[i]?'✅ ':''}${rb(w.q)}</h3>`;
+  if(!open)h+=`<button class="btn" data-act="wopen" data-i="${i}">${S.why[i]?'もう一度見る':'考える'}</button>`;
+  else{h+=(w.fig?`<div class="figw">${w.fig()}</div>`:'')+`<div class="ch long">${w.ch.map((c,k)=>`<button data-act="wans" data-k="${k}" class="${S.wpick===k?(c[1]?'o':'x'):''}" ${S.wpick!=null&&w.ch[S.wpick][1]?'disabled':''}>${rb(c[0])}</button>`).join('')}</div>`;
+   if(S.wpick!=null)h+=w.ch[S.wpick][1]?`<div class="say ok">${mas('ok')}<p>${rb(w.a)}<br><b>自分の言葉で、だれかに説明してみよう！</b></p></div>`:`<div class="say ng">${mas('ng')}<p>本当にそうかな？ 図やこれまでの問題を思い出して、もう1つ選んでみよう。</p></div>`}
+  h+='</div>'});
+ return h}
+function vNote(){const rows=ST.map((s,i)=>{const xs=LOG.q.filter(x=>x.st===i);if(!xs.length)return '';const f=xs[0],z=xs[xs.length-1];return `<li><span><b>${i+1}. ${rb(s.t)}</b><br><span class="mute">${f.d}</span> <span class="lv l${f.w}">${WAYS[f.w]}</span> → <span class="mute">${z.d}</span> <span class="lv l${z.w}">${WAYS[z.w]}</span></span></li>`}).join('');
+ const rs=LOG.r.slice(-15).reverse();
+ return `<div class="qhead"><b>ふりかえりノート</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card"><h3>考え方の変化</h3>${rows?`<ul class="rl">${rows}</ul>`:'<p>まだ記録がないよ。</p>'}</div>
+ <div class="card"><h3>なぜ？の部屋</h3><p style="margin:0;font-weight:700">${Object.keys(S.why).length} / ${WHY.length} 考えたよ</p></div>
+ ${LOG.seen.length?`<div class="card"><h3>説明した記録</h3><ul class="rl">${LOG.seen.slice(-10).reverse().map(x=>`<li><span><b>${esc(x.d)}　${rb(esc(x.t))}</b><br>${SEEN[x.r]||''}${x.m?`「${esc(x.m)}」`:''}</span></li>`).join('')}</ul></div>`:''}
+ ${rs.length?`<div class="card"><h3>これまでの記録</h3><ul class="rl">${rs.map(r=>`<li><span>${r.d}　${rb(esc(r.t))}<br><small class="mute">${r.n}問中 ${r.ok}問 1回で正解</small></span><span>${starStr(r.stars)}</span></li>`).join('')}</ul></div>`:''}`}
+function vShow(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>だれかに説明しよう</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card show">${mas('ok')}<p class="win">聞いてほしい！</p><p style="text-align:center;font-weight:900;font-size:20px;margin:0">「${rb(st.t)}」をクリアしたよ ${starStr(R2.stars)}</p>
+ <ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')||'<li>最後までやりきったよ</li>'}</ul>
+ <p style="font-weight:700;margin:0">説明してみよう：${rb(st.say)}</p></div>`;
+ if(S.showR==null)h+=`<div class="card"><h3>聞いた人へ</h3><p>上の「説明してみよう」を聞いてから、ひとこと声をかけて、どれか押してください。</p><label for="show-msg">ひとこと（なくても大丈夫）</label><textarea id="show-msg" rows="2" maxlength="60">${esc(S.showMsg||'')}</textarea><div class="acts">${SEEN.map((x,j)=>`<button class="${j===0?'go':'btn'}" data-act="seen" data-j="${j}">${x}</button>`).join('')}</div></div>`;
+ else h+=`<div class="say ok">${mas('ok')}<p>聞いてもらえたね！「${SEEN[S.showR]}」${S.showMsg?`<br>「${esc(S.showMsg)}」`:''}<br>ノートにも残したよ</p></div><div class="acts"><button class="go" data-act="map">マップへ</button><button class="btn" data-act="note">ふりかえりノート</button></div>`;
+ return h}
+function render(){document.getElementById('total').textContent='★ '+Object.values(S.stars).reduce((a,b)=>a+b,0);
+ app.innerHTML=({play:vPlay,done:vDone,why:vWhy,note:vNote,show:vShow}[S.view]||vMap)()}
+
+/* ---------- うごき ---------- */
+function resetQ(){const q=cur();Object.assign(S,{tries:0,help:0,res:null,picked:[],moved:false,msg:null,pr:'',sn:q&&slider(q)?.start||0})}
+function start(i){Object.assign(S,{view:'play',st:i,qs:ST[i].make(),i:0,praises:[],refl:null,rmsg:'',done:null});resetQ();render();scrollTo(0,0)}
+function praise(q){if(S.help>0)return '「わからない」から、いっしょに解けたね！ わからないと言えるのは強い！';
+ if(S.tries>0)return 'まちがいを手がかりにして、直せたね！';
+ return praiseG(q)||'1回で正解！'}
+function hit(ok,why){const q=cur();if(S.res)return;
+ if(ok){S.res='ok';q.ok1=S.tries===0;S.pr=praise(q);if(!q.bonus||S.tries===0)S.praises.push(S.pr)}
+ else{S.tries++;S.msg={t:'ng',x:why||'もう1回考えてみよう'};if(S.tries>=2){S.res='ng';q.ok1=false}}
+ render();if(S.res)document.querySelector('.say')?.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
+function finish(){const main=S.qs.filter(q=>!q.bonus),ok=main.filter(q=>q.ok1).length,n=main.length,stars=ok===n?3:ok>=n-1?2:1;
+ const prev=LOG.r.filter(r=>r.st===S.st).pop();S.stars[S.st]=Math.max(S.stars[S.st]||0,stars);save();
+ LOG.r.push({ts:Date.now(),d:today(),st:S.st,t:ST[S.st].t,n,ok,stars});LOG.r=LOG.r.slice(-200);saveLog();
+ S.done={n,ok,stars,grow:prev?(ok>prev.ok?`<br>前（${prev.d}）より ${ok-prev.ok}問ふえた！ のびてるよ`:ok===prev.ok&&ok===n?'<br>今回も全部1回で正解！':''):''};S.view='done';render();scrollTo(0,0)}
+function reflect(w){const d=today(),past=LOG.q.filter(x=>x.st===S.st),prev=past.filter(x=>x.d!==d).pop()||past.pop();
+ LOG.q.push({d,st:S.st,w});LOG.q=LOG.q.slice(-300);saveLog();S.refl=w;
+ S.rmsg=!prev?(w===0?'なんとなくでも大丈夫。次は図やグラフを見て「どうして？」を考えてみよう':`「${WAYS[w]}」と自分で言えるのがすごい！`):w>prev.w?`前は「${WAYS[prev.w]}」だったのに、今は「${WAYS[w]}」！ 考え方がレベルアップしたね`:w===prev.w?`前と同じ「${WAYS[w]}」。自分のやり方ができてきたね`:w>0?`今回は「${WAYS[w]}」。やり方を選べるのも力だよ`:'今回はなんとなく。次は「わからない」のヒントも使ってみよう'}
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,q=S.view==='play'?cur():null;
+ if(a==='go')return start(+b.dataset.i);
+ if(a==='map'||a==='note'){S.view=a;render();return scrollTo(0,0)}
+ if(a==='why'){S.view='why';S.wi=null;S.wpick=null;render();return scrollTo(0,0)}
+ if(a==='ans'){const k=+b.dataset.k,c=q.ch[k];if(!c.ok)S.picked.push(k);return hit(!!c.ok,c.why)}
+ if(a==='help'){S.help=1;S.msg={t:'ok',x:'「わからない」と言えたね。いっしょに考えよう！'};return render()}
+ if(a==='helpn'){S.help++;return render()}
+ if(a==='again'){const nq=q.g in G?G[q.g]():null;if(nq){nq.bonus=true;S.qs.splice(S.i+1,0,nq)}return render()}
+ if(a==='next'){if(S.i+1>=S.qs.length)return finish();S.i++;resetQ();render();return scrollTo(0,0)}
+ if(a==='way'){if(S.refl==null)reflect(+b.dataset.w);return render()}
+ if(a==='show'){S.view='show';S.showR=null;S.showMsg='';render();return scrollTo(0,0)}
+ if(a==='seen'&&S.showR==null){S.showR=+b.dataset.j;S.showMsg=(document.getElementById('show-msg')?.value||'').trim().slice(0,60);LOG.seen.push({d:today(),t:ST[S.st].t,r:S.showR,m:S.showMsg});LOG.seen=LOG.seen.slice(-50);saveLog();return render()}
+ if(a==='wopen'){S.wi=+b.dataset.i;S.wpick=null;return render()}
+ if(a==='wans'){S.wpick=+b.dataset.k;if(WHY[S.wi].ch[S.wpick][1]){S.why[S.wi]=true;save()}return render()}
+});
+app.addEventListener('input',e=>{if(e.target.id==='sn'){S.sn=+e.target.value;S.moved=true;const q=cur(),f=document.getElementById('fig'),p=document.getElementById('snv');if(f)f.innerHTML=figHTML(q);if(p)p.textContent=slider(q).txt(S.sn)}if(e.target.id==='show-msg')S.showMsg=e.target.value});
+
+const boot=d=>{if(d&&d.view&&d.qs){S={...S,...d}}render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>
