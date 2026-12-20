@@ -104,6 +104,24 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 .foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lvb.mock{background:light-dark(#e7f5ff,#12263a);border-color:var(--c1)}
+.ch button.sel{background:var(--ha);outline:3px solid var(--c1);outline-offset:1px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.mtime{font-weight:900;font-size:20px;font-variant-numeric:tabular-nums;background:var(--t2);border-radius:10px;padding:2px 10px}
+.mgrid{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.mgrid button{min-width:36px;min-height:36px;border-radius:9px;border:2px solid var(--line);background:var(--card);font-weight:900;color:var(--ink)}
+.mgrid button.a{background:var(--t2);border-color:var(--c2)}
+.mgrid button.c{outline:3px solid var(--c1)}
+.mscore{text-align:center;font-weight:900;font-size:40px;margin:6px 0}
+.mscore small{font-size:20px;color:var(--mute)}
+.mst{list-style:none;margin:0;padding:0}
+.mst li{display:grid;grid-template-columns:1fr 80px 52px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.mst .bar{height:8px;border-radius:4px;background:var(--t2);overflow:hidden}.mst .bar i{display:block;height:100%;background:var(--c1)}.mst .bar i.w{background:var(--ng)}
+.mwr{list-style:none;margin:0;padding:0}.mwr li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.mwr details summary{cursor:pointer;color:var(--c2);font-weight:700}
+.mhead b{font-size:15px;white-space:nowrap}
+.mhead .mtime{font-size:16px;white-space:nowrap;padding:2px 8px}
+.mhead .btn{white-space:nowrap;min-width:auto;padding-left:12px;padding-right:12px}
 .fil{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .fil button{font:inherit;font-size:13px;font-weight:900;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer;min-height:34px}
 .fil button.on{background:var(--c1);border-color:var(--c1);color:#fff}
@@ -125,6 +143,11 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 .sts .bar i.w{background:var(--ng)}
 .sts .pc{text-align:right;font-weight:900;font-size:14px}
 .sum{text-align:center;font-weight:900;margin:4px 0 14px}
+.mk{list-style:none;margin:0;padding:0}
+.mk li{margin-bottom:8px}
+.mk a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-left:8px solid var(--k);border-radius:12px;padding:8px 10px;background:var(--card)}
+.mk .tx{flex:1;min-width:0}.mk b{display:block;font-size:16px}.mk small{display:block;color:var(--mute);font-weight:700;font-size:13px}
+.mk .gox{flex:none;font-weight:900;color:var(--k)}
 </style>
 </head>
 <body>
@@ -211,6 +234,7 @@ const EX=[
  {f:'ouyou-renshu',k:'ouyou-renshu',t:'応用情報 れんしゅう帳（午前）',c:'#5f3dc4',st:['理論','システム構成','データベースと ネットワーク','セキュリティ','マネジメントと 戦略']},
  {f:'ouyou-gogo',k:'gogo-renshu',t:'応用情報 午後 れんしゅう',c:'#7048e8',st:['情報セキュリティ','ネットワーク','データベース','プロジェクトマネジメント','サービスマネジメント']},
  {f:'ouyou-gogo2',k:'gogo2-renshu',t:'応用情報 午後 れんしゅう２',c:'#9c36b5',st:['経営戦略','システムアーキテクチャ','プログラミング','組込みシステム','システム監査']}];
+const MOCK={'itpass-renshu':'20問・24分','sg-renshu':'20問・40分','kihon-renshu':'20問・30分','kihon-kamokub':'10問・50分','ouyou-renshu':'20問・38分'};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const WEAK=0.8;
 let FIL='all';
@@ -227,10 +251,12 @@ function render(){const A=EX.map(e=>({e,s:stat(e)})).filter(x=>FIL==='all'||x.e.
  app.innerHTML=`<div class="hero">${mas('')}<p>${msg}</p></div>
  <div class="fil">${[['all','ぜんぶ'],...EX.map(e=>[e.f,e.t.replace(/ れんしゅう帳| れんしゅう/,'')])].map(([v,l])=>`<button data-f="${v}" class="${FIL===v?'on':''}">${l}</button>`).join('')}</div>
  ${pickUp.length?`<div class="card"><h3>いま やると いい ステージ</h3><ol class="pick">${pickUp.map(s=>`<li>${link(s,`<span class="tx"><small>${s.e.t}</small><b>${s.j+1}. ${s.t}</b><span class="why">${s.n?`1回目の 正解 ${pct(s.rate)}（最近 ${s.n}回）`:'まだ やって いない'}</span></span><span class="gox">はじめる ›</span>`)}</li>`).join('')}</ol></div>`:''}
+ <div class="card"><h3>模擬テスト（時間を 計って 全分野から）</h3><ul class="mk">${EX.filter(e=>MOCK[e.f]).filter(e=>FIL==='all'||e.f===FIL).map(e=>{const L=rd(e.k+'-log'),h=(L&&Array.isArray(L.mk))?L.mk.filter(x=>x&&x.n>0):[],z=h[h.length-1];return `<li><a href="${e.f}.html#mock" style="--k:${e.c}"><span class="tx"><b>${e.t}</b><small>${MOCK[e.f]}${z?`　前回 ${Math.round(100*z.ok/z.n)}%（${z.d}）`:'　まだ 受けて いない'}</small></span><span class="gox">受ける ›</span></a></li>`}).join('')||'<li class="mute">この 試験の 模擬テストは ありません（午後は 記述の 練習です）</li>'}</ul></div>
  ${A.map(x=>`<div class="card ex" style="--k:${x.e.c}"><h3>${x.e.t}</h3><ul class="sts">${x.s.map(s=>`<li>${link(s,`<span class="nm">${s.j+1}. ${s.t}</span><span class="bar"><i style="width:${s.n?Math.max(4,Math.round(s.rate*100)):0}%" class="${s.n&&s.rate<WEAK?'w':''}"></i></span><span class="pc">${s.n?pct(s.rate):'—'}</span>`)}</li>`).join('')}</ul></div>`).join('')}
  <p class="sum"><a href="it-no-michi.html" style="color:inherit">← ITの みち</a>　<a href="manabi-no-chizu.html" style="color:inherit">まなびの ちず</a></p>
  <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
  <li>ITパスポート・情報セキュリティマネジメント・基本情報（科目A・B）・応用情報（午前・午後）の 7つの れんしゅうゲームの 記録から、ステージごとの「1回目で 正解できた 割合」を 出して います（各ステージ 最近 3回ぶん）。8割 未満を「にがて」と して、低い 順に 並べます。</li>
+ <li>模擬テストは、時間を 計って 全分野から 出題し、最後に まとめて 採点します。結果は 分野ごとの 記録にも 加わり、にがての 判定に 使われます。</li>
  <li>ステージを 押すと、その ゲームの その ステージが すぐ 始まります。遊ぶ たびに 問題や 数値が 変わるので、同じ ステージを くり返しても 力に なります。</li>
  <li>記録は この端末の中の 各ゲームの 記録を 読んで いる だけで、どこにも 送られません。別の 端末や ブラウザで 遊んだ 記録は 出ません。</li>
  <li>どれも IPA の 公式アプリでは ありません。受験の前には、IPA が公開している試験要綱・シラバス・公開問題で最新の範囲を確かめてください。</li></ul></details>`}
