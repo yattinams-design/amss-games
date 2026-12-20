@@ -234,8 +234,9 @@ const EX=[
  {f:'kihon-kamokub',k:'kamokub-renshu',t:'基本情報 科目B れんしゅう',c:'#0b7285',st:['代入と 条件','くり返し','配列・探索・整列','関数・再帰・データ構造','情報セキュリティ']},
  {f:'ouyou-renshu',k:'ouyou-renshu',t:'応用情報 れんしゅう帳（午前）',c:'#5f3dc4',st:['理論','システム構成','データベースと ネットワーク','セキュリティ','マネジメントと 戦略']},
  {f:'ouyou-gogo',k:'gogo-renshu',t:'応用情報 午後 れんしゅう',c:'#7048e8',st:['情報セキュリティ','ネットワーク','データベース','プロジェクトマネジメント','サービスマネジメント']},
- {f:'ouyou-gogo2',k:'gogo2-renshu',t:'応用情報 午後 れんしゅう２',c:'#9c36b5',st:['経営戦略','システムアーキテクチャ','プログラミング','組込みシステム','システム監査']}];
-const MOCK={'itpass-renshu':'20問・24分','shikaku-sukima':'20問・24分','sg-renshu':'20問・40分','kihon-renshu':'20問・30分','kihon-kamokub':'10問・50分','ouyou-renshu':'20問・38分'};
+ {f:'ouyou-gogo2',k:'gogo2-renshu',t:'応用情報 午後 れんしゅう２',c:'#9c36b5',st:['経営戦略','システムアーキテクチャ','プログラミング','組込みシステム','システム監査']},
+ {f:'koudo-tobira',k:'koudo-renshu',t:'高度試験の とびら',c:'#087f5b',st:['ネットワークの 設計','プロトコルと 運用','データベース','攻撃と 守り','暗号・認証・インシデント']}];
+const MOCK={'itpass-renshu':'20問・24分','shikaku-sukima':'20問・24分','sg-renshu':'20問・40分','kihon-renshu':'20問・30分','kihon-kamokub':'10問・50分','ouyou-renshu':'20問・38分','koudo-tobira':'20問・32分'};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const WEAK=0.8;
 let FIL='all';
