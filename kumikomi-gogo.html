@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>組込み 高度 午後</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0f6fc,#0b1219);--card:light-dark(#ffffff,#141e29);--ink:light-dark(#122a40,#dde9f5);--mute:light-dark(#4e6880,#a2b9cf);--line:light-dark(#d0e2f2,#26384a);--c1:#ae3ec9;--c2:#104a80;--ha:light-dark(#a5d8ff,#1d4268);--hb:light-dark(#ffe066,#7a6210);--t1:light-dark(#ebf3fb,#172432);--t2:light-dark(#d5e7f7,#1e3045);--sun:#ffc83d;--ng:#e03131;--blue:#1c7ed6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+rt{font-size:.5em}
+.top{background:var(--c1);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:12px}
+.top svg{width:42px;height:42px;flex:none}
+.top h1{margin:0;font-size:clamp(22px,5vw,30px);font-weight:900;flex:1;letter-spacing:.04em}
+.pill{background:#fff;color:var(--c2);border-radius:99px;padding:2px 12px;font-weight:900}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 24px}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.hero>svg{width:70px;flex:none}
+.hero p{margin:0;font-weight:700;font-size:17px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.lvb{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 var(--ink);min-height:64px}
+.lvb b{font-size:18px}.lvb small{color:var(--mute);font-weight:700}
+.lvb .gr{display:inline-block;font-size:12px;font-weight:900;background:var(--t2);color:var(--c2);border-radius:8px;padding:0 8px;margin-bottom:2px;align-self:flex-start}
+.lvb .st{color:var(--sun);-webkit-text-stroke:.6px #7a5600;font-size:18px}
+.lvb.why{background:light-dark(#fff9db,#2e2a12)}
+details.home{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+details.home summary{font-weight:900;cursor:pointer}
+details.home li{margin:6px 0;font-size:15px}
+.btn,.go{border:2px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:700;background:var(--card);min-height:46px;box-shadow:0 3px 0 var(--ink)}
+.go{background:var(--c1);color:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2);font-weight:900}
+.btn:active:not(:disabled),.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qhead b{flex:1;font-size:17px}
+.q{font-size:clamp(18px,4.3vw,21px);font-weight:900;margin:0 0 10px;line-height:1.75}
+.figw{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;margin:0 0 10px;text-align:center;overflow-x:auto}
+.fig{display:block;width:100%;max-width:440px;margin:0 auto}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.thin{stroke:var(--mute);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+.grid{stroke:var(--line);stroke-width:1;fill:none}
+.axis{stroke:var(--ink);stroke-width:1.6;fill:none}
+.curve{stroke:var(--c1);stroke-width:3;fill:none;stroke-linecap:round}
+.curve2{stroke:#e8590c;stroke-width:3;fill:none;stroke-linecap:round}
+.ghost{stroke:var(--mute);stroke-width:2;fill:none;stroke-dasharray:6 4}
+.dash{stroke:#e8590c;stroke-width:2;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--c1);stroke:var(--card);stroke-width:2}
+.pt2{fill:#e8590c;stroke:var(--card);stroke-width:2}
+.shapef{fill:var(--ha);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.plain{fill:var(--t1);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.hl{fill:var(--hb);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.arc{fill:none;stroke:var(--c2);stroke-width:2}
+.arc2{fill:none;stroke:#e8590c;stroke-width:2.5}
+.lab{font:700 15px 'Zen Maru Gothic',sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.lab.sm{font-size:12px}.lab.in{font-size:18px;font-weight:900}
+.lab.o{fill:#c2410c}.lab.p{fill:var(--c2)}.lab.b{fill:var(--blue)}
+.tbl{border-collapse:collapse;margin:4px auto;font-weight:900;font-size:17px}
+.tbl td,.tbl th{border:2px solid var(--line);padding:4px 10px;text-align:center;min-width:44px}
+.tbl th{background:var(--t1)}
+.tbl .d{border:none;color:#c2410c;font-size:14px}
+.tbl .qm{color:var(--c1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+.chips span{border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-weight:900;background:var(--t1)}
+.chips span.g{background:var(--hb)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 12px}
+.slide{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.slide input{width:100%;height:44px;accent-color:var(--c1)}
+.slide p{margin:0;font-weight:900;text-align:center;font-size:18px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 12px}
+.ch button{border:2px solid var(--ink);border-radius:14px;background:var(--card);font-weight:900;font-size:19px;padding:8px;min-height:56px;box-shadow:0 3px 0 var(--ink)}
+.ch button.x{background:light-dark(#fff5f5,#3a1a1a);border-color:var(--ng);box-shadow:none;text-decoration:line-through}
+.ch button.o{background:light-dark(#ebfbee,#1d3322);border-color:#2f9e44}
+.ch.long button{font-size:16px;text-align:left;padding:10px 14px}
+.say{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.say>svg{width:50px;flex:none}
+.say p{margin:0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;flex:1}
+.say.ok p{border-color:#2f9e44}.say.ng p{border-color:var(--ng)}
+.exp{background:var(--card);border:2px solid var(--c1);border-radius:14px;padding:10px 14px 10px 36px;margin:0 0 12px;font-weight:700}
+.exp li{margin:2px 0}
+.helpbox{background:var(--card);border:3px dashed var(--blue);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.helpbox h3{margin:0 0 6px;font-size:18px}
+.helpbox ol{margin:0 0 10px;padding-left:24px;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 8px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.ways button{border:2px solid var(--ink);border-radius:12px;background:var(--card);font-weight:700;padding:8px;min-height:48px}
+.ways button[aria-pressed=true]{background:var(--sun);color:#2b1d0e}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.big{font-size:34px;font-weight:900;color:var(--sun);-webkit-text-stroke:1px #7a5600;margin:4px 0;text-align:center}
+.win{text-align:center;font-size:26px;font-weight:900;color:var(--c1);margin:4px 0 10px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.mute{color:var(--mute)}
+.lv{display:inline-block;border-radius:9px;padding:0 8px;font-size:14px;font-weight:900;white-space:nowrap;background:var(--line)}
+.lv.l1{background:#d0ebff;color:#0b4f8a}.lv.l2{background:#d3f9d8;color:#1b5e20}.lv.l3{background:var(--sun);color:#2b1d0e}
+textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 10px}
+.show>svg:first-child{width:80px;display:block;margin:0 auto}
+.facts{font-weight:700;padding-left:22px}
+.foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
+.amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lvb.mock{background:light-dark(#e7f5ff,#12263a);border-color:var(--c1)}
+.ch button.sel{background:var(--ha);outline:3px solid var(--c1);outline-offset:1px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.mtime{font-weight:900;font-size:20px;font-variant-numeric:tabular-nums;background:var(--t2);border-radius:10px;padding:2px 10px}
+.mgrid{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.mgrid button{min-width:36px;min-height:36px;border-radius:9px;border:2px solid var(--line);background:var(--card);font-weight:900;color:var(--ink)}
+.mgrid button.a{background:var(--t2);border-color:var(--c2)}
+.mgrid button.c{outline:3px solid var(--c1)}
+.mscore{text-align:center;font-weight:900;font-size:40px;margin:6px 0}
+.mscore small{font-size:20px;color:var(--mute)}
+.mst{list-style:none;margin:0;padding:0}
+.mst li{display:grid;grid-template-columns:1fr 80px 52px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.mst .bar{height:8px;border-radius:4px;background:var(--t2);overflow:hidden}.mst .bar i{display:block;height:100%;background:var(--c1)}.mst .bar i.w{background:var(--ng)}
+.mwr{list-style:none;margin:0;padding:0}.mwr li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.mwr details summary{cursor:pointer;color:var(--c2);font-weight:700}
+.mhead b{font-size:15px;white-space:nowrap}
+.mhead .mtime{font-size:16px;white-space:nowrap;padding:2px 8px}
+.mhead .btn{white-space:nowrap;min-width:auto;padding-left:12px;padding-right:12px}
+.ch.long{grid-template-columns:1fr}
+.tbl{border-collapse:collapse;margin:4px auto 8px;font-weight:700;background:var(--t1);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{border:2px solid var(--line);padding:6px 10px;text-align:center}
+.tbl th{background:var(--t2);white-space:nowrap}
+.bits{display:flex;gap:6px;justify-content:center;margin:4px 0 8px}
+.bits span{display:grid;gap:2px;text-align:center;font-weight:700}
+.bits small{color:var(--mute);font-size:12px}
+.bits b{width:38px;height:38px;display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;background:var(--t1);font-size:20px}
+.bits b.on{background:var(--c1);color:#fff;border-color:var(--c2)}
+.note{text-align:center;font-weight:700;color:var(--c1);margin:0 0 6px}
+.top h1{font-size:clamp(17px,4.6vw,28px);letter-spacing:0;white-space:nowrap}
+.code{list-style:none;margin:0 auto;padding:0;max-width:520px;display:grid;gap:4px;text-align:left;counter-reset:ln}
+.code li{counter-increment:ln;display:flex;gap:8px;align-items:flex-start;background:var(--t1);border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-size:16px;font-family:ui-monospace,Menlo,Consolas,'Zen Maru Gothic',monospace}
+.code li::before{content:counter(ln);flex:none;background:var(--c1);color:#fff;border-radius:7px;padding:0 7px;font-size:13px;margin-top:2px;font-family:'Zen Maru Gothic',sans-serif}
+.code li.in{margin-left:22px}
+.code{margin-bottom:8px}
+.scen{text-align:left;background:var(--t1);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.85;margin:0 0 10px}
+.scen b.h{display:block;color:var(--c1);margin-bottom:4px}
+.scen u{text-decoration-color:var(--c1);text-decoration-thickness:2px;text-underline-offset:3px}
+.scen .tb{margin:6px 0}
+.scen .cd{font-family:ui-monospace,monospace;font-size:14px;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;white-space:pre;overflow-x:auto;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="top">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="5" width="24" height="30" rx="3" fill="none" stroke="#fff" stroke-width="3"/><path d="M13 12h9M13 18h14M16 24h11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M22 28l3 3 6-7" stroke="#ffd43b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1>組込み 高度 午後</h1>
+<span class="pill" id="total">★ 0</span>
+</header>
+<main id="app"><p>読みこみ中…</p></main>
+<footer class="foot"><a class="amss-back" href="https://yattinams-design.github.io/amss-games/">← ゲーム一覧へ</a>
+<details class="fb" id="fb"><summary>感想を送る（テスターの方へ）</summary>
+<p class="fb-n">書いた感想をコピーして、いつもの部屋に貼ってください。<b>お子さんの名前や学校名は書かないでください。</b></p>
+<label for="fb-w">どこで</label><input id="fb-w" readonly>
+<label for="fb-t">感想・気になったところ</label><textarea id="fb-t" rows="4" maxlength="600" placeholder="例：ひきざんで ブロックが消えるのが早くて、子どもが目で追えなかった"></textarea>
+<div class="fb-a"><button type="button" id="fb-c">コピーする</button><span id="fb-m" aria-live="polite"></span></div>
+<textarea id="fb-o" rows="5" readonly hidden aria-label="コピー用の文"></textarea>
+</details></footer>
+<style>
+.fb{margin-top:14px;border:2px dashed light-dark(#c9b99a,#5a4a33);border-radius:14px;padding:8px 14px;font-size:15px}
+.fb summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.fb-n{margin:6px 0}
+.fb label{display:block;font-weight:700;margin-top:6px}
+.fb input,.fb textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;padding:6px 10px;box-sizing:border-box}
+.fb input{opacity:.75}
+.fb-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.fb-a button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+#fb-m{font-weight:700}
+</style>
+<script>
+{const fb=document.getElementById('fb'),w=document.getElementById('fb-w'),t=document.getElementById('fb-t'),o=document.getElementById('fb-o'),m=document.getElementById('fb-m');
+const where=()=>{const h=document.querySelector('#app .qhead b');return document.title+(h?'／'+h.textContent.trim():'／はじめの画面')};
+fb.addEventListener('toggle',()=>{if(fb.open)w.value=where()});
+document.getElementById('fb-c').addEventListener('click',async()=>{const x=t.value.trim();if(!x){m.textContent='感想を書いてから押してね';return}
+ const d=new Date(),txt=`【テスターの声】${where()}\n${d.getMonth()+1}/${d.getDate()}\n${x}`;w.value=where();
+ let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ if(!ok){o.hidden=false;o.value=txt;o.select();try{ok=document.execCommand('copy')}catch(e){}}
+ m.textContent=ok?'コピーしました。部屋に貼ってください':'コピーできませんでした。下の文を長押しでコピーしてください';if(!ok){o.hidden=false;o.value=txt}});}
+</script>
+
+<script>
+{
+const app=document.getElementById('app');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=o=>{const s=new Set();o.ch=shuf(o.ch.filter(c=>c&&c.t!=null&&!s.has(c.t)&&s.add(c.t)));return o};
+const f1=v=>(+v).toFixed(1);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const sg=n=>n<0?'−'+(-n):String(n);
+const pn=n=>n<0?`(−${-n})`:String(n);
+const fr=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?sg(p):(p<0?'−':'')+Math.abs(p)+'/'+q};
+const isInt=x=>Number.isInteger(x);
+const rt=n=>{let k=1,m=n;for(let i=2;i*i<=m;i++)while(m%(i*i)===0){m/=i*i;k*=i}return m===1?String(k):(k===1?'':k)+'√'+m};
+let CID=0;
+/* グラフ（座標平面） */
+function plot(o){const[x0,x1]=o.xr,[y0,y1]=o.yr,u=o.u||Math.min(320/(x1-x0),280/(y1-y0)),ox=24-x0*u,oy=18+y1*u,W=(x1-x0)*u+44,H=(y1-y0)*u+36;
+ const X=x=>ox+x*u,Y=y=>oy-y*u,id='cp'+(++CID),tkx=o.tk||(x1-x0>12?2:1),tky=o.tk||(y1-y0>13?2:1);
+ let s=`<defs><clipPath id="${id}"><rect x="${f1(X(x0))}" y="${f1(Y(y1))}" width="${f1((x1-x0)*u)}" height="${f1((y1-y0)*u)}"/></clipPath></defs>`,g='';
+ if(o.grid!==false){for(let x=Math.ceil(x0);x<=x1;x+=o.gs||1)g+=`M${f1(X(x))} ${f1(Y(y0))}V${f1(Y(y1))}`;for(let y=Math.ceil(y0);y<=y1;y+=o.gs||1)g+=`M${f1(X(x0))} ${f1(Y(y))}H${f1(X(x1))}`;s+=`<path d="${g}" class="grid"/>`}
+ s+=`<path d="M${f1(X(x0))} ${f1(Y(0))}H${f1(X(x1)+6)}M${f1(X(0))} ${f1(Y(y0))}V${f1(Y(y1)-6)}" class="axis"/>`;
+ s+=`<text x="${f1(X(x1)+10)}" y="${f1(Y(0)+5)}" class="lab sm">x</text><text x="${f1(X(0)+10)}" y="${f1(Y(y1)-4)}" class="lab sm">y</text><text x="${f1(X(0)-8)}" y="${f1(Y(0)+15)}" class="lab sm">O</text>`;
+ for(let x=Math.ceil(x0/tkx)*tkx;x<=x1;x+=tkx)if(x)s+=`<text x="${f1(X(x))}" y="${f1(Y(0)+15)}" class="lab sm">${sg(x)}</text>`;
+ for(let y=Math.ceil(y0/tky)*tky;y<=y1;y+=tky)if(y)s+=`<text x="${f1(X(0)-6)}" y="${f1(Y(y)+4)}" class="lab sm" style="text-anchor:end">${sg(y)}</text>`;
+ let c='';for(const f of o.fns||[]){let d='',pen=false;const a=f.from??x0,b=f.to??x1;for(let i=0;i<=160;i++){const x=a+(b-a)*i/160,y=f.f(x);if(!isFinite(y)||y>y1+50||y<y0-50){pen=false;continue}d+=(pen?'L':'M')+f1(X(x))+' '+f1(Y(y));pen=true}c+=`<path d="${d}" class="${f.cls||'curve'}"/>`}
+ for(const sgm of o.segs||[])c+=`<path d="M${f1(X(sgm.a[0]))} ${f1(Y(sgm.a[1]))}L${f1(X(sgm.b[0]))} ${f1(Y(sgm.b[1]))}" class="${sgm.cls||'dash'}"/>`;
+ s+=`<g clip-path="url(#${id})">${c}</g>`;
+ for(const p of o.pts||[])s+=`<circle cx="${f1(X(p.x))}" cy="${f1(Y(p.y))}" r="5.5" class="${p.cls||'pt'}"/>`+(p.lab?`<text x="${f1(X(p.x)+(p.dx??8))}" y="${f1(Y(p.y)+(p.dy??-8))}" class="lab sm ${p.lc||''}" style="text-anchor:${p.a||'start'}">${p.lab}</text>`:'');
+ for(const t of o.txt||[])s+=`<text x="${f1(X(t.x)+(t.dx||0))}" y="${f1(Y(t.y)+(t.dy||0))}" class="lab ${t.cls||''}" style="text-anchor:${t.a||'middle'}">${t.t}</text>`;
+ return `<svg class="fig" viewBox="0 0 ${f1(W)} ${f1(H)}" style="max-width:${Math.round(Math.min(440,W*1.25,W*380/H))}px" role="img" aria-label="${o.aria||'グラフ'}">${s}</svg>`}
+/* 角の しるし：点Pで、Aの向きとBの向きの あいだ */
+function arcAt(P,A,B,lab,o={}){const r=o.r||22,t1=Math.atan2(A[1]-P[1],A[0]-P[0]),t2=Math.atan2(B[1]-P[1],B[0]-P[0]);let a=t1,d=t2-t1;while(d<0)d+=2*Math.PI;if(d>Math.PI){a=t2;d=2*Math.PI-d}
+ const e=a+d,pt=t=>`${f1(P[0]+r*Math.cos(t))} ${f1(P[1]+r*Math.sin(t))}`,m=a+d/2,L=o.L||r+16;
+ return `<path d="M${pt(a)}A${r} ${r} 0 0 1 ${pt(e)}" class="${o.cls||'arc'}"/>`+(lab?`<text x="${f1(P[0]+L*Math.cos(m))}" y="${f1(P[1]+L*Math.sin(m)+5)}" class="lab ${o.lc||''}">${lab}</text>`:'')}
+const tx=(x,y,t,c='',a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" class="lab ${c}" style="text-anchor:${a}">${t}</text>`;
+const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'?`<${c.h?'th':'td'} class="${c.c||''}">${c.t}</${c.h?'th':'td'}>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+
+const RUBY={};const rb=s=>String(s);
+const CFG={key:'kumikomi-gogo',helpT:'ペン先生と いっしょに',clear:'組込みの 設計、事例で 考えられる！',
+ hero:'ペン先生です。ここは「組込み 高度 午後」。<br><b>エンベデッドシステムスペシャリスト</b> の 午後の ように、身近な 機械の 事例を 読んで、センサ・割込み・通信・電池・安全を 考えよう。<br><small>※ IPA の 公式アプリでは ありません。事例も 問題も すべて オリジナルです。</small>',
+ ways:['なんとなく','問題文を 読み返した','数字と しくみから 根拠を 見つけた','なぜ その 答えか 説明できる'],
+ seen:['見たよ！ 機械の 気持ちが わかる！','見たよ！ 計算も ばっちり！','見たよ！ 本番も 落ち着いて'],
+ home:['IPA の エンベデッドシステムスペシャリスト試験の 午後問題の 形式を 参考に、身近な 機械の 事例を 読んで 答える 練習を する ゲームです。IPA の 公式アプリでは なく、過去問題を 写した ものでも ありません。製品・会社は すべて 架空です。',
+  '① センサと 変換（A/D・分解能・ノイズ） ② 割込みと タスク（CPU使用率・優先度・チャタリング） ③ 通信（UART の 転送時間・誤り検出・バス） ④ 電源と 動き（電池の 持ち時間・PWM） ⑤ 安全と 更新（フェールセーフ・ウォッチドッグ・署名） の 5つの ステージ。1つの ステージで 事例を 1つ 読み、4問 ＋ 解き方の コツ 1問。',
+  '本番の 午後は、ハードウェアと ソフトウェアの 両方の 図や 表を 読み、記述で 答えます。ここでは 記述の 問題を「字数の 中で 要点が 入って いる 答えを えらぶ」形に して います。',
+  '受験の 前には、IPA が 公開して いる 試験要綱・シラバス・公開問題で 最新の 形式と 範囲を 確かめて ください。',
+  '「わからない」を押すと ヒントが 少しずつ 出ます。記録は この端末の中だけに保存されます。']};
+function mas(t){const m=t==='ok'?'<path d="M17 29q3 3 6 0" stroke="#2b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>':t==='ng'?'<path d="M17 31q3-3 6 0" stroke="#2b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M17 30h6" stroke="#2b1d0e" stroke-width="2" stroke-linecap="round"/>';
+ return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 22q0-16 12-16t12 16q0 14-12 14T8 22Z" fill="#343a40" stroke="#2b1d0e" stroke-width="2"/><path d="M12 24q0-10 8-10t8 10q0 9-8 10t-8-10Z" fill="#fff"/><circle cx="16.5" cy="20" r="3.2" fill="none" stroke="#1864ab" stroke-width="1.4"/><circle cx="23.5" cy="20" r="3.2" fill="none" stroke="#1864ab" stroke-width="1.4"/><circle cx="16.5" cy="20" r="1.6" fill="#2b1d0e"/><circle cx="23.5" cy="20" r="1.6" fill="#2b1d0e"/><path d="M18 23.5l2 2.5 2-2.5Z" fill="#fab005"/>${m}<path d="M12 9l8-4 8 4-8 3Z" fill="#1864ab" stroke="#2b1d0e" stroke-width="1.4" stroke-linejoin="round"/></svg>`}
+function figHTML(q){let h='';if(q.sc)h+=`<div class="scen">${q.sc}</div>`;if(q.note)h+=`<p class="note">${q.note}</p>`;return h}
+function slider(){return null}
+const nf=n=>String(Math.round(n*1000)/1000);
+function opts(ok,ws){const seen=new Set([ok]),out=[{t:ok,ok:1}];for(const [t,why] of ws){if(seen.has(t))continue;seen.add(t);out.push({t,why});if(out.length>=4)break}return out}
+const ln=t=>[...t].length;
+const kj=t=>`${t}（${ln(t)}字）`;
+const Q=(g,sc,q,ok,ws,st,exp,note)=>mk({g,sc,q,note:note||'',long:true,ch:opts(ok,ws),steps:st,exp});
+function K(g,sc,q,lim,ok,ws,st,exp){if(ln(ok)>lim)throw new Error('ok too long '+ok);
+ return Q(g,sc,`${q}（${lim}字以内）`,kj(ok),ws.map(([t,why])=>[kj(t),ln(t)>lim?`${lim}字を 超えて いる（${ln(t)}字）。中身が 正しくても、字数オーバーは 点に ならない`:why]),st,exp,'まず 自分なら 何と 書くか 考えてから えらぼう')}
+const TB=(head,rows)=>`<table class="tbl tb"><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+const H=t=>`<b class="h">${t}</b>`;
+const cm=n=>Number(n).toLocaleString('en-US');
+const TIP=[
+ {q:'組込みの午後問題で、タイミングチャート（時間の流れの図）が出てきたとき、最も適切な読み方は？',ok:'横軸の時間に沿って、信号の変化とソフトの処理を一つずつ対応させる',w:[['図は飛ばして文章だけ読む','タイミングの 問題は 図が 根拠'],['いちばん右だけを見る','流れ 全体を 追う'],['信号の名前だけを覚える','いつ 変わるかが 大事']],st:['時間の 流れ','どの 信号で どの 処理？'],exp:['図に 指を 当てて 時間を 進める','割込みが 入る 瞬間に 注目']},
+ {q:'ハードとソフトが混ざった構成図を読むとき、最初に確かめるとよいことは？',ok:'各部品が何を測り、何を動かし、どの信号でマイコンとつながるか',w:[['部品の値段','問題に 関係しない'],['基板の色','関係が ない'],['部品の数だけ','つながり方が 大事']],st:['入力（センサ）と 出力（アクチュエータ）','マイコンとの つながり'],exp:['入力 → 処理 → 出力 の 流れで 整理','どこが 壊れたら 何が 起きるかも 考える']},
+ {q:'計算問題の答え方として最も適切なものは？',ok:'単位（ms と s、mA と µA、bit と byte）をそろえてから計算する',w:[['問題文の数字をそのままかけ算する','単位が そろって いない ことが 多い'],['答えの桁は気にしない','桁ちがいが いちばん 多い ミス'],['暗算で答えだけ書く','見直しが できない']],st:['単位を そろえる','途中の 式を 残す'],exp:['m（ミリ）＝ 1/1,000、µ（マイクロ）＝ 1/1,000,000','最後に 桁が おかしくないか 見直す']},
+ {q:'記述の字数について、最も適切な考え方は？',ok:'字数を超えないことが前提で、採点の要点が入っていればよい',w:[['字数より多く書いて丁寧に説明する','字数オーバーは 点に ならない'],['ちょうど同じ字数でなければならない','ぴったりで ある 必要は ない'],['短ければ短いほどよい','要点が 抜けると 点に ならない']],st:['超えない','要点を 入れる'],exp:['目安は 制限の 7〜10割','句読点も 1字']},
+ {q:'「〜が起きない理由を述べよ」と問われた。最も適切な考え方は？',ok:'事例の中の設計（順番・条件・しくみ）から、なぜ防げているかを示す',w:[['一般論で「設計がよいから」と書く','具体的な しくみを 示す'],['起きる場合だけを書く','問いと 逆'],['対策を新しく考える','問われたのは 今の 設計の 理由']],st:['今の 設計を 読む','どこで 止めて いる？'],exp:['理由：〜から／〜ため','事例の 言葉を 使う']}];
+const D={};const draw=(k,pool)=>{if(!D[k]||!D[k].length)D[k]=shuf([...pool.keys()]);return pool[D[k].pop()]};
+/* ① センサと変換 */
+function se1(){const g='sen',Rk=pick([50,100,200]),n=pick([10,12]),st=Rk*1000/2**n,sc=`<b class="h">事例：体重計</b>A社の 体重計は、重さを 電圧に 変える センサ（ロードセル）の 出力を、<u>①${n}ビットの A/D変換器</u>で 数値に して いる。測れる 範囲は 0〜${Rk}kg で、A/D の 範囲を ちょうど 使い切る。<u>②何も 載せて いない ときも、少し 値が 出る</u>。また、<u>③表示が 細かく ゆれる</u> ことが ある。`;
+ return [Q(g,sc,'下線①の とき、A/D の 値 1段階は 約 何g に あたるか？',nf(st)+'g',[[nf(Rk*1000/n)+'g',`2^${n} では なく ${n} で 割って いる`],[nf(Rk/2**n)+'g','kg の まま。g に 直す'],[nf(Rk*1000/2**(n-1))+'g','段階の 数を 数え直そう']],[`${n}ビット ＝ 2^${n} ＝ ${cm(2**n)}段階`,`${Rk}kg ＝ ${cm(Rk*1000)}g`],[`${cm(Rk*1000)} ÷ ${cm(2**n)} ≒ ${nf(st)}g`,'ビット数を 増やすと 細かく 測れる（分解能が 上がる）']),
+  Q(g,sc,'下線②への 対応として 最も 適切な ものは？','電源を 入れた ときの 何も 載って いない 値を 記録し、測った 値から 引く（ゼロ点補正）',[['A/D の ビット数を 減らす','ずれは なくならない'],['表示を 消す','解決に ならない'],['毎回 値を 2倍に する','ずれは 足し算の ずれ']],['ずれの 分','引けば よい'],['オフセット（ゼロ点）補正','温度で ずれる ときは 定期的に 補正する']),
+  K(g,sc,'下線③への 対策として 何回かの 値の 平均を 表示する 目的を 述べよ。',30,'ノイズによる細かなゆれを打ち消して表示を安定させる',[['測る回数を減らすため','逆に 増える'],['ノイズで値が上下しても、何回かの平均をとることでゆれが打ち消され、表示が安定するため',''],['重さを軽く表示するため','目的が ちがう']],['ゆれは 上下に ばらつく','平均すると？'],['移動平均：ノイズを 減らす','回数が 多いと 反応は 遅く なる']),
+  Q(g,sc,'センサの 信号に 含まれる 最も 速い 変化が 毎秒 50回（50Hz）の とき、A/D の サンプリングに 必要な 条件は？','毎秒 100回より 多く 測る',[['毎秒 50回で 測る','同じ 速さでは 変化を 正しく 表せない'],['毎秒 25回で 測る','遅すぎる'],['1秒に 1回で 十分','変化を 取りこぼす']],['サンプリング定理','2倍より 多く'],['最も 速い 変化の 2倍より 高い 周波数で 測る','足りないと 別の 波に 見える（エイリアシング）'])]}
+function se2(){const g='sen',c=R(150,400),T=c/10,m=pick([1,5,10]),d=pick([7,30]),by=24*60/m*2*d,sc=`<b class="h">事例：温度ロガー</b>B社の 温度ロガーは、<u>①1℃ あたり 10mV</u> の 電圧を 出す 温度センサを 使う。A/D変換器は 12ビットで、基準電圧は 4.096V（1段階 ＝ 1mV）。測った 値は <u>②${m}分 ごとに 2バイトずつ 記録</u>し、${d}日分を ためる。`;
+ return [Q(g,sc,`A/D の 値が ${c} の とき、温度は 何℃か？`,nf(T)+'℃',[[c+'℃','A/D の 値は mV。℃に 直す'],[nf(c/100)+'℃','1℃ ＝ 10mV'],[nf(c*10)+'℃','割る ところを かけて いる']],[`${c}段階 × 1mV ＝ ${c}mV`,'1℃ ＝ 10mV'],[`${c} ÷ 10 ＝ ${nf(T)}℃`,'電圧 → 物理量 の 変換式を 作る']),
+  Q(g,sc,'この 構成で、温度を 見分けられる 細かさ（1段階）は 何℃か？','0.1℃',[['1℃','1段階 ＝ 1mV ＝ 0.1℃'],['0.01℃','1mV は 0.1℃'],['10℃','桁が ちがう']],['1段階 ＝ 1mV','10mV で 1℃'],['1 ÷ 10 ＝ 0.1℃','センサの 精度 自体は 別に 確かめる']),
+  Q(g,sc,`下線②の とき、${d}日分の 記録に 必要な 容量は 何バイトか？`,cm(by)+'バイト',[[cm(by/2)+'バイト','1回 2バイト'],[cm(by/d)+'バイト','それは 1日分'],[cm(by*8)+'バイト','それは ビット数']],[`1日 ＝ ${cm(24*60)}分 ÷ ${m} ＝ ${cm(24*60/m)}回`,`× 2バイト × ${d}日`],[`${cm(24*60/m)} × 2 × ${d} ＝ ${cm(by)}バイト`,'余裕を もって メモリを 選ぶ']),
+  K(g,sc,'A/D の 基準電圧に 安定した 電源を 使う 理由を 述べよ。',30,'基準がゆれると同じ温度でも値が変わるから',[['電池を長持ちさせるから','理由が ちがう'],['基準電圧がゆれると、同じ温度でもA/Dの値が変わってしまい、正しい温度が測れなくなるから',''],['A/Dが速くなるから','速さの 問題では ない']],['A/D は 何と 比べて いる？','ものさしが ゆれると'],['A/D の 値 ＝ 入力 ÷ 基準 × 段階数','採点の 観点：「基準の ゆれ」「値が 変わる」'])]}
+/* ② 割込みとタスク */
+function tk1(){const g='tsk',c2=pick([2,4,6]),c3=pick([5,10]),U=20+5*c2+2*c3,sc=`<b class="h">事例：洗濯機の 制御</b>C社の 洗濯機の マイコンでは、3つの タスクが 周期的に 動く。<br>モータ制御：10ms ごと、処理 2ms<br>水位の 監視：20ms ごと、処理 ${c2}ms<br>表示の 更新：50ms ごと、処理 ${c3}ms<br>また、<u>①優先度の 低い 表示タスクが 共有の データを 使って いる 間、優先度の 高い モータ制御が 待たされ、その 間に 水位監視が 動き続けて、モータ制御が 大きく 遅れた</u>。`;
+ return [Q(g,sc,'3つの タスクの CPU 使用率の 合計は？',U+'%',[[nf((2+c2+c3)/(10+20+50)*100)+'%','処理時間の 合計 ÷ 周期の 合計 では ない'],[(2+c2+c3)+'%','周期で 割って いない'],[(U+10)+'%','もう一度 計算しよう'],[(U-10)+'%','もう一度 計算しよう']],['使用率 ＝ 処理時間 ÷ 周期','タスク ごとに 求めて 足す'],[`2/10 ＋ ${c2}/20 ＋ ${c3}/50 ＝ ${U}%`,'100% に 近いと 締め切りを 守れなく なる']),
+  Q(g,sc,'周期が 決まった タスクに 優先度を つける 方法として よく 使われる ものは？','周期が 短い タスクほど 優先度を 高く する',[['処理時間が 長い タスクほど 高く する','締め切りが 短い ものを 優先'],['作った 順に 高く する','根拠が ない'],['すべて 同じ 優先度に する','急ぐ 処理が 待たされる']],['締め切りが 近い のは？','周期が 短い'],['レートモノトニック','モータ制御（10ms）を いちばん 高く']),
+  Q(g,sc,'下線①の 現象を 何というか？','優先度逆転',[['デッドロック','互いに 待って 止まる 現象'],['チャタリング','スイッチの 接点が ばたつく 現象'],['スラッシング','ページの 入れ替えが 多すぎる 現象']],['高い 優先度が 低い ものに 負ける','共有の データ'],['優先度逆転','対策：優先度継承（共有データを 持つ 間、待って いる タスクの 優先度を 借りる）']),
+  K(g,sc,'割込み処理の 中では 長い 処理を しない 方が よい 理由を 述べよ。',30,'その間ほかの割込みや処理が待たされ遅れるから',[['プログラムが読みにくくなるから','中心の 理由では ない'],['割込み処理の間はほかの割込みやタスクが待たされ、決められた時間に処理できなくなるから',''],['電池が早く減るから','中心の 理由では ない']],['割込み中は ほかが？','時間を 守れない'],['割込みでは 最小限 → 残りは タスクで','採点の 観点：「ほかが 待たされる」「遅れ」'])]}
+function tk2(){const g='tsk',sc=`<b class="h">事例：自動ドアの ボタン</b>D社の 自動ドアには、押しボタンが ある。ボタンを 1回 押すと、<u>①接点が 数ms の 間 オン・オフを くり返し</u>、ドアが 何度も 反応する ことが あった。ボタンの 状態は <u>②10ms ごとに 読む 方式</u>に 変えた。また、ボタンの 回数を 数える 変数を、<u>③割込み処理と 通常の タスクの 両方が 書き換えて</u> いる。`;
+ return [Q(g,sc,'下線①の 現象を 何というか？','チャタリング',[['ノイズフィルタ','対策の 部品・処理の 名前'],['オーバーフロー','あふれる こと'],['デッドロック','互いに 待って 止まる']],['接点が ばたつく','機械の スイッチ'],['チャタリング','対策：一定時間 おいて 何回か 読み、同じなら 確定']),
+  K(g,sc,'下線②の 方式で、チャタリングの 影響を なくす 考え方を 述べよ。',30,'続けて同じ値を読んだときだけ状態を確定する',[['10msごとに必ずドアを開ける','誤動作が 増える'],['何回か続けて同じ値が読めたときだけボタンの状態が変わったと確定し、ばたつきを無視する',''],['ボタンを2つにする','根本の 対策では ない']],['ばたつきは 数ms','10ms 後に もう一度'],['採点の 観点：「続けて 同じ」「確定」','ソフトで 行う チャタリング除去']),
+  Q(g,sc,'イベントの 発生を 割込みでは なく 定期的に 読んで 調べる 方式は？','ポーリング',[['割込み','起きた ときに 知らせて もらう 方式'],['DMA','CPU を 通さずに データを 運ぶ しくみ'],['ウォッチドッグ','止まって いないか 見張る しくみ']],['こちらから 見に 行く','定期的に'],['ポーリング：作りが 簡単、反応は 周期 しだい','割込み：反応が 速い、作りが 複雑']),
+  Q(g,sc,'下線③の とき、値が 正しく 数えられない ことを 防ぐ 方法として 最も 適切な ものは？','タスク側で 変数を 書き換える 間だけ、割込みを 禁止する',[['変数の 名前を 変える','防げない'],['割込みを ずっと 禁止する','割込みが 使えなく なる'],['変数を 2つに 増やすだけ','同じ 問題が 起きる']],['書き換えの 途中で 割込みが 入ると？','短い 間だけ 守る'],['排他制御：割込み禁止 区間は できるだけ 短く','読み → 計算 → 書き が 途中で 切れないように'])]}
+/* ③ 通信 */
+function cm1(){const g='com',B=pick([9600,115200]),s=pick([1,2,5]),N=B*s/10,sc=`<b class="h">事例：計測器と パソコンの 通信</b>E社の 計測器は、UART（調歩同期式）で パソコンへ データを 送る。設定は <u>①${cm(B)}ビット/秒、データ 8ビット、パリティなし、スタートビット 1、ストップビット 1</u>。1回に ${cm(N)}バイトを 送る。<u>②受け取る 側の 処理が 遅いと、データが 抜ける</u> ことが あった。`;
+ return [Q(g,sc,`${cm(N)}バイトを 送るのに 何秒 かかるか？（すき間なく 送る と する）`,s+'秒',[[nf(N*8/B)+'秒','スタートビットと ストップビットを 忘れて いる'],[nf(N/B)+'秒','1バイトは 10ビット分'],[nf(s*2)+'秒','もう一度 計算しよう']],['1バイト ＝ スタート1 ＋ データ8 ＋ ストップ1 ＝ 10ビット',`${cm(N)} × 10 ÷ ${cm(B)}`],[`${cm(N*10)} ÷ ${cm(B)} ＝ ${s}秒`,'調歩同期は 1文字 ごとに 区切りの ビットが つく']),
+  Q(g,sc,'パリティビットを つけた ときに できる ことは？','1ビットの 誤りを 見つける こと（直す ことは できない）',[['どんな 誤りも 直せる','直せない。2ビットの 誤りは 見逃す ことも'],['通信が 速く なる','1ビット 増えて 遅く なる'],['データが 暗号化される','暗号化では ない']],['1の 数が 偶数か 奇数か','見つける だけ'],['パリティ：1ビット誤りの 検出','より 強い 検出は CRC']),
+  K(g,sc,'下線②を 防ぐ 方法を 述べよ。',30,'受信データを一時的にためるバッファを設ける',[['送る速さを上げる','もっと 抜ける'],['受け取ったデータを一時的にためておく受信バッファを設け、処理が追いつくまでの間データを失わないようにする',''],['ケーブルを長くする','関係が ない']],['処理が 追いつかない 間','ためて おく 場所'],['受信バッファ（FIFO）・フロー制御','採点の 観点：「ためる（バッファ）」「抜けを 防ぐ」']),
+  Q(g,sc,'データの まとまりの 誤りを 調べる ために よく 使われ、パリティより 誤りを 見逃しにくい ものは？','CRC',[['チェックディジット','人が 入力する 番号の 確認に 使う'],['ハミング符号','1ビットの 誤りを 直せる 符号（ここは 検出の 強さ）'],['ASCII','文字の 符号']],['巡回冗長','ブロック 単位'],['CRC：通信や 記録で 広く 使う','誤りを 見つけたら 送り直しを 頼む'])]}
+function cm2(){const g='com',sc=`<b class="h">事例：工場の 装置の 中の 通信</b>F社の 装置の 中では、マイコンと 複数の センサが <u>①I2C（2本の 線で つなぐ バス）</u>で つながって いる。新しい センサを 足したら、<u>②もとから ある センサと 同じ アドレス</u>だった。装置どうしは <u>③CAN</u> で つながり、2台が 同時に 送ろうと した ときは、<u>④ID の 値が 小さい ほうが 優先</u>される。`;
+ return [Q(g,sc,'下線①の I2C の 2本の 線の 役割は？','データ線（SDA）と クロック線（SCL）',[['送信線と 受信線','それは UART'],['電源線と グラウンド線','信号線の 話'],['音声線と 映像線','関係が ない']],['同期式','時計に 合わせて 送る'],['I2C：SDA と SCL','アドレスで 相手を 選ぶ']),
+  K(g,sc,'下線②の まま 使うと 起きる 問題を 述べよ。',30,'2つのセンサが同時に応答し正しく通信できない',[['新しいセンサが速くなる','問題に なって いない'],['同じアドレスに2つのセンサが同時に応答してしまい、どちらのデータか区別できず正しく通信できないこと',''],['電池が長持ちする','関係が ない']],['アドレスで 相手を 選ぶ','同じ だと？'],['採点の 観点：「同時に 応答」「区別できない（通信できない）」','対策：アドレスを 変えられる 部品を 選ぶ・バスを 分ける']),
+  Q(g,sc,'下線④の しくみの 名前は？','アービトレーション（調停）',[['ハンドシェイク','送る 前の やり取り'],['ブロードキャスト','全員に 送る こと'],['ポーリング','順に 問い合わせる こと']],['同時に 送ったら','どちらが 勝つ？'],['CAN：ID が 小さい ほど 優先','負けた 方は 後で 送り直す']),
+  Q(g,sc,'下線③の CAN が 車や 工場で 使われる 理由として 最も 適切な ものは？','ノイズに 強く、優先度の 高い データを 確実に 先に 送れる',[['線が 1本も いらない','線は 必要'],['必ず 暗号化される','標準では 暗号化されない'],['ケーブルが 安い だけ','中心の 理由では ない']],['うるさい 場所','急ぎの データ'],['差動信号で ノイズに 強い・優先度つき','最近は セキュリティ対策も 課題'])]}
+/* ④ 電源と動き */
+function pw1(){const g='pwr',Ia=pick([10,20]),t=pick([50,100]),T=pick([5,10]),Is=pick([0.01,0.05]),C=pick([1000,2000]),du=t/(T*1000),avg=Ia*du+Is,h=Math.round(C/avg),sc=`<b class="h">事例：電池で 動く 水やり センサ</b>G社の センサは、<u>①${T}秒 ごとに ${t}ms だけ 起きて 測り</u>、その 間は ${Ia}mA 流れる。それ以外は <u>②スリープし、${Is}mA</u> 流れる（話を 簡単に する ため、スリープの 電流は いつも 流れる もの と する）。電池は ${cm(C)}mAh。`;
+ return [Q(g,sc,'平均の 電流は 何mA か？',nf(avg)+'mA',[[nf(Ia*du)+'mA','スリープの 電流を 足して いない'],[nf(Ia+Is)+'mA','起きて いる 割合を かけて いない'],[nf(Ia*t/T)+'mA','ms と s を そろえて いない']],[`起きて いる 割合 ＝ ${t}ms ÷ ${cm(T*1000)}ms ＝ ${nf(du)}`,`${Ia} × ${nf(du)} ＋ ${Is}`],[`${nf(Ia*du)} ＋ ${Is} ＝ ${nf(avg)}mA`,'ほとんど 寝て いる 機器は スリープの 電流も 効く']),
+  Q(g,sc,'電池は 約 何時間 もつか？',cm(h)+'時間',[[cm(Math.round(C/Ia))+'時間','ずっと 起きて いる 場合'],[cm(Math.round(C/(Ia*du)))+'時間','スリープの 電流を 忘れて いる'],[cm(Math.round(C/Is))+'時間','ずっと 寝て いる 場合'],[cm(h*2)+'時間','もう一度 計算しよう'],[cm(Math.round(h/2))+'時間','もう一度 計算しよう']],['持ち時間 ＝ 容量 ÷ 平均の 電流',`${cm(C)} ÷ ${nf(avg)}`],[`約 ${cm(h)}時間（約 ${Math.round(h/24)}日）`,'実際は 温度や 電池の 劣化で 短く なる']),
+  Q(g,sc,'さらに 電池を もたせる 工夫として 最も 効果が 大きい ものは？','測る 間隔を 必要な 範囲で 長く し、起きて いる 時間を 短く する',[['表示の 色を 変える','電流に ほぼ 関係しない'],['起きて いる 時間を 長く する','逆効果'],['電池を 新品に 見せる','意味が ない']],['どこで 電気を 使う？','起きて いる 割合'],['間欠動作：起きる 回数と 時間を 減らす','不要な 回路の 電源を 切る・クロックを 下げる']),
+  K(g,sc,'下線②の スリープから、ボタンや 時計の 割込みで 起きる 方式に する 利点を 述べよ。',30,'起きて調べる回数が減り、電気を節約できる',[['ボタンが押しやすくなる','関係が ない'],['何もないときに起きて調べる必要がなくなり、必要なときだけ動くので電気を節約できる',''],['データが増える','利点では ない']],['ポーリングだと？','起きる 回数'],['割込みで 起床：必要な ときだけ 動く','採点の 観点：「起きる 回数が 減る」「省電力」'])]}
+function pw2(){const g='pwr',V=pick([5,12,24]),du=pick([25,40,75]),av=V*du/100,sc=`<b class="h">事例：小さな ファンの 速さ 調整</b>H社の 換気扇は、${V}V の 電源で モータを 動かす。速さは <u>①PWM（オン・オフを 速く くり返し、オンの 割合を 変える）</u>で 調整する。モータの 回転数は <u>②回転センサで 測って</u>、目標と 比べて いる。モータを 切った 瞬間に <u>③大きな 電圧が 出て</u>、トランジスタが 壊れた ことが ある。`;
+ return [Q(g,sc,`オンの 割合（デューティ比）が ${du}% の とき、モータに かかる 平均の 電圧は？`,nf(av)+'V',[[V+'V','オンの ときの 電圧'],[nf(V*(100-du)/100)+'V','オフの 割合を 使って いる'],[nf(V/du)+'V','割合を かける']],['平均 ＝ 電圧 × オンの 割合',`${V} × ${du}%`],[`${V} × ${du/100} ＝ ${nf(av)}V`,'割合を 変えると 速さが 変わる']),
+  K(g,sc,'下線②で 回転数を 測って 目標と 比べる 目的を 述べよ。',30,'負荷が変わっても目標の回転数に保つため',[['モータの色を確かめるため','関係が ない'],['風の抵抗などで負荷が変わっても、ずれに応じて出力を直し、目標の回転数に保つため',''],['電源を切るため','目的が ちがう']],['同じ 割合でも 速さは 変わる','比べて 直す'],['フィードバック制御','採点の 観点：「ずれを 直す」「目標に 保つ」']),
+  Q(g,sc,'下線③の 対策として 最も 適切な ものは？','モータに 並べて ダイオードを つなぎ、電流の 逃げ道を 作る',[['電源の 電圧を 上げる','壊れやすく なる'],['モータを 2台に する','解決に ならない'],['PWM の 周期を 変える だけ','逃げ道が ない まま']],['コイルは 電流を 流し続けようと する','逃げ道'],['逆起電力 → フライホイールダイオード','電気回路の 知識も 午後で 問われる']),
+  Q(g,sc,'回転センサから 毎回転 1つ パルスが 出る。1秒間に 50 パルス 数えた とき、回転数は 毎分 何回転か？','3,000回転',[['50回転','それは 毎秒'],['500回転','もう一度 計算しよう'],['30,000回転','もう一度 計算しよう']],['1秒 50回転','1分 ＝ 60秒'],['50 × 60 ＝ 3,000回転/分（rpm）','単位の 換算に 注意'])]}
+/* ⑤ 安全と更新 */
+function sf1(){const g='saf',sc=`<b class="h">事例：電気ポット</b>J社の 電気ポットは、温度センサで 水温を 測り、ヒータを 制御する。<u>①温度センサが 壊れた ときに、ヒータが 入りっぱなしに なる</u> 心配が ある。マイコンには <u>②ウォッチドッグタイマ</u>が ある。安全の ため、<u>③温度センサを 2つ つけて 比べる</u> 案も 出て いる。`;
+ return [Q(g,sc,'下線①に 対する 設計の 考え方として 最も 適切な ものは？','センサの 異常を 見つけたら、ヒータを 切る 側に 倒す（フェールセーフ）',[['異常でも ヒータを 入れ続ける','危険'],['異常を 無視して 前の 値を 使い続ける','危険に 気づけない'],['利用者に 何も 知らせない','知らせる ことも 大切']],['壊れたら どちらへ？','安全な 状態'],['フェールセーフ：故障時は 安全側へ','あわせて 温度ヒューズなど ハードでも 守る']),
+  K(g,sc,'下線②の ウォッチドッグタイマの 役割を 述べよ。',30,'プログラムの暴走や停止を検知して再起動させる',[['時刻を表示する','役割が ちがう'],['プログラムが一定時間タイマをリセットしないとき、暴走や停止と判断してマイコンを再起動させる役割',''],['電池の残量を測る','役割が ちがう']],['定期的に「元気だよ」と 知らせる','来ないと？'],['ウォッチドッグ：止まった ソフトを 立て直す','採点の 観点：「暴走・停止の 検知」「再起動」']),
+  Q(g,sc,'下線③で 2つの 値が 大きく ちがった とき、最も 適切な 動作は？','どちらが 正しいか わからないので、ヒータを 切って 異常を 知らせる',[['大きい 方を 使う','壊れた 方かも しれない'],['小さい 方を 使う','壊れた 方かも しれない'],['平均を 使う','壊れた 値が 混ざる']],['どちらを 信じる？','わからない なら'],['二重化して 比べる → 食い違えば 安全側','3つ あれば 多数決も できる']),
+  Q(g,sc,'ソフトウェアが 安全に かかわる 製品で、危険を 洗い出して 対策を 決める 一連の 活動は？','機能安全（リスクアセスメントに 基づく 安全設計）',[['ユーザビリティテスト','使いやすさの 確認'],['リファクタリング','動きを 変えずに コードを 整える こと'],['負荷テスト','性能の 確認']],['危険を 洗い出す','安全を しくみで 守る'],['機能安全：危険 → 評価 → 安全機能','ハードと ソフトの 両方で 考える'])]}
+function sf2(){const g='saf',sc=`<b class="h">事例：ネットに つながる 家電の 更新</b>K社の スマート照明は、ネット経由で ファームウェアを 更新できる。<u>①更新データが 本物か 確かめずに 書き込んで</u> いる。<u>②更新の 途中で 停電すると、起動しなく なる</u> ことが あった。また、<u>③どの 製品も 同じ 初期パスワード</u> だった。`;
+ return [K(g,sc,'下線①の 問題点を 述べよ。',30,'偽の更新データを書き込まれ乗っ取られるおそれ',[['更新に時間がかかる','中心の 問題では ない'],['攻撃者が作った偽の更新データでも書き込んでしまい、照明が乗っ取られたり壊されたりするおそれがあること',''],['照明が明るくなりすぎる','関係が ない']],['だれが 作った データ？','偽物でも？'],['採点の 観点：「偽の 更新データ」「乗っ取り」','対策：電子署名を 検証して から 書き込む']),
+  Q(g,sc,'下線①の 対策として 最も 適切な ものは？','メーカーの 秘密鍵で 署名し、製品側で 公開鍵を 使って 検証してから 書き込む',[['更新データを 圧縮する','本物か どうかは わからない'],['更新を 夜に 行う','時間の 問題では ない'],['ファイル名を 長く する','偽物も 同じ 名前に できる']],['本物 ＝ メーカーが 作った','署名と 検証'],['コード署名：改ざん・なりすましを 防ぐ','検証用の 公開鍵も 守る（書き換えられない 場所に）']),
+  Q(g,sc,'下線②を 防ぐ ための 構成として 最も 適切な ものは？','書き込み領域を 2つ 持ち、新しい 方の 確認が 済むまで 古い 方から 起動できるように する',[['停電しない ように 注意書きを つける','停電は 防げない'],['更新を やめる','脆弱性が 直せない'],['同じ 領域に 速く 書く','途中で 止まれば 同じ']],['途中で 止まったら？','戻れる 場所'],['A/B（2面）方式・切り戻し','更新が 確かに 済んで から 切り替える']),
+  Q(g,sc,'下線③の 対策として 最も 適切な ものは？','製品 ごとに ちがう 初期パスワードに する か、最初の 設定で 変更を 必須に する',[['初期パスワードを 説明書に 大きく 書く','全部 同じ なら 意味が ない'],['パスワードを なくす','だれでも 入れる'],['パスワードを 長く する だけ','全部 同じ なら 1つ 知られたら 全部 入れる']],['1つ 知られたら？','全部 同じ'],['個別の 初期パスワード・初回変更の 強制','IoT 機器の 乗っ取りの 多くは 初期パスワードから'])]}
+const SCN={sen:[se1,se2],tsk:[tk1,tk2],com:[cm1,cm2],pwr:[pw1,pw2],saf:[sf1,sf2]};
+const LAST={};function scen(k){const a=SCN[k];LAST[k]=LAST[k]==null?R(0,a.length-1):(LAST[k]+1)%a.length;return a[LAST[k]]()}
+const G={
+ sen(){return pick(pick(SCN.sen)())},tsk(){return pick(pick(SCN.tsk)())},com(){return pick(pick(SCN.com)())},pwr(){return pick(pick(SCN.pwr)())},saf(){return pick(pick(SCN.saf)())},
+ tip(){const s=draw('tip',TIP);return mk({g:'tip',q:s.q,long:true,ch:opts(s.ok,s.w),steps:s.st,exp:s.exp})}
+};
+const NOSIM=new Set();
+const ST=[
+ {t:'センサと 変換',d:'A/D の 分解能・ゼロ点・平均・サンプリング',say:'物の 量 → 電圧 → 数',make:()=>[...scen('sen'),G.tip()]},
+ {t:'割込みと タスク',d:'CPU使用率・優先度逆転・チャタリング・排他',say:'急ぐ ものを 先に、割込みは 短く',make:()=>[...scen('tsk'),G.tip()]},
+ {t:'通信',d:'UART の 転送時間・パリティ・CRC・I2C・CAN',say:'1文字は 10ビット',make:()=>[...scen('com'),G.tip()]},
+ {t:'電源と 動き',d:'電池の 持ち時間・スリープ・PWM・フィードバック',say:'ほとんど 寝て、必要な ときだけ 起きる',make:()=>[...scen('pwr'),G.tip()]},
+ {t:'安全と 更新',d:'フェールセーフ・ウォッチドッグ・署名・2面更新',say:'壊れたら 安全な ほうへ',make:()=>[...scen('saf'),G.tip()]}
+];
+const WHY=[
+ {q:'なんで サンプリングは 変化の 2倍より 速く ないと いけないの？',ch:[['遅いと 山と 谷を 取りこぼし、ちがう 波に 見えて しまう から',1],['決まり だから',0],['速い ほど 電気を 使わない から',0]],a:'1回の 波で 山と 谷を 少なくとも 1回ずつ 測らないと、元の 形が わからない。足りないと ゆっくりした 別の 波に 化けて 見える。'},
+ {q:'なんで 周期の 短い タスクを 優先するの？',ch:[['締め切りが 近く、待たせると すぐ 間に 合わなく なる から',1],['短い タスクは 簡単 だから',0],['作った 順 だから',0]],a:'10ms ごとの モータ制御が 50ms の 表示に 待たされると、すぐ 制御が 乱れる。締め切りの 近い ものから 動かす。'},
+ {q:'なんで UART では 1バイトが 10ビット分 かかるの？',ch:[['文字 ごとに 始まりと 終わりの 合図（スタート・ストップビット）を つける から',1],['1バイトは 10ビット だから',0],['パリティが 必ず 2ビット つく から',0]],a:'時計の 線が ない ので、受け手は スタートビットで「始まった」と 知り、ストップビットで 区切る。その 分 データ以外の ビットが 増える。'},
+ {q:'なんで 寝て いる 時間の 電流が 大事なの？',ch:[['起きて いる 時間は ほんの 少しで、ほとんどの 時間は 寝て いる から',1],['寝て いる ときの 方が 電流が 大きい から',0],['関係ない',0]],a:'1% しか 起きて いない 機器では、99% の 時間 流れる スリープ電流が 合計に 大きく 効く。だから µA 単位で 減らす 工夫を する。'},
+ {q:'なんで 更新データに 署名が 必要なの？',ch:[['偽の 更新で 乗っ取られない ように、メーカーが 作った ことを 確かめる から',1],['データを 小さく する ため',0],['更新を 速く する ため',0]],a:'ネット経由で 書き換えられる 機器は、偽の データを 入れられると 丸ごと 乗っ取られる。署名を 検証すれば、改ざんや なりすましに 気づける。'}
+];
+function praiseG(q){return {sen:'センサ ばっちり！',tsk:'タイミング ばっちり！',com:'通信 ばっちり！',pwr:'電源の 設計 ばっちり！',saf:'安全の 目線 ばっちり！',tip:'解き方も ばっちり！'}[q.g]||''}
+
+/* ---------- きろく ---------- */
+const KEY=CFG.key,WAYS=CFG.ways,SEEN=CFG.seen;
+WHY.forEach(w=>shuf(w.ch));
+let LOG={r:[],q:[],seen:[]};try{const l=JSON.parse(localStorage.getItem(KEY+'-log'));if(l&&l.r)LOG={...LOG,...l}}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(KEY+'-log',JSON.stringify(LOG))}catch(e){}};
+let S={view:'map',st:0,qs:[],i:0,tries:0,help:0,res:null,picked:[],sn:0,moved:false,msg:null,stars:{},why:{},wi:null,wpick:null,refl:null,rmsg:'',praises:[],showR:null,showMsg:''};
+try{S.stars=JSON.parse(localStorage.getItem(KEY+'-stars'))||{}}catch(e){}
+try{S.why=JSON.parse(localStorage.getItem(KEY+'-why'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY+'-stars',JSON.stringify(S.stars));localStorage.setItem(KEY+'-why',JSON.stringify(S.why))}catch(e){}};
+const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const cur=()=>S.qs[S.i];
+
+/* ---------- がめん ---------- */
+function vMap(){const wd=Object.keys(S.why).length;
+ return `<div class="hero">${mas('ok')}<p>${CFG.hero}</p></div>
+ <div class="lvs">${ST.map((s,i)=>`<button class="lvb" data-act="go" data-i="${i}">${s.gr?`<span class="gr">${s.gr}</span>`:''}<b>${i+1}. ${rb(s.t)}</b><small>${rb(s.d)}</small><span class="st">${starStr(S.stars[i]||0)}</span></button>`).join('')}
+${CFG.mock?`<button class="lvb mock" data-act="mock"><b>模擬テスト</b><small>${CFG.mock.n}問・${CFG.mock.min}分・ヒントなし・最後に まとめて 採点</small><span class="mute" style="font-weight:700">${(()=>{const h=LOG.mk||[];return h.length?`前回 ${Math.round(100*h[h.length-1].ok/h[h.length-1].n)}%　最高 ${Math.max(...h.map(x=>Math.round(100*x.ok/x.n)))}%`:'まだ 受けて いない'})()}</span></button>`:''}
+ <button class="lvb why" data-act="why"><b>なぜ？の部屋</b><small>どうしてそうなるのかを考える</small><span class="mute" style="font-weight:700">${wd}/${WHY.length}</span></button></div>
+ <div class="acts"><button class="btn" data-act="note">ふりかえりノート</button></div>
+ <details class="home"><summary>使い方・保護者の方へ</summary><ul>${CFG.home.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
+const expBox=lines=>`<div class="exp"><ol>${lines.map(l=>`<li>${rb(l)}</li>`).join('')}</ol></div>`;
+function vPlay(){const st=ST[S.st],q=cur(),n=S.qs.length;let h=`<div class="qhead"><b>${rb(st.t)}　${S.i+1} / ${n}${q.bonus?'（似た問題）':''}</b><button class="btn" data-act="map">マップへ</button></div><p class="q">${rb(q.q)}</p>`;
+ const fig=figHTML(q);if(fig)h+=`<div class="figw" id="fig">${fig}</div>`;
+ const sl=slider(q);if(sl)h+=`<div class="slide"><label for="sn" style="font-weight:700">${sl.lab}</label><input id="sn" type="range" min="0" max="${sl.n-1}" step="1" value="${S.sn}"><p id="snv">${sl.txt(S.sn)}</p></div>`;
+ if(q.ch)h+=`<div class="ch${q.long?' long':''}">${q.ch.map((c,k)=>{const x=S.picked.includes(k),o=S.res&&c.ok;return `<button data-act="ans" data-k="${k}" class="${x?'x':o?'o':''}" ${S.res||x?'disabled':''}>${rb(c.t)}</button>`}).join('')}</div>`;
+ if(S.msg&&!S.res)h+=`<div class="say ${S.msg.t}">${mas(S.msg.t)}<p>${rb(S.msg.x)}</p></div>`;
+ if(!S.res){if(S.help===0)h+=`<div class="tools"><button class="btn" data-act="help">わからない</button></div>`;
+  else{const k=Math.min(S.help,q.steps.length);h+=`<div class="helpbox"><h3>${CFG.helpT}</h3><ol>${q.steps.slice(0,k).map(s=>`<li>${rb(s)}</li>`).join('')}</ol>${k<q.steps.length?'<button class="btn" data-act="helpn">次のヒント</button>':''}</div>`}}
+ if(S.res==='ok')h+=`<div class="say ok">${mas('ok')}<p>正解！ ${rb(S.pr)}</p></div>`+expBox(q.exp);
+ if(S.res==='ng'){h+=`<div class="say ng">${mas('ng')}<p>おしい！ 答えと考え方をいっしょに見よう。${!q.bonus&&!NOSIM.has(q.g)?'<br>そのあと、似た問題でもう1回ためせるよ。':''}</p></div>`+expBox([`答え：${q.ch.find(c=>c.ok).t}`,...q.exp])}
+ if(S.res){h+=`<div class="acts">${S.res==='ng'&&!q.bonus&&!NOSIM.has(q.g)&&!S.qs[S.i+1]?.bonus?'<button class="go" data-act="again">似た問題でもう1回</button>':''}<button class="${S.res==='ok'?'go':'btn'}" data-act="next">${S.i+1<n?'次へ':'おわり'}</button></div>`}
+ return h}
+function vDone(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>${rb(st.t)}</b><button class="btn" data-act="map">マップへ</button></div><p class="win">${CFG.clear}</p><div class="big">${starStr(R2.stars)}</div>
+ <div class="say ok">${mas('ok')}<p>${R2.n}問中 ${R2.ok}問、1回で正解！${R2.grow}</p></div>`;
+ if(S.praises.length)h+=`<div class="card"><h3>今日のよかったところ</h3><ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')}</ul></div>`;
+ h+=`<div class="card"><h3>どうやって考えた？</h3><div class="ways">${WAYS.map((w,i)=>`<button data-act="way" data-w="${i}" aria-pressed="${S.refl===i}" ${S.refl!=null?'disabled':''}>${w}</button>`).join('')}</div>${S.rmsg?`<div class="say" style="margin:10px 0 0">${mas('ok')}<p>${S.rmsg}</p></div>`:''}</div>
+ <div class="acts"><button class="go" data-act="show">だれかに説明する</button>${S.st+1<ST.length?`<button class="go" data-act="go" data-i="${S.st+1}">次：${rb(ST[S.st+1].t)}</button>`:'<button class="go" data-act="why">なぜ？の部屋へ</button>'}<button class="btn" data-act="go" data-i="${S.st}">もう一度</button></div>`;
+ return h}
+function vWhy(){let h=`<div class="qhead"><b>なぜ？の部屋</b><button class="btn" data-act="map">マップへ</button></div><div class="say">${mas('n')}<p>公式を覚えるだけでなく「なぜ？」を言えたら本物。家族や友だちに説明してみよう。</p></div>`;
+ WHY.forEach((w,i)=>{const open=S.wi===i;h+=`<div class="card"><h3>${S.why[i]?'✅ ':''}${rb(w.q)}</h3>`;
+  if(!open)h+=`<button class="btn" data-act="wopen" data-i="${i}">${S.why[i]?'もう一度見る':'考える'}</button>`;
+  else{h+=(w.fig?`<div class="figw">${w.fig()}</div>`:'')+`<div class="ch long">${w.ch.map((c,k)=>`<button data-act="wans" data-k="${k}" class="${S.wpick===k?(c[1]?'o':'x'):''}" ${S.wpick!=null&&w.ch[S.wpick][1]?'disabled':''}>${rb(c[0])}</button>`).join('')}</div>`;
+   if(S.wpick!=null)h+=w.ch[S.wpick][1]?`<div class="say ok">${mas('ok')}<p>${rb(w.a)}<br><b>自分の言葉で、だれかに説明してみよう！</b></p></div>`:`<div class="say ng">${mas('ng')}<p>本当にそうかな？ 図やこれまでの問題を思い出して、もう1つ選んでみよう。</p></div>`}
+  h+='</div>'});
+ return h}
+function vNote(){const rows=ST.map((s,i)=>{const xs=LOG.q.filter(x=>x.st===i);if(!xs.length)return '';const f=xs[0],z=xs[xs.length-1];return `<li><span><b>${i+1}. ${rb(s.t)}</b><br><span class="mute">${f.d}</span> <span class="lv l${f.w}">${WAYS[f.w]}</span> → <span class="mute">${z.d}</span> <span class="lv l${z.w}">${WAYS[z.w]}</span></span></li>`}).join('');
+ const rs=LOG.r.slice(-15).reverse();
+ return `<div class="qhead"><b>ふりかえりノート</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card"><h3>考え方の変化</h3>${rows?`<ul class="rl">${rows}</ul>`:'<p>まだ記録がないよ。</p>'}</div>
+ <div class="card"><h3>なぜ？の部屋</h3><p style="margin:0;font-weight:700">${Object.keys(S.why).length} / ${WHY.length} 考えたよ</p></div>
+ ${LOG.seen.length?`<div class="card"><h3>説明した記録</h3><ul class="rl">${LOG.seen.slice(-10).reverse().map(x=>`<li><span><b>${esc(x.d)}　${rb(esc(x.t))}</b><br>${SEEN[x.r]||''}${x.m?`「${esc(x.m)}」`:''}</span></li>`).join('')}</ul></div>`:''}
+ ${rs.length?`<div class="card"><h3>これまでの記録</h3><ul class="rl">${rs.map(r=>`<li><span>${r.d}　${rb(esc(r.t))}<br><small class="mute">${r.n}問中 ${r.ok}問 1回で正解</small></span><span>${starStr(r.stars)}</span></li>`).join('')}</ul></div>`:''}`}
+function vShow(){const st=ST[S.st],R2=S.done;let h=`<div class="qhead"><b>だれかに説明しよう</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="card show">${mas('ok')}<p class="win">聞いてほしい！</p><p style="text-align:center;font-weight:900;font-size:20px;margin:0">「${rb(st.t)}」をクリアしたよ ${starStr(R2.stars)}</p>
+ <ul class="facts">${[...new Set(S.praises)].slice(0,4).map(p=>`<li>${rb(p)}</li>`).join('')||'<li>最後までやりきったよ</li>'}</ul>
+ <p style="font-weight:700;margin:0">説明してみよう：${rb(st.say)}</p></div>`;
+ if(S.showR==null)h+=`<div class="card"><h3>聞いた人へ</h3><p>上の「説明してみよう」を聞いてから、ひとこと声をかけて、どれか押してください。</p><label for="show-msg">ひとこと（なくても大丈夫）</label><textarea id="show-msg" rows="2" maxlength="60">${esc(S.showMsg||'')}</textarea><div class="acts">${SEEN.map((x,j)=>`<button class="${j===0?'go':'btn'}" data-act="seen" data-j="${j}">${x}</button>`).join('')}</div></div>`;
+ else h+=`<div class="say ok">${mas('ok')}<p>聞いてもらえたね！「${SEEN[S.showR]}」${S.showMsg?`<br>「${esc(S.showMsg)}」`:''}<br>ノートにも残したよ</p></div><div class="acts"><button class="go" data-act="map">マップへ</button><button class="btn" data-act="note">ふりかえりノート</button></div>`;
+ return h}
+/* ---------- もぎテスト ---------- */
+let MT=null;const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function mockStart(){const n=CFG.mock.n,per=Math.ceil(n/ST.length),qs=[];
+ ST.forEach((s,i)=>{const got=[];for(let g=0;g<6&&got.length<per;g++)got.push(...s.make().filter(q=>q&&q.ch&&!q.bonus));got.slice(0,per).forEach(q=>{q.mst=i;qs.push(q)})});
+ S.mk={qs:qs.slice(0,n),i:0,ans:Array(Math.min(n,qs.length)).fill(null),t0:Date.now(),lim:CFG.mock.min*60,end:null,to:false};S.view='mock';render();scrollTo(0,0);
+ clearInterval(MT);MT=setInterval(mockTick,1000)}
+function mockLeft(){const m=S.mk;return m.lim-Math.floor((Date.now()-m.t0)/1000)}
+function mockTick(){const m=S.mk;if(!m||m.end||S.view!=='mock'){clearInterval(MT);MT=null;return}const l=mockLeft();if(l<=0)return mockEnd(true);const e=document.getElementById('mtime');if(e)e.textContent='残り '+fmtT(l)}
+function mockEnd(to){const m=S.mk;clearInterval(MT);MT=null;m.end=Date.now();m.to=!!to;
+ const okk=m.qs.map((q,k)=>m.ans[k]!=null&&!!q.ch[m.ans[k]].ok),ok=okk.filter(Boolean).length,n=m.qs.length,sec=Math.min(m.lim,Math.round((m.end-m.t0)/1000));
+ m.res={ok,n,sec,okk};LOG.mk=(LOG.mk||[]).concat({d:today(),n,ok,sec}).slice(-30);
+ ST.forEach((s,i)=>{const ks=m.qs.map((q,k)=>k).filter(k=>m.qs[k].mst===i);if(ks.length)LOG.r.push({ts:Date.now(),d:today(),st:i,t:s.t+'（模擬テスト）',n:ks.length,ok:ks.filter(k=>okk[k]).length,stars:0,m:1})});
+ LOG.r=LOG.r.slice(-200);saveLog();S.view='mockr';render();scrollTo(0,0)}
+function vMock(){const m=S.mk,q=m.qs[m.i],n=m.qs.length,un=m.ans.filter(a=>a==null).length;
+ let h=`<div class="mhead"><b>模擬テスト　${m.i+1} / ${n}</b><span class="mtime" id="mtime">残り ${fmtT(Math.max(0,mockLeft()))}</span><button class="btn" data-act="map">やめる</button></div><p class="q">${rb(q.q)}</p>`;
+ const fig=figHTML(q);if(fig)h+=`<div class="figw">${fig}</div>`;
+ h+=`<div class="ch${q.long?' long':''}">${q.ch.map((c,k)=>`<button data-act="mans" data-k="${k}" class="${m.ans[m.i]===k?'sel':''}" aria-pressed="${m.ans[m.i]===k}">${rb(c.t)}</button>`).join('')}</div>`;
+ h+=`<div class="acts">${m.i>0?'<button class="btn" data-act="mprev">← 前へ</button>':''}${m.i+1<n?'<button class="go" data-act="mnext">次へ →</button>':''}</div>`;
+ h+=`<div class="mgrid" aria-label="問題の 一覧">${m.qs.map((x,k)=>`<button data-act="mjump" data-i="${k}" class="${m.ans[k]!=null?'a':''}${k===m.i?' c':''}" aria-label="${k+1}問目${m.ans[k]!=null?'（回答ずみ）':''}">${k+1}</button>`).join('')}</div>`;
+ h+=`<div class="acts"><button class="${un?'btn':'go'}" data-act="mend">採点する${un?`（未回答 ${un}問）`:''}</button></div><p class="mute" style="font-size:14px">${CFG.mock.info||''} 時間に なると 自動で 採点します。「やめる」を 押すと、記録は 残りません。</p>`;
+ return h}
+function vMockR(){const m=S.mk,R=m.res,p=Math.round(100*R.ok/R.n),P=CFG.mock.pass,need=Math.max(0,Math.ceil(R.n*P/100)-R.ok);
+ const per=ST.map((s,i)=>{const ks=m.qs.map((q,k)=>k).filter(k=>m.qs[k].mst===i);return {i,t:s.t,n:ks.length,ok:ks.filter(k=>R.okk[k]).length}}).filter(x=>x.n);
+ const worst=[...per].sort((a,b)=>a.ok/a.n-b.ok/b.n)[0],wr=m.qs.map((q,k)=>k).filter(k=>!R.okk[k]),hist=(LOG.mk||[]).slice(-6,-1).reverse();
+ return `<div class="qhead"><b>模擬テストの けっか</b><button class="btn" data-act="map">マップへ</button></div>
+ <div class="mscore">${R.ok} <small>/ ${R.n}問</small>　${p}<small>%</small></div>
+ <div class="say ${p>=P?'ok':''}">${mas(p>=P?'ok':'n')}<p>${p>=P?`合格の 目安（${P}%）を こえたよ！ この 調子。`:`合格の 目安（${P}%）まで、あと ${need}問。`}${m.to?'<br>時間切れで 採点したよ。時間配分も 練習しよう。':`<br>かかった 時間：${fmtT(R.sec)}（${CFG.mock.min}分中）`}</p></div>
+ <div class="card"><h3>分野ごとの 正解</h3><ul class="mst">${per.map(x=>`<li><span>${x.i+1}. ${rb(x.t)}</span><span class="bar"><i style="width:${Math.max(4,Math.round(100*x.ok/x.n))}%" class="${x.ok/x.n<P/100?'w':''}"></i></span><span style="text-align:right">${x.ok}/${x.n}</span></li>`).join('')}</ul>
+ ${worst&&worst.ok<worst.n?`<div class="acts"><button class="go" data-act="go" data-i="${worst.i}">いちばん 低い「${rb(worst.t)}」を 練習</button></div>`:''}</div>
+ ${wr.length?`<div class="card"><h3>まちがえた 問題・未回答（${wr.length}問）</h3><ul class="mwr">${wr.map(k=>{const q=m.qs[k],a=m.ans[k],f=figHTML(q);return `<li><b>${k+1}. ${rb(q.q)}</b>${f?`<details><summary>問題文・図を 見る</summary><div class="figw">${f}</div></details>`:''}<br>あなた：${a==null?'未回答':rb(q.ch[a].t)}<br>答え：<b>${rb(q.ch.find(c=>c.ok).t)}</b>${q.exp&&q.exp[0]?`<br><small>${rb(q.exp[0])}</small>`:''}</li>`}).join('')}</ul></div>`:''}
+ ${hist.length?`<div class="card"><h3>前の 模擬テスト</h3><ul class="rl">${hist.map(x=>`<li><span>${x.d}</span><span>${x.ok}/${x.n}（${Math.round(100*x.ok/x.n)}%）</span></li>`).join('')}</ul></div>`:''}
+ <div class="acts"><button class="go" data-act="mock">もう一度 模擬テスト</button><button class="btn" data-act="map">マップへ</button></div>`}
+function render(){document.getElementById('total').textContent='★ '+Object.values(S.stars).reduce((a,b)=>a+b,0);
+ app.innerHTML=({play:vPlay,done:vDone,why:vWhy,note:vNote,show:vShow,mock:vMock,mockr:vMockR}[S.view]||vMap)()}
+
+/* ---------- うごき ---------- */
+function resetQ(){const q=cur();Object.assign(S,{tries:0,help:0,res:null,picked:[],moved:false,msg:null,pr:'',sn:q&&slider(q)?.start||0})}
+function start(i){Object.assign(S,{view:'play',st:i,qs:ST[i].make(),i:0,praises:[],refl:null,rmsg:'',done:null});resetQ();render();scrollTo(0,0)}
+function praise(q){if(S.help>0)return '「わからない」から、いっしょに解けたね！ わからないと言えるのは強い！';
+ if(S.tries>0)return 'まちがいを手がかりにして、直せたね！';
+ return praiseG(q)||'1回で正解！'}
+function hit(ok,why){const q=cur();if(S.res)return;
+ if(ok){S.res='ok';q.ok1=S.tries===0;S.pr=praise(q);if(!q.bonus||S.tries===0)S.praises.push(S.pr)}
+ else{S.tries++;S.msg={t:'ng',x:why||'もう1回考えてみよう'};if(S.tries>=2){S.res='ng';q.ok1=false}}
+ render();if(S.res)document.querySelector('.say')?.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
+function finish(){const main=S.qs.filter(q=>!q.bonus),ok=main.filter(q=>q.ok1).length,n=main.length,stars=ok===n?3:ok>=n-1?2:1;
+ const prev=LOG.r.filter(r=>r.st===S.st&&!r.m).pop();S.stars[S.st]=Math.max(S.stars[S.st]||0,stars);save();
+ LOG.r.push({ts:Date.now(),d:today(),st:S.st,t:ST[S.st].t,n,ok,stars});LOG.r=LOG.r.slice(-200);saveLog();
+ S.done={n,ok,stars,grow:prev?(ok>prev.ok?`<br>前（${prev.d}）より ${ok-prev.ok}問ふえた！ のびてるよ`:ok===prev.ok&&ok===n?'<br>今回も全部1回で正解！':''):''};S.view='done';render();scrollTo(0,0)}
+function reflect(w){const d=today(),past=LOG.q.filter(x=>x.st===S.st),prev=past.filter(x=>x.d!==d).pop()||past.pop();
+ LOG.q.push({d,st:S.st,w});LOG.q=LOG.q.slice(-300);saveLog();S.refl=w;
+ S.rmsg=!prev?(w===0?'なんとなくでも大丈夫。次は図やグラフを見て「どうして？」を考えてみよう':`「${WAYS[w]}」と自分で言えるのがすごい！`):w>prev.w?`前は「${WAYS[prev.w]}」だったのに、今は「${WAYS[w]}」！ 考え方がレベルアップしたね`:w===prev.w?`前と同じ「${WAYS[w]}」。自分のやり方ができてきたね`:w>0?`今回は「${WAYS[w]}」。やり方を選べるのも力だよ`:'今回はなんとなく。次は「わからない」のヒントも使ってみよう'}
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,q=S.view==='play'?cur():null;
+ if(a==='go')return start(+b.dataset.i);
+ if(a==='mock'&&CFG.mock)return mockStart();
+ if(S.view==='mock'&&S.mk&&!S.mk.end){const m=S.mk;
+  if(a==='mans'){m.ans[m.i]=+b.dataset.k;return render()}
+  if(a==='mnext'||a==='mprev'||a==='mjump'){m.i=a==='mjump'?+b.dataset.i:m.i+(a==='mnext'?1:-1);m.i=Math.max(0,Math.min(m.qs.length-1,m.i));render();return scrollTo(0,0)}
+  if(a==='mend')return mockEnd(false)}
+ if(a==='map'||a==='note'){S.view=a;render();return scrollTo(0,0)}
+ if(a==='why'){S.view='why';S.wi=null;S.wpick=null;render();return scrollTo(0,0)}
+ if(a==='ans'){const k=+b.dataset.k,c=q.ch[k];if(!c.ok)S.picked.push(k);return hit(!!c.ok,c.why)}
+ if(a==='help'){S.help=1;S.msg={t:'ok',x:'「わからない」と言えたね。いっしょに考えよう！'};return render()}
+ if(a==='helpn'){S.help++;return render()}
+ if(a==='again'){const nq=q.g in G?G[q.g]():null;if(nq){nq.bonus=true;S.qs.splice(S.i+1,0,nq)}return render()}
+ if(a==='next'){if(S.i+1>=S.qs.length)return finish();S.i++;resetQ();render();return scrollTo(0,0)}
+ if(a==='way'){if(S.refl==null)reflect(+b.dataset.w);return render()}
+ if(a==='show'){S.view='show';S.showR=null;S.showMsg='';render();return scrollTo(0,0)}
+ if(a==='seen'&&S.showR==null){S.showR=+b.dataset.j;S.showMsg=(document.getElementById('show-msg')?.value||'').trim().slice(0,60);LOG.seen.push({d:today(),t:ST[S.st].t,r:S.showR,m:S.showMsg});LOG.seen=LOG.seen.slice(-50);saveLog();return render()}
+ if(a==='wopen'){S.wi=+b.dataset.i;S.wpick=null;return render()}
+ if(a==='wans'){S.wpick=+b.dataset.k;if(WHY[S.wi].ch[S.wpick][1]){S.why[S.wi]=true;save()}return render()}
+});
+app.addEventListener('input',e=>{if(e.target.id==='sn'){S.sn=+e.target.value;S.moved=true;const q=cur(),f=document.getElementById('fig'),p=document.getElementById('snv');if(f)f.innerHTML=figHTML(q);if(p)p.textContent=slider(q).txt(S.sn)}if(e.target.id==='show-msg')S.showMsg=e.target.value});
+
+const boot=d=>{if(d&&d.view&&d.qs){S={...S,...d};return render()}if(location.hash==='#mock'&&CFG.mock){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return mockStart()}const m=/^#st([1-9])$/.exec(location.hash);if(m&&ST[m[1]-1]){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return start(+m[1]-1)}render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>
