@@ -226,8 +226,8 @@ function arcAt(P,A,B,lab,o={}){const r=o.r||22,t1=Math.atan2(A[1]-P[1],A[0]-P[0]
 const tx=(x,y,t,c='',a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" class="lab ${c}" style="text-anchor:${a}">${t}</text>`;
 const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'?`<${c.h?'th':'td'} class="${c.c||''}">${c.t}</${c.h?'th':'td'}>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 
-/* 用語：[用語, 意味, レベル(1=ITパス 2=基本 3=応用), 分野] 意味は すべて オリジナルの 短い 説明 */
-const CAT={st:'経営・戦略',ma:'マネジメント',tc:'コンピュータ',db:'データベース',nw:'ネットワーク',sec:'セキュリティ',law:'法律・きまり'};
+/* 用語：[用語, 意味, レベル(0=高校 情報Ⅰ 1=ITパス 2=基本 3=応用), 分野] 意味は すべて オリジナルの 短い 説明 */
+const CAT={st:'経営・戦略',ma:'マネジメント',tc:'コンピュータ',db:'データベース',nw:'ネットワーク',sec:'セキュリティ',law:'法律・きまり',so:'情報社会',ex:'表現・メディア',pg:'プログラム・モデル',da:'データの 活用'};
 const RAW=`st|ROI|投資した金額に対して、どれだけ利益が出たかの割合|1
 st|SWOT分析|自社の強み・弱み（内部）と、機会・脅威（外部）を整理する手法|1
 st|PPM|市場の成長率と占有率で、事業を「花形・金のなる木・問題児・負け犬」に分けて考える手法|1
@@ -390,13 +390,71 @@ law|準委任契約|仕事の完成ではなく、作業を行うこと自体を
 law|PL法（製造物責任法）|製品の欠陥で被害が出たとき、製造業者などが賠償責任を負うことを定めた法律|1
 law|オプトイン|事前に同意した人にだけ、広告メールなどを送る方式|1
 law|コンプライアンス|法令や社会のルールを守ること|1
-law|コーポレートガバナンス|経営者の判断が適正に行われるよう、企業を監視・統制するしくみ|1`;
+law|コーポレートガバナンス|経営者の判断が適正に行われるよう、企業を監視・統制するしくみ|1
+so|情報モラル|情報社会で、他人や自分を守るために持つべき考え方や態度|0
+so|デジタルデバイド|情報技術を使える人と使えない人の間に生まれる格差|0
+so|フィルターバブル|自分の好みに合う情報ばかりが表示され、ちがう意見にふれにくくなる状態|0
+so|エコーチェンバー|似た意見の人どうしで話すうちに、その意見がますます正しいと思いこむ現象|0
+so|肖像権|自分の顔や姿を、許可なく撮られたり公開されたりしない権利|0
+so|引用|出典を示し、自分の文章と区別して、他人の著作物の一部を使うこと|0
+so|クリエイティブ・コモンズ|作者が「この条件を守れば自由に使ってよい」と示すためのライセンスのしくみ|0
+so|パブリックドメイン|著作権が切れたなどの理由で、だれでも自由に使える状態の作品|0
+so|一次情報|発信元が直接出した情報や、自分で直接調べて得た情報|0
+so|メディアリテラシー|メディアの情報をうのみにせず読み解き、適切に使い・発信する力|0
+ex|2進数|0と1の2つの数字だけで数を表す方法|0
+ex|16進数|0〜9とA〜Fの16種類で数を表す方法。2進数の4けたを1けたで表せる|0
+ex|ビット|コンピュータが扱う情報の最小の単位。0か1のどちらか|0
+ex|バイト|8ビットをひとまとめにした単位|0
+ex|標本化|アナログの信号から、一定の時間ごとに値を取り出すこと|0
+ex|量子化|取り出した値を、決められた段階のどれかに当てはめること|0
+ex|符号化|段階に分けた値を、0と1の並びに置きかえること|0
+ex|解像度|画像をどれだけ細かい点（画素）で表すかの度合い|0
+ex|画素（ピクセル）|デジタル画像を作っている、色のついた小さな点|0
+ex|RGB|光の三原色（赤・緑・青）の強さの組み合わせで色を表す方法|0
+ex|可逆圧縮|圧縮したあとに、完全に元のデータへ戻せる圧縮|0
+ex|非可逆圧縮|一部の情報を捨てて小さくする圧縮。完全には元に戻らない|0
+ex|ランレングス圧縮|同じ値の続きを「値と個数」で表して小さくする方法|0
+ex|文字コード|文字ごとに番号を決めて、コンピュータで扱えるようにしたもの|0
+ex|ベクタ形式|図形を線や形の情報で記録する画像の形式。拡大してもなめらか|0
+ex|ラスタ形式|画像を画素の集まりで記録する形式。写真に向く|0
+ex|ユニバーサルデザイン|年齢や障害の有無などにかかわらず、多くの人が使いやすいように最初からデザインする考え方|0
+ex|アクセシビリティ|だれもが情報やサービスを利用できるかどうかの度合い|0
+ex|ピクトグラム|言葉を使わずに、意味を絵で伝える記号|0
+pg|アルゴリズム|問題を解くための、はっきり決まった手順|0
+pg|変数|値を入れておく、名前のついた入れもの|0
+pg|配列|同じ種類の値に番号（添字）をつけて、まとめて扱うしくみ|0
+pg|添字|配列の中で、何番目かを表す番号|0
+pg|順次・分岐・反復|プログラムの基本の3つの流れ。順に進む、条件で分かれる、くり返す|0
+pg|関数|決まった処理をまとめて名前をつけ、何度も使えるようにしたもの|0
+pg|トレース|プログラムを1行ずつ追い、変数の値の変化を確かめること|0
+pg|線形探索|データを先頭から順に1つずつ調べて探す方法|0
+pg|バブルソート|となりどうしを比べて入れかえることをくり返し、並べかえる方法|0
+pg|モデル化|対象の大事な特徴だけを取り出して、単純に表すこと|0
+pg|シミュレーション|モデルを使って、実際に試さずに結果を予測すること|0
+pg|確率的モデル|乱数などで、偶然によるばらつきを入れたモデル|0
+pg|乱数|規則性がなく、次に何が出るか予測できない数|0
+da|平均値|すべての値を足して、値の個数で割った値|0
+da|中央値|値を小さい順に並べたとき、真ん中にくる値|0
+da|最頻値|データの中で、いちばん多く出てくる値|0
+da|四分位数|小さい順に並べたデータを、個数で4つに分ける区切りの値|0
+da|箱ひげ図|最小・四分位数・中央値・最大を使って、データの散らばりを表す図|0
+da|ヒストグラム|データをいくつかの区間に分け、区間ごとの個数を柱で表したグラフ|0
+da|散布図|2つの量の組を点で表し、関係を見るためのグラフ|0
+da|相関係数|2つの量の直線的な関係の強さを、−1から1の値で表したもの|0
+da|回帰直線|散布図の点の並びに、最もよく合うように引いた直線|0
+da|外れ値|ほかの値から大きくはなれた値|0
+da|疑似相関|別の要因のせいで、関係がないのに関係があるように見えること|0
+da|名義尺度|分類するためのデータの尺度。順番や計算に意味がない|0
+da|クロス集計|2つの項目を組み合わせて、表にまとめる集計|0
+da|オープンデータ|だれでも自由に使えるように公開されたデータ|0`;
 const CARDS=RAW.split('\n').map(l=>{const [c,t,m,lv]=l.split('|');return {c,t,m,l:+lv}});
+const JSET=new Set(['IPアドレス','DNS','DHCP','ルーター','サブネットマスク','LAN','bps','TCP','HTTPS','共通鍵暗号方式','公開鍵暗号方式','デジタル署名','多要素認証','フィッシング','マルウェア','機密性','完全性','可用性','個人情報','著作権','特許権','産業財産権','不正アクセス禁止法','CPU','主記憶（メインメモリ）','OS','IoT','機械学習','ビッグデータ','データベース','主キー','二分探索','キュー','スタック']);
 const DECK=[
+ {id:'J',t:'情報Ⅰ（高校）',s:'高校の 教科 情報Ⅰ と 共通テストの 用語',f:c=>c.l===0||JSET.has(c.t)},
  {id:'P',t:'ITパスポート',s:'まずは ここから。経営・管理・技術の 基本',f:c=>c.l===1},
  {id:'S',t:'セキュマネ',s:'セキュリティと 法律・きまり',f:c=>c.c==='sec'||c.c==='law'},
- {id:'K',t:'基本情報',s:'ITパスポートの 用語 ＋ 技術の しくみ',f:c=>c.l<=2},
- {id:'O',t:'応用情報',s:'ぜんぶの 用語',f:c=>true}];
+ {id:'K',t:'基本情報',s:'ITパスポートの 用語 ＋ 技術の しくみ',f:c=>c.l>=1&&c.l<=2},
+ {id:'O',t:'応用情報',s:'試験の 用語 ぜんぶ',f:c=>c.l>=1}];
 const IV=[0,1,3,7,14,30],NEWMAX=10,SESMAX=20,LK='it-yougo-card';
 const cShuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const dayN=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
@@ -418,7 +476,7 @@ function quizQ(){const cs=cards(),seen=cs.filter(st),pool=seen.length>=10?seen:c
 const chip=c=>`<span class="cat c-${c.c}">${CAT[c.c]}</span>`;
 const lvS=c=>{const s=st(c);if(!s)return '<span class="bx b0">未</span>';return `<span class="bx b${s.b}">${'●'.repeat(s.b)}${'○'.repeat(5-s.b)}</span>`};
 function vHome(){const k=counts(),sess=session(),dn=D.days[dayN()]||0;
- const msg=!Object.keys(D.b).length?'ペン先生です。試験に よく 出る IT用語を、カードで 覚えよう。<b>見て → 思い出して → うらを 見る</b>。思い出す ときに 頭に 残るよ。':sess.length?`今日の カードは ${sess.length}まい。${dn?`もう ${dn}まい やったね！`:'少しずつで 大丈夫。'}`:'今日の 分は おわり！ また 明日。4択で たしかめるのも いいよ。';
+ const msg=!Object.keys(D.b).length?'ペン先生です。情報Ⅰや 試験に よく 出る IT用語を、カードで 覚えよう。<b>見て → 思い出して → うらを 見る</b>。思い出す ときに 頭に 残るよ。':sess.length?`今日の カードは ${sess.length}まい。${dn?`もう ${dn}まい やったね！`:'少しずつで 大丈夫。'}`:'今日の 分は おわり！ また 明日。4択で たしかめるのも いいよ。';
  return `<div class="hero">${mas('')}<p>${msg}</p></div>
  <div class="decks">${DECK.map(d=>`<button data-deck="${d.id}" class="${D.deck===d.id?'on':''}"><b>${d.t}</b><small>${CARDS.filter(d.f).length}語</small></button>`).join('')}</div>
  <div class="card"><h3>${deck().t}の 用語（${k.n}語）</h3><p class="mute" style="margin:0 0 6px;font-weight:700">${deck().s}</p>
@@ -428,11 +486,11 @@ function vHome(){const k=counts(),sess=session(),dn=D.days[dayN()]||0;
  <p class="sum"><label class="sw"><input type="checkbox" data-a="rev" ${D.rev?'checked':''}> 意味 → 用語 の 向きで 出す</label></p>
  <p class="sum"><a href="shikaku-nigate.html" style="color:inherit">🎯 資格 にがて ナビ</a>　<a href="it-no-michi.html" style="color:inherit">ITの みち</a></p>
  <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
- <li>IPA の ITパスポート・情報セキュリティマネジメント・基本情報・応用情報の 試験で よく 使われる 用語 ${CARDS.length}語を、カードで 覚える ページです。説明は すべて オリジナルの 短い 文で、IPA の 公式の 定義では ありません。</li>
+ <li>高校の 情報Ⅰ と、IPA の ITパスポート・情報セキュリティマネジメント・基本情報・応用情報の 試験で よく 使われる 用語 ${CARDS.length}語を、カードで 覚える ページです。「情報Ⅰ（高校）」の 束には、ネットワークや セキュリティなど 試験と 共通の 用語も 入って います。説明は すべて オリジナルの 短い 文で、IPA の 公式の 定義では ありません。</li>
  <li>「おぼえた」を 押した カードは、1日後 → 3日後 → 7日後 → 14日後 → 30日後 と、間を あけて もう一度 出ます。「わすれた」は 今日中に もう一度 出ます。忘れかけた ころに 思い出すと、長く 覚えて いられます。</li>
  <li>1日に 出す 新しい カードは ${NEWMAX}まい まで、合わせて ${SESMAX}まい までに して います。</li>
  <li>4択は、覚えた かを たしかめる ためのもの。まちがえた 用語は「わすれた」と 同じ あつかいに なります。</li>
- <li>記録は この端末の中だけに保存されます。用語の 正確な 意味や 最新の 出題範囲は、IPA の シラバスで 確かめて ください。</li></ul></details>`}
+ <li>記録は この端末の中だけに保存されます。用語の 正確な 意味や 最新の 出題範囲は、IPA の シラバスや 学校の 教科書で 確かめて ください。</li></ul></details>`}
 function vCard(){const c=V.q[V.i],n=V.q.length;const front=D.rev?`<p class="mean">${esc(c.m)}</p>`:`<p class="term">${esc(c.t)}</p>`,back=D.rev?`<p class="term">${esc(c.t)}</p>`:`<p class="mean">${esc(c.m)}</p>`;
  return `<div class="qhead"><b>今日の カード　${V.i+1} / ${n}</b><button class="btn" data-a="home">もどる</button></div>
  <div class="fc${V.flip?' fl':''}">${chip(c)} ${lvS(c)}<div class="face">${front}</div>${V.flip?`<hr>${back}`:`<p class="hint">${D.rev?'この 説明の 用語は？ 声に 出して みよう':'意味を 思い出して から、うらを 見よう'}</p>`}</div>
@@ -451,7 +509,7 @@ function vQuiz(){const Z=V.quiz,q=Z.qs[Z.i];if(!q){const ok=Z.qs.filter(x=>x.pic
 function vList(){const f=V.find.trim().toLowerCase(),cs=cards().filter(c=>(V.cat==='all'||c.c===V.cat)&&(!f||c.t.toLowerCase().includes(f)||c.m.toLowerCase().includes(f)));
  return `<div class="qhead"><b>用語の 一覧（${deck().t}）</b><button class="btn" data-a="home">もどる</button></div>
  <label for="find" class="mute" style="font-weight:700">さがす</label><input id="find" class="find" type="search" value="${esc(V.find)}" placeholder="用語や 説明の 言葉">
- <div class="decks cats">${[['all','ぜんぶ'],...Object.entries(CAT)].map(([k,t])=>`<button data-cat="${k}" class="${V.cat===k?'on':''}">${t}</button>`).join('')}</div>
+ <div class="decks cats">${[['all','ぜんぶ'],...Object.entries(CAT).filter(([k])=>cards().some(c=>c.c===k))].map(([k,t])=>`<button data-cat="${k}" class="${V.cat===k?'on':''}">${t}</button>`).join('')}</div>
  <ul class="ql">${cs.map(c=>`<li><b>${esc(c.t)}</b> ${chip(c)} ${lvS(c)}<br><small>${esc(c.m)}</small></li>`).join('')||'<li class="mute">見つからなかったよ</li>'}</ul>`}
 function render(){const T=document.getElementById('total');if(T)T.textContent=`✓ ${CARDS.filter(c=>(st(c)||{}).b>=3).length}`;
  app.innerHTML=({card:vCard,done:vDone,quiz:vQuiz,list:vList}[V.v]||vHome)()}
