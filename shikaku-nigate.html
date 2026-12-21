@@ -227,6 +227,7 @@ const tx=(x,y,t,c='',a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" class="lab ${
 const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'?`<${c.h?'th':'td'} class="${c.c||''}">${c.t}</${c.h?'th':'td'}>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 
 const EX=[
+ {f:'joho1-renshu',k:'joho1-renshu',t:'情報Ⅰ れんしゅう帳',c:'#0ca678',st:['情報社会と 法','表現と デザイン','ネットワークと セキュリティ','プログラミング','データの 活用']},
  {f:'itpass-renshu',k:'itpass-renshu',t:'ITパスポート れんしゅう帳',c:'#5c940d',st:['企業と 法務','経営の 計算','マネジメント','テクノロジの 計算','セキュリティと ネット']},
  {f:'shikaku-sukima',k:'sukima-renshu',t:'資格の すきま帳',c:'#d6336c',st:['会計と 品質','企画と 標準','ビジネスと 新しい 技術','画面と マルチメディア','確率と 統計']},
  {f:'sg-renshu',k:'sg-renshu',t:'セキュマネ れんしゅう帳',c:'#2b8a3e',st:['脅威と 攻撃','守る 技術','セキュリティ管理','法律と きまり','職場の 事例']},
@@ -240,7 +241,7 @@ const EX=[
  {f:'nwdb-gogo',k:'nwdb-gogo',t:'NW・DB 午後 れんしゅう',c:'#1971c2',st:['ネットワークの 設計','ネットワークの 運用','データベースの 設計','SQL','データベースの 運用']},
  {f:'kanri-gogo',k:'kanri-gogo',t:'企画・管理の 高度 午後',c:'#e67700',st:['戦略','設計','プロジェクト','サービス','監査']},
  {f:'kumikomi-gogo',k:'kumikomi-gogo',t:'組込み 高度 午後',c:'#ae3ec9',st:['センサと 変換','割込みと タスク','通信','電源と 動き','安全と 更新']}];
-const MOCK={'itpass-renshu':'20問・24分','shikaku-sukima':'20問・24分','sg-renshu':'20問・40分','kihon-renshu':'20問・30分','kihon-kamokub':'10問・50分','ouyou-renshu':'20問・38分','koudo-tobira':'20問・32分'};
+const MOCK={'joho1-renshu':'20問・30分','itpass-renshu':'20問・24分','shikaku-sukima':'20問・24分','sg-renshu':'20問・40分','kihon-renshu':'20問・30分','kihon-kamokub':'10問・50分','ouyou-renshu':'20問・38分','koudo-tobira':'20問・32分'};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const WEAK=0.8;
 let FIL='all';
