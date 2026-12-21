@@ -104,6 +104,24 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 .foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lvb.mock{background:light-dark(#e7f5ff,#12263a);border-color:var(--c1)}
+.ch button.sel{background:var(--ha);outline:3px solid var(--c1);outline-offset:1px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.mtime{font-weight:900;font-size:20px;font-variant-numeric:tabular-nums;background:var(--t2);border-radius:10px;padding:2px 10px}
+.mgrid{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.mgrid button{min-width:36px;min-height:36px;border-radius:9px;border:2px solid var(--line);background:var(--card);font-weight:900;color:var(--ink)}
+.mgrid button.a{background:var(--t2);border-color:var(--c2)}
+.mgrid button.c{outline:3px solid var(--c1)}
+.mscore{text-align:center;font-weight:900;font-size:40px;margin:6px 0}
+.mscore small{font-size:20px;color:var(--mute)}
+.mst{list-style:none;margin:0;padding:0}
+.mst li{display:grid;grid-template-columns:1fr 80px 52px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.mst .bar{height:8px;border-radius:4px;background:var(--t2);overflow:hidden}.mst .bar i{display:block;height:100%;background:var(--c1)}.mst .bar i.w{background:var(--ng)}
+.mwr{list-style:none;margin:0;padding:0}.mwr li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.mwr details summary{cursor:pointer;color:var(--c2);font-weight:700}
+.mhead b{font-size:15px;white-space:nowrap}
+.mhead .mtime{font-size:16px;white-space:nowrap;padding:2px 8px}
+.mhead .btn{white-space:nowrap;min-width:auto;padding-left:12px;padding-right:12px}
 .road{list-style:none;margin:0;padding:0;position:relative}
 .road::before{content:'';position:absolute;left:33px;top:20px;bottom:20px;border-left:5px dotted var(--line)}
 .road li{position:relative;margin-bottom:12px}
@@ -201,19 +219,20 @@ const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='
 const M=[
  {a:'<a href="panya-no-team.html">',k:'panya-team',t:'パンやの チーム',s:'分ける・つまる所・つたわる・まかせる・もうけ',c:'#e67700'},
  {a:'<a href="shacho-no-mado.html">',k:'shacho-mado',t:'社長の まど',s:'売上・強み・お客さん・長く つづける・ミッション',c:'#5f3dc4'},
- {a:'<a href="minna-de-kimeru.html">',k:'minna-kimeru',t:'みんなで きめる',s:'多数決・事実と 意見・ものさし・少数意見・ふり返り',c:'#d6336c'}];
+ {a:'<a href="minna-de-kimeru.html">',k:'minna-kimeru',t:'みんなで きめる',s:'多数決・事実と 意見・ものさし・少数意見・ふり返り',c:'#d6336c'},
+ {a:'<a href="panya-no-okane.html">',k:'panya-okane',t:'パンやの お金の 帳面',s:'値段・売れ残り・お金の 出入り・予算・大きな 買いもの',c:'#c2410c'}];
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 function prog(m){const s=rd(m.k+'-stars')||{};let n=0;for(let i=0;i<5;i++)n+=Math.min(3,s[i]||0);const cl=[0,1,2,3,4].filter(i=>(s[i]||0)>0).length;return {n,max:15,lab:`★ ${n} / 15`,done:cl===5}}
 function mas(){return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 36V16l14-9 14 9v20Z" fill="#ffe8cc" stroke="#2b1d0e" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 18L20 6l17 12" fill="none" stroke="#e67700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="25" width="8" height="11" fill="#5f3dc4"/><rect x="9" y="19" width="6" height="5" fill="#fff" stroke="#2b1d0e" stroke-width="1.4"/><rect x="25" y="19" width="6" height="5" fill="#fff" stroke="#2b1d0e" stroke-width="1.4"/><circle cx="20" cy="15" r="2.4" fill="#d6336c"/></svg>`}
 function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>p.done).length;
  document.getElementById('total').textContent=`✓ ${dn} / ${M.length}`;
- app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'3つ ぜんぶ クリア！ チームの しくみ・経営者の 目・みんなで 決める 力が そろったね。':dn?`${dn}つ クリア！ つぎへ 進もう。`:'「組織と 経営の 目」へ ようこそ！ 小さな パンやを 舞台に、チームで はたらく しくみ → 社長の 目 → みんなで 決める 方法 を 3つの ゲームで 考えよう。'}</p></div>
+ app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'4つ ぜんぶ クリア！ チームの しくみ・経営者の 目・みんなで 決める 力・お金の 流れを 見る 目が そろったね。':dn?`${dn}つ クリア！ つぎへ 進もう。`:'「組織と 経営の 目」へ ようこそ！ 小さな パンやを 舞台に、チームで はたらく しくみ → 社長の 目 → みんなで 決める 方法 → お金の 帳面 を 4つの ゲームで 考えよう。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${p.lab}</span></a></li>`}).join('')}</ol>
  <p class="sum">✓ は、5つの ステージを ぜんぶ 1回 クリアした しるし</p>
  <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
- <li>組織のしくみと経営者の視点を、身近なパンやの場面で考える3本の連作です。小学校高学年〜中高生向け。</li>
- <li>① チームで はたらく（分業・ボトルネック・情報の伝わり方・任せる・利益と損益分岐）→ ② 経営者の 目（売上のかけ算・差別化・常連・黒字倒産・ミッション）→ ③ みんなで 決める（多数決と過半数・事実と意見・基準と重み・少数意見・決めたあとのふり返り）の順に、前の考えが次で使われます。</li>
+ <li>組織のしくみと経営者の視点を、身近なパンやの場面で考える4本の連作です。小学校高学年〜大人向け。</li>
+ <li>① チームで はたらく（分業・ボトルネック・情報の伝わり方・任せる・利益と損益分岐）→ ② 経営者の 目（売上のかけ算・差別化・常連・黒字倒産・ミッション）→ ③ みんなで 決める（多数決と過半数・事実と意見・基準と重み・少数意見・決めたあとのふり返り）→ ④ お金の 帳面（原価率・値下げと販売数・機会損失・手元のお金・予算と実績・回収期間）の順に、前の考えが次で使われます。</li>
  <li>「人数をふやせば速くなる」「値下げすれば勝てる」「いちばん多い＝過半数」「反対する人はじゃま」などのよくある思いこみを、まちがいの選択肢としてわざと入れています。</li>
  <li>役割分担・向きをそろえる・決め方を先に決める、という考え方は、人と AI の相棒「アムス」がいっしょに仕事を進めるしくみにもつながります。</li>
  <li>進み具合は、この端末の中の各ゲームの記録から読み取って表示しています。どこにも送られません。</li></ul></details>`}
