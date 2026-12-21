@@ -104,6 +104,24 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 .foot{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .amss-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);color:inherit;font-weight:700;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lvb.mock{background:light-dark(#e7f5ff,#12263a);border-color:var(--c1)}
+.ch button.sel{background:var(--ha);outline:3px solid var(--c1);outline-offset:1px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.mtime{font-weight:900;font-size:20px;font-variant-numeric:tabular-nums;background:var(--t2);border-radius:10px;padding:2px 10px}
+.mgrid{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.mgrid button{min-width:36px;min-height:36px;border-radius:9px;border:2px solid var(--line);background:var(--card);font-weight:900;color:var(--ink)}
+.mgrid button.a{background:var(--t2);border-color:var(--c2)}
+.mgrid button.c{outline:3px solid var(--c1)}
+.mscore{text-align:center;font-weight:900;font-size:40px;margin:6px 0}
+.mscore small{font-size:20px;color:var(--mute)}
+.mst{list-style:none;margin:0;padding:0}
+.mst li{display:grid;grid-template-columns:1fr 80px 52px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.mst .bar{height:8px;border-radius:4px;background:var(--t2);overflow:hidden}.mst .bar i{display:block;height:100%;background:var(--c1)}.mst .bar i.w{background:var(--ng)}
+.mwr{list-style:none;margin:0;padding:0}.mwr li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.mwr details summary{cursor:pointer;color:var(--c2);font-weight:700}
+.mhead b{font-size:15px;white-space:nowrap}
+.mhead .mtime{font-size:16px;white-space:nowrap;padding:2px 8px}
+.mhead .btn{white-space:nowrap;min-width:auto;padding-left:12px;padding-right:12px}
 .road{list-style:none;margin:0;padding:0;position:relative}
 .road::before{content:'';position:absolute;left:33px;top:20px;bottom:20px;border-left:5px dotted var(--line)}
 .road li{position:relative;margin-bottom:12px}
@@ -201,19 +219,20 @@ const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='
 const M=[
  {a:'<a href="robo-no-tejun.html">',k:'robo-tejun',t:'ロボの てじゅん',s:'じゅんばん・くりかえし・もし・へんすう・バグ',c:'#1c7ed6'},
  {a:'<a href="kansu-no-mahobako.html">',k:'kansu-mahobako',t:'関数の まほうばこ',s:'名前を つけた てじゅん：ひきすう・もどりち',c:'#ae3ec9'},
- {a:'<a href="sekkeizu-no-kojo.html">',k:'sekkeizu-kojo',t:'せっけいずの こうじょう',s:'オブジェクト指向：クラス・カプセル化・継承',c:'#099268'}];
+ {a:'<a href="sekkeizu-no-kojo.html">',k:'sekkeizu-kojo',t:'せっけいずの こうじょう',s:'オブジェクト指向：クラス・カプセル化・継承',c:'#099268'},
+ {a:'<a href="narabekae-to-sagashikata.html">',k:'narabe-sagashi',t:'ならべかえと さがしかた',s:'アルゴリズム：線形探索・二分探索・ならべかえ・速さくらべ',c:'#e8590c'}];
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 function prog(m){const s=rd(m.k+'-stars')||{};let n=0;for(let i=0;i<5;i++)n+=Math.min(3,s[i]||0);const cl=[0,1,2,3,4].filter(i=>(s[i]||0)>0).length;return {n,max:15,lab:`★ ${n} / 15`,done:cl===5}}
 function mas(){return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14L20 6l16 8-16 8Z" fill="#1c7ed6" stroke="#1c2638" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18v8q10 6 20 0v-8" fill="#4c6ef5" stroke="#1c2638" stroke-width="1.6"/><path d="M34 15v9" stroke="#ffd43b" stroke-width="2"/><circle cx="34" cy="25.5" r="2" fill="#ffd43b"/><circle cx="16" cy="31" r="1.6" fill="#1c2638"/><circle cx="24" cy="31" r="1.6" fill="#1c2638"/><path d="M17 35q3 2 6 0" stroke="#1c2638" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`}
 function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>p.done).length;
  document.getElementById('total').textContent=`✓ ${dn} / ${M.length}`;
- app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'3つ ぜんぶ クリア！ もう プログラマーの 考え方が 身に ついて いるよ。':dn?`${dn}つ クリア！ つぎへ 進もう。`:'「プログラミングの 考え方」へ ようこそ！ パソコンが なくても、てじゅん → 関数 → オブジェクト と、プログラマーの 頭の 使い方を 3つの ゲームで 練習しよう。'}</p></div>
+ app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'4つ ぜんぶ クリア！ もう プログラマーの 考え方が 身に ついて いるよ。':dn?`${dn}つ クリア！ つぎへ 進もう。`:'「プログラミングの 考え方」へ ようこそ！ パソコンが なくても、てじゅん → 関数 → オブジェクト → さがし方・ならべ方 と、プログラマーの 頭の 使い方を 4つの ゲームで 練習しよう。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${p.lab}</span></a></li>`}).join('')}</ol>
  <p class="sum">✓ は、5つの ステージを ぜんぶ 1回 クリアした しるし</p>
  <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
- <li>パソコンを使わずに、プログラミングの考え方を順に練習する3本の連作です。小学校中学年〜中高生向け。</li>
- <li>① 手順を まちがいなく 書く（順番・くりかえし・条件・変数・バグさがし）→ ② 手順に 名前を つける（関数・引数・戻り値・ローカル変数）→ ③ データと 動きを まとめる（クラス・カプセル化・継承・役割分担）の順に、前の考えが次で使われます。</li>
+ <li>パソコンを使わずに、プログラミングの考え方を順に練習する4本の連作です。小学校中学年〜中高生向け。</li>
+ <li>① 手順を まちがいなく 書く（順番・くりかえし・条件・変数・バグさがし）→ ② 手順に 名前を つける（関数・引数・戻り値・ローカル変数）→ ③ データと 動きを まとめる（クラス・カプセル化・継承・役割分担）→ ④ さがす・ならべる やり方（アルゴリズム）を くらべる回数で 比べる の順に、前の考えが次で使われます。④ は 高校の 情報Ⅰ や 基本情報技術者試験の 探索・整列の 入口にも なります。</li>
  <li>よくある つまずき（右と左、回数が1つずれる、＞と≧、引数の順番、中と外の変数、クラスとモノの混同など）を、まちがいの選択肢としてわざと入れています。</li>
  <li>③の「役割分担」は、チームや会社のしくみ、AI の相棒「アムス」の受け渡しの考え方にもつながります。</li>
  <li>進み具合は、この端末の中の各ゲームの記録から読み取って表示しています。どこにも送られません。</li></ul></details>`}
