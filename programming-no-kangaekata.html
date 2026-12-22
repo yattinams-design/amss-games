@@ -223,18 +223,19 @@ const M=[
  {a:'<a href="narabekae-to-sagashikata.html">',k:'narabe-sagashi',t:'ならべかえと さがしかた',s:'アルゴリズム：線形探索・二分探索・ならべかえ・速さくらべ',c:'#e8590c'},
  {a:'<a href="hyoukeisan-no-mahou.html">',k:'hyou-mahou',t:'表計算の まほう',s:'セルと 番地・関数・コピーと 参照・IF・表を 引く',c:'#2b8a3e'},
  {a:'<a href="bug-no-tantei.html">',k:'bug-tantei',t:'バグ たんてい',s:'デバッグ：へんすうを 追う・くりかえし・バグの 行・テスト・エラー',c:'#e03131'},
- {a:'<a href="data-no-hako.html">',k:'data-hako',t:'データの はこ',s:'データ構造：リスト・辞書・スタック・キュー・木',c:'#e67700'}];
+ {a:'<a href="data-no-hako.html">',k:'data-hako',t:'データの はこ',s:'データ構造：リスト・辞書・スタック・キュー・木',c:'#e67700'},
+ {a:'<a href="sql-no-toshokan.html">',k:'sql-toshokan',t:'SQLの としょかん',s:'データベース：表と 列・WHERE・ならべる・数える・JOIN と 安全',c:'#1864ab'}];
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 function prog(m){const s=rd(m.k+'-stars')||{};let n=0;for(let i=0;i<5;i++)n+=Math.min(3,s[i]||0);const cl=[0,1,2,3,4].filter(i=>(s[i]||0)>0).length;return {n,max:15,lab:`★ ${n} / 15`,done:cl===5}}
 function mas(){return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14L20 6l16 8-16 8Z" fill="#1c7ed6" stroke="#1c2638" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18v8q10 6 20 0v-8" fill="#4c6ef5" stroke="#1c2638" stroke-width="1.6"/><path d="M34 15v9" stroke="#ffd43b" stroke-width="2"/><circle cx="34" cy="25.5" r="2" fill="#ffd43b"/><circle cx="16" cy="31" r="1.6" fill="#1c2638"/><circle cx="24" cy="31" r="1.6" fill="#1c2638"/><path d="M17 35q3 2 6 0" stroke="#1c2638" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`}
 function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>p.done).length;
  document.getElementById('total').textContent=`✓ ${dn} / ${M.length}`;
- app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'7つ ぜんぶ クリア！ もう プログラマーの 考え方が 身に ついて いるよ。':dn?`${dn}つ クリア！ つぎへ 進もう。`:'「プログラミングの 考え方」へ ようこそ！ パソコンが なくても、てじゅん → 関数 → オブジェクト → さがし方・ならべ方 → 表計算 → バグさがし → データの しまい方 と、プログラマーの 頭の 使い方を 7つの ゲームで 練習しよう。'}</p></div>
+ app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'8つ ぜんぶ クリア！ もう プログラマーの 考え方が 身に ついて いるよ。':dn?`${dn}つ クリア！ つぎへ 進もう。`:'「プログラミングの 考え方」へ ようこそ！ パソコンが なくても、てじゅん → 関数 → オブジェクト → さがし方・ならべ方 → 表計算 → バグさがし → データの しまい方 → データベース（SQL） と、プログラマーの 頭の 使い方を 8つの ゲームで 練習しよう。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${p.lab}</span></a></li>`}).join('')}</ol>
  <p class="sum">✓ は、5つの ステージを ぜんぶ 1回 クリアした しるし</p>
  <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
- <li>パソコンを使わずに、プログラミングの考え方を順に練習する7本の連作です。小学校中学年〜中高生向け。</li>
+ <li>パソコンを使わずに、プログラミングの考え方を順に練習する8本の連作です。小学校中学年〜中高生向け。</li>
  <li>① 手順を まちがいなく 書く（順番・くりかえし・条件・変数・バグさがし）→ ② 手順に 名前を つける（関数・引数・戻り値・ローカル変数）→ ③ データと 動きを まとめる（クラス・カプセル化・継承・役割分担）→ ④ さがす・ならべる やり方（アルゴリズム）を くらべる回数で 比べる の順に、前の考えが次で使われます。④ は 高校の 情報Ⅰ や 基本情報技術者試験の 探索・整列の 入口にも なります。</li>
  <li>⑤ 表計算の まほうは、表計算ソフトの 式を「番地で 書く 小さな プログラム」として 練習します。コピーした ときの 相対参照・絶対参照は、プログラムの 変数の 考え方と よく 似て います。仕事で 表を 作る 大人にも 役立ちます。</li>
  <li>よくある つまずき（右と左、回数が1つずれる、＞と≧、引数の順番、中と外の変数、クラスとモノの混同など）を、まちがいの選択肢としてわざと入れています。</li>
