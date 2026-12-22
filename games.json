@@ -677,6 +677,13 @@
       "desc": "API・JSON・GETとPOST・ステータスコード・鍵とマナーを学ぶ",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "test-no-toride.html",
+      "name": "テストの とりで",
+      "desc": "テストの目的・境界値・同値分割・種類・よいテストを学ぶ",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
