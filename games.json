@@ -635,6 +635,13 @@
       "desc": "データセンター・クラウド・本番とテスト環境・オープンソース・Redmineを学ぶ",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "okyakusan-no-me.html",
+      "name": "おきゃくさんの 目",
+      "desc": "だれのため・こまりごと・ねだんと場所・つたえ方をパンやで学ぶ",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
