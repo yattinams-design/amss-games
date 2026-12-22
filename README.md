@@ -7,11 +7,14 @@
 - `pad.js` … 十字キー（斜めも可）、A、B、スタート、セレクト
 - `engine.js` … 画面の拡大（`scale:'pixel'` は整数倍、`scale:'fit'` は画面いっぱい・縦横の比は保つ）、60fps のループ、シーン、点数、一時停止、当たり判定、効果音、画面タップ
 - `index.html` … 試し画面・ひとっとび・もぐたたを選ぶ入り口
+- `site-config.js` … 一覧ページのお問い合わせ窓口（URL と表示の ON/OFF）
 - `demo.html` … コントローラーの試し画面（四角が動く）
 - `jump.html` … 「ひとっとび」。穴を跳んで越える横スクロール、1ステージ
 - `mogura.html` … 「もぐたた」。3×3 の穴の、もぐらたたき。制限時間 30 秒
 
 このリポジトリは公開されています。GitHub Pages（https://yattinams-design.github.io/amss-games/）で遊べます。
+
+一覧ページのフッターに「ご意見・お問い合わせ」があります。送り先の URL と表示の ON/OFF は `site-config.js` の `AmssSite.contact` で切り替えます。
 
 ## 操作
 

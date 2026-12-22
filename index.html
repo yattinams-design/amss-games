@@ -27,6 +27,13 @@
     .note { font-size: 13px; color: #b3a79e; margin-top: 22px; line-height: 1.6; }
     .brand { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: #cfc3b6; line-height: 1.6; letter-spacing: .02em; }
     .brand b { font-weight: 700; color: #f3ece4; }
+    .site-foot { margin-top: 8px; }
+    .contact { margin: 14px 0 0; }
+    .contact a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px;
+      color: #f0d77a; font-size: 15px; font-weight: 700; text-decoration: underline;
+      text-underline-offset: 3px; }
+    .contact a:focus-visible { outline: 3px solid #f0d77a; outline-offset: 2px; border-radius: 6px; }
+    .contact[hidden] { display: none; }
     h2 { scroll-margin-top: 12px; }
     nav.genres { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
     nav.genres a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px;
@@ -533,8 +540,43 @@
     </div>
     <!-- amss:catalog:end -->
 
-    <p class="note">キャラクターはオリジナルです。特定のメーカーの名称やロゴは使っていません。<br>このページのゲームは、AI と一緒に作りました。</p>
-    <p class="brand"><b>株式会社フカラボ</b>がお届けしています。</p>
+    <footer class="site-foot">
+      <p class="note">キャラクターはオリジナルです。特定のメーカーの名称やロゴは使っていません。<br>このページのゲームは、AI と一緒に作りました。</p>
+      <p class="brand"><b>株式会社フカラボ</b>がお届けしています。</p>
+      <p class="contact" id="amss-contact">
+        <a id="amss-contact-link" href="https://amss-ai-room.amss-team.workers.dev/voice?from=games" target="_blank" rel="noopener noreferrer">ご意見・お問い合わせ</a>
+      </p>
+    </footer>
   </main>
+  <script src="site-config.js"></script>
+  <script>
+    (function () {
+      var slot = document.getElementById('amss-contact');
+      var link = document.getElementById('amss-contact-link');
+      var cfg = window.AmssSite && window.AmssSite.contact;
+      if (!slot || !link) return;
+      if (!cfg || cfg.enabled === false) {
+        slot.hidden = true;
+        return;
+      }
+      var url = String(cfg.url || '');
+      var ok = false;
+      try {
+        var parsed = new URL(url);
+        ok = parsed.protocol === 'https:' && parsed.pathname === '/voice' && parsed.searchParams.has('from');
+      } catch (e) {
+        ok = false;
+      }
+      if (!ok) {
+        slot.hidden = true;
+        return;
+      }
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      if (cfg.label) link.textContent = cfg.label;
+      slot.hidden = false;
+    })();
+  </script>
 </body>
 </html>
