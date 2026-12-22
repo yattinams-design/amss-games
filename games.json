@@ -642,6 +642,13 @@
       "desc": "だれのため・こまりごと・ねだんと場所・つたえ方をパンやで学ぶ",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "sql-no-toshokan.html",
+      "name": "SQLの としょかん",
+      "desc": "表と列・WHERE・ならべかえ・集計・JOINを図書館の本の表で学ぶ",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
