@@ -649,6 +649,13 @@
       "desc": "表と列・WHERE・ならべかえ・集計・JOINを図書館の本の表で学ぶ",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "ai-agent-kaihatsu.html",
+      "name": "AIエージェントと つくる",
+      "desc": "チャットAIの次へ。たのみ方・文脈・確かめ方・安全なまかせ方を学ぶ",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
