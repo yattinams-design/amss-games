@@ -670,6 +670,13 @@
       "desc": "コミット・差分・ブランチ・もどし方・みんなで使うgitの入門",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "api-no-madoguchi.html",
+      "name": "APIの まどぐち",
+      "desc": "API・JSON・GETとPOST・ステータスコード・鍵とマナーを学ぶ",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
