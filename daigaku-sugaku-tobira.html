@@ -222,18 +222,19 @@ const M=[
  {a:'<a href="chikasa-no-monosashi.html">',k:'chikasa-monosashi',t:'ちかさの ものさし',s:'やさしい 位相：開集合と 近さ',c:'#5c7c1a'},
  {a:'<a href="shomei-no-kusari.html">',k:'shomei-kusari',t:'しょうめいの くさり',s:'否定・対偶・背理法・帰納法',c:'#a0522d'},
  {a:'<a href="yajirushi-no-kumitate.html">',k:'yajirushi-kumitate',t:'やじるしの くみたて',s:'線形代数：一次独立・基底・次元',c:'#364fc7'},
- {a:'<a href="katamuki-no-saka.html">',k:'katamuki-saka',t:'かたむきの さか',s:'微分と 積分の 入口：変化の 割合・極限・面積',c:'#0ca678'}];
+ {a:'<a href="katamuki-no-saka.html">',k:'katamuki-saka',t:'かたむきの さか',s:'微分と 積分の 入口：変化の 割合・極限・面積',c:'#0ca678'},
+ {a:'<a href="baratsuki-no-monosashi.html">',k:'baratsuki-monosashi',t:'ばらつきの ものさし',s:'統計の 入口：分散・標準化・正規分布・推定・検定',c:'#9c36b5'}];
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 function prog(m){const s=rd(m.k+'-stars')||{};let n=0;for(let i=0;i<5;i++)n+=Math.min(3,s[i]||0);const cl=[0,1,2,3,4].filter(i=>(s[i]||0)>0).length;return {n,max:15,lab:`★ ${n} / 15`,done:cl===5}}
 function mas(){return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14L20 6l16 8-16 8Z" fill="#364fc7" stroke="#1c2638" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18v8q10 6 20 0v-8" fill="#4c6ef5" stroke="#1c2638" stroke-width="1.6"/><path d="M34 15v9" stroke="#ffd43b" stroke-width="2"/><circle cx="34" cy="25.5" r="2" fill="#ffd43b"/><circle cx="16" cy="31" r="1.6" fill="#1c2638"/><circle cx="24" cy="31" r="1.6" fill="#1c2638"/><path d="M17 35q3 2 6 0" stroke="#1c2638" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`}
 function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>p.done).length;
  document.getElementById('total').textContent=`✓ ${dn} / ${M.length}`;
- app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'6つ ぜんぶ クリア！ 大学の 教科書を ひらく 準備が できたね。':dn?`${dn}つ クリア！ つぎの とびらへ 進もう。`:'「大学数学の とびら」へ ようこそ！ 高校の 数学と 大学の 数学の あいだに ある 6つの とびらを、ゲームで ひらいて いこう。'}</p></div>
+ app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'7つ ぜんぶ クリア！ 大学の 教科書を ひらく 準備が できたね。':dn?`${dn}つ クリア！ つぎの とびらへ 進もう。`:'「大学数学の とびら」へ ようこそ！ 高校の 数学と 大学の 数学の あいだに ある 7つの とびらを、ゲームで ひらいて いこう。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${p.lab}</span></a></li>`}).join('')}</ol>
  <p class="sum">✓ は、5つの ステージを ぜんぶ 1回 クリアした しるし</p>
  <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
- <li>大学1年の数学（数学科・理工系）で多くの人がつまずく6つのテーマを、ゲームで先に体験する連作です。高校生〜大学1年生向け。</li>
+ <li>大学1年の数学（数学科・理工系）で多くの人がつまずく7つのテーマを、ゲームで先に体験する連作です。高校生〜大学1年生向け。</li>
  <li>ε-δ（極限を確かめる）→ 集合と写像（大学数学のことば）→ 位相（近さのしくみ）→ 論理と証明（穴のない議論）→ 線形代数（ベクトルと基底）の順に、前のゲームの考えが次で使われます。どこからでも始められます。</li>
  <li>どのゲームも、よくある誤解（∀ε∃δ の順番、∈ と ⊂、端点と開集合、逆を使う、一次独立と長さの混同など）を、まちがいの選択肢としてわざと入れています。</li>
  <li>進み具合は、この端末の中の各ゲームの記録から読み取って表示しています。どこにも送られません。</li></ul></details>`}
