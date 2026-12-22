@@ -244,6 +244,7 @@ function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}${m.goal?' goal':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b><span class="gr">${m.g}</span>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${m.goal?'ゴール<br>':''}${p.lab}</span></a></li>${m.b?`<li class="br">${m.b}</li>`:''}`}).join('')}</ol>
  <div class="side"><h3>より道（あわせて 遊ぶと 深まる）</h3><ol>
  <li><a href="yajirushi-no-kumitate.html">やじるしの くみたて</a>（大学・線形代数）：集合の ふくろの あとに</li>
+ <li><a href="kakuritsu-no-saikoro.html">かくりつの さいころ</a>（小6〜高校・確率）：場合の数・2つの さいころ・少なくとも・期待値と 直感の わな</li>
  <li><a href="data-no-tantei.html">データの たんてい</a>（小5〜中学・統計）：平均・割合・グラフの わな・相関と 因果。グラフの天文台と あわせて</li>
  <li><a href="korokoro-karakuri.html">コロコロ からくり</a>：「じゅんばんに つながる しかけ」で 原因と 結果を 体で 感じる</li>
  <li><a href="daigaku-sugaku-tobira.html">大学数学の とびら</a>：大学の 5本だけを まとめた 入口</li></ol></div>
