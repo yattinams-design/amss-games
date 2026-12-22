@@ -227,6 +227,7 @@ const M=[
  {f:'kotoba-no-mado',a:'<a href="kotoba-no-mado.html">',d:'kotoba',k:'kotoba-mado',t:'ことばの まど',s:'伝え方・伝わり方・見えかたの ちがい',c:'#2b8a3e'},
  {f:'jibun-no-choushi',a:'<a href="jibun-no-choushi.html">',d:'choushi',k:'jibun-choushi',t:'じぶんの ちょうし',s:'ねる・時間・気持ち・休む・つづける',c:'#1098ad'},
  {f:'ai-no-aibou',a:'<a href="ai-no-aibou.html">',d:'aibou',k:'ai-aibou',t:'AIの あいぼう',s:'たのむ・たしかめる・まもる・じぶんで 考える',c:'#1c7ed6'},
+ {f:'tsutawaru-hanashikata',a:'<a href="tsutawaru-hanashikata.html">',d:'tsuta',k:'tsutawaru',t:'つたわる 話し方',s:'結論から・相手に 合わせる・短く・たとえ・確かめる',c:'#f76707'},
  {f:'jibun-no-mandala',a:'<a href="jibun-no-mandala.html">',d:'jibun',k:'jibun-mandala',t:'じぶんの マンダラ',s:'じぶんの 目標で ぜんぶ つかう',c:'#c92a2a',own:1}];
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 function prog(m){if(m.own){const d=rd(m.k)||{};const g=!!(d.goal&&d.why&&d.sign),a=(d.areas||[]).filter(x=>x&&x.trim()).length,w=!!d.week||(d.hist||[]).length>0,h=(d.hist||[]).length;
@@ -235,13 +236,13 @@ function prog(m){if(m.own){const d=rd(m.k)||{};const g=!!(d.goal&&d.why&&d.sign)
 function mas(){return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="15" fill="#ffd43b" stroke="#2b1d0e" stroke-width="2"/><path d="M20 7V3M20 3l-4 3M20 3l4 3" stroke="#2f9e44" stroke-width="2.4" stroke-linecap="round"/><circle cx="14.5" cy="20" r="2.2" fill="#2b1d0e"/><circle cx="25.5" cy="20" r="2.2" fill="#2b1d0e"/><path d="M15 26q5 4 10 0" stroke="#2b1d0e" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="11" cy="25" r="2" fill="#ff8787" opacity=".7"/><circle cx="29" cy="25" r="2" fill="#ff8787" opacity=".7"/></svg>`}
 function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>p.done).length;
  document.getElementById('total').textContent=`✓ ${dn} / ${M.length}`;
- app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'ぜんぶ クリア！ これからは「じぶんの マンダラ」で、まいしゅう ふりかえろう。':dn?`${dn}つ クリア！ つぎの みちへ すすもう。`:'「考える力の みち」へ ようこそ！ 9つの ゲームを じゅんばんに すすむと、考えて、たしかめて、さいごまで やりきる 力が つくよ。'}</p></div>
+ app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'ぜんぶ クリア！ これからは「じぶんの マンダラ」で、まいしゅう ふりかえろう。':dn?`${dn}つ クリア！ つぎの みちへ すすもう。`:'「考える力の みち」へ ようこそ！ 10の ゲームを じゅんばんに すすむと、考えて、たしかめて、さいごまで やりきる 力が つくよ。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${p.lab}</span></a></li>`}).join('')}</ol>
  <p class="sum">✓ は、ステージを ぜんぶ 1回 クリア（じぶんの マンダラは 1回 ふりかえり）した しるし</p>
  <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>保護者・先生の方へ</summary><ul>
  <li>AI の相棒「アムス」の基本の考え方（目標を決める → 分ける → 事実を確かめる → 戻せないことは先に聞く → 察して確かめ、受け渡す → 伝え方と見え方のちがい → 自分の体・心・時間を整える → AI と上手につきあう → 自分でやりきって振り返る）を、子どもの言葉で順に練習するシリーズです。小学校中学年〜中高生向け。</li>
- <li>1〜8はクイズ形式（各5ステージ・星3つまで）、最後の「じぶんの マンダラ」は自分の目標を書き込む道具です。どこからでも始められますが、順番に進むと前のゲームの考えが次で使われます。</li>
+ <li>1〜9はクイズ形式（各5ステージ・星3つまで）、最後の「じぶんの マンダラ」は自分の目標を書き込む道具です。どこからでも始められますが、順番に進むと前のゲームの考えが次で使われます。</li>
  <li>進み具合は、この端末の中の各ゲームの記録から読み取って表示しています。どこにも送られません。</li>
  <li>おすすめの声かけ：「なんのため？」「どうなったら できた？」「それ、ほんと？ 見たの？」「もどせる？」</li></ul></details>`}
 addEventListener('pageshow',render);addEventListener('storage',render);render();
