@@ -16,6 +16,11 @@
       "style": "learn"
     },
     {
+      "id": "self",
+      "title": "自己管理アプリ",
+      "style": "alt"
+    },
+    {
       "id": "first",
       "title": "はじめのゲーム"
     },
