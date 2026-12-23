@@ -345,7 +345,7 @@
     {
       "file": "programming-no-kangaekata.html",
       "name": "プログラミングの 考え方",
-      "desc": "てじゅん・関数・オブジェクト指向の3本を順に進む入口",
+      "desc": "てじゅん・関数からテスト・ログまで、12本を順に進む入口",
       "tags": "タップ",
       "genre": "learn"
     },
