@@ -243,10 +243,10 @@ function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>
  app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'ゴール！ 単位から 位相まで、1本の 道で つながったね。':dn?`${dn}つ クリア！ 道は 1本に つながって いるよ。`:'cm と mm の「単位」から、大学の「位相」まで。<br>ばらばらに 見える 算数・数学は、じつは 1本の 道で つながって いる。その 道を 歩いて みよう。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}${m.goal?' goal':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b><span class="gr">${m.g}</span>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${m.goal?'ゴール<br>':''}${p.lab}</span></a></li>${m.b?`<li class="br">${m.b}</li>`:''}`}).join('')}</ol>
  <div class="side"><h3>より道（あわせて 遊ぶと 深まる）</h3><ol>
- <li><a href="daisawagi-no-machi.html"><b>大さわぎの まち</b></a>（小2〜中学）：書いた 答えの とおりの ことが 絵で おきる「まちがい 大さわぎ」33本の 入口。どれからでも どうぞ<br>
+ <li><a href="daisawagi-no-machi.html"><b>大さわぎの まち</b></a>（小2〜中学）：書いた 答えの とおりの ことが 絵で おきる「まちがい 大さわぎ」35本の 入口。どれからでも どうぞ<br>
  小2・3〜 <a href="kakezan-daisawagi.html">かけざん</a>・<a href="tanni-daisawagi.html">たんい</a>・<a href="jikan-daisawagi.html">じかん</a>・<a href="bunsu-daisawagi.html">ぶんすう</a>・<a href="shosu-daisawagi.html">しょうすう</a>・<a href="amari-daisawagi.html">あまり</a>・<a href="keta-daisawagi.html">けた</a>・<a href="otsuri-daisawagi.html">おつり</a><br>
  小4〜 <a href="junban-daisawagi.html">じゅんばん</a>・<a href="kakudo-daisawagi.html">かくど</a>・<a href="menseki-daisawagi.html">めんせき</a>・<a href="ijou-miman-daisawagi.html">いじょう みまん</a>・<a href="jouken-daisawagi.html">じょうけん</a><br>
- 小5〜 <a href="wariai-daisawagi.html">わりあい</a>・<a href="hayasa-daisawagi.html">はやさ</a>・<a href="hi-daisawagi.html">ひ（比）</a>・<a href="shukushaku-daisawagi.html">しゅくしゃく</a>・<a href="heikin-daisawagi.html">へいきん</a>／中1〜 <a href="minus-daisawagi.html">マイナス</a>・<a href="houteishiki-daisawagi.html">ほうていしき</a></li>
+ 小5〜 <a href="wariai-daisawagi.html">わりあい</a>・<a href="hayasa-daisawagi.html">はやさ</a>・<a href="hi-daisawagi.html">ひ（比）</a>・<a href="baai-daisawagi.html">ばあいの かず</a>・<a href="shukushaku-daisawagi.html">しゅくしゃく</a>・<a href="heikin-daisawagi.html">へいきん</a>／中1〜 <a href="minus-daisawagi.html">マイナス</a>・<a href="houteishiki-daisawagi.html">ほうていしき</a></li>
  <li><a href="yajirushi-no-kumitate.html">やじるしの くみたて</a>（大学・線形代数）：集合の ふくろの あとに</li>
  <li><a href="kakuritsu-no-saikoro.html">かくりつの さいころ</a>（小6〜高校・確率）：場合の数・2つの さいころ・少なくとも・期待値と 直感の わな</li>
  <li><a href="data-no-tantei.html">データの たんてい</a>（小5〜中学・統計）：平均・割合・グラフの わな・相関と 因果。グラフの天文台と あわせて</li>
