@@ -132,6 +132,7 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 .mc .bar{display:block;height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.mc .bar i{display:block;height:100%;background:var(--k)}
 .mc em{font-style:normal;font-weight:900;font-size:13px;white-space:nowrap}
 .sum{text-align:center;font-weight:700}
+.mc a.os{border-width:4px;background:var(--t2)}
 </style>
 </head>
 <body>
@@ -211,18 +212,21 @@ const tx=(x,y,t,c='',a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" class="lab ${
 const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'?`<${c.h?'th':'td'} class="${c.c||''}">${c.t}</${c.h?'th':'td'}>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 
 const M=[
- ['小学 2・3年生から',[['tanni','cm・mm・L・dL','8mの えんぴつが とどく！','たんい','#207a37'],['jikan','とけい・時間','カップめんを 3時間！？','じかん','#0c8599'],['bunsu','分数','たしたのに ピザが へった！？','ぶんすう','#b8480c'],['shosu','小数','小数点 1つで へやが プール','しょうすう','#087f5b'],['amari','あまりの ある わり算','3人 おきざり！','あまり','#0b7285']]],
- ['小学 4年生から',[['junban','計算の じゅんばん・かっこ','からあげが なだれに！','じゅんばん','#8a5a00'],['kakudo','角度・分度器・三角形','反対の ねこに めいちゅう！','かくど','#c92a2a'],['menseki','面積と まわりの 長さ','ひつじが だっそう！','めんせき','#4c7a0a']]],
- ['小学 5・6年生から',[['wariai','％・割合','お店が クッキーで うまる！','わりあい','#c2255c'],['hayasa','速さ・道のり・時間','うちゅうまで 飛んだ！','はやさ','#5f3dc4']]],
+ ['小学 1〜3年生から',[['tenioha','国語：が・を・に・で','さかなが ねこを 食べた！','てにをは','#7a5c00'],['tanni','cm・mm・L・dL','8mの えんぴつが とどく！','たんい','#207a37'],['jikan','とけい・時間','カップめんを 3時間！？','じかん','#0c8599'],['otsuri','お買いもの・おつり','お店が こぜにで うまる！','おつり','#14693a'],['bunsu','分数','たしたのに ピザが へった！？','ぶんすう','#b8480c'],['shosu','小数','小数点 1つで へやが プール','しょうすう','#087f5b'],['amari','あまりの ある わり算','3人 おきざり！','あまり','#0b7285'],['keta','万・億・兆、がい数','ドーナツが 星に なった！','けた','#a61e4d']]],
+ ['小学 4年生から',[['junban','計算の じゅんばん・かっこ','からあげが なだれに！','じゅんばん','#8a5a00'],['kakudo','角度・分度器・三角形','反対の ねこに めいちゅう！','かくど','#c92a2a'],['menseki','面積と まわりの 長さ','ひつじが だっそう！','めんせき','#4c7a0a'],['ijou-miman','以上・以下・未満、≦','ぴったりの 子が 泣いちゃう','いじょう<br>みまん','#6b3fa0']]],
+ ['小学 5・6年生から',[['wariai','％・割合','お店が クッキーで うまる！','わりあい','#c2255c'],['hayasa','速さ・道のり・時間','うちゅうまで 飛んだ！','はやさ','#5f3dc4'],['shukushaku','拡大図・縮図・地図','町に きょだいな 足が！','しゅく<br>しゃく','#94500a'],['teko','理科：てこの はたらき','はこが お星さまに！','てこ','#a33b14'],['eigo','英語：語順・on と in','The fish eats the cat!?','えいご','#1759a3']]],
  ['中学生から',[['minus','正の数・負の数','地下で マグマに！','マイナス','#364fc7']]],
- ['だれでも（大人も）',[['shiji','つたわる しじの 出し方','「あれ」で ねこが はこに！','しじ','#1864ab']]]];
-const KEYS={menseki:'hirosa-sawagi'},ALL=M.flatMap(m=>m[1]);
+ ['だれでも（大人の 学び直し・ITにも）',[['shiji','つたわる しじの 出し方','「あれ」で ねこが はこに！','しじ','#1864ab'],['baito','ビットと バイト・通信の 速さ','データが なだれに！','バイト','#0b6b7a']]]];
+const KEYS={menseki:'hirosa-sawagi','ijou-miman':'ijou-sawagi',shukushaku:'shuku-sawagi'},ALL=M.flatMap(m=>m[1]);
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 function prog(id){const k=KEYS[id]||id+'-sawagi',s=rd(k+'-stars')||{},d=rd(k)||{};let n=0,cl=0;for(let i=0;i<5;i++){const v=Math.min(3,+s[i]||0);n+=v;if(v)cl++}return {n,cl,z:Object.keys(d.seen||{}).length}}
 const bot='<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 14V6" stroke="#2b1d0e" stroke-width="2.5"/><circle cx="30" cy="5" r="4" fill="#ff6b6b" stroke="#2b1d0e" stroke-width="2"/><rect x="4" y="14" width="52" height="42" rx="12" fill="#74c0fc" stroke="#2b1d0e" stroke-width="2.5"/><rect x="10" y="21" width="40" height="28" rx="8" fill="#fff" stroke="#2b1d0e" stroke-width="2"/><circle cx="21" cy="33" r="3.5" fill="#2b1d0e"/><circle cx="39" cy="33" r="3.5" fill="#2b1d0e"/><path d="M25 40q5 5 10 0" stroke="#2b1d0e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+/* きょうの 1本：日づけで きまる。クリアした ものは とばす */
+function osu(P){const r=ALL.filter(g=>P[g[0]].cl<5),L=r.length?r:ALL,d=new Date(),g=L[(d.getFullYear()*372+d.getMonth()*31+d.getDate())*7%L.length];return `<section class="mc"><h3>きょうの 1本</h3><ul><li style="--k:${g[4]}"><a class="os" href="${g[0]}-daisawagi.html"><b>${g[3]}</b><span><strong>${g[2]}</strong><small>${g[1]}</small></span><em>あそぶ →</em></a></li></ul></section>`}
 function render(){const P=Object.fromEntries(ALL.map(g=>[g[0],prog(g[0])])),st=ALL.reduce((a,g)=>a+P[g[0]].n,0),z=ALL.reduce((a,g)=>a+P[g[0]].z,0),dn=ALL.filter(g=>P[g[0]].cl>=5).length;
  document.getElementById('total').textContent=`★ ${st} / ${ALL.length*15}`;
  app.innerHTML=`<div class="hero">${bot}<p>${dn===ALL.length?'ぜんぶ クリア！ きみは 大さわぎ 名人だ！':z?`見つけた 大さわぎは <b>${z}しゅるい</b>！ まだまだ あるよ。`:'わたし ポンコ。言われた とおりに しか 動かない ロボだよ。<br><b>まちがえるほど、おもしろい</b> ことが おきる。どの 大さわぎから 見る？'}</p></div>
+ ${osu(P)}
  ${M.map(([h,gs])=>`<section class="mc"><h3>${h}</h3><ul>${gs.map(g=>{const p=P[g[0]];return `<li style="--k:${g[4]}"><a href="${g[0]}-daisawagi.html"><b>${g[3]}</b><span><strong>${g[2]}</strong><small>${g[1]}</small><i class="bar"><i style="width:${Math.round(p.n/15*100)}%"></i></i></span><em>${p.cl>=5?'✓ クリア':p.cl?'★ '+p.n:'NEW'}</em></a></li>`}).join('')}</ul></section>`).join('')}
  <section class="mc"><h3>もっと しっぱいしたい 人へ</h3><ul><li style="--k:#c92a2a"><a href="waza-to-shippai.html"><b>しっぱい</b><span><strong>わざと しっぱい研究所</strong><small>わらえる 失敗を 集める</small></span></a></li></ul></section>
  <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
