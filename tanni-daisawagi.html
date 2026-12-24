@@ -124,6 +124,7 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 .mhead .btn{white-space:nowrap;min-width:auto;padding-left:12px;padding-right:12px}
 #app{max-width:560px;margin:0 auto}
 .top h1{font-size:clamp(16px,4.4vw,26px);letter-spacing:0;white-space:nowrap}
+@media(max-width:380px){.top h1{white-space:normal;word-break:keep-all;font-size:16px;line-height:1.25}}
 .stage{border:3px solid var(--ink);border-radius:18px;overflow:hidden;line-height:0;background:#fff}
 .stage canvas{width:100%;height:auto;display:block;touch-action:manipulation}
 .ord{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:8px 14px;margin:0 0 8px;text-align:center;font-weight:700}
@@ -137,6 +138,7 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 .un button small{display:block;font-size:11px;font-weight:700;color:var(--mute);line-height:1.2}
 .un.big button{min-height:62px;font-size:24px}
 .un button[aria-pressed=true],.its button[aria-pressed=true]{background:var(--sun);color:#2b1d0e;border-color:#8a5a00}
+.un button[aria-pressed=true] small{color:inherit}
 .its{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.its button{font-size:14px;min-height:44px}
 button:disabled{opacity:.45}
 .mk{width:100%;font-size:21px;min-height:58px}
