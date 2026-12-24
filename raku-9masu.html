@@ -44,7 +44,6 @@ button:disabled{opacity:.5;cursor:default}
 .pick{display:grid;gap:8px;margin-block:8px}.pick button{text-align:start}#wc button{font-weight:500;font-size:14px;padding-inline:12px}
 .ta{width:100%;min-height:84px;padding:10px;font-size:17px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin:10px 0;resize:vertical}
 .log{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-top:8px}
-#ai{color:#fff;display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
 header p{margin:10px 0 0;font-size:14px}
 #now{background:var(--pale);padding-block:18px}
 #now .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
@@ -87,7 +86,6 @@ dialog::backdrop{background:#000a}
 <div class="chips" id="chips"></div>
 <button type="button" id="yr"></button>
 <label class="ck" id="sl" hidden><input type="checkbox" id="src" checked><span>公式の一次情報を調べてから作る（目標の言葉を検索に使います）</span></label>
-<a id="ai" hidden href="https://claude.ai/artifact/9PiHdp19yJhvkc1sF6ChMF" target="_blank" rel="noopener">AIつき版を開く（持ち主用・Claudeへのログインが必要）</a>
 <p id="note">入力した言葉は、案を作るためにClaudeへ送られます。機密や個人名は入れないでください。</p>
 </div></header>
 <section id="now" aria-label="今日の1つ"><div class="in"><div class="txt"><small id="nl"></small><b id="nt"></b><small id="ns"></small><input class="log" id="log" maxlength="200" autocomplete="off" aria-label="やった結果" placeholder="何をして、どうなったかを一言で（必須）"></div>
@@ -273,7 +271,7 @@ const merge=L=>{for(const x of L){const c=norm(x);if(!c||dirty.has(c.id))continu
 const boot=(s={})=>{if(s.goal)$('goal').value=s.goal;try{merge(JSON.parse(localStorage.getItem(LS)||'[]'))}catch{}const c=s.cur&&charts.find(c=>c.id===s.cur);if(c)cur=c;if(s.sheet)sheet=s.sheet;all=!!s.all;plan=!!s.plan&&!!cur.year;if(s.wz?.a)wz=s.wz;if(cur.ex)say('これは見本です。上に一言入れると、あなたの9枚に変わります。');draw()};
 const H=window.claude?.hot;H?.snapshot?.(()=>({goal:$('goal').value,cur:cur.id,sheet,all,plan,wz}));H?.ready?H.ready(boot):boot(H?.data||{});
 const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
-const ready=use('sample').then(s=>{sample=s;if(!s){$('note').textContent=window.claude?'この画面ではAIの案は使えません。どの目標にも使える下書きから始められます。':'この画面は、入力した言葉を外へ送りません。AIではなく、どの目標にも使える下書きから始めます。';$('ai').hidden=!!window.claude}draw();s?.limits?.().then(l=>{web=!!l?.webSearch;$('sl').hidden=!web;draw()}).catch(()=>{})});
+const ready=use('sample').then(s=>{sample=s;if(!s){$('note').textContent=window.claude?'この画面ではAIの案は使えません。どの目標にも使える下書きから始められます。':'この画面は、入力した言葉を外へ送りません。AIではなく、どの目標にも使える下書きから始めます。'}draw();s?.limits?.().then(l=>{web=!!l?.webSearch;$('sl').hidden=!web;draw()}).catch(()=>{})});
 try{$('src').checked=localStorage.getItem(LS+'-src')!=='0'}catch{}
 $('src').onchange=()=>{try{localStorage.setItem(LS+'-src',$('src').checked?'1':'0')}catch{}};
 Promise.all([use('db'),use('user')]).then(async([d,u])=>{if(!d||!u){$('sv').textContent='このブラウザーの中だけに保存します。ブラウザーのデータを消すと、なくなります。';return}
