@@ -920,6 +920,13 @@
       "desc": "「ほっぺが落ちる」を文字どおりにやるロボ！慣用句20このゲーム",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "romaji-daisawagi.html",
+      "name": "ローマ字 まちがい 大さわぎ",
+      "desc": "打ったとおりの物が出る！nekoをnokoと打つとなぞの生き物",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
