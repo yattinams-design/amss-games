@@ -829,6 +829,13 @@
       "desc": "bとBで8倍ちがう！写真の枚数とダウンロード時間のゲーム",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "tenioha-daisawagi.html",
+      "name": "てにをは まちがい 大さわぎ",
+      "desc": "1文字でさかながねこを食べちゃう！「が・を・に・で」のゲーム",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
