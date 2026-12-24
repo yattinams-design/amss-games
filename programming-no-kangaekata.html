@@ -237,6 +237,7 @@ function render(){const P=M.map(prog),nx=P.findIndex(p=>!p.done),dn=P.filter(p=>
  document.getElementById('total').textContent=`✓ ${dn} / ${M.length}`;
  app.innerHTML=`<div class="hero">${mas()}<p>${dn===M.length?'13こ ぜんぶ クリア！ もう プログラマーの 考え方が 身に ついて いるよ。':dn?`${dn}つ クリア！ つぎへ 進もう。`:'「プログラミングの 考え方」へ ようこそ！ パソコンが なくても、てじゅん → 関数 → オブジェクト → さがし方・ならべ方 → 表計算 → バグさがし → データの しまい方 → データベース（SQL） → git（もどせる しくみ） → API（つなぐ しくみ） → テスト（確かめる しくみ） → ログ（あとから たどる しくみ） と、プログラマーの 頭の 使い方を 13この ゲームで 練習しよう。'}</p></div>
  <ol class="road">${M.map((m,i)=>{const p=P[i];return `<li class="${p.done?'done':''}${i===nx?' next':''}" style="--k:${m.c}">${m.a}<span class="no">${i+1}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small><span class="bar"><i style="width:${Math.round(100*p.n/p.max)}%"></i></span></span><span class="pr">${p.lab}</span></a></li>`}).join('')}</ol>
+ <p class="sum">より道：<a href="shiji-daisawagi.html" style="color:inherit">しじ まちがい 大さわぎ</a><br>「あれを 入れて」で ねこが はこに！ つたわる しじの 出し方</p>
  <p class="sum">✓ は、5つの ステージを ぜんぶ 1回 クリアした しるし</p>
  <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>使い方・保護者・先生の方へ</summary><ul>
