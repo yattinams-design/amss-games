@@ -822,6 +822,13 @@
       "desc": "0を3つ間違えるとドーナツが星に！万・億・兆とがい数",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "baito-daisawagi.html",
+      "name": "バイト まちがい 大さわぎ",
+      "desc": "bとBで8倍ちがう！写真の枚数とダウンロード時間のゲーム",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
