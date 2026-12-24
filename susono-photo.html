@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写真1枚でつながる裾野市（提案とお試し版）</title>
+<meta name="description" content="ゴミの分別と道路の不具合を、写真1枚で相談できる仕組みの提案とお試し版。市の公式サービスではありません。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101218);--ink:light-dark(#1a1a1c,#f0f1f5);--sub:light-dark(#54565c,#b3b6c0);--line:light-dark(#b8bac2,#4a4e5c);--soft:light-dark(#e8f1fe,#1b2440);--blue:light-dark(#0017c1,#9db7ff);--on:light-dark(#fff,#0b1030);--red:light-dark(#c4170c,#ff9c94);--redbg:light-dark(#fdeeee,#3a1a1a);--amb:light-dark(#7a4d00,#ffd27a);--ambbg:light-dark(#fff5d6,#352a10);--grn:light-dark(#11633a,#8fdcae);--grnbg:light-dark(#e6f5ec,#14301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans JP',sans-serif;overflow-x:clip}
+header{background:#0017c1;color:#fff}
+.in{max-width:960px;margin:auto;padding:0 16px}
+header .in{padding-block:20px 0}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:0;font-weight:900}
+header p{margin:6px 0 14px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;padding:10px 13px;text-decoration:none;font-weight:700;border-radius:8px 8px 0 0;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--blue)}
+main.in{padding-block:24px 48px}
+h2{font-size:22px;line-height:1.4;margin:28px 0 10px}h2:first-child{margin-top:0}h3{font-size:18px;margin:20px 0 6px}
+p{margin:0 0 10px}small,.sub{color:var(--sub);font-size:14px}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}a.go{background:var(--blue);color:var(--on)}.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+button.pri{background:var(--blue);color:var(--on)}button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+input[type=text],input[type=number],textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;min-height:44px}
+label.f{display:block;font-weight:700;margin:12px 0 4px}
+.drop{display:grid;place-items:center;text-align:center;min-height:260px;border:2px dashed var(--blue);border-radius:12px;background:var(--soft);padding:16px;cursor:pointer;position:relative;color:var(--blue);font-weight:700}
+.drop:focus-within{outline:3px solid #ffb300}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop img{max-width:100%;max-height:340px;border-radius:8px}.drop svg{width:88px;display:block;margin:0 auto 8px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.ans{border:2px solid var(--blue)}.ans h2{font-size:26px;margin:0 0 6px}
+.note{border-radius:8px;padding:12px 14px;margin:12px 0}.w{background:var(--ambbg);color:var(--amb)}.d{background:var(--redbg);color:var(--red)}.g{background:var(--grnbg);color:var(--grn)}
+.note p:last-child{margin:0}
+.hit{display:grid;gap:6px;margin-top:8px}.hit button{text-align:start;color:var(--ink);border-color:var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+ul{margin:6px 0;padding-inline-start:1.3em}
+.lv{display:inline-block;font-weight:900;padding:2px 12px;border-radius:6px}
+.big{font-size:28px;font-weight:900;line-height:1.3}
+textarea{min-height:150px}
+.job{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:76px 1fr;gap:4px 12px}
+.job>div:last-child{grid-column:2}
+body{padding-bottom:64px}footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color:var(--sub)}
+a{color:var(--blue)}
+@media(prefers-reduced-motion:no-preference){.busy{animation:b 1.2s infinite alternate}@keyframes b{to{opacity:.45}}}
+</style>
+<style>.amss-back{position:fixed;left:max(8px,env(safe-area-inset-left,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(20,20,20,.82);color:#fff;font:700 15px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)}.amss-back:focus-visible{outline:3px solid #f0b84a;outline-offset:2px}@media print{.amss-back{display:none}}</style>
+</head>
+<body>
+<a class="amss-back" href="index.html">← ゲーム一覧へ</a>
+<header><div class="in"><h1>写真1枚でつながる裾野市</h1><p>ゴミの分別も、道路の穴も。市民からの提案と、そのお試し版です。市の公式サービスではありません。</p>
+<nav aria-label="画面"><a href="#teian">提案</a><a href="#soudan">試す</a><a href="#uketsuke">受け取る側</a><a href="#shikumi">しくみ</a></nav></div></header>
+<main class="in" id="app"></main>
+<footer><div class="in">このページから市役所へは、何も送られません。入れた内容は、この端末の中だけに保存されます。分別は2026年12月に市のサイトの内容を検索で確認したもので、出す前に市の案内をご確認ください。</div></footer>
+<script>
+{
+const app=document.getElementById('app'),$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 出し方の区分：名前・いつどこへ・注意・元のページ */
+const WED='資源ステーションへ。第1・3水曜日か第2・4水曜日（地区で違います）';
+const CAT={
+ moeru:['燃えるごみ','週2回、朝8時まで','','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/17811.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ umeru:['燃えないごみ（埋立）','2か月に1回、朝8時まで','50×50×80cmまでの物','<a href="https://www.city.susono.shizuoka.jp/kurashi/1/2/17820.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ pla:['プラスチック製容器包装','週1回、一般ステーションへ','汚れは洗う。油などが落ちない物や中身が残るチューブは燃えるごみ','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/17817.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ pet:['ペットボトル','資源の日の資源ステーションか、拠点ステーションへ','','<a href="https://www.city.susono.shizuoka.jp/kurashi/1/2/20389.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ kan:['缶類',WED,'中を洗う。油の付いた缶は「その他金属」へ','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/17823.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ spray:['スプレー缶',WED,'使い切って、穴は開けない','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/9436.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ kinzoku:['その他金属',WED,'50×50×80cmまで。さびていてもよい','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/17825.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ kaden:['家電製品',WED,'電池・バッテリーは必ず外す','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/20458.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ bin:['びん類',WED,'ふたを外して洗い、色別に分ける','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/961.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ denchi:['電池類',WED,'充電池・ボタン電池・コイン電池は、端子に透明なセロハンテープを貼る','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/959.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ keiko:['蛍光灯類',WED,'割れた物は、透明か半透明の袋へ','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/957.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ kami:['段ボール・新聞・雑誌・雑がみ','資源ステーションへ','種類ごとに分ける','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/958.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ abura:['天ぷら油','資源ステーションへ','','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/958.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ iryo:['衣類など（拠点回収）','拠点ステーションへ','汚れや破れがひどい物は燃えるごみ。靴は左右をひもで結ぶ','<a href="https://www.city.susono.shizuoka.jp/static/5374/" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ kogata:['小型家電（拠点回収）','市役所・コミュニティセンターなどの回収ボックスへ','投入口は40×20cm。入らない物は美化センターへ','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/17225.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ sodai:['粗大ごみ','有料の戸別収集か、美化センターなどへ直接持ち込み（有料）','2026年10月から、ステーションでの回収は終わっています','<a href="https://www.city.susono.shizuoka.jp/kurashi/1/2/22034.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ recy:['家電リサイクル法の対象','市では集めません。買った店などに、料金を払って引き取ってもらう','','<a href="https://www.city.susono.shizuoka.jp/kurashi/1/2/21190.html" target="_blank" rel="noopener">市のページで確かめる</a>'],
+ ask:['市に確認','生活環境課 055-995-1816','','<a href="https://www.city.susono.shizuoka.jp/soshiki/2/4/1/5/958.html" target="_blank" rel="noopener">市のページで確かめる</a>']};
+/* id,品名,ほかの呼び方,区分,電池(0なし 1あるかも 2あり),確かさ(c確認 i近い物から a不明),リユース向き,ひとこと */
+const IT=[
+['iyahon','ワイヤレスイヤホン','イヤフォン Bluetooth AirPods 充電ケース','ask',2,'a',0,'市のページに品名が見つかりませんでした'],
+['yusen','有線イヤホン・ヘッドホン','イヤフォン','ask',0,'a',0,'市のページに品名が見つかりませんでした'],
+['mobabat','モバイルバッテリー','充電器 バッテリー','denchi',0,'i',0,'リサイクルマーク付きの充電池は電池類です。マークがない・ふくらんでいる物は、先に市へ電話してください'],
+['tabako','加熱式たばこ・電子たばこ','アイコス IQOS VAPE','ask',2,'a',0,'ほかのごみに混ぜないよう、市が注意しています'],
+['fan','ハンディファン','携帯扇風機','ask',2,'a',1,'市のページに品名が見つかりませんでした'],
+['sumaho','スマートフォン・携帯電話','スマホ ガラケー iPhone','kogata',2,'c',1,'出す前に、中のデータを消してください'],
+['pc','ノートパソコン','PC','kogata',2,'c',1,'出す前に、中のデータを消してください。宅配回収（リネットジャパン）も使えます'],
+['tablet','タブレット','iPad','kogata',2,'c',1,'出す前に、中のデータを消してください'],
+['kandenchi','乾電池','単三 単四','denchi',0,'c',0,'乾電池は、そのまま電池類の箱へ'],
+['button','ボタン電池・コイン電池','CR2032','denchi',0,'c',0,''],
+['judenchi','充電池（外した物）','リチウムイオン バッテリー','denchi',0,'c',0,''],
+['senpuki','扇風機','','kaden',0,'c',1,''],
+['sojiki','掃除機','コードレス ロボット','kaden',1,'c',1,''],
+['pot','電気ポット','ケトル','kaden',0,'c',1,''],
+['tv','テレビ・冷蔵庫・洗濯機・エアコン','冷凍庫 衣類乾燥機 液晶','recy',0,'c',1,''],
+['chawan','茶わん・皿などの陶磁器','コップ マグカップ 食器','umeru',0,'c',1,'使える食器は、譲る先を探すのも手です'],
+['glass','ガラスの容器・コップ','グラス','umeru',0,'c',1,''],
+['warebin','割れたびん','','umeru',0,'c',0,'けがをしないよう、包んでください'],
+['bin','飲み物・食べ物のびん','瓶 ビン','bin',0,'c',0,''],
+['kan','飲み物・食べ物の缶','アルミ缶 スチール缶','kan',0,'c',0,''],
+['tuna','ツナ缶・ペットのエサ缶','油の付いた缶','kinzoku',0,'c',0,''],
+['spray','スプレー缶','カセットボンベ ガス缶','spray',0,'c',0,'カセットボンベは、市の案内も確かめてください'],
+['houchou','包丁・はさみなどの刃物','カッター ナイフ','kinzoku',0,'c',0,'厚紙にくるんで出す'],
+['lighter','使い捨てライター','','kinzoku',0,'c',0,'ガスを抜いて出す'],
+['nabe','なべ・フライパン','やかん','kinzoku',0,'i',1,'金属を含む物、という区分から当てはめました'],
+['keiko','蛍光灯・電球（LED含む）','','keiko',0,'c',0,''],
+['danbo','段ボール','ダンボール','kami',0,'c',0,''],
+['shinbun','新聞・雑誌・雑がみ','本 チラシ 紙箱','kami',0,'c',1,''],
+['pet','ペットボトル','','pet',0,'c',0,''],
+['tray','食品トレー・お菓子の袋','プラ 容器 ポリ袋 発泡','pla',0,'i',0,'商品を包んでいたプラスチック、という区分から当てはめました'],
+['tube','中身が残るチューブ','歯みがき粉 マヨネーズ','moeru',0,'c',0,''],
+['omocha','プラスチックのおもちゃ','玩具','moeru',1,'c',1,'電池で動く物は、電池を外す'],
+['abura','天ぷら油（使用済み）','食用油','abura',0,'c',0,''],
+['fuku','衣類','服 古着','iryo',0,'c',1,''],
+['nui','ぬいぐるみ','','iryo',0,'c',1,''],
+['kutsu','靴','スニーカー 革靴','iryo',0,'c',1,''],
+['ryukku','リュックサック','かばん バッグ','iryo',0,'c',1,''],
+['jitensha','自転車','','sodai',1,'i',1,'電動の物は、バッテリーを外して相談を'],
+['kagu','大きな家具（50×50×80cmを超える物）','たんす ソファ 机','sodai',0,'c',1,'']
+].map(a=>({id:a[0],n:a[1],k:a[2],c:a[3],b:a[4],s:a[5],r:a[6],t:a[7]}));
+const item=i=>IT.find(x=>x.id===i);
+/* 道路など：名前・補修の候補・概算を出せるか */
+const TY={hole:['道路の穴','アスファルト材で穴を埋める。くり返すなら、まわりごと舗装し直す',1],crack:['ひび割れ・段差','ひびに材料を詰める、段差をすり付ける。広ければ舗装し直す',1],ditch:['側溝・水路','つまりの取り除き、ふたの交換、割れた所の補修',0],bridge:['橋','写真だけでは内部の傷みが分からないため、点検してから決める',0],sign:['標識・カーブミラー・ガードレール','向きの直し、固定、交換',0],light:['街灯','電球や器具の交換、柱の点検',0],park:['公園の設備','使用を止めて点検。部品の交換か撤去',0],etc:['その他の公共施設','現地で確かめてから決める',0]};
+const SG={collapse:'崩れ・陥没',rebar:'鉄筋が見える',lean:'倒れそう・傾き',water:'水があふれている',sharp:'とがった物の飛び出し'};
+const LV={3:['高','d'],2:['中','w'],1:['低','g']};
+const STT=['受付','確認','予定','完了'];
+const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s、。,.]/g,'');
+function urgency(r){const why=[];let p=0;const add=(n,t)=>{p+=n;why.push(t)};
+ const top=['collapse','rebar','lean'].filter(s=>r.signs.includes(s));
+ if(r.type==='hole'||r.type==='crack'){const w=r.w;if(w==null)add(1,'大きさが分からない');else if(w>=50)add(2,`幅が約${w}cm`);else if(w>=20)add(1,`幅が約${w}cm`);if(r.depth==='deep')add(2,'深い');else if(r.depth!=='shallow'&&r.type==='hole')add(1,'深さが分からない')}else if(r.type==='bridge')add(2,'橋は内部が見えない');
+ if(r.signs.includes('water'))add(2,SG.water);if(r.signs.includes('sharp'))add(2,SG.sharp);
+ if(r.avoid)add(2,'車や自転車がよけている');if(r.school)add(1,'通学路・人通りが多い');
+ let v=p>=4?3:p>=2?2:1;if(top.length){v=3;top.forEach(s=>why.unshift(SG[s]))}if(r.hurt){v=3;why.unshift('けが・事故が起きた')}
+ if(v===1&&r.conf!=='high'){v=2;why.push('見分けに自信がないので高めにした')}return {v,why}}
+const PR={base:20000,unit:15000};
+function cost(r){if(!TY[r.type][2]||r.w==null)return null;const a=Math.max(.1,(r.w/100)**2),m=PR.base+a*PR.unit,k=v=>Math.max(1,Math.round(v/1000))*1000;return [k(m*.7),k(m*(r.depth==='shallow'?1.5:r.depth==='deep'?2.5:3))]}
+const yen=c=>c?`${c[0].toLocaleString('ja')}〜${c[1].toLocaleString('ja')}円`:'現地確認のあと';
+const DEMO=[['hole','見本町1丁目 郵便ポストの前',60,'deep',[],1,1],['hole','見本町1丁目　郵便ポストの前',55,'unknown',[],1,0],['bridge','見本橋の下',null,'unknown',['rebar'],0,0],['ditch','見本町3丁目 公園の横',null,'unknown',['water'],0,1],['light','見本町2丁目 角の街灯',null,'unknown',[],0,1],['crack','見本町5丁目 坂道',15,'shallow',[],0,0]].map((a,i)=>({id:'d'+i,demo:1,type:a[0],place:a[1],w:a[2],depth:a[3],signs:a[4],avoid:a[5],school:a[6],hurt:0,conf:'high',st:i===5?2:0,out:0}));
+DEMO.push({id:'dx',demo:1,out:1,why:'料理の写真',place:'',st:0});
+const KEY='susono-photo-v1';let jobs=DEMO.map(x=>({...x}));
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x){if(Array.isArray(x.jobs))jobs=x.jobs;if(x.pr){PR.base=+x.pr.base||PR.base;PR.unit=+x.pr.unit||PR.unit}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({jobs,pr:PR}))}catch(e){}};
+let S={note:'',find:'',res:null,busy:false,err:'',msg:''};
+const blank=o=>({kind:'gomi',conf:'high',name:'',id:null,see:'',bat:'unknown',type:'hole',w:null,depth:'unknown',signs:[],priv:false,ai:0,q:{},place:'',...o});
+const SMP=[['ワイヤレスイヤホン',()=>blank({id:'iyahon',name:'ワイヤレスイヤホン'})],['ぬいぐるみ',()=>blank({id:'nui',name:'ぬいぐるみ'})],['道路の穴',()=>blank({kind:'infra',type:'hole',name:'道路の穴',w:40,see:'アスファルトがはがれ、水がたまっている'})],['関係ない写真',()=>blank({kind:'other',name:'料理',see:'皿に盛られた料理'})]];
+function addOut(){jobs.unshift({id:'j'+Date.now(),out:1,why:S.res.name,place:'',st:0});save()}
+const seg=(k,opts,v)=>`<div class="row" role="group">${opts.map(([a,t])=>`<button data-q="${k}" data-v="${a}" aria-pressed="${v===a}">${t}</button>`).join('')}</div>`;
+const link=c=>CAT[c][3];
+function catBox(c,h){const [n,w,t]=CAT[c];return `<h2>${h?h+'：':''}${n}</h2><p><b>${w}</b></p>${t?`<p>${t}</p>`:''}<p>${link(c)}</p>`}
+function gomi(r){const x=item(r.id),q=r.q,battery=x?x.b:(r.bat==='no'?0:1);let h='';
+ if(!x&&!r.id&&!q.list)h+='<div class="note w"><p>分別表に、ぴったりの品名がありませんでした。近い物を下の「品名で探す」で選ぶか、市へ聞いてください。</p></div>';
+ let need=false;if(battery===1){h+='<h3>充電して使う物、または電池が入っていますか？</h3>'+seg('bat',[['y','はい'],['n','いいえ']],q.bat);if(!q.bat)need=true}
+ const has=battery===2||q.bat==='y';
+ if(has){h+='<h3>電池は外せますか？</h3>'+seg('off',[['y','外せる'],['n','外せない・分からない'],['swell','ふくらんでいる・熱い']],q.off);if(!q.off)need=true}
+ if(need)return h;
+ if(q.off==='swell')return h+`<div class="note d"><p><b>充電と使用を止めて、燃えやすい物から離してください。</b></p><p>押したり、分解したりしないでください。ごみに出す前に、生活環境課 055-995-1816 へ電話を。煙や火が出たら、離れて119番です。</p></div>`;
+ if(x&&x.r){h+='<h3>まだ使えますか？</h3>'+seg('use',[['y','使える'],['n','使えない・こわれている']],q.use);if(!q.use)return h;
+  if(q.use==='y')h+=`<div class="note g"><p><b>捨てる前に、次の人へ渡す方法があります</b></p><ul><li>知り合いや地域の人にゆずる</li><li>リユース店や、フリマアプリに出す</li><li>${x.c==='iryo'?'市の拠点回収に出す（下の案内）':'むずかしければ、下の出し方で手放す'}</li></ul>${/データ/.test(x.t)?'<p>渡す前に、中のデータを必ず消してください。</p>':''}</div>`}
+ const c=x?x.c:'ask';h+='<div class="box ans">';
+ if(c==='ask'||q.off==='n'){h+=`<h2>市に確認してから出してください</h2><p>${x&&c==='ask'?esc(x.t)+'。':x?'電池を外せない時の出し方が、市のページで見つかりませんでした。':'この物の出し方は、分別表にまだありません。'}</p>${has?'<p><b>それまでは、ほかのごみに混ぜないでください。</b>中の電池がつぶれると、発火することがあります。</p>':''}<p>生活環境課 055-995-1816</p>
+  <label class="f" for="ask">市へ聞く文（コピーして使えます）</label><textarea id="ask" readonly>${esc(`【ごみの出し方の質問】\n品名：${x?x.n:r.name}\n電池：${has?(q.off==='y'?'あり（外せる）':'あり（外せない・分からない）'):'なし'}\n市のサイトで出し方が見つからなかったため、出す区分と場所を教えてください。`)}</textarea><button class="pri" data-a="copy" data-t="ask">文をコピー</button>`;
+  if(q.off==='y')h+=`<h3>外した電池は「電池類」へ</h3><p>${CAT.denchi[1]}。${CAT.denchi[2]}。${link('denchi')}</p>`}
+ else{h+=catBox(c,has?'本体':'');if(x.t)h+=`<p>${esc(x.t)}</p>`;if(has)h+=`<h3>外した電池は「電池類」へ</h3><p>${CAT.denchi[1]}。${CAT.denchi[2]}。${link('denchi')}</p>`;if(x.s==='i')h+='<div class="note w"><p>品名そのものは市のページで確かめられず、近い区分から当てはめました。出す前にご確認ください。</p></div>'}
+ return h+'</div>'}
+const report=r=>{const u=urgency(r);return `【公共施設の不具合の報告】\n種類：${TY[r.type][0]}\n場所：${r.place||'（未記入）'}\n大きさ：${r.w!=null?`幅 約${r.w}cm（目安）`:'分からない'}\n様子：${[r.see,...r.signs.map(s=>SG[s]),r.avoid&&'車や自転車がよけている',r.school&&'通学路・人通りが多い',r.hurt&&'けが・事故が起きた'].filter(Boolean).join('、')||'写真のとおり'}\nひとこと：${S.note||'なし'}\n緊急度の案：${LV[u.v][0]}（最後は職員の方がご判断ください）`};
+function infra(r){let h=`<label class="f" for="type">種類</label><select id="type">${Object.entries(TY).map(([k,v])=>`<option value="${k}" ${k===r.type?'selected':''}>${v[0]}</option>`).join('')}</select>
+ <label class="f" for="place">場所（目印や住所）</label><input id="place" type="text" maxlength="80" value="${esc(r.place)}" placeholder="例：〇〇町 郵便ポストの前">
+ <label class="f" for="w">およその幅（cm）</label><input id="w" type="number" min="1" max="1999" inputmode="numeric" value="${r.w??''}" placeholder="分からなければ空のまま">
+ <h3>当てはまるものを押してください</h3><div class="row">${[['avoid','車や自転車がよけている'],['school','通学路・人通りが多い'],['hurt','けが・事故が起きた'],['deep','深い'],...Object.entries(SG)].map(([k,t])=>`<button data-f="${k}" aria-pressed="${k==='deep'?r.depth==='deep':SG[k]?r.signs.includes(k):!!r[k]}">${t}</button>`).join('')}</div><div id="calc">${calc(r)}</div>`;return h}
+function calc(r){const u=urgency(r),[n,c]=LV[u.v];return `<div class="box ans"><p>緊急度の案</p><p class="big"><span class="lv ${c}">${n}</span></p><p>理由：${u.why.length?u.why.join('、'):'小さく、危ない様子が見当たらない'}</p>${u.v===3?'<div class="note d"><p><b>急ぐときは、電話で知らせてください。</b></p><p>市役所 055-992-1111（平日8:30〜17:15）／道路緊急ダイヤル #9910（24時間）。けが人や事故は119番・110番へ。</p></div>':''}
+ <h3>補修の候補</h3><p>${TY[r.type][1]}</p><h3>概算（計算の見本）</h3><p class="big">${yen(cost(r))}</p><p class="sub">${cost(r)?'仮の単価で計算した幅です。市の実際の単価ではありません。深さや下の傷みで大きく変わります。':TY[r.type][2]?'幅を入れると、見本の計算が出ます。':'この種類は、写真から金額を出しません。'}</p></div>
+ <label class="f" for="rep">報告の文</label><textarea id="rep" readonly>${esc(report(r))}</textarea><div class="row"><button class="pri" data-a="copy" data-t="rep">文をコピー</button><button data-a="add" ${r.sent?'disabled':''}>${r.sent?'見本の一覧に入れました':'「受け取る側」の見本に入れる'}</button></div><p class="sub">市へは送られません。実際に知らせるときは、<a href="https://www.city.susono.shizuoka.jp/machizukuri/douro_kasen/21567.html" target="_blank" rel="noopener">市の通報の案内</a>からお願いします。</p>`}
+function hits(){const f=norm(S.find);if(!f)return '';const a=IT.filter(x=>norm(x.n+x.k).includes(f)).slice(0,8);return a.length?a.map(x=>`<button data-id="${x.id}">${x.n}</button>`).join(''):'<p class="sub">見つかりませんでした。別の呼び方でも試してください。</p>'}
+function vAsk(){const r=S.res;let h=`<h2>どんな写真を撮ったことにしますか？</h2><p>押すと、AIが見分けたあとの流れを体験できます。</p><div class="row">${SMP.map((s,i)=>`<button class="pri" data-s="${i}">${s[0]}</button>`).join('')}</div><p class="sub">この公開版では、写真の見分け（AI）は動きません。</p>`;
+ if(r){const x=item(r.id);h+=`<section id="res" aria-live="polite"><h2>${r.kind==='infra'?'公共施設の不具合':r.kind==='gomi'?`「${esc(x?x.n:r.name)}」の出し方`:'対象外の写真のようです'}</h2>`;
+  if(r.ai)h+=`<p>AIの見立て：${esc(r.name)}${r.see?`。${esc(r.see.replace(/。$/,''))}`:''}（自信：${{high:'高い',mid:'中くらい',low:'低い'}[r.conf]}）</p>`;
+  if(r.priv)h+='<div class="note w"><p>人の顔・ナンバー・住所などが写っているようです。人に渡す前に、撮り直すことをおすすめします。</p></div>';
+  h+=`<p class="sub">ちがうときは、こちらで直せます。</p><div class="row" role="group" aria-label="相談の種類"><button data-k="gomi" aria-pressed="${r.kind==='gomi'}">ゴミの分別</button><button data-k="infra" aria-pressed="${r.kind==='infra'}">道路など</button></div>`;
+  h+=r.kind==='gomi'?gomi(r):r.kind==='infra'?infra(r):`<div class="box"><p>ゴミでも、道路などの不具合でもない写真と判断しました（${esc(r.name)}）。</p><p>消さずに「対象外の箱」へ入れ、職員の方があとから見直せる形にしています。</p></div>`;h+='</section>'}
+ return h+`<h2>品名で探す</h2><label class="sub" for="find">AIを使わずに、裾野市の分別を調べます（${IT.length}品）</label><input id="find" type="text" value="${esc(S.find)}" placeholder="例：イヤホン、包丁、ぬいぐるみ"><div class="hit" id="hits">${hits()}</div>`}
+function vBox(){const live=jobs.filter(j=>!j.out),out=jobs.filter(j=>j.out),g=new Map();live.forEach(j=>{const k=norm(j.place)?j.type+norm(j.place):j.id;g.has(k)?g.get(k).push(j):g.set(k,[j])});
+ const L=[...g.values()].map(a=>{const best=a.map(j=>({j,u:urgency(j)})).sort((x,y)=>y.u.v-x.u.v)[0];return {a,...best}}).sort((x,y)=>(x.j.st===3)-(y.j.st===3)||y.u.v-x.u.v||y.a.length-x.a.length);
+ const act=L.filter(x=>x.j.st<3),cs=act.map(x=>cost(x.j)).filter(Boolean),sum=cs.reduce((a,c)=>[a[0]+c[0],a[1]+c[1]],[0,0]);
+ return `<h2>急ぐ所から順に並びます</h2><p>市の職員の方が見る画面の見本です。同じ場所の報告は1つにまとまります。地名と内容は作り物です。</p>
+ <div class="two"><div class="box"><p>対応がまだの緊急度「高」</p><p class="big">${act.filter(x=>x.u.v===3).length}か所</p></div><div class="box"><p>概算の合計（出せる${cs.length}か所だけ）</p><p class="big">${cs.length?yen(sum):'—'}</p></div></div>
+ ${L.map(({a,j,u})=>`<div class="job"><div><span class="lv ${LV[u.v][1]}">${LV[u.v][0]}</span></div><div><b>${TY[j.type][0]}　${esc(j.place||'場所の記入なし')}</b>${a.length>1?`　報告${a.length}件`:''}<br>理由：${u.why.join('、')||'危ない様子は見当たらない'}<br>補修の候補：${TY[j.type][1]}<br>概算：${yen(cost(j))}${j.demo?'':'<br><small>この端末で入れた相談</small>'}</div><div class="row" role="group" aria-label="進み具合">${STT.map((s,i)=>`<button data-st="${i}" data-j="${a.map(x=>x.id).join()}" aria-pressed="${j.st===i}">${s}</button>`).join('')}</div></div>`).join('')}
+ <h2>対象外の箱（${out.length}件）</h2><p>AIが関係ないと判断した写真です。消さずに残し、まちがいなら戻せます。</p>${out.map(j=>`<div class="row"><span style="align-self:center">${esc(j.why)}</span><button data-back="${j.id}">報告に戻す</button></div>`).join('')||'<p>ありません。</p>'}
+ <h2>概算に使う単価（仮）</h2><p>市の実際の単価が分かれば、ここを直すだけで計算が変わります。</p><div class="two"><div><label class="f" for="base">1回の出動（円）</label><input id="base" type="number" min="0" value="${PR.base}"></div><div><label class="f" for="unit">舗装1㎡あたり（円）</label><input id="unit" type="number" min="0" value="${PR.unit}"></div></div>
+ <div class="row"><button data-a="reset">見本の状態に戻す</button></div>`}
+function vInfo(){return `<h2>AIに任せるのは「何が写っているか」だけです</h2><div class="two"><div class="box"><h3 style="margin-top:0">AIがすること</h3><ul><li>ゴミ・公共施設・対象外を分ける</li><li>品名と、見えている様子を言葉にする</li><li>比べる物が写っていれば、およその幅を見る</li></ul></div><div class="box"><h3 style="margin-top:0">決まりで出すもの</h3><ul><li>ゴミの出し方：分別表</li><li>緊急度：点数の決まり</li><li>概算：大きさ × 単価</li></ul></div></div>
+ <h2>緊急度の決まり</h2><ul><li>けが・事故、崩れ、鉄筋の露出、倒れそうな物は、必ず「高」</li><li>幅、深さ、水、車がよけているか、通学路かを点数にする。4点以上は「高」、2点以上は「中」</li><li>AIの自信が高くないときは「低」にせず、「中」以上にする</li><li>最後に決めるのは職員の方</li></ul>
+ <h2>分別表（${IT.length}品）</h2><p>「確認」は市のページの内容を検索で確かめた物、「近い区分」は当てはめた物、「不明」は見つからなかった物です。市の全品目ではありません。</p>${Object.keys(CAT).map(c=>{const a=IT.filter(x=>x.c===c);return a.length?`<h3>${CAT[c][0]}</h3><p>${a.map(x=>x.n+{c:'（確認）',i:'（近い区分）',a:'（不明）'}[x.s]).join('、')}<br>${link(c)}</p>`:''}).join('')}
+ <h2>本番にする前に決めること</h2><ul><li>分別表と単価を、市の正式な物に入れ替える</li><li>写真を残す期間と、人や住所が写ったときの扱い</li><li>AIの利用料をだれが持つか</li><li>見分けがどれくらい当たるか、実際の写真で確かめる</li></ul>`}
+function vPlan(){return `<h2>スマホで写真を1枚撮れば、市に相談できる</h2><p>ゴミの捨て方が分かり、道路などの傷みも市に伝わる。そんな入口を、裾野市の公式LINEに足せないかという提案です。</p><div class="row"><a class="btn go" href="#soudan">見本で試す</a></div>
+ <h2>困ったこと</h2><div class="two"><div class="box"><h3 style="margin-top:0">これは何ゴミ？</h3><p>ワイヤレスイヤホンを捨てようとして迷い、市役所にメールで聞きました。充電池が入った物は、まちがえて捨てると発火の危険もあります。</p></div><div class="box"><h3 style="margin-top:0">道路に穴がある</h3><p>「すぐには直らないだろう」と思うと、報告をためらいます。伝えたあとにどうなったかも、見えると安心です。</p></div></div>
+ <h2>写真のあとの流れ</h2><p>AIがするのは、何が写っているかの見分けまで。答えは市の決まりから出し、最後は職員の方が判断します。</p><div class="two three"><div class="box"><h3 style="margin-top:0">ゴミなら</h3><ul><li>市の分別表で出し方を案内</li><li>電池が外せるかを確認</li><li>まだ使える物は、先にリユースを案内</li></ul></div><div class="box"><h3 style="margin-top:0">道路・橋・水路なら</h3><ul><li>緊急度の案と、その理由</li><li>補修の候補と、おおよその費用の幅</li><li>同じ場所の報告を1つにまとめる</li></ul></div><div class="box"><h3 style="margin-top:0">関係のない写真なら</h3><ul><li>自動で「対象外の箱」へ</li><li>消さずに残し、まちがいは戻せる</li></ul></div></div>
+ <h2>今ある仕組みとのちがい</h2><ul><li>裾野市には<a href="https://www.city.susono.shizuoka.jp/service/gomi/index.html" target="_blank" rel="noopener">ごみ分別ナビ</a>と、<a href="https://www.city.susono.shizuoka.jp/machizukuri/douro_kasen/21567.html" target="_blank" rel="noopener">道路や公園の損傷の通報</a>があります。提案は、写真での見分け、リユースの案内、届いた報告の整理を足すことです。</li><li>福岡市は、写真からAIがゴミを見分けるサービスを<a href="https://www.the-miyanichi.co.jp/pressrelease/prtimes/1271537.html" target="_blank" rel="noopener">本格運用しています</a>。</li><li>市民の写真から緊急度と工事費まで自動で出している市は、調べた範囲では見つかりませんでした。</li></ul>
+ <h2>まだこれからのこと</h2><ul><li>実際の写真で、AIがどれくらい正しく見分けるか</li><li>市の正式な分別表と、補修の単価への入れ替え</li><li>写真を残す期間、費用をだれが持つか</li></ul>
+ <h2>聞かせてください</h2><ul><li>捨て方に迷った物は、何でしたか？</li><li>道路や公園で、気になっている所はありますか？</li><li>こうなったら使う、使わない、の理由は？</li></ul><p>感想は、このページを教えてくれた人へ伝えてください。</p>`}
+const tab=()=>({uketsuke:'uketsuke',shikumi:'shikumi',soudan:'soudan'}[location.hash.slice(1)]||'teian');
+function render(){const t=tab(),f=document.activeElement,id=f?.id,ds=f&&app.contains(f)?JSON.stringify({...f.dataset}):'';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));app.innerHTML=t==='uketsuke'?vBox():t==='shikumi'?vInfo():t==='soudan'?vAsk():vPlan();
+ if(id&&$(id))$(id).focus({preventScroll:true});else if(ds&&ds!=='{}')[...app.querySelectorAll('button')].find(b=>JSON.stringify({...b.dataset})===ds)?.focus({preventScroll:true})}
+app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,r=S.res;
+ 
+ if(d.a==='copy'){const t=$(d.t);try{await navigator.clipboard.writeText(t.value);b.textContent='コピーしました'}catch(x){t.focus();t.select();b.textContent='文を選びました。長押しでコピー'}return}
+ if(d.a==='add'){const {type,place,w,depth,signs,avoid,school,hurt,conf}=r;jobs.unshift({id:'j'+Date.now(),type,place,w,depth,signs:[...signs],avoid,school,hurt,conf,st:0,out:0});r.sent=1;save()}
+ if(d.a==='reset'){jobs=DEMO.map(x=>({...x}));PR.base=20000;PR.unit=15000;save()}
+ if(d.s){S.res=SMP[d.s][1]();S.err='';render();$('res').scrollIntoView({block:'start'});return}
+ if(d.id){S.res=blank({id:d.id,name:item(d.id).n});S.find='';S.err='';render();$('res').scrollIntoView({block:'start'});return}
+ if(d.k){if(r.kind==='gomi'&&d.k==='infra'&&!r.ai)r.id=null;r.kind=d.k}
+ if(d.q){r.q[d.q]=d.v;if(d.q==='bat'&&d.v==='n')delete r.q.off}
+ if(d.f){r.sent=0;if(d.f==='deep')r.depth=r.depth==='deep'?'unknown':'deep';else if(SG[d.f])r.signs=r.signs.includes(d.f)?r.signs.filter(s=>s!==d.f):[...r.signs,d.f];else r[d.f]=r[d.f]?0:1}
+ if(d.st){const ids=d.j.split(',');jobs.forEach(j=>{if(ids.includes(j.id))j.st=+d.st});save()}
+ if(d.back){const j=jobs.find(x=>x.id===d.back);Object.assign(j,{out:0,type:'etc',place:`対象外から戻した写真（${j.why}）`,w:null,depth:'unknown',signs:[],conf:'low'});save()}
+ render()});
+app.addEventListener('input',e=>{const i=e.target.id,v=e.target.value,r=S.res;if(i==='note')S.note=v;else if(i==='find'){S.find=v;$('hits').innerHTML=hits();return}else if(i==='base'||i==='unit'){PR[i]=Math.max(0,+v||0);save();return}else if(r&&(i==='place'||i==='w'||i==='type')){r.sent=0;if(i==='w')r.w=+v>0&&+v<2000?Math.round(+v):null;else r[i]=v}else return;if(r?.kind==='infra'&&$('calc'))$('calc').innerHTML=calc(r)});
+app.addEventListener('change',e=>{if(e.target.id==='base'||e.target.id==='unit')render()});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
