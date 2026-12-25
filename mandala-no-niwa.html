@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>マンダラの にわ</title>
+<title>9マスの にわ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -126,7 +126,7 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 <body>
 <header class="top">
 <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="2" fill="#fff"/><rect x="15" y="4" width="10" height="10" rx="2" fill="#fff"/><rect x="26" y="4" width="10" height="10" rx="2" fill="#fff"/><rect x="4" y="15" width="10" height="10" rx="2" fill="#fff"/><rect x="15" y="15" width="10" height="10" rx="2" fill="#ffe066"/><rect x="26" y="15" width="10" height="10" rx="2" fill="#fff"/><rect x="4" y="26" width="10" height="10" rx="2" fill="#fff"/><rect x="15" y="26" width="10" height="10" rx="2" fill="#fff"/><rect x="26" y="26" width="10" height="10" rx="2" fill="#fff"/></svg>
-<h1>マンダラの にわ</h1>
+<h1>9マスの にわ</h1>
 <span class="pill" id="total">★ 0</span>
 </header>
 <main id="app"><p>読みこみ中…</p></main>
@@ -202,12 +202,12 @@ const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='
 const RUBY={'目標':'もくひょう','中途半端':'ちゅうとはんぱ'};
 const rb=s=>String(s).replace(/目標|中途半端/g,m=>`<ruby>${m}<rt>${RUBY[m]}</rt></ruby>`);
 const CFG={key:'mandala-niwa',helpT:'テンテンと いっしょに',clear:'にわに 花が さいた！',
- hero:'わたし テンテン。この にわでは、大きな 目標を 9マスの「マンダラ」に 分けて そだてるよ。まんなかに ゴール、まわりに 8つの 分けかた、そこから きょうの 一歩。いっしょに たねを 花に しよう！',
+ hero:'わたし テンテン。この にわでは、大きな 目標を 9マスに 分けて そだてるよ。まんなかに ゴール、まわりに 8つの 分けかた、そこから きょうの 一歩。いっしょに たねを 花に しよう！',
  ways:['なんとなく','9マスの 図を 見て 考えた','じぶんの 目標に おきかえて 考えた','なぜ そうするか 説明できる'],
  seen:['聞いたよ！ わかりやすい！','聞いたよ！ なるほど！','聞いたよ！ いっしょに やろう'],
  home:['シリーズ「考える力の みち」の2つめです（1つめは「ゴールの たね」）。小学校中学年から中高生まで遊べます。',
-  '大きな目標を、9マスの シート（マンダラ）で <b>まんなかの ゴール → まわりの 8つの 分けかた → きょうの 一歩</b> へ 分けていく 練習をします。そのあと「今週の 3手」に しぼり、1週間後に ふりかえって 次の手を 決めます。',
-  'AI の相棒「アムス」も、この マンダラで どんな問題も 分解して 最後までやりきることを 強みに しています（8つの 分けかたの それぞれに 8つの 行動で、全部で 64マス）。このゲームは、その 考え方の 入り口です。',
+  '大きな目標を、9マスの シートで <b>まんなかの ゴール → まわりの 8つの 分けかた → きょうの 一歩</b> へ 分けていく 練習をします。そのあと「今週の 3手」に しぼり、1週間後に ふりかえって 次の手を 決めます。',
+  'AI の相棒「アムス」も、この 9マスで どんな問題も 分解して 最後までやりきることを 強みに しています（8つの 分けかたの それぞれに 8つの 行動で、全部で 64マス）。このゲームは、その 考え方の 入り口です。',
   '選択肢には、よくある つまずき（関係ない マスを まぜる、「がんばる」だけの 一歩、いきなり 大きすぎる 一歩、8つ ぜんぶを 一度に やる、できなかったら やめる など）を わざと 入れています。',
   '「わからない」を 押すと、ヒントが 少しずつ 出ます。まちがえた あとは 似た問題で もう1回 ためせます（星には 入りません）。',
   '記録は この端末の中だけに 保存されます。名前などの 個人情報は 入力しません。']};
@@ -246,7 +246,7 @@ const G={
 /* 1. まわりの 8マス */
  fill(){const gi=draw('f',GO.length),o=GO[gi],areas=shuf(o.a.map(x=>x[0])),hole=R(0,7),ans=areas[hole];
   const other=pick(GO.filter((_,j)=>j!==gi)).a.map(x=>x[0]).filter(t=>!areas.includes(t)),dup=pick(areas.filter((_,i)=>i!==hole)),tiny=pick(o.a.filter(x=>x[0]!==ans))[1];
-  return mk({g:'fill',goal:o.g,cells:areas,hole,ans,q:`ゴール「${o.g}」の マンダラ。？に 入る 分けかたは どれ？`,long:true,
+  return mk({g:'fill',goal:o.g,cells:areas,hole,ans,q:`ゴール「${o.g}」の 9マス。？に 入る 分けかたは どれ？`,long:true,
   ch:[{t:ans,ok:1},{t:pick(other),why:`それは べつの ゴールの こと。「${o.g}」と つながる？`},{t:dup,why:'その マスは もう あるよ。まだ ない 分けかたを さがそう'},{t:tiny,why:'それは 小さな 一歩。まわりの 8マスは、もっと 大きな「分けかた」だよ'}],
   steps:['まんなかの ゴールに つながっている？','もう ある マスと おなじ じゃない？','まわりの マスは「分けかた」。「〜する」の 一歩は もっと 外がわだよ'],
   exp:['まわりの 8マス ＝ ゴールを 分けた 大きな まとまり','ゴールと つながっていて、ほかの マスと かさならない','「〜を 5かい」のような 一歩は、マスの さらに 外がわ']})},
@@ -278,7 +278,7 @@ const G={
   return mk({g:'look',goal:o.g,res,q:`1週間 たった。できなかった 1つは、つぎの 週 どう する？`,long:true,
   ch:[{t:rea.fix,ok:1},{t:oth.fix,why:`それは「${oth.r}」の ときの 手。こんかいの りゆうは「${rea.r}」だよ`},{t:'できなかったから、この ゴールは もう やめる',why:'1つ できなかった だけ。2つは できているよ。りゆうに あわせて 手を かえよう'},{t:'できなかった ことは わすれて、来週は 8つ やる',why:'ふやすと もっと たいへんに なるよ。できなかった りゆうを 見よう'}],
   steps:['できなかった りゆうは なんだった？','その りゆうが なくなる 手は どれ？'],
-  exp:['できた 2つは しるしを つける（マンダラの マスに ○）',`できなかった りゆう「${rea.r}」→ ${rea.fix}`,'りゆうに あわせて 手を かえると、つぎは できる 見こみが 上がる']})}
+  exp:['できた 2つは しるしを つける（9マスに ○）',`できなかった りゆう「${rea.r}」→ ${rea.fix}`,'りゆうに あわせて 手を かえると、つぎは できる 見こみが 上がる']})}
 };
 const NOSIM=new Set();
 const ST=[

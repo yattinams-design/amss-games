@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>じぶんの マンダラ</title>
+<title>じぶんの 9マス</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -141,7 +141,7 @@ input.tx{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 <body>
 <header class="top">
 <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#fff"><rect x="5" y="5" width="8" height="8" rx="2"/><rect x="16" y="5" width="8" height="8" rx="2"/><rect x="27" y="5" width="8" height="8" rx="2"/><rect x="5" y="16" width="8" height="8" rx="2"/><rect x="27" y="16" width="8" height="8" rx="2"/><rect x="5" y="27" width="8" height="8" rx="2"/><rect x="16" y="27" width="8" height="8" rx="2"/><rect x="27" y="27" width="8" height="8" rx="2"/></g><path d="M20 15l1.6 3.4 3.7.4-2.8 2.5.8 3.7L20 23.2l-3.3 1.8.8-3.7-2.8-2.5 3.7-.4Z" fill="#ffd43b"/></svg>
-<h1>じぶんの マンダラ</h1>
+<h1>じぶんの 9マス</h1>
 <span class="pill" id="total">★ 0</span>
 </header>
 <main id="app"><p>読みこみ中…</p></main>
@@ -214,7 +214,7 @@ function arcAt(P,A,B,lab,o={}){const r=o.r||22,t1=Math.atan2(A[1]-P[1],A[0]-P[0]
 const tx=(x,y,t,c='',a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" class="lab ${c}" style="text-anchor:${a}">${t}</text>`;
 const tbl=(rows)=>`<table class="tbl">${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'?`<${c.h?'th':'td'} class="${c.c||''}">${c.t}</${c.h?'th':'td'}>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 
-/* じぶんの マンダラ（考える力の みち 6） */
+/* じぶんの 9マス（考える力の みち 6） */
 const KEY='jibun-mandala';
 function mas(t){const m=t==='ok'?'<path d="M16 28q4 3 8 0" fill="#ff8787" stroke="#2b1d0e" stroke-width="2" stroke-linecap="round"/>':t==='ng'?'<ellipse cx="20" cy="28.5" rx="2.4" ry="2.8" fill="#2b1d0e"/>':'<path d="M16.5 28.5h7" stroke="#2b1d0e" stroke-width="2.2" stroke-linecap="round"/>';
  return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 9l-4-6M26 9l4-6" stroke="#2b1d0e" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="3" r="2" fill="#2b1d0e"/><circle cx="30" cy="3" r="2" fill="#2b1d0e"/><ellipse cx="20" cy="24" rx="16" ry="14" fill="#f03e3e" stroke="#2b1d0e" stroke-width="2"/><path d="M20 11v27" stroke="#2b1d0e" stroke-width="1.6"/><circle cx="11" cy="30" r="2.6" fill="#2b1d0e"/><circle cx="29" cy="30" r="2.6" fill="#2b1d0e"/><circle cx="9" cy="21" r="2" fill="#2b1d0e"/><circle cx="31" cy="21" r="2" fill="#2b1d0e"/><path d="M8 16a12 9 0 0 1 24 0v6a12 10 0 0 1-24 0Z" fill="#2b1d0e"/><circle cx="15" cy="20" r="3.4" fill="#fff"/><circle cx="25" cy="20" r="3.4" fill="#fff"/><circle cx="15.5" cy="20.5" r="1.7" fill="#2b1d0e"/><circle cx="25.5" cy="20.5" r="1.7" fill="#2b1d0e"/><path d="M12 26h16v4a8 5 0 0 1-16 0Z" fill="#ffd8a8"/>${m}</svg>`}
@@ -252,18 +252,18 @@ const tips=a=>a.map(([c,x])=>`<div class="tip ${c}">${x}</div>`).join('');
 /* ---------- がめん ---------- */
 const hasSeed=()=>D.goal.trim()&&D.why.trim()&&D.sign.trim(),hasAreas=()=>D.areas.some(a=>a.trim()),hasSteps=()=>D.steps.filter(s=>s.trim()).length>=3;
 function nav(){const it=[['seed','① ゴールの たね',hasSeed()],['areas','② 8つの 分けかた',D.areas.filter(a=>a.trim()).length===8],['steps','③ きょうの 一歩',hasSteps()],['week','④ 今週の 3手',!!D.week],['look','⑤ ふりかえり',D.hist.length>0]];
- return `<div class="stepnav"><button data-act="v" data-v="home" class="${S.view==='home'?'on':''}">マンダラ</button>${it.map(([v,t,ok])=>`<button data-act="v" data-v="${v}" class="${S.view===v?'on ':''}${ok?'ok':''}">${t}</button>`).join('')}</div>`}
+ return `<div class="stepnav"><button data-act="v" data-v="home" class="${S.view==='home'?'on':''}">9マス</button>${it.map(([v,t,ok])=>`<button data-act="v" data-v="${v}" class="${S.view===v?'on ':''}${ok?'ok':''}">${t}</button>`).join('')}</div>`}
 function grid(){let k=0;const wk=D.week?D.week.picks:[];return `<div class="mg">${[0,1,2,3,4,5,6,7,8].map(i=>{if(i===4)return `<div class="c">${D.goal?esc(D.goal):'まんなかの ゴール'}</div>`;const j=k++,a=D.areas[j];return `<div class="${a?'':'e'}${wk.includes(j)?' wk':''}">${a?esc(a):'？'}${D.done[j]?`<span class="dots">${'●'.repeat(Math.min(D.done[j],8))}</span>`:''}</div>`}).join('')}</div>`}
 function vHome(){const n=D.done.reduce((a,b)=>a+b,0);
- let h=nav()+`<div class="hero">${mas('ok')}<p>${hasSeed()?`「${esc(D.goal)}」の マンダラ。${D.week?'今週の 3手（太い わく）を すすめよう！':'つぎの 手を 決めよう！'}`:'わたし テンテン。ここでは、きみ じしんの 目標で マンダラを 作るよ。これまでの 5つの ゲームで まなんだ ことを ぜんぶ つかおう！'}</p></div>`+grid();
+ let h=nav()+`<div class="hero">${mas('ok')}<p>${hasSeed()?`「${esc(D.goal)}」の 9マス。${D.week?'今週の 3手（太い わく）を すすめよう！':'つぎの 手を 決めよう！'}`:'わたし テンテン。ここでは、きみ じしんの 目標で 9マスを 作るよ。これまでの 5つの ゲームで まなんだ ことを ぜんぶ つかおう！'}</p></div>`+grid();
  h+=`<p class="cap" style="text-align:center;font-weight:700;color:var(--mute)">●＝できた 一歩の かず（いままでに ${n}こ）　太い わく＝今週の 3手</p>`;
  const next=!hasSeed()?'seed':!hasAreas()?'areas':!hasSteps()?'steps':!D.week?'week':'look';
  const lab={seed:'① ゴールの たねを まく',areas:'② 8つに 分ける',steps:'③ きょうの 一歩を 書く',week:'④ 今週の 3手を 決める',look:'⑤ 1週間 たったら ふりかえる'}[next];
  h+=`<div class="acts"><button class="go" data-act="v" data-v="${next}">つぎ：${lab}</button>${hasSeed()?'<button class="btn" data-act="v" data-v="show">だれかに 説明する</button>':''}</div>`;
  h+=`<details class="home"${S.conf?" open":""}><summary>使い方・保護者の方へ</summary><ul>
- <li>シリーズ「考える力の みち」の さいご（6つめ）です。ゴールの たね・マンダラの にわ・ほんと？の めがね・もどせる？の はし・にんじゃの うけわたし で まなんだことを、自分の目標で使います。</li>
+ <li>シリーズ「考える力の みち」の さいご（6つめ）です。ゴールの たね・9マスの にわ・ほんと？の めがね・もどせる？の はし・にんじゃの うけわたし で まなんだことを、自分の目標で使います。</li>
  <li>① ゴール・りゆう・できたのしるし → ② 8つの分けかた → ③ それぞれの きょうの一歩 → ④ 今週の3手 → ⑤ 1週間後のふりかえり（できなかった理由に合わせて次の手を変える）の順に進みます。</li>
- <li>AI の相棒「アムス」も、同じように マンダラ（中心の目標・8本柱・64の行動・今週の3手・週に一度の見直し）で問題を分解し、最後までやりきることを強みにしています。</li>
+ <li>AI の相棒「アムス」も、同じように 9マス（中心の目標・8本柱・64の行動・今週の3手・週に一度の見直し）で問題を分解し、最後までやりきることを強みにしています。</li>
  <li>書いた内容は この端末の中だけに保存され、どこにも送られません。<b>名前・学校名・住所など個人が特定できることは書かないでください。</b></li>
  <li>目標を決めるのは お子さん本人です。大人は「なんのため？」「どうなったら できた？」と問いかける役が おすすめです。</li></ul>
  <div class="acts"><button class="btn danger" data-act="reset">${S.conf?'ほんとうに ぜんぶ けす（もどせません）':'さいしょから 作りなおす'}</button>${S.conf?'<button class="btn" data-act="noreset">やめる</button>':''}</div></details>`;
@@ -297,10 +297,10 @@ function vLook(){if(!D.week)return nav()+say('n','④ で 今週の 3手を 決�
  h+=`<div class="fld"><label for="wnote">今週の ひとこと（なくても だいじょうぶ）</label><input class="tx" id="wnote" maxlength="40" placeholder="れい：バタ足が 楽しく なってきた"></div>`;
  h+=`<div class="acts"><button class="go" data-act="fin" ${all?'':'disabled'}>ふりかえり かんりょう → つぎの 週へ</button></div>`+(D.hist.length?histBox():'');return h}
 function histBox(){return `<div class="card"><h3>これまでの ふりかえり</h3><ul class="rl">${D.hist.slice(-8).reverse().map(x=>`<li><span>${esc(x.d)}　${x.ok}/${x.n} できた${x.note?`<br><small class="warn">「${esc(x.note)}」</small>`:''}</span><span>${'✅'.repeat(x.ok)}${'・'.repeat(x.n-x.ok)}</span></li>`).join('')}</ul></div>`}
-function vShow(){let h=`<div class="qhead"><b>だれかに 説明しよう</b><button class="btn" data-act="v" data-v="home">マンダラへ</button></div><div class="card show">${mas('ok')}<p class="win">わたしの マンダラ</p>
+function vShow(){let h=`<div class="qhead"><b>だれかに 説明しよう</b><button class="btn" data-act="v" data-v="home">9マスへ</button></div><div class="card show">${mas('ok')}<p class="win">わたしの 9マス</p>
  <ul class="facts"><li>ゴール：${esc(D.goal)}</li><li>なんのため：${esc(D.why)}</li><li>できたの しるし：${esc(D.sign)}</li>${D.week?`<li>今週の 3手：${D.week.picks.map(i=>esc(D.steps[i])).join('／')}</li>`:''}<li>いままでに できた 一歩：${D.done.reduce((a,b)=>a+b,0)}こ</li></ul></div>`+grid();
  if(S.showR==null)h+=`<div class="card"><h3>聞いた人へ</h3><p>説明を 聞いたら、「なんのため？」「どう なったら できた？」と 1つ 聞いてみてください。そのあと ひとこと かけて、どれか 押してください。</p><label for="show-msg">ひとこと（なくても大丈夫）</label><textarea id="show-msg" rows="2" maxlength="60">${esc(S.showMsg)}</textarea><div class="acts">${SEEN.map((x,j)=>`<button class="${j===0?'go':'btn'}" data-act="seen" data-j="${j}">${x}</button>`).join('')}</div></div>`;
- else h+=say('ok',`聞いて もらえたね！「${SEEN[S.showR]}」${S.showMsg?`<br>「${esc(S.showMsg)}」`:''}`)+`<div class="acts"><button class="go" data-act="v" data-v="home">マンダラへ</button></div>`;
+ else h+=say('ok',`聞いて もらえたね！「${SEEN[S.showR]}」${S.showMsg?`<br>「${esc(S.showMsg)}」`:''}`)+`<div class="acts"><button class="go" data-act="v" data-v="home">9マスへ</button></div>`;
  if(D.seen.length)h+=`<div class="card"><h3>説明した 記録</h3><ul class="rl">${D.seen.slice(-6).reverse().map(x=>`<li><span>${esc(x.d)}　${SEEN[x.r]||''}${x.m?`「${esc(x.m)}」`:''}</span></li>`).join('')}</ul></div>`;
  return h}
 function render(){const n=D.done.reduce((a,b)=>a+b,0);document.getElementById('total').textContent='● '+n;
