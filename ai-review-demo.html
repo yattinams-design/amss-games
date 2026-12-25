@@ -157,8 +157,8 @@ const CASES=[
   seeBefore:"下のタブの「くらし」を開いた直後の画面です。",
   opB:18,opA:9},
  {id:3,short:"例3　同じ機能が2つの名前",weight:"mid",wlabel:"中くらい",
-  head:"「やること整理」と「マンダラ」が、同じ機能なのに混在している",
-  reason:"タブと設定は「やること整理」。一方、画面の言語の注記は「マンダラの8マス」と書いている。初めての人には、別の機能に見える。",
+  head:"「やること整理」と「9マス」が、同じ機能なのに混在している",
+  reason:"タブと設定は「やること整理」。一方、画面の言語の注記は「9マス」と書いている。初めての人には、別の機能に見える。",
   fix:"人が見る表示は、すでにある「やること整理（8マス）」に揃える。",
   decision:"ok",decText:"採用。言語の注記を「やること整理の8マス」に直した。",
   seeBefore:"同じ機能が、画面のあちこちでこう呼ばれています。"},
@@ -197,11 +197,11 @@ function phone(c,which,small){
     return wrap(cap,'<div class="phone"><div class="body">'+h+'</div>'+tabs(TAB3,1)+'</div>','<span class="opcount">押せる操作 <em>'+c.opA+'</em></span>');
   }
   if(c.id===3){
-    const n=after?"やること整理":"マンダラ";
+    const n=after?"やること整理":"9マス";
     h='<div style="font-size:11px;color:var(--sub);margin-bottom:4px">下のタブ</div><div class="row"><span>▦ やること整理</span></div>'
      +'<div style="font-size:11px;color:var(--sub);margin:8px 0 4px">設定の「画面に出すもの」の行</div><div class="row"><span>やること整理（8マス）</span></div>'
-     +'<div style="font-size:11px;color:var(--sub);margin:8px 0 4px">「画面の言語」の注記</div><div class="row"><span>…<span class="hl">'+n+'</span>の8マス…</span></div>';
-    return wrap(cap,'<div class="phone notab"><div class="body">'+h+'</div></div>',"（呼び名の3か所を並べた図）"+(after?'':'<br>マンダラ＝「やること整理」と同じ機能の、もう一つの呼び名'));
+     +'<div style="font-size:11px;color:var(--sub);margin:8px 0 4px">「画面の言語」の注記</div><div class="row"><span>…<span class="hl">'+n+'</span>'+(after?'の8マス':'')+'…</span></div>';
+    return wrap(cap,'<div class="phone notab"><div class="body">'+h+'</div></div>',"（呼び名の3か所を並べた図）"+(after?'':'<br>9マス＝「やること整理」と同じ機能の、もう一つの呼び名'));
   }
   if(c.id===4){
     if(after)return wrap("直した後",'<div class="phone notab"><div class="body nochange" style="height:100%">変更なし<br>（見送り）</div></div>',"");
