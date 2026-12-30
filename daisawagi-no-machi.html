@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>大さわぎの まち</title>
+<meta name="description" content="まちがえるほど、おもしろい。算数を中心に、小学生から大人まで遊べる学習ゲーム39本。無料・登録なし、スマホで開くだけ。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="大さわぎの まち">
+<meta property="og:description" content="まちがえるほど、おもしろい。算数を中心に、小学生から大人まで遊べる学習ゲーム39本。無料・登録なし、スマホで開くだけ。">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -126,6 +131,11 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 .mc{margin:14px 0}.mc h3{margin:0 0 6px;font-size:16px;color:var(--mute)}
 .mc ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .mc a{display:grid;grid-template-columns:86px 1fr auto;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:0 10px 0 0;text-decoration:none;overflow:hidden;min-height:68px}
+.mc a>span{padding:8px 0}
+.nen{margin:14px 0}.nen h3{margin:0 0 6px;font-size:16px;color:var(--mute)}.nen>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nen button{font:inherit;font-weight:900;font-size:15px;min-height:48px;padding:4px;border:3px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer}
+.nen button[aria-pressed=true]{background:var(--c1);color:#fff}.nen button:focus-visible{outline:4px solid var(--ha)}
+.nen p{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--mute)}
 .mc a:hover,.mc a:focus-visible{outline:4px solid var(--ha)}
 .mc a>b{background:var(--k);color:#fff;align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:15px;text-align:center;padding:4px}
 .mc strong{display:block;font-size:16px;line-height:1.35}.mc small{display:block;color:var(--mute);font-size:13px;font-weight:700}
@@ -221,13 +231,18 @@ const KEYS={menseki:'hirosa-sawagi','ijou-miman':'ijou-sawagi',shukushaku:'shuku
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 function prog(id){const k=KEYS[id]||id+'-sawagi',s=rd(k+'-stars')||{},d=rd(k)||{};let n=0,cl=0;for(let i=0;i<5;i++){const v=Math.min(3,+s[i]||0);n+=v;if(v)cl++}return {n,cl,z:Object.keys(d.seen||{}).length}}
 const bot='<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 14V6" stroke="#2b1d0e" stroke-width="2.5"/><circle cx="30" cy="5" r="4" fill="#ff6b6b" stroke="#2b1d0e" stroke-width="2"/><rect x="4" y="14" width="52" height="42" rx="12" fill="#74c0fc" stroke="#2b1d0e" stroke-width="2.5"/><rect x="10" y="21" width="40" height="28" rx="8" fill="#fff" stroke="#2b1d0e" stroke-width="2"/><circle cx="21" cy="33" r="3.5" fill="#2b1d0e"/><circle cx="39" cy="33" r="3.5" fill="#2b1d0e"/><path d="M25 40q5 5 10 0" stroke="#2b1d0e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+/* 学年を えらぶ（-1＝ぜんぶ）。この端末にだけ おぼえる */
+const NEN=['小1〜3','小4','小5・6','中学生','大人・IT'];let nen=(v=>Number.isInteger(v)&&v>=0&&v<NEN.length?v:-1)(rd('machi-nen'));
+function setNen(v){nen=v;try{localStorage.setItem('machi-nen',JSON.stringify(v))}catch(e){}render();const b=document.querySelector(`.nen [data-n="${v}"]`);if(b)b.focus()}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)setNen(+b.dataset.n)});
 /* きょうの 1本：日づけで きまる。クリアした ものは とばす */
-function osu(P){const r=ALL.filter(g=>P[g[0]].cl<5),L=r.length?r:ALL,d=new Date(),g=L[(d.getFullYear()*372+d.getMonth()*31+d.getDate())*7%L.length];return `<section class="mc"><h3>きょうの 1本</h3><ul><li style="--k:${g[4]}"><a class="os" href="${g[0]}-daisawagi.html"><b>${g[3]}</b><span><strong>${g[2]}</strong><small>${g[1]}</small></span><em>あそぶ →</em></a></li></ul></section>`}
+function osu(P){const A=nen<0?ALL:M[nen][1],r=A.filter(g=>P[g[0]].cl<5),L=r.length?r:A,d=new Date(),g=L[(d.getFullYear()*372+d.getMonth()*31+d.getDate())*7%L.length];return `<section class="mc"><h3>きょうの 1本</h3><ul><li style="--k:${g[4]}"><a class="os" href="${g[0]}-daisawagi.html"><b>${g[3]}</b><span><strong>${g[2]}</strong><small>${g[1]}</small></span><em>あそぶ →</em></a></li></ul></section>`}
 function render(){const P=Object.fromEntries(ALL.map(g=>[g[0],prog(g[0])])),st=ALL.reduce((a,g)=>a+P[g[0]].n,0),z=ALL.reduce((a,g)=>a+P[g[0]].z,0),dn=ALL.filter(g=>P[g[0]].cl>=5).length;
  document.getElementById('total').textContent=`★ ${st} / ${ALL.length*15}`;
  app.innerHTML=`<div class="hero">${bot}<p>${dn===ALL.length?'ぜんぶ クリア！ きみは 大さわぎ 名人だ！':z?`見つけた 大さわぎは <b>${z}しゅるい</b>！ まだまだ あるよ。`:'わたし ポンコ。言われた とおりに しか 動かない ロボだよ。<br><b>まちがえるほど、おもしろい</b> ことが おきる。どの 大さわぎから 見る？'}</p></div>
+ <div class="nen" role="group" aria-label="学年を えらぶ"><h3>なん年生？</h3><div>${NEN.map((n,i)=>`<button type="button" data-n="${i}" aria-pressed="${nen===i}">${n}</button>`).join('')}<button type="button" data-n="-1" aria-pressed="${nen<0}">ぜんぶ</button></div><p>無料・登録なし。学年は めやすなので、どこから でも どうぞ。</p></div>
  ${osu(P)}
- ${M.map(([h,gs])=>`<section class="mc"><h3>${h}</h3><ul>${gs.map(g=>{const p=P[g[0]];return `<li style="--k:${g[4]}"><a href="${g[0]}-daisawagi.html"><b>${g[3]}</b><span><strong>${g[2]}</strong><small>${g[1]}</small><i class="bar"><i style="width:${Math.round(p.n/15*100)}%"></i></i></span><em>${p.cl>=5?'✓ クリア':p.cl?'★ '+p.n:'NEW'}</em></a></li>`}).join('')}</ul></section>`).join('')}
+ ${M.filter((m,i)=>nen<0||i===nen).map(([h,gs])=>`<section class="mc"><h3>${h}</h3><ul>${gs.map(g=>{const p=P[g[0]];return `<li style="--k:${g[4]}"><a href="${g[0]}-daisawagi.html"><b>${g[3]}</b><span><strong>${g[2]}</strong><small>${g[1]}</small><i class="bar"><i style="width:${Math.round(p.n/15*100)}%"></i></i></span><em>${p.cl>=5?'✓ クリア':p.cl?'★ '+p.n:'NEW'}</em></a></li>`}).join('')}</ul></section>`).join('')}
  <section class="mc"><h3>もっと しっぱいしたい 人へ</h3><ul><li style="--k:#c92a2a"><a href="waza-to-shippai.html"><b>しっぱい</b><span><strong>わざと しっぱい研究所</strong><small>わらえる 失敗を 集める</small></span></a></li></ul></section>
  <p class="sum"><a href="manabi-no-chizu.html" style="color:inherit">← まなびの ちず（ぜんぶの みち）</a></p>
  <details class="home"><summary>使い方・保護者の方へ</summary><ul><li>「書いた 答えの とおりの ことが、絵の 中で 本当に おきる」シリーズです。まちがいを しかられる もの では なく、「どれくらい・どう ちがったか」を 目で 見る ものに しています。</li>
