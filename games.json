@@ -2782,6 +2782,13 @@
       "desc": "直したら不具合が3つに増えた！？ エラーの読み方・切り分け（IT入門）",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "obujekuto-daisawagi.html",
+      "name": "オブジェクト指向 大さわぎ",
+      "desc": "全犬が空へ！？ クラス・インスタンス・隠す・受け継ぐ（IT入門）",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
