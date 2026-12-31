@@ -1767,6 +1767,13 @@
       "desc": "全員がいっせいに話す会議！？国連・環境・SDGsの小6・中3社会",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "mojibake-daisawagi.html",
+      "name": "もじばけと データ 大さわぎ",
+      "desc": "電話番号の0が消えた！？文字化け・CSV・日付・JSONの入門",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
