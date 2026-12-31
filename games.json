@@ -2495,6 +2495,13 @@
       "desc": "着いたら昨日！？ 時差・UTC・日付の書き方・うるう年・締切（IT入門）",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "iot-daisawagi.html",
+      "name": "つながるモノ 大さわぎ",
+      "desc": "冷蔵庫がプリンを注文！？ センサー・通信・更新・見守り（IoT入門）",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
