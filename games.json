@@ -2502,6 +2502,13 @@
       "desc": "冷蔵庫がプリンを注文！？ センサー・通信・更新・見守り（IoT入門）",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "asshuku-daisawagi.html",
+      "name": "あっしゅく 大さわぎ",
+      "desc": "猫が茶色い四角に！？ 圧縮の仕組み・画像や動画の形式・ZIP（IT入門）",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
