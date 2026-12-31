@@ -2124,6 +2124,13 @@
       "desc": "1たす1が11！？値・関数・画面・await・エラーのJavaScript入門",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "sankakuhi-daisawagi.html",
+      "name": "さんかくひ 大さわぎ",
+      "desc": "木が宇宙までのびる！？sin・cos・tanと高さの高1・学び直し数学",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
