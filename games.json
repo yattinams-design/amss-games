@@ -1207,6 +1207,13 @@
       "desc": "カレーがぼくを食べた！主語・述語・つなぎことばの国語ゲーム",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "komando-daisawagi.html",
+      "name": "コマンド 大さわぎ",
+      "desc": "消してと言ったら全部消えた！？ls・cd・grep・権限の入門ゲーム",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
