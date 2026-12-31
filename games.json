@@ -1452,6 +1452,13 @@
       "desc": "アイスをやめてサメたいじ！？箱ひげ図・標本調査・相関のゲーム",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "kikaigakushuu-daisawagi.html",
+      "name": "きかいがくしゅう 大さわぎ",
+      "desc": "雪があれば全部オオカミ！？データ・過学習・文章AIの入門ゲーム",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
