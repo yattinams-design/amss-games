@@ -1802,6 +1802,13 @@
       "desc": "ひまわりがカレーを注文！？光合成・蒸散・分類の理科",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "sagashikata-daisawagi.html",
+      "name": "さがしかた 大さわぎ",
+      "desc": "100万人から1人を20回で発見！？二分探索・索引・計算量の入門",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
