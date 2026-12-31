@@ -1291,6 +1291,13 @@
       "desc": "漢字ががったい！部首・音と訓・送りがな・成り立ちの国語ゲーム",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "webu-daisawagi.html",
+      "name": "ホームページの なかみ 大さわぎ",
+      "desc": "ボタンが画面の外へ！？HTML・CSS・URL・公開の入門ゲーム",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
