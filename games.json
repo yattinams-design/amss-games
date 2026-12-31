@@ -1137,6 +1137,13 @@
       "desc": "ねこに小判をあげたら、ねこ社長！？ことわざと四字熟語のゲーム",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "network-daisawagi.html",
+      "name": "ネットワーク 大さわぎ",
+      "desc": "データがハトに運ばれる！？IPアドレス・DNS・切り分けの入門ゲーム",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
