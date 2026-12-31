@@ -1347,6 +1347,13 @@
       "desc": "最終版_本当の最終2とお別れ！記録・枝分かれ・取り消しの入門",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "eipiai-daisawagi.html",
+      "name": "API 大さわぎ",
+      "desc": "1秒に1000回ピンポーン！？頼み方・JSON・鍵・エラーの入門",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
