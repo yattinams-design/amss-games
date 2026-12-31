@@ -173,6 +173,10 @@ button:disabled{opacity:.45}
 .nl{font-size:15px;color:var(--mute);margin:0}
 .ch.one{grid-template-columns:1fr}.ch.one button{font-size:16px;min-height:50px;text-align:left;padding:4px 12px}
 .un button[aria-pressed=true] small{color:inherit}
+
+ruby{ruby-position:over}rt{font-size:.5em;font-weight:700;line-height:1.1;letter-spacing:0;color:inherit;opacity:.85}
+
+@media(max-width:345px){header h1{font-size:.92rem;letter-spacing:-.04em}}
 </style>
 </head>
 <body>
@@ -323,7 +327,7 @@ const S3=[()=>sq('ハチの 年れいを 3に 直したい！',[["UPDATE pets SE
 ()=>sq('まちがえて UPDATE！ まだ COMMIT して いない。',[['ROLLBACK','','セーフ！ もとに もどった','show',al],['COMMIT','kesu','まちがいが かくてい した！！','upall'],['もう 1回 UPDATE','kesu','さらに こんらん！','nameall'],['パソコンを とじて 帰る','kara','あしたの じぶんが こまる','show',[]]],['「まきもどす」は 英語で？','COMMIT は「これで かくてい」'],'トランザクションの 中なら、ROLLBACK で もどせる')];
 const S4=[()=>sq('年れいが「空っぽ（NULL）」の 子を さがす！',[['… WHERE age IS NULL','','見つけた！ 聞いて みよう','nul'],['… WHERE age = NULL','kara','だれも 出て こない……','show',[]],['… WHERE age = 0','kara','0さいは いない。0と 空っぽは ちがう','show',[]],["… WHERE age = 'NULL'",'eror','文字の「NULL」では ない！','err']],['NULL は「わからない」。わからない ものと「=」で くらべると？','専用の 言い方が ある'],'NULL は IS NULL で さがす。= NULL では 見つからない'),
 ()=>sq('「タ」から はじまる 名前を さがす！',[["… WHERE name LIKE 'タ%'",'','タマ！','show',[2]],["… WHERE name = 'タ%'",'kara','「タ%」という 名前の 子は いない','show',[]],["… WHERE name LIKE '%タ'",'kara','「タ」で おわる 子は いない','show',[]],["… WHERE name LIKE '%'",'zenbu','みんな 出て きた！','show',al]],['% は「何文字でも よい」','「タ」の あとに 何が 来ても よい'],"LIKE 'タ%' は「タ」で はじまる もの"),
-()=>mq('ペットの 表に、かい主の 名前も 住所も 毎回 書く？','ひっこしたら 100行 直す ことに……',[['かい主の 表を 分け、番号で つなぐ','','🗂️🔗','直すのは 1か所だけ！'],['ぜんぶ 毎回 書く','retsu','✍️💦','100行 直して 手が つりそう！','grow'],['かい主の 名前を 書かない','kara','🐈❓','「この 子、だれの 子？」'],['とくちょうを 絵に かく','retsu','🎨','すてき。でも さがせない！']],['同じ ことを 何度も 書くと、直し わすれが 出る','別の 表に して、番号（id）を 書いて おく'],'表を 分けて id で つなぐ。見る ときは JOIN で 合わせる'),
+()=>mq('ペットの 表に、かい主の 名前も 住所も 毎回 書く？','ひっこしたら 100行 直す ことに……',[['表を 分けて つなぐ','','🗂️🔗','直すのは 1か所だけ！'],['ぜんぶ 毎回 書く','retsu','✍️💦','100行 直して 手が つりそう！','grow'],['かい主の 名前を 書かない','kara','🐈❓','「この 子、だれの 子？」'],['とくちょうを 絵に かく','retsu','🎨','すてき。でも さがせない！']],['同じ ことを 何度も 書くと、直し わすれが 出る','別の 表に して、番号（id）を 書いて おく'],'表を 分けて id で つなぐ。見る ときは JOIN で 合わせる'),
 ()=>mq('2つの 表を JOIN。つなぐ 条件（ON）を わすれると？','ペット 5ひき × かい主 4人',[['ぜんぶの 組み合わせで 20行','','😱','5 × 4 ＝ 20。大きな 表だと 大へん！','grow'],['5行に なる','kazu','🐈🐕','そう なって ほしいけど……'],['9行に なる','kazu','➕','たし算では ない！'],['コンピューターが 気を つかう','kara','🤖🍵','お茶は 出て こない','run']],['どの ペットが だれの 子か、教えて いない','ペットを 1ぴき えらぶごとに、かい主が 4人'],'条件の ない くみ合わせは かけ算。（製品に よっては エラーに なる）'),
 ()=>mq('入力された 文字を、そのまま SQLに つなげると？','アプリを 作る とき',[['悪い 命れいを まぜられる','','🕵️🛑','だから パラメータ（プレースホルダ）を 使う'],['文字が きれいに なる','eror','✨','ピカピカの 大じけん！','boom'],['はやく なって お得','eror','🚀','どろぼうも はやい！','fly'],['なにも おきない','eror','😴','ねて いる 間に……']],['入力らんに「命れい」を 書かれたら？','文字は データ。命れいと 分けて わたす'],'SQLインジェクション。値は かならず パラメータで わたす')];
 const S5=()=>shuf([pick(S1)(),pick(S2)(),...shuf([...S3]).slice(0,2).map(f=>f()),pick(S4)()]);
@@ -374,7 +378,7 @@ const mapB='<button class="btn" data-a="map">マップへ</button>',star=n=>'★
 function vMap(){return `<div class="hero">${mas('ok')}<p>${Q.hero}</p></div>
  <div class="lvs">${Q.ST.map((s,i)=>`<button class="lvb" data-a="go" data-i="${i}"><b>${i+1}. ${s.t}</b><small>${s.d}</small><span class="st">${star(SR[i]||0)}</span></button>`).join('')}
  ${Q.free?`<button class="lvb why" data-a="free"><b>${Q.free.t}</b><small>${Q.free.d}</small></button>`:''}</div>
- <div class="acts"><button class="btn" data-a="zk">大さわぎ ずかん ${total()}/${Q.ZK.length}</button><button class="btn" data-a="mute">音 ${D.mute?'なし':'あり'}</button></div>
+ <div class="acts"><button class="btn" data-a="zk">大さわぎ ずかん ${total()}/${Q.ZK.length}</button><button class="btn" data-a="mute">音 ${D.mute?'なし':'あり'}</button>${typeof FURI==='function'?`<button class="btn" data-a="furi" aria-pressed="${FRO}">ふりがな ${FRO?'あり':'なし'}</button>`:''}</div>
  <details class="home"><summary>使い方・保護者の方へ</summary><ul>${Q.home.map(x=>`<li>${x}</li>`).join('')}<li>記録は、この端末の 中だけに 保存されます。どこにも 送られません。</li></ul></details>`}
 const padB=(k,d)=>`<button data-a="k" data-k="${k}" ${d?'disabled':''} aria-label="${k==='del'?'1つ けす':k==='C'?'ぜんぶ けす':k==='.'?'小数点':k==='-'?'マイナス':k}">${k==='del'?'⌫':k==='-'?'−':k}</button>`;
 function inputs(o,d){let num=0,dec=0,neg=0;const h=o.f.map((f,i)=>{if(f.ch)return `${f.l?`<p class="nl">${f.l}</p>`:''}<div class="ch ${f.one?"one":""}" role="group">${f.ch.map((x,j)=>`<button data-a="ch" data-i="${i}" data-k="${j}" aria-pressed="${S.x[i]===j}" ${d?'disabled':''}>${x}</button>`).join('')}</div>`;if(f.fix==null)num=1;if(f.dec)dec=1;if(f.neg)neg=1;
@@ -392,7 +396,7 @@ function vDone(){return `<div class="qhead"><b>${Q.ST[S.st].t}</b>${mapB}</div><
  <div class="acts">${S.st<4?`<button class="go" data-a="go" data-i="${S.st+1}">次：${Q.ST[S.st+1].t}</button>`:Q.free?`<button class="go" data-a="free">${Q.free.t}へ</button>`:''}<button class="btn" data-a="go" data-i="${S.st}">もう一度</button><button class="btn" data-a="zk">大さわぎ ずかん</button></div>`}
 function vZk(){return `<div class="qhead"><b>大さわぎ ずかん</b>${mapB}</div><p>わざと まちがえて、ぜんぶ 見つけよう。${total()===Q.ZK.length?'<b>ぜんぶ そろった！ 大さわぎ 名人！</b>':''}</p><ul class="zk">${Q.ZK.map(([k,n,h])=>`<li class="${D.seen[k]?'':'no'}">${D.seen[k]?n:'？？？'}<small>${D.seen[k]?'見つけた！':'ヒント：'+h}</small></li>`).join('')}</ul>${Q.free?`<div class="acts"><button class="go" data-a="free">${Q.free.t}で さがす</button></div>`:''}`}
 function render(){document.getElementById('total').textContent='★ '+[0,1,2,3,4].reduce((a,i)=>a+(SR[i]||0),0);const f=app.contains(document.activeElement)&&{...document.activeElement.dataset};
- app.innerHTML=({map:vMap,done:vDone,zk:vZk}[S.v]||vPlay)();if(document.getElementById('cv'))kick();
+ app.innerHTML=({map:vMap,done:vDone,zk:vZk}[S.v]||vPlay)();if(typeof FURI==='function'&&FRO)FURI(app);if(document.getElementById('cv'))kick();
  if(f&&f.a)[...app.querySelectorAll('[data-a]')].find(e=>!e.disabled&&['a','i','k'].every(x=>e.dataset[x]===f[x]))?.focus({preventScroll:true})}
 const rs=()=>{const o=cur();S.x=o.f.map(()=>'');S.f=Math.max(0,o.f.findIndex(f=>!f.ch&&f.fix==null));S.run=S.res=null};
 function key(k){const f=cur().f[S.f];if(S.run||!f||f.ch)return;let x=S.x[S.f];if(k==='del')x=x.slice(0,-1);else if(k==='C')x='';else if(k==='.'){if(f.dec&&!x.includes('.'))x=(x||'0')+'.'}else if(k==='-'){if(f.neg)x=x[0]==='-'?x.slice(1):'-'+x}else if(x.replace(/[.-]/g,'').length<(f.max||3))x=x==='0'||x==='-0'?x.replace('0','')+k:x+k;S.x[S.f]=x}
@@ -400,6 +404,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
  if(a==='skip'){if(busy){S.run.t=DU-.01;kick()}return}
  if(a==='go'){Object.assign(S,{v:'play',st:+b.dataset.i,os:Q.ST[+b.dataset.i].mk(),i:0,tr:0,ok1:0});rs()}
  else if(a==='free'){S.v='free';S.fo={...Q.free.mk(),free:1};rs()}else if(a==='map'||a==='zk'){S.v=a;S.run=S.res=null}
+ else if(a==='furi'){FRO=!FRO;try{localStorage.setItem('daisawagi-furi',FRO?'1':'0')}catch(e){}return render()}
  else if(a==='mute'){D.mute=!D.mute;save();return render()}
  else if(a==='k'){key(b.dataset.k);return render()}else if(a==='f'){if(busy)return;S.f=+b.dataset.i;return render()}else if(a==='ch'){if(busy)return;S.x[+b.dataset.i]=+b.dataset.k;return render()}
  else if(a==='make')return make();else if(a==='redo'){rs();return render()}
