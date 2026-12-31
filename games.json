@@ -2117,6 +2117,13 @@
       "desc": "もうかったのに金庫が空っぽ！？仕訳・利益・決算書の簿記入門",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "javascript-daisawagi.html",
+      "name": "JavaScript 大さわぎ",
+      "desc": "1たす1が11！？値・関数・画面・await・エラーのJavaScript入門",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
