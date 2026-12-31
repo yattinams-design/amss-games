@@ -2397,6 +2397,13 @@
       "desc": "椅子が返事をする！？ソクラテス・孔子・デカルトと問い方",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "machigyouretsu-daisawagi.html",
+      "name": "あとでやる処理 大さわぎ",
+      "desc": "再送でピザが8枚！？非同期・キュー・べき等・見守りの入門",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
