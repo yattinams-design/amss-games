@@ -1144,6 +1144,13 @@
       "desc": "データがハトに運ばれる！？IPアドレス・DNS・切り分けの入門ゲーム",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "tenki-daisawagi.html",
+      "name": "てんき 大さわぎ",
+      "desc": "空からわたあめ！？気温・雲・台風・天気予報を学ぶ理科ゲーム",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
