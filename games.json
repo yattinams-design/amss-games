@@ -2635,6 +2635,13 @@
       "desc": "全社に「お腹すいた」！？ 宛先・件名・添付・あやしいメール（IT入門）",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "nookoodo-daisawagi.html",
+      "name": "ノーコード 大さわぎ",
+      "desc": "お礼メールが1万通！？ 画面で作る自動化・試し方・権限（IT入門）",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
