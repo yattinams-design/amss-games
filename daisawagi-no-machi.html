@@ -146,6 +146,7 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 
 @media(max-width:420px){h1{font-size:18px!important;letter-spacing:-.02em;white-space:nowrap}}
 @media(max-width:345px){h1{font-size:16px!important}}
+.tomap{margin:14px 0}.tomap a{display:block;background:#0b6b86;color:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 14px;text-decoration:none;font-size:14px;font-weight:700;line-height:1.5}.tomap b{font-size:16px}.tomap a:focus-visible{outline:4px solid var(--ha)}
 </style>
 </head>
 <body>
@@ -244,6 +245,7 @@ function render(){const P=Object.fromEntries(ALL.map(g=>[g[0],prog(g[0])])),st=A
  document.getElementById('total').textContent=`★ ${st} / ${ALL.length*15}`;
  app.innerHTML=`<div class="hero">${bot}<p>${dn===ALL.length?'ぜんぶ クリア！ きみは 大さわぎ 名人だ！':z?`見つけた 大さわぎは <b>${z}しゅるい</b>！ まだまだ あるよ。`:'わたし ポンコ。言われた とおりに しか 動かない ロボだよ。<br><b>まちがえるほど、おもしろい</b> ことが おきる。どの 大さわぎから 見る？'}</p></div>
  <div class="nen" role="group" aria-label="学年を えらぶ"><h3>なん年生？</h3><div>${NEN.map((n,i)=>`<button type="button" data-n="${i}" aria-pressed="${nen===i}">${n}</button>`).join('')}<button type="button" data-n="-1" aria-pressed="${nen<0}">ぜんぶ</button></div><p>無料・登録なし。学年は めやすなので、どこから でも どうぞ。<br>小学生の ゲームは、漢字に ふりがなが つきます（「ふりがな あり／なし」の ボタンで 消せます。漢字と ローマ字の 2本は、読み方が 問題なので ありません）。</p></div>
+ <p class="tomap"><a href="zentai-map.html">🗺️ <b>どれから やるか まよったら</b><br>まなびの 全体マップ（もくひょう・クリア・お気に入り）→</a></p>
  ${osu(P)}
  ${M.filter((m,i)=>nen<0||i===nen).map(([h,gs])=>`<section class="mc"><h3>${h}</h3><ul>${gs.map(g=>{const p=P[g[0]];return `<li style="--k:${g[4]}"><a href="${g[0]}-daisawagi.html"><b>${g[3]}</b><span><strong>${g[2]}</strong><small>${g[1]}</small><i class="bar"><i style="width:${Math.round(p.n/15*100)}%"></i></i></span><em>${p.cl>=5?'✓ クリア':p.cl?'★ '+p.n:'NEW'}</em></a></li>`}).join('')}</ul></section>`).join('')}
  <section class="mc"><h3>もっと しっぱいしたい 人へ</h3><ul><li style="--k:#c92a2a"><a href="waza-to-shippai.html"><b>しっぱい</b><span><strong>わざと しっぱい研究所</strong><small>わらえる 失敗を 集める</small></span></a></li></ul></section>
