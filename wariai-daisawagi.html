@@ -157,6 +157,8 @@ button:disabled{opacity:.45}
 
 ruby{ruby-position:over}rt{font-size:.5em;font-weight:700;line-height:1.1;letter-spacing:0;color:inherit;opacity:.85}
 @media(max-width:345px){h1{font-size:.8rem!important;letter-spacing:-.06em}[data-a="un"] small{font-size:.5rem;letter-spacing:-.14em}}
+.acts a.go,.acts a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;text-align:center}
+.acts a.btn{color:inherit}.tsugi{margin-top:16px}
 </style>
 </head>
 <body>
@@ -185,6 +187,7 @@ ruby{ruby-position:over}rt{font-size:.5em;font-weight:700;line-height:1.1;letter
 .fb-a button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 #fb-m{font-weight:700}
 </style>
+<script src="manabi-tsugi.js"></script>
 <script>
 {const fb=document.getElementById('fb'),w=document.getElementById('fb-w'),t=document.getElementById('fb-t'),o=document.getElementById('fb-o'),m=document.getElementById('fb-m');
 const where=()=>{const h=document.querySelector('#app .qhead b');return document.title+(h?'／'+h.textContent.trim():'／はじめの画面')};
@@ -361,7 +364,7 @@ function vPlay(){const free=S.v==='free',busy=S.run&&!S.res,r=S.res,o=S.run?S.ru
  return h}
 function vDone(){return `<div class="qhead"><b>${ST[S.st].t}</b>${mapB}</div><p class="win">注文 ぜんぶ できた！</p><div class="big" role="img" aria-label="星 ${S.last}こ">${star(S.last)}</div><div class="say ok">${mas('ok')}<p>5つの うち ${S.ok1}つ、1回で ぴったり！${S.ok1<5?'<br>まちがえた ぶんだけ、% の 大きさが 見えて きたよ。':''}</p></div>
  <div class="say">${mas()}<p>${['「20%」を、% を 使わずに 言うと？','3割と 30%、どっちが 大きい？','30%引きと、30円引き。どっちが とく？ ねだんで かわる？','200mL の 50mL と、400mL の 50mL。こいのは どっち？','「100%」は、いつも 同じ 数かな？','20%引きの あと 10%引き。30%引きと どっちが 安い？ なんで？'][S.st]}<br><small>だれかに 話して みよう</small></p></div>
- <div class="acts">${S.st<ST.length-1?`<button class="go" data-a="go" data-i="${S.st+1}">次：${ST[S.st+1].t}</button>`:'<button class="go" data-a="free">じゆう こうぼうへ</button>'}<button class="btn" data-a="go" data-i="${S.st}">もう一度</button><button class="btn" data-a="zk">大さわぎ ずかん</button></div>`}
+ <div class="acts">${S.st<ST.length-1?`<button class="go" data-a="go" data-i="${S.st+1}">次：${ST[S.st+1].t}</button>`:'<button class="go" data-a="free">じゆう こうぼうへ</button>'}<button class="btn" data-a="go" data-i="${S.st}">もう一度</button><button class="btn" data-a="zk">大さわぎ ずかん</button></div>${manabiTsugi('wariai')}`}
 function vZk(){return `<div class="qhead"><b>大さわぎ ずかん</b>${mapB}</div><p>お店の 大さわぎを あつめよう。${total()===8?'<b>ぜんぶ そろった！ 大さわぎ 名人！</b>':''}</p><ul class="zk">${SA.map(([k,n,w])=>`<li class="${D.seen[k]?'':'no'}">${D.seen[k]?n:'？？？'}<small>${D.seen[k]?'見つけた！':w}</small></li>`).join('')}</ul><div class="acts"><button class="go" data-a="free">じゆう こうぼうで さがす</button></div>`}
 /* ---- ふりがな：前後の 文字で 読みを えらぶ。知らない 漢字には つけない ---- */
 const FRJ={},FRN='数字=すうじ 太陽=たいよう 場所=ばしょ 年生=ねんせい 小学=しょうがく 計算=けいさん 地面=じめん 方角=ほうがく 問題=もんだい 小数点=しょうすうてん 直角=ちょっかく 半径=はんけい 直径=ちょっけい 地図=ちず 電気=でんき 夕方=ゆうがた 電話=でんわ 三角形=さんかくけい 反対=はんたい 小数=しょうすう 正方形=せいほうけい 正午=しょうご 火事=かじ 大人=おとな 何本=なんぼん 日本=にほん 今日=きょう 時間=じかん 番号=ばんごう 一度=いちど 順番=じゅんばん 合計=ごうけい 四角形=しかくけい 植物=しょくぶつ 公園=こうえん 人分=にんぶん 三百五=さんびゃくご 消防=しょうぼう 半分=はんぶん 道具=どうぐ 本当=ほんとう 細長=ほそなが 言葉=ことば 何円=なんえん 一万=いちまん 日光=にっこう 四捨五入=ししゃごにゅう 電柱=でんちゅう 時計=とけい 住所=じゅうしょ 名前=なまえ 日分=にちぶん 医者=いしゃ 長方形=ちょうほうけい 方位=ほうい 理科=りか 上流=じょうりゅう 大雨=おおあめ 台風=たいふう 消防車=しょうぼうしゃ 家具=かぐ 歯医者=はいしゃ 左右=さゆう 手紙=てがみ 温度=おんど 何人=なんにん 人数=にんずう 円玉=えんだま 直角三角形=ちょっかくさんかくけい 二等辺三角形=にとうへんさんかくけい 病院=びょういん 朝日=あさひ 元気=げんき 子葉=しよう 事件=じけん 大声=おおごえ 指示=しじ 何日分=なんにちぶん 週間分=しゅうかんぶん 一回=いっかい 恐怖=きょうふ 明日=あした 漢字=かんじ 方法=ほうほう 金魚=きんぎょ 日本語=にほんご 点線=てんせん 巨大=きょだい 本物=ほんもの 練習=れんしゅう 注意=ちゅうい 三千四十=さんぜんよんじゅう 万円=まんえん 五角形=ごかくけい 六角形=ろっかくけい 八角形=はちかくけい 郵便局=ゆうびんきょく 消防署=しょうぼうしょ 温泉=おんせん 右手=みぎて 左手=ひだりて 上右下左=うえみぎしたひだり 国土地理院=こくどちりいん 砂鉄=さてつ 磁気=じき 中心=ちゅうしん 日食=にっしょく 光板=こうばん 一日=いちにち 小銭=こぜに 整数=せいすう 三万五百=さんまんごひゃく 二万五百=にまんごひゃく 強火=つよび 目玉=めだま 自動=じどう 非常=ひじょう 合言葉=あいことば 遠足=えんそく 安心=あんしん 植木=うえき 全開=ぜんかい 屋根=やね 全員=ぜんいん 事故=じこ 交通事故=こうつうじこ 何点=なんてん 災害=さいがい 銀河=ぎんが 災害用伝言=さいがいようでんごん 毎月=まいつき 体験=たいけん 食分=しょくぶん 年分=ねんぶん 虫歯=むしば 部屋=へや 停電=ていでん 小学生=しょうがくせい 中学生=ちゅうがくせい 親子=おやこ 公式=こうしき 市区町村=しくちょうそん 気象庁=きしょうちょう 気持=きも 出勤=しゅっきん 手首=てくび 二重=にじゅう 読点=とうてん 仕事=しごと 上下=じょうげ 国語=こくご 生日=じょうび 何十=なんじゅう 九九=くく 農園=のうえん 理由=りゆう 画面=がめん 台所=だいどころ 風船=ふうせん 本分=ほんぶん 台分=だいぶん 何回=なんかい 教室=きょうしつ 日間=にちかん 何日間=なんにちかん 文章題=ぶんしょうだい 何算=なにざん 十万=じゅうまん 百万=ひゃくまん 千万=せんまん 一千=いっせん 土台=どだい 正三角形=せいさんかくけい 本数=ほんすう 三角=さんかく 二等辺=にとうへん 乗用車=じょうようしゃ 切手=きって 役所=やくしょ 市役所=しやくしょ 信省=しんしょう 中学校=ちゅうがっこう 校庭=こうてい 交番=こうばん 神社=じんじゃ 仏教=ぶっきょう 見学=けんがく 出動=しゅつどう 図書館=としょかん 二重丸=にじゅうまる 町村=ちょうそん 役場=やくば 一重=いちじゅう 果樹園=かじゅえん 茶畑=ちゃばたけ 社会=しゃかい 地形図=ちけいず 地図帳=ちずちょう 学校=がっこう 土地=とち 東西南北=とうざいなんぼく 毛糸=けいと 両方=りょうほう 自由=じゆう 地球=ちきゅう 何度=なんど 大金=おおがね 冷気=れいき 毎日=まいにち 二度=にど 手前=てまえ 金色=きんいろ 電波=でんぱ 宇宙人=うちゅうじん 返事=へんじ 硬貨=こうか 危険=きけん 機関=きかん 相談=そうだん 部分=ぶぶん 前足=まえあし 千葉=ちば 毛虫=けむし 真上=まうえ 一日中=いちにちじゅう 何周=なんしゅう 午前=ごぜん 午後=ごご 真夜中=まよなか 中電灯=ちゅうでんとう 直前=ちょくぜん 水分=すいぶん 消費税=しょうひぜい 円引=えんび 学年=がくねん 見当=けんとう 用意=ようい 人口=じんこう 何億人=なんおくにん 漢数字=かんすうじ 保護者=ほごしゃ 記録=きろく 端末=たんまつ 保存=ほぞん 早送=はやおく 名人=めいじん '+

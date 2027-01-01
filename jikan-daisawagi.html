@@ -160,6 +160,8 @@ button:disabled{opacity:.45}
 
 ruby{ruby-position:over}rt{font-size:.5em;font-weight:700;line-height:1.1;letter-spacing:0;color:inherit;opacity:.85}
 @media(max-width:345px){h1{font-size:.8rem!important;letter-spacing:-.06em}[data-a="un"] small{font-size:.5rem;letter-spacing:-.14em}}
+.acts a.go,.acts a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;text-align:center}
+.acts a.btn{color:inherit}.tsugi{margin-top:16px}
 </style>
 </head>
 <body>
@@ -188,6 +190,7 @@ ruby{ruby-position:over}rt{font-size:.5em;font-weight:700;line-height:1.1;letter
 .fb-a button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 #fb-m{font-weight:700}
 </style>
+<script src="manabi-tsugi.js"></script>
 <script>
 {const fb=document.getElementById('fb'),w=document.getElementById('fb-w'),t=document.getElementById('fb-t'),o=document.getElementById('fb-o'),m=document.getElementById('fb-m');
 const where=()=>{const h=document.querySelector('#app .qhead b');return document.title+(h?'／'+h.textContent.trim():'／はじめの画面')};
@@ -405,7 +408,7 @@ function vPlay(){const free=S.v==='free',busy=S.run&&!S.res,r=S.res,o=S.run?S.ru
  return h}
 function vDone(){return `<div class="qhead"><b>${ST[S.st].t}</b>${mapB}</div><p class="win">注文 ぜんぶ できた！</p><div class="big" role="img" aria-label="星 ${S.last}こ">${star(S.last)}</div><div class="say ok">${mas('ok')}<p>5つの うち ${S.ok1}つ、1回で ぴったり！${S.ok1<5?'<br>まちがえた ぶんだけ、時間の 長さが 体に 入ったよ。':''}</p></div>
  <div class="say">${mas()}<p>${['1分って どれくらい？ 目を つぶって、1分だと 思ったら 手を あげて みよう','いま 何時何分？ 本物の とけいを 読んで みよう','この ゲームを はじめたのは、何分前？','おふろに 入って いるのは 何分間かな？ はかって みよう','100秒は、1分より 長い？ みじかい？','きのうは 何時間 ねた？'][S.st]}<br><small>だれかに 話して みよう</small></p></div>
- <div class="acts">${S.st<ST.length-1?`<button class="go" data-a="go" data-i="${S.st+1}">次：${ST[S.st+1].t}</button>`:'<button class="go" data-a="free">じゆう こうぼうへ</button>'}<button class="btn" data-a="go" data-i="${S.st}">もう一度</button><button class="btn" data-a="zk">大さわぎ ずかん</button></div>`}
+ <div class="acts">${S.st<ST.length-1?`<button class="go" data-a="go" data-i="${S.st+1}">次：${ST[S.st+1].t}</button>`:'<button class="go" data-a="free">じゆう こうぼうへ</button>'}<button class="btn" data-a="go" data-i="${S.st}">もう一度</button><button class="btn" data-a="zk">大さわぎ ずかん</button></div>${manabiTsugi('jikan')}`}
 function vZk(){return `<div class="qhead"><b>大さわぎ ずかん</b>${mapB}</div><p>時間の 大さわぎを あつめよう。${total()===SA.length?'<b>ぜんぶ そろった！ 大さわぎ 名人！</b>':''}</p><ul class="zk">${SA.map(([k,n,w])=>`<li class="${D.seen[k]?'':'no'}">${D.seen[k]?n:'？？？'}<small>${D.seen[k]?'見つけた！':w}</small></li>`).join('')}</ul><div class="acts"><button class="go" data-a="free">じゆう こうぼうで さがす</button></div>`}
 const FRT=1;
 /* ---- ふりがな：前後の 文字で 読みを えらぶ。知らない 漢字には つけない ---- */

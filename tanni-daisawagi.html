@@ -154,6 +154,8 @@ button:disabled{opacity:.45}
 ruby{ruby-position:over}rt{font-size:.5em;font-weight:700;line-height:1.1;letter-spacing:0;color:inherit;opacity:.85}
 [data-a="un"] small{white-space:nowrap;font-size:.57rem;letter-spacing:-.1em}
 @media(max-width:345px){h1{font-size:.8rem!important;letter-spacing:-.06em}[data-a="un"] small{font-size:.5rem;letter-spacing:-.14em}}
+.acts a.go,.acts a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;text-align:center}
+.acts a.btn{color:inherit}.tsugi{margin-top:16px}
 </style>
 </head>
 <body>
@@ -182,6 +184,7 @@ ruby{ruby-position:over}rt{font-size:.5em;font-weight:700;line-height:1.1;letter
 .fb-a button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 #fb-m{font-weight:700}
 </style>
+<script src="manabi-tsugi.js"></script>
 <script>
 {const fb=document.getElementById('fb'),w=document.getElementById('fb-w'),t=document.getElementById('fb-t'),o=document.getElementById('fb-o'),m=document.getElementById('fb-m');
 const where=()=>{const h=document.querySelector('#app .qhead b');return document.title+(h?'／'+h.textContent.trim():'／はじめの画面')};
@@ -366,7 +369,7 @@ function vPlay(){const o=cur(),busy=S.run&&!S.res,r=S.res,free=S.v==='free',u1=o
  return h}
 function vDone(){const n=SR[S.st]&&S.last;return `<div class="qhead"><b>${ST[S.st].t}</b>${mapB}</div><p class="win">注文 ぜんぶ とどけた！</p><div class="big">${star(n)}</div><div class="say ok">${mas('ok')}<p>5この うち ${S.ok1}こ、1回で ぴったり！${S.ok1<5?'<br>まちがえた ぶんだけ、大きさの ちがいが 体に 入ったよ。':''}</p></div>
  <div class="say">${mas()}<p>だれかに 話して みよう：「いちばん びっくりした 大きさは？ なんばい だった？」</p></div>
- <div class="acts">${S.st<4?`<button class="go" data-a="go" data-i="${S.st+1}">次：${ST[S.st+1].t}</button>`:'<button class="go" data-a="free">じゆう こうぼうへ</button>'}<button class="btn" data-a="go" data-i="${S.st}">もう一度</button><button class="btn" data-a="zk">大さわぎ ずかん</button></div>`}
+ <div class="acts">${S.st<4?`<button class="go" data-a="go" data-i="${S.st+1}">次：${ST[S.st+1].t}</button>`:'<button class="go" data-a="free">じゆう こうぼうへ</button>'}<button class="btn" data-a="go" data-i="${S.st}">もう一度</button><button class="btn" data-a="zk">大さわぎ ずかん</button></div>${manabiTsugi('tanni')}`}
 function vZk(){return `<div class="qhead"><b>大さわぎ ずかん</b>${mapB}</div><p>注文と どれだけ ちがう 大きさに したか、あつめよう。${total()===8?'<b>ぜんぶ そろった！ 大さわぎ 名人！</b>':''}</p><ul class="zk">${SA.map(([k,n])=>`<li class="${D.seen[k]?'':'no'}">${n}<small>${D.seen[k]?'見つけた！':'まだ'}</small></li>`).join('')}</ul>
  <div class="ord">いちばん 大きい 記録<b>${D.max?`${fm(D.max.v)} の ${D.max.n}`:'—'}</b></div><div class="ord">いちばん 小さい 記録<b>${D.min?`${fm(D.min.v)} の ${D.min.n}`:'—'}</b></div><div class="acts"><button class="go" data-a="free">じゆう こうぼうで さがす</button></div>`}
 /* ---- ふりがな：前後の 文字で 読みを えらぶ。知らない 漢字には つけない ---- */
