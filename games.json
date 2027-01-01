@@ -4574,6 +4574,13 @@
       "desc": "「Give me!」で教室がこおる！？ 頼む・断る・謝る・お礼",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "panzukuri-daisawagi.html",
+      "name": "パンづくり 大さわぎ",
+      "desc": "パンが家よりふくらむ！？ こねる・待つ・焼く・世界のパン",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
