@@ -3783,6 +3783,13 @@
       "desc": "どこが痛い？に「ぜんぶ」！？ 伝え方・薬・急ぐ時の電話を学ぶ",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "settei-daisawagi.html",
+      "name": "設定ファイル 大さわぎ",
+      "desc": "空白1つで全部止まった！？ JSON・YAML・環境と秘密の守り方",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
