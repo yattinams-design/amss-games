@@ -4609,6 +4609,13 @@
       "desc": "筆算が天井に届く！？ 代入だけで余りを出す・3次方程式",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "zettaichi-daisawagi.html",
+      "name": "不等式と絶対値 大さわぎ",
+      "desc": "負で割ると世界がさかさま！？ 範囲・距離・2次不等式",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
