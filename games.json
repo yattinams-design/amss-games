@@ -3496,6 +3496,13 @@
       "desc": "接客AIが海賊に！？ 頼み方・資料・追加学習の選び方を学ぶ",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "kyoukagakushuu-daisawagi.html",
+      "name": "ごほうびで学ぶAI 大さわぎ",
+      "desc": "点数ほしさにゴミをまくロボ！？ 試して学ぶ強化学習の入門",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
