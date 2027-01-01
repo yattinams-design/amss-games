@@ -3839,6 +3839,13 @@
       "desc": "絹を着たらくだ！？ 東西の道・運ばれた物・旅人・正倉院を学ぶ",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "nijikyokusen-daisawagi.html",
+      "name": "二次曲線 大さわぎ",
+      "desc": "焦点でこんがり！？ 放物線・楕円・双曲線と離心率を例で学ぶ",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
