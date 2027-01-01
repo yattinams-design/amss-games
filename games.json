@@ -3503,6 +3503,13 @@
       "desc": "点数ほしさにゴミをまくロボ！？ 試して学ぶ強化学習の入門",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "nakamawake-daisawagi.html",
+      "name": "自動なかま分け 大さわぎ",
+      "desc": "全員別グループ！？ 似た物を集めるクラスタリングの入門",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
