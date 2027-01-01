@@ -141,6 +141,7 @@ textarea{font:inherit;font-size:18px;width:100%;margin:6px 0 4px;border-radius:1
 .routes ol{margin:0;padding-left:1.2em;display:grid;gap:8px;font-weight:700}
 .routes li b{color:var(--c1)}
 .top h1{font-size:clamp(19px,5.2vw,30px)}
+.tomap{margin:14px 0}.tomap a{display:block;background:#0b6b86;color:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 14px;text-decoration:none;font-size:14px;font-weight:700;line-height:1.5}.tomap b{font-size:16px}.tomap a:focus-visible{outline:4px solid var(--ha)}
 </style>
 </head>
 <body>
@@ -233,6 +234,7 @@ let age=getAge();
 function mas(){return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9l10-4 12 4 10-4v26l-10 4-12-4-10 4Z" fill="#fff3bf" stroke="#2b1d0e" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 5v26M26 9v26" stroke="#2b1d0e" stroke-width="1.4"/><path d="M8 26q6-10 12-4t12-10" stroke="#e03131" stroke-width="2.2" fill="none" stroke-dasharray="3 3" stroke-linecap="round"/><circle cx="31" cy="12" r="2.8" fill="#e03131"/></svg>`}
 function render(){document.getElementById('total').textContent='7つの みち';
  app.innerHTML=`<div class="hero">${mas()}<p>「まなびの ちず」へ ようこそ！ ここには 7つの みち が あるよ。<b>年れいを えらぶと、おすすめの みち が 光る</b>。どこから はじめても だいじょうぶ。</p></div>
+ <p class="tomap"><a href="zentai-map.html">🗺️ <b>どの ゲームから やるか まよったら</b><br>まなびの 全体マップ（もくひょう・クリア・お気に入り）→</a></p>
  <div class="ages" role="group" aria-label="年れい">${AG.map((g,i)=>`<button data-act="age" data-i="${i}" aria-pressed="${age===i}">${g}</button>`).join('')}<button data-act="age" data-i="${AG.length}" aria-pressed="${age===AG.length}">ぜんぶ</button></div>
  <div class="sers">${SR.map((s,i)=>[s,i]).sort((a,b)=>{const on=x=>age===AG.length||x[0].ag[age]?0:1;return on(a)-on(b)||a[1]-b[1]}).map(([s])=>{const on=age===AG.length||s.ag[age];return `${s.a} style="--k:${s.c}" ${on?'':'data-dim="1"'}><h2>${s.t}<span class="n">${s.n}</span></h2><p class="who">${s.who}</p><p>${s.d}</p><span class="gox">この みちへ →</span><p class="lk">${s.lk}</p></a>`}).join('')}</div>
  <section class="routes"><h2>おすすめの まわり方</h2><ol>
