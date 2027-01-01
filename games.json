@@ -3363,6 +3363,13 @@
       "desc": "犬がマフィンに！？ 機械の目と耳・学ばせ方・間違い方（AI入門）",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "detaagata-daisawagi.html",
+      "name": "データの型 大さわぎ",
+      "desc": "1＋1が11に！？ 数と文字・小数・真偽・日付（プログラミング入門）",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
