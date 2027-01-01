@@ -3643,6 +3643,13 @@
       "desc": "自転車が後ろへ！？ 歯車・ベルト・ばね・ねじと手入れを学ぶ",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "jikokuhyou-daisawagi.html",
+      "name": "時刻表と乗りかえ 大さわぎ",
+      "desc": "終点までねむる！？ 時刻表・かかる時間・こまった時を学ぶ",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
