@@ -3349,6 +3349,13 @@
       "desc": "うさぎにケーキ！？ えさ・水・そうじ・気もち・さいごまで（小1〜4）",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "kaikibunseki-daisawagi.html",
+      "name": "回帰分析 大さわぎ",
+      "desc": "100歳で身長5m！？ 線を引く・当てはまり・落とし穴・予測（データ入門）",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
