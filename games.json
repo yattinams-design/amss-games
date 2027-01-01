@@ -3790,6 +3790,13 @@
       "desc": "空白1つで全部止まった！？ JSON・YAML・環境と秘密の守り方",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "mondaikaiketsu-daisawagi.html",
+      "name": "問題の分け方 大さわぎ",
+      "desc": "気合いで会議終了！？ 枝分かれ図となぜで原因を探す考え方",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
