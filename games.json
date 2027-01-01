@@ -2950,6 +2950,13 @@
       "desc": "ねる前に全力ダッシュ！？ 自律神経・ホルモン・血糖（高校生物基礎）",
       "tags": "タップ",
       "genre": "learn"
+    },
+    {
+      "file": "kansuugata-daisawagi.html",
+      "name": "関数型の考え 大さわぎ",
+      "desc": "足し算でプリンが消えた！？ 純粋関数・不変・map・合成（IT入門）",
+      "tags": "タップ",
+      "genre": "learn"
     }
   ]
 }
