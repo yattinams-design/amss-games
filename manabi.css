@@ -161,6 +161,7 @@ button:disabled{opacity:.45}
 ruby{ruby-position:over}rt{font-size:.5em;font-weight:700;line-height:1.1;letter-spacing:0;color:inherit;opacity:.85}
 
 @media(max-width:345px){header h1{font-size:.92rem;letter-spacing:-.04em}}
+.ord,.resb,.hint,.ch button,.say{overflow-wrap:break-word}
 
 .fb{margin-top:14px;border:2px dashed light-dark(#c9b99a,#5a4a33);border-radius:14px;padding:8px 14px;font-size:15px}
 .fb summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}

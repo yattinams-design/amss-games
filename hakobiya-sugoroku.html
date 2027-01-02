@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>はこびや すごろく</title>
+<meta name="description" content="サイコロで町を回り、荷物を運んでお店を育てる家族すごろく。ふだんの困りごとを、学校で習ったことが助けてくれる。1〜4人、約10分、無料・登録なし。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="はこびや すごろく">
+<meta property="og:description" content="ふだんの困りごとを、学校で習ったことが助けてくれる家族すごろく。1〜4人、約10分。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#eef8fb,#10181c);--card:light-dark(#ffffff,#1d282e);--ink:light-dark(#16303a,#e8f2f5);--mute:light-dark(#4a626c,#b4c5cc);--line:light-dark(#cfe3ea,#3b4d55);--c1:#a8480b;--c2:#6b2c05;--ha:light-dark(#ffe3cc,#5a3a22);--hb:light-dark(#ffe066,#7a6210);--t1:light-dark(#fffdf5,#2a2620);--t2:light-dark(#dff0f5,#2b3b43);--sun:#ffc83d;--ng:#e03131;--blue:#1c7ed6}</style>
+<link rel="stylesheet" href="manabi.css">
+<style>
+#app h2{margin:14px 0 8px;font-size:20px}
+.map{display:block;width:100%;max-width:520px;margin:0 auto;border-radius:18px;border:3px solid var(--ink)}
+.bar{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;margin:0 0 8px}
+.pl{border:2px solid var(--line);border-radius:12px;padding:4px 6px;background:var(--card);font-size:12px;line-height:1.45;min-width:0}
+.pl.on{border-color:var(--pc);box-shadow:0 0 0 2px var(--pc)}
+.pl b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl span{white-space:nowrap}
+.pn{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:12px 14px;margin:10px 0}
+.pn h2{margin:0 0 6px!important}.pn p{margin:4px 0}
+.op{display:grid;gap:8px;margin:10px 0 0}
+.op button{display:block;width:100%;text-align:left;min-height:52px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);padding:8px 14px;font:inherit;font-weight:700;line-height:1.7;box-shadow:0 3px 0 var(--ink)}
+.op button small{display:block;font-weight:500;color:var(--mute);font-size:14px}
+.op button:disabled{opacity:.45;box-shadow:none}
+.op button:focus-visible,.seg button:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.dice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.dice button{border:3px solid var(--ink);border-radius:16px;background:var(--t1);color:var(--ink);padding:8px;font:inherit;font-weight:700;min-height:120px}
+.dice svg{width:56px;height:56px;display:block;margin:0 auto 4px}
+.sc{display:block;width:100%;max-width:520px;margin:8px auto;border-radius:14px;border:2px solid var(--ink)}
+.tag{display:inline-block;background:var(--ha);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
+.msg{border-left:6px solid var(--c1);padding-left:10px;margin:8px 0!important}.msg.ok{border-color:#2b8a3e}
+.why{background:var(--t2);border-radius:12px;padding:8px 12px}
+.gain{font-weight:900;font-size:17px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{flex:1 1 auto;min-height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:4px 10px}
+.seg button[aria-pressed=true]{background:#a8480b;color:#fff}
+.set{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}.set b{display:block;margin-bottom:6px}
+.pn .go,.pn .btn{margin-top:10px}.wide{width:100%}
+.rk{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}.rk li{border:2px solid var(--pc);border-radius:14px;padding:8px 12px}
+.rk .tot{font-size:20px;font-weight:900}.rk small{display:block;color:var(--mute);font-size:13px;line-height:1.7}
+.ln{margin:6px 0 0;padding-left:1.3em;font-size:15px}
+.top .pill{color:#6b2c05!important;white-space:nowrap}
+@media(max-width:345px){.top h1{font-size:16px}.pl{font-size:11px;padding:3px 4px}}
+</style>
+</head>
+<body>
+<header class="top">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="11" width="21" height="17" rx="2" fill="#fff3bf" stroke="#fff" stroke-width="1.8"/><path d="M24 17h7l6 6v5H24z" fill="#ffa94d" stroke="#fff" stroke-width="1.8"/><circle cx="11" cy="30" r="4" fill="#16303a" stroke="#fff" stroke-width="1.8"/><circle cx="30" cy="30" r="4" fill="#16303a" stroke="#fff" stroke-width="1.8"/></svg>
+<h1>はこびや すごろく</h1>
+<span class="pill" id="total">試作</span>
+</header>
+<main id="app"><p>読みこみ中…</p></main>
+<footer class="foot"><a class="amss-back" href="https://yattinams-design.github.io/amss-games/">← ゲーム一覧へ</a></footer>
+<script>
+/* ---- きほん ---- */
+const app=document.getElementById('app'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const yen=n=>n.toLocaleString('ja-JP')+'円',TURNS=6,N=16;
+let AC=null,mute=false;
+function snd(k){if(mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const s={dice:[[300,0],[420,.07],[360,.14]],step:[[520,0]],ok:[[660,0],[880,.1],[1175,.2]],ng:[[300,0],[220,.15],[160,.3]],coin:[[988,0],[1319,.08]]}[k];
+ for(const [f,t] of s){const o=AC.createOscillator(),g=AC.createGain(),a=AC.currentTime+t;o.type=k==='ng'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.09,a);g.gain.exponentialRampToValueAtTime(.001,a+.16);o.connect(g);g.connect(AC.destination);o.start(a);o.stop(a+.18)}}catch(e){}}
+/* ---- 町（だれでも 知って いる 産地だけ）と 道 ---- */
+const T=[['東京','—','🏙️',276,228],['静岡','お茶','🍵',222,266],['和歌山','みかん','🍊',166,294],['高知','なす','🍆',112,330],['鹿児島','さつまいも','🍠',42,372],['新潟','お米','🌾',206,178],['青森','りんご','🍎',262,116],['北海道','じゃがいも','🥔',300,52]];
+const KN=['とうきょう','しずおか','わかやま','こうち','かごしま','にいがた','あおもり','ほっかいどう'];
+const WAY=[[254,256],[194,280],[140,314],[76,356],[104,236],[240,146],[282,84],[326,150]];
+const XY=i=>i%2?WAY[(i-1)/2]:T[i/2].slice(3),town=i=>i%2?-1:i/2,dist=(a,b)=>{const d=Math.abs(a-b);return Math.min(d,8-d)};
+/* 売れる ねだん：とれる 町から 遠いほど 高い。東京は 人が 多いので さらに 高い */
+const price=(from,to)=>100+50*dist(from,to)+(to===0?50:0);
+const CO=['#e03131','#1c7ed6','#2b8a3e','#9c36b5'],NM=['あか','あお','みどり','むらさき'],LV=['小1〜3','小4〜6','中学〜大人'];
+/* ---- 出来事：f(学年) → {q:お話, c:[[手, よい？, 絵, おきたこと]], w:わけ, l:たすけて くれた こと} ---- */
+const EV={
+tana:{t:'たなの 注文',k:'算数：長さ',f(v){if(v===0){const a=R(4,9)*10;return{q:`「はば ${a}cmの たなを ください」。工場の 注文書は mmで 書くよ。何mmと 書く？`,c:[[`${a*10}mm`,1,'ok','ぴったり！ 本が きれいに ならんだ。'],[`${a}mm`,0,'small',`とどいたのは はば ${a/10}cmの たな。アリが よろこんで 本を ならべて いる！`],[`${a*100}mm`,0,'big',`はば ${a/10}mの たなが とどいた！ 家を つきぬけて、となりの 家の 台所まで！`]],w:`1cmは 10mm。だから ${a}cmは ${a*10}mm。`,l:'cmと mm'}}
+ if(v===1)return{q:'「はば 1.2mの たなを ください」。工場の 注文書は cmで 書くよ。何cmと 書く？',c:[['120cm',1,'ok','ぴったり！ 本が きれいに ならんだ。'],['12cm',0,'small','手のひらサイズの たなが とどいた。アリが よろこんで いる！'],['1200cm',0,'big','12mの たなが とどいた！ 家を つきぬけて となりの 台所まで！']],w:'1mは 100cm。1.2mは 1.2×100で 120cm。',l:'mと cm、小数'};
+ return{q:'たて 1.8m、よこ 0.9mの ゆかに、30cm角の タイルを すき間なく しく。何まい 運ぶ？',c:[['18まい',1,'ok','ぴったり！ ゆかが きれいに うまった。'],['6まい',0,'small','タイルが ぽつん ぽつん。お客さんは とび石みたいに ジャンプして 歩いて いる！'],['180まい',0,'big','タイルの 山が 天井まで！ お客さんが ドアを あけられない！']],w:'たてに 180÷30で 6まい、よこに 90÷30で 3まい。6×3で 18まい。',l:'面積と 単位'}}},
+nefuda:{t:'どっちの 店で 買う？',k:'算数：わりあい',f(v){if(v===0)return{q:'車の そうじに スポンジが 3こ いる。いちばん 安いのは？',c:[['3こ入り 1ふくろ 240円',1,'ok','いちばん 安く 買えた！ のこりで ジュースも 買えた。'],['1こ 90円を 3こ',0,'pay','270円 はらった。レシートを 見て「あっ、30円 高い！」'],['1こ 100円を 3こ',0,'pay','300円 はらった。さいふが ふわっと とんで いった！']],w:'90×3は 270円、100×3は 300円。240円の ふくろが いちばん 安い。',l:'かけ算'};
+ if(v===1)return{q:'1500円の 手ぶくろ。3つの 店で ねふだが ちがう。いちばん 安いのは？',c:[['「500円引き」の 店',1,'ok','1000円で 買えた！'],['「30%引き」の 店',0,'pay','1050円 はらった。「30は 大きい 数なのに！」さいふが とんで いった！'],['「とくべつ 1100円」の 店',0,'pay','1100円 はらった。「とくべつ」の 文字が にやりと わらって いる！']],w:'1500円の 30%は 450円。30%引きは 1050円だから、500円引きの 1000円が いちばん 安い。',l:'わりあい（%）'};
+ return{q:'同じ 品物、同じ 定価。1こ あたり いちばん 安いのは？',c:[['20%引きの あと、さらに 20%引き',1,'ok','定価の 64%で 買えた！'],['35%引き',0,'pay','定価の 65%。1%の 差で 負けた！ さいふが くやしがって いる。'],['3こ 買うと 1こ ただ',0,'pay','4こで 3こ分だから 75%。しかも 4こも いらなかった！']],w:'0.8×0.8で 0.64。40%引き ではないけれど、35%引きより 安い。3こで 1こ ただは 25%引きと 同じ。',l:'割合の かさね方'}}},
+kumo:{t:'西の 空が まっくら',k:'理科：天気',f(v){return{q:v===2?'外に 段ボールの 荷物。西の 空に 黒い 雲、東は 晴れ。日本の 天気の うつり方を 考えると？':'外に 段ボールの 荷物が ある。西の 空が まっくらで、東の 空は 晴れて いる。どうする？',c:[['いま すぐ 屋根の 下へ 運ぶ',1,'ok','運びおわった 5分後に ざーっ！ ぎりぎり セーフ！'],['東が 晴れて いるから、そのまま',0,'wet','ざーっ！ 段ボールが ふにゃふにゃに なって、てくてく 歩きだした！'],['あしたまで 外で かわかす',0,'wet','一ばんじゅう 雨。朝、段ボールが おふろみたいに なって いた！']],w:v===2?'日本の 上空には 西から 東へ ふく 強い 風（偏西風）があり、雲は 西から 東へ 動く ことが 多い。':'日本の 天気は、西から 東へ うつる ことが 多い。西の 空は「これからの 空」。',l:'天気の うつり方'}}},
+omosa:{t:'台車が ギシギシ',k:'算数：重さ',f(v){if(v===0)return{q:'この 台車には 3kgまで のせられる。どれを のせる？',c:[['1kg500gと 1kg200g',1,'ok','ぎりぎり のった！ すいすい 進む。'],['2kgと 1300g',0,'crash','バキッ！ 台車が ぺちゃんこの おせんべいに なった！'],['3000gと 100g',0,'crash','バキッ！ さいごの 100gで 車りんが ころころ にげた！']],w:'1000gは 1kg。1kg500g＋1kg200gは 2kg700g。ほかの 2つは 3kgを こえる。',l:'kgと g'};
+ if(v===1)return{q:'エレベーターの 小さな 荷台は 2.3kgまで。どれを のせる？',c:[['0.8kgと 1.45kg',1,'ok','2.25kg。ぎりぎり のった！'],['1.5kgと 0.85kg',0,'crash','2.35kg。ブーッ！ 荷台が おせんべいに なった！'],['2kgと 350g',0,'crash','2.35kg。ブーッ！ 荷物が トランポリンみたいに とびだした！']],w:'0.8＋1.45は 2.25。小数は 位を そろえて たす。350gは 0.35kg。',l:'小数の たし算'};
+ return{q:'重さ 2tまでの 橋。トラックは 1.4t。1つ 25kgの 箱を 何こ のせて わたれる？（運転手と 荷物で、運転手は 60kg）',c:[['20こ',1,'ok','1.96t。そろーり わたれた！'],['24こ',0,'crash','2.06t。橋が ハンモックみたいに たれさがった！'],['40こ',0,'crash','2.46t。橋が「むり！」と さけんで、かんばんを 出した！']],w:'1400＋60＋25×20は 1960kg。24こだと 2060kgで、2000kgを こえる。',l:'重さの 単位と 見積もり'}}},
+tegami:{t:'お客さんからの 手紙',k:'国語：読みとり',f(v){if(v===0)return{q:'「にわの さくらが きれいです。お茶も あります。でも 表の 門には 犬が いて ほえるので、うらの 門から 来て ください」。どこへ 行く？',c:[['うらの 門',1,'ok','さくらの 下で お茶を ごちそうに なった！'],['表の 門',0,'dog','ワンワンワン！ 犬が 大よろこびで、荷物ごと 顔を なめられた！'],['さくらの 木の 上',0,'dog','木に のぼったら、犬が 下で しっぽを ふって 待って いる！']],w:'「でも」の あとに だいじな ことが 書いて ある。',l:'文章の 読みとり'};
+ return{q:v===1?'「お気持ちは とても うれしいのですが、いまは 家が せまく、大きな 品は 置けません。お顔を 見せて くだされば、それだけで 十分です」。どうする？':'「ご提案は たいへん 魅力的ですが、今期は 見送らせて いただき、来期の 予算が 決まる 3月に 改めて お話を うかがえれば 幸いです」。どうする？',c:v===1?[['手ぶらで、顔を 見せに 行く',1,'ok','「来て くれて ありがとう」。とても よろこばれた！'],['大きな ソファーを おくる',0,'many','げんかんが ソファーで うまった！ お客さんが まどから 出入りして いる！'],['きらわれたと 思って、行かない',0,'dog','お茶を 3人分 用意して まって いた。犬だけが むかえに 来た！']]:[['3月に もう一度 れんらくする',1,'ok','「覚えて いて くれたんですね」。話が 進んだ！'],['よろこんで いるので、今日 とどける',0,'many','たのんで いない 荷物の 山で、受付の 人が 見えなく なった！'],['ことわられたので、もう れんらくしない',0,'dog','3月、相手は 電話の 前で ずっと 待って いた！']],w:v===1?'「うれしいのですが」の あとが 本当の 返事。いらないのは 品物で、会うのは うれしい。':'「見送る」は 今は 買わない という 意味。でも「3月に 改めて」と 次の 約束も 書いて ある。',l:v===1?'気持ちの 読みとり':'遠まわしな 文の 読みとり'}}},
+eigo:{t:'外国の お客さん',k:'英語',f(v){if(v===0)return{q:'外国の お客さんが「Water, please.」。何を わたす？',c:[['水',1,'ok','「Thank you!」。にっこり わらって くれた！'],['わた',0,'many','ふわふわの わたを わたした。お客さんが ひつじみたいに なった！'],['タオル',0,'many','タオルを しぼって、1てき のんで いる！']],w:'waterは 水。pleaseは「おねがいします」。',l:'英語の ことば'};
+ if(v===1)return{q:'道を 聞かれた。地図の メモは「Turn left at the bank.」。どう 伝える？',c:[['ぎんこうを 左',1,'ok','ちゃんと 着いた！ 友だちも つれて 来て くれた。'],['ぎんこうを 右',0,'sea','どんどん 進んで、海に 着いた！ 魚に 道を 聞いて いる！'],['ぎんこうに のこる',0,'sea','leftを「のこる」と 読んだ！ ぎんこうの 前で 夜まで 立って いる！']],w:'turn leftは「左に 曲がる」。leftには「のこった」の 意味も あるので、前後で 見分ける。',l:'英語の 道あんない'};
+ return{q:'メールに「Please deliver it by Friday.」。いつ とどければ よい？',c:[['金曜日までなら いつでも',1,'ok','木曜に とどけて「早い！」と ほめられた。'],['金曜日ちょうど だけ',0,'sea','金曜まで 倉庫の 前で ねて 待った。荷物に カメが すみついた！'],['金曜日の あと',0,'sea','土曜に 着いたら、パーティーは 終わって、カメだけが おどって いた！']],w:'by Fridayは「金曜までに」。「金曜に」は on Friday、「金曜まで ずっと」は until Friday。',l:'byと untilの ちがい'}}},
+ayashii:{t:'スマホに 知らせが 来た',k:'情報・道徳',f(v){return{q:v===2?'「荷物を 持ち帰りました。こちらの URLから 住所と カードを 確認して ください」と SMSが 来た。どうする？':'「おめでとう！ 100万円 当たりました！ 住所と パスワードを 送ってね」。どうする？',c:[[v===2?'リンクは 開かず、公式アプリで 調べる':'何も 送らず、家の 人に 見せる',1,'ok','うその 知らせだった！ 町の みんなにも 教えて、かんしゃされた。'],[v===2?'いそいで URLを 開いて 入れる':'いそいで 送る',0,'stop','まって！ 送る 前に 止まれた。1つ 勉強に なったね。'],['友だちにも 教えて あげる',0,'stop','まって！ 友だちまで だまされる ところだった。送る 前に 止まれた。']],w:'うまい話、いそがせる 文、パスワードや カードを 聞く 文は あやしい。送る 前に 止まって、本物の 窓口や 大人に 聞く。',l:'あやしい 知らせの 見分け方'}}},
+karada:{t:'体の ピンチ',k:'保健・理科',f(v){if(v===0)return{q:'ころんで ひざを すりむいた。すなが ついて いる。はじめに どうする？',c:[['水道の 水で あらう',1,'ok','すなが とれて さっぱり！ 大人に 見せて 手当てを して もらった。'],['すなの 上から ばんそうこう',0,'sand','ひざが じゃりじゃり。アリが「ここ、すなば？」と ならんで いる！'],['葉っぱを はる',0,'sand','ひざが 小さな 森に なった。ちょうちょが とまった！']],w:'まず よごれを きれいな 水で あらい流す。血が 止まらない ときや 深い ときは、すぐ 大人や 病院へ。',l:'けがの 手当て'};
+ return{q:'まなつの 配達中、なかまが「頭が いたい、ふらふらする」。はじめに どうする？',c:[['すずしい 所へ 運び、体を ひやして、水分を とらせる',1,'ok','早く 気づけた！ 休んで おちついたので、今日は おわりに した。'],['あと 1けんだけ がんばらせる',0,'stop','まって！ 進む 前に 止まれた。むりは ぜったいに だめ。'],['ひとりで 家に 帰らせる',0,'stop','まって！ 帰り道で たおれるかも しれない。ひとりに しない。']],w:'熱中症の うたがい。すずしい 所、ひやす、水分。自分で 飲めない、返事が おかしい ときは、すぐ 119番。',l:'熱中症の 知識'}}},
+jikan:{t:'まに合う 時間は？',k:'算数：時こく',f(v){if(v===0)return{q:'3時に ケーキを とどける。店までは 30分 かかる。何時に 出る？',c:[['2時30分',1,'ok','3時 ぴったり！ ろうそくに 火が ついた ところ。'],['3時',0,'late','着いたら 3時30分。ケーキの はこに「おなか すいた」と はり紙が！'],['3時30分',0,'late','着いたら 4時。たんじょう日の 子が 1さい 年を とって 見えた！']],w:'3時の 30分前は 2時30分。',l:'時こくと 時間'};
+ if(v===1)return{q:'100km先の 町に 12時に 着きたい。車は 1時間に 40km 進む。何時に 出る？',c:[['9時30分',1,'ok','12時 ぴったり！'],['10時',0,'late','12時30分に 着いた。お客さんの まゆ毛が さか立って いる！'],['11時20分',0,'late','時計の 中では まだ 半分。お客さんが 本を 3さつ 読みおわった！']],w:'100÷40は 2.5時間。0.5時間は 30分だから、2時間30分前に 出る。',l:'速さと 時間'};
+ return{q:'冬の ロンドンは 日本より 9時間 おそい。むこうの 朝に 電話したい。日本の 何時に かける？',c:[['18時',1,'ok','ロンドンは 朝9時。「Good morning!」と 明るい 声！'],['10時',0,'late','ロンドンは 夜中の 1時！ ねむそうな「モニャ……」だけ 聞こえた！'],['14時',0,'late','ロンドンは 朝5時！ ニワトリが 先に 電話に 出た！']],w:'日本の 時こくから 9時間 ひく。18−9は 9時。',l:'時差'}}},
+wakeru:{t:'けんかに ならない 分け方',k:'算数：わり算',f(v){if(v===0){const n=R(3,4),a=n*R(3,5);return{q:`お礼の クッキーが ${a}まい。${n}人で 同じ 数ずつ 分けると、1人 何まい？`,c:[[`${a/n}まい`,1,'ok','みんな にこにこ。なかよく 食べた！'],[`${a/n+1}まい`,0,'fight','さいごの 人の 分が 足りない！ クッキーが にげだした！'],[`${a-n}まい`,0,'fight','さいしょの 人だけ 口が リスみたいに パンパン！']],w:`${a}÷${n}は ${a/n}。たしかめは ${a/n}×${n}で ${a}。`,l:'わり算'}}
+ if(v===1)return{q:'パンケーキ 4人分で 小麦粉 180g。6人分だと 何g？',c:[['270g',1,'ok','ふっくら 6人分 やけた！'],['182g',0,'fight','人が 2人 ふえたので 2g たした。ぺらぺらの 紙ケーキが とんで いった！'],['1080g',0,'fight','180×6で 作ったら、なべから あふれて 町へ 流れだした！']],w:'180÷4で 1人分 45g。45×6は 270g。',l:'1人分を もとに する 考え方'};
+ return{q:'2人で 店を 出した。出した お金は 2対1。もうけ 12万円を 同じ 割合で 分けると？',c:[['8万円と 4万円',1,'ok','2人とも なっとく。つぎの 店の 話に なった！'],['6万円と 6万円',0,'fight','多く 出した 人の ほっぺが ふくらんで、気球みたいに うかんだ！'],['10万円と 2万円',0,'fight','少なく 出した 人が、机の 下から 出て こない！']],w:'12万を 2＋1の 3つに 分けると 1つ 4万円。2つ分は 8万円。分け方は 始める 前に 紙に 書いて 決めて おくと 安心。',l:'比の 分け方'}}},
+wabi:{t:'お客さんの つぼを わった',k:'道徳・国語',f(){return{q:'荷物を おろす とき、お客さんの つぼを わって しまった。だれも 見て いない。どうする？',c:[['すぐに 自分から 話して、あやまる',1,'ok','「言って くれて よかった」。いっしょに かけらを 集めた。しんようが 上がった！'],['つぼの 形に つみ上げて、そっと 帰る',0,'pot','ガラガラッ！ お客さんの くしゃみで もう一度 くずれた！'],['「はじめから われて いた」と 言う',0,'pot','かけらに 自分の 顔が うつって いる。かけらが ぜんぶ こっちを 見て いる！']],w:'しっぱいは だれにでも ある。早く、正直に、どう 直すかまで 話すと、しんようは 前より 強く なる ことも ある。',l:'正直に 伝える こと'}}},
+teko:{t:'道に 大きな 石',k:'理科：てこ',f(){return{q:'大きな 石が 道を ふさいで いる。じょうぶな ぼうで 動かしたい。いちばん らくなのは？',c:[['長い ぼう。ささえは 石の 近く',1,'ok','ゴロン！ かた手で 動いた！ 見て いた 人が はくしゅ！'],['みじかい ぼう。ささえは 石の 近く',0,'rock','うーん！ 顔だけ まっかに なって、石は ねむって いる！'],['長い ぼう。ささえは 自分の 近く',0,'rock','石は そのまま、自分が ぴょーんと とびあがった！']],w:'ささえ（支点）から 手までが 長く、石までが みじかいほど、小さな 力で 動かせる。',l:'てこの しくみ'}}},
+chizu:{t:'近道は どっち？',k:'社会：地図',f(v){if(v===0)return{q:'ふつうの 地図は 上が 北。お客さんの 家は 地図で 右の ほう。どっちへ 行く？',c:[['東',1,'ok','まっすぐ 着いた！ 朝日が まぶしい。'],['西',0,'sea','はんたいの 海に 着いた！ 魚が「家は あっち」と 指さして いる！'],['南',0,'sea','あたたかい 島に 着いた！ 荷物に カニが のって いる！']],w:'上が 北なら、右は 東、左は 西、下は 南。',l:'方角'};
+ return{q:v===1?'2万5千分の1の 地図で、家まで 4cm。本当は 何km？':'2万5千分の1の 地図で 6cm。分速80mで 歩くと、およそ 何分？',c:v===1?[['1km',1,'ok','ちょうど 1km。お茶を 1本 持って 出発！'],['4km',0,'sea','4km分の べんとうを 持ったら、3こ あまった。カモメが 大よろこび！'],['100m',0,'sea','「すぐ そこ」と サンダルで 出たら、足が ぼうに なった！']]:[['19分くらい',1,'ok','よていどおり 到着！'],['8分くらい',0,'sea','8分で 着くと 言って しまった。お客さんの ラーメンが うどんに なった！'],['75分くらい',0,'sea','早く 着きすぎて、お客さんは まだ ねぐせの まま！']],w:v===1?'4cm×25000は 100000cm。100cmで 1mだから 1000m、つまり 1km。':'6×25000で 150000cm、つまり 1500m。1500÷80は 18.75分。',l:'地図の ちぢめ方（縮尺）'}}}
+};
+/* ---- さいごの 台風：4つの 役目 ---- */
+const TY=[
+v=>{const [p,d]=[[3,1],[4,3],[5,3]][v],a=p*d*3;return{t:'水を 用意する',k:'算数：かけ算',q:`1人 1日 3Lの 水が いる。${p}人の ${d}日分は？`,c:[[a+'L',1,'ok','水が ちょうど たりた！'],[(p*3===a?p+3:p*3)+'L',0,'dry','とちゅうで 足りなく なった！ となり町が トラックで 運んで きて くれた。'],[a*10+'L',0,'flood','へやが ペットボトルの 海に なった！ みんなで つりを して いる！']],w:`3L×${p}人×${d}日で ${a}L。`,l:'水の 量の 計算'}},
+()=>({t:'にげる 時を 決める',k:'理科：天気',q:'天気よほうでは、夕方6時から 風と 雨が 強く なる。いつ ひなん所へ 行く？',c:[['明るくて 風が 弱い うちに 行く',1,'ok','みんな ぬれずに 着いた！'],['6時に なったら 行く',0,'stop','まって！ 強い 風の 中は あぶない。町の 人が 早めに よびに 来て くれた。'],['川の ようすを 見てから 行く',0,'stop','まって！ 川を 見に 行くのは とても あぶない。止めて もらえた。']],w:'風や 雨が 強く なる 前、明るい うちに 動く。市や 町の ひなんの 知らせに したがう。',l:'天気よほうの 読み方'}),
+()=>({t:'安全な 道を えらぶ',k:'社会：地図',q:'ひなん所への 道が 3つ。ハザードマップを 見て えらぶと？',c:[['少し 遠いが、水に つからない 道',1,'ok','ぜんいん ぶじに 着いた！'],['川ぞいの 近道',0,'stop','まって！ 川の 近くは 水が あふれる。地図を 見た 人が 止めて くれた。'],['線路の 下を くぐる 道',0,'stop','まって！ ひくい 道は 水が たまる。地図を 見た 人が 止めて くれた。']],w:'ハザードマップは、水に つかりやすい 所を 色で 教えて くれる。近さより 安全。',l:'ハザードマップの 読み方'}),
+()=>({t:'町に 知らせる',k:'国語：伝える',q:'町の 放送で 知らせる。いちばん 伝わるのは？',c:[['「夕方6時から 大雨です。今から 小学校へ 来て ください」',1,'ok','みんな すぐに 動けた！'],['「たいへんです！ とにかく がんばって ください！」',0,'noisy','みんな その場で うでたてふせを はじめた！'],['「なんか やばい らしいです」',0,'noisy','町じゅうが「何が？」と 電話して、電話が まっかに なった！']],w:'いつ、何が、どこへ、どうする。だいじな ことを みじかく はっきり 言う。',l:'伝わる 言い方'})];
+/* ---- 絵 ---- */
+const E=(s,x,y,z,r=0)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" dominant-baseline="central"${r?` transform="rotate(${r} ${x} ${y})"`:''}>${s}</text>`;
+const man=(x,y,c,m=0)=>`<g transform="translate(${x} ${y})"><path d="M-9 20v14M9 20v14" stroke="#16303a" stroke-width="5" stroke-linecap="round"/><rect x="-15" y="-8" width="30" height="31" rx="10" fill="${c}" stroke="#16303a" stroke-width="2.5"/><path d="M-15 0l-${m===2?10:8} ${m===2?-14:12}M15 0l${m===2?10:8} ${m?-14:12}" stroke="#16303a" stroke-width="5" stroke-linecap="round"/><circle cy="-23" r="16" fill="#ffe0bd" stroke="#16303a" stroke-width="2.5"/><path d="M-17 -27q17 -20 34 0l6 1" fill="${c}" stroke="#16303a" stroke-width="2.5"/><circle cx="-5" cy="-22" r="2.2"/><circle cx="6" cy="-22" r="2.2"/>${m===1?'<ellipse cy="-14" rx="4" ry="5" fill="#a61e4d"/>':'<path d="M-5 -15q5 6 11 0" fill="none" stroke="#16303a" stroke-width="2.2" stroke-linecap="round"/>'}</g>`;
+const box=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#d9a066" stroke="#5c3a17" stroke-width="2.5"/><path d="M${x+w/2} ${y}v${h}" stroke="#f3d9b1" stroke-width="${Math.max(3,w/8)}"/>`;
+const shelf=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#c68642" stroke="#5c3a17" stroke-width="2.5"/><path d="M${x} ${y+h/3}h${w}M${x} ${y+h*2/3}h${w}" stroke="#5c3a17" stroke-width="2.5"/>`;
+function scene(id,k,col){const ng=k&&k!=='ok',ok=k==='ok';let s='',sky='#cdeefa',gr='#b7d9a0';
+ const M=(x,y)=>man(x,y,col,ok?2:ng?1:0);
+ if(id==='tana'){gr='#e6cfa8';sky='#fff4de';s=!k?E('📋',210,80,54)+M(80,108):ok?shelf(170,58,100,84)+E('📚',195,73,20)+E('📚',240,100,20)+M(80,108):k==='small'?shelf(206,124,24,18)+E('🐜',198,137,13)+E('🐜',240,137,13)+E('🔎',222,86,34)+M(80,108):shelf(-10,52,340,90)+E('🏠',292,40,50)+E('🍳',272,112,26)+E('😲',238,112,24)+M(60,108)}
+ else if(id==='nefuda')s=E('🏪',230,92,84)+(ng?E('👛',160,38,34,-20)+E('💸',118,54,24)+E('💸',190,24,20):ok?E('🛍️',140,112,34)+E('✨',140,70,24):E('🏷️',140,84,36))+M(70,108);
+ else if(id==='kumo'){sky=k?'#8fa6b2':'#a9c3cf';s=E('🌧️',62,36,54)+(k?E('🌧️',170,30,54)+E('🌧️',272,36,50):E('☀️',284,34,40))+(ng?`<g transform="rotate(-9 220 110)">${box(190,84,62,46)}</g><path d="M204 130l-8 16M238 128l10 16" stroke="#16303a" stroke-width="4" stroke-linecap="round"/>`+E('💦',268,94,24):ok?`<path d="M150 74l60-26 70 26" fill="#e8590c" stroke="#5c3a17" stroke-width="3"/><path d="M164 74v70M266 74v70" stroke="#5c3a17" stroke-width="5"/>`+box(186,104,50,40):box(190,98,56,46))+M(90,108)}
+ else if(id==='omosa')s=ng?`<path d="M150 140q60-18 120 0" stroke="#5c3a17" stroke-width="8" fill="none"/>`+`<g transform="rotate(14 190 96)">${box(170,76,44,40)}</g><g transform="rotate(-20 246 74)">${box(226,54,40,36)}</g>`+E('💥',210,126,44)+E('🛞',296,134,24)+M(70,108):box(176,64,46,40)+box(224,76,34,28)+`<path d="M156 108h120" stroke="#5c3a17" stroke-width="8"/><circle cx="178" cy="126" r="14" fill="#495057" stroke="#16303a" stroke-width="3"/><circle cx="252" cy="126" r="14" fill="#495057" stroke="#16303a" stroke-width="3"/>`+M(90,108);
+ else if(id==='tegami')s=!k?E('✉️',210,84,66)+M(80,108):ok?E('🌸',250,42,56)+E('🌸',200,34,40)+E('🍵',190,118,30)+E('😊',252,104,42)+M(90,108):k==='many'?box(150,98,48,44)+box(200,98,48,44)+box(250,98,48,44)+box(174,54,48,44)+box(226,54,48,44)+box(200,10,48,44)+E('😵',286,76,26)+M(70,108):E('🐕',190,106,64)+E('💨',240,66,24)+M(90,108);
+ else if(id==='eigo')s=!k?E('🧳',262,122,34)+E('🙋',216,92,66)+M(80,108):ok?E('😄',216,80,62)+E('💬',266,38,40)+M(80,108):k==='many'?E('🐑',216,92,80)+E('❓',276,40,30)+M(80,108):seaS()+E('🐟',200,116,34)+E('🐢',272,122,34)+E('🧳',132,118,28)+M(70,96);
+ else if(id==='ayashii')s=`<rect x="176" y="22" width="76" height="122" rx="10" fill="#212529" stroke="#16303a" stroke-width="3"/><rect x="183" y="32" width="62" height="98" fill="${ok?'#d3f9d8':'#ffe3e3'}"/>`+E(ok?'🛡️':k?'✋':'🎁',214,80,42)+M(90,108);
+ else if(id==='karada')s=ok?E('🚰',214,76,56)+E('😌',258,112,40)+M(90,108):k==='sand'?E('🦵',214,86,72)+E('🐜',186,126,18)+E('🐜',166,132,18)+E('🦋',258,46,30)+M(80,108):k==='stop'?E('✋',216,80,76)+M(90,108):E('🤕',216,88,62)+M(90,108);
+ else if(id==='jikan')s=E(ng?'⏰':'🕒',222,64,66,ng?14:0)+(k?ok?E('🎂',160,122,38)+E('🎉',286,112,34):E('😤',284,112,42)+E('💨',48,122,26):'')+M(96,108);
+ else if(id==='wakeru')s=!k?E('🍪',190,112,34)+E('🍪',224,112,34)+E('🍪',258,112,34)+E('🍪',207,84,34)+E('🍪',241,84,34)+M(80,108):ok?E('😋',180,100,44)+E('😋',230,100,44)+E('😋',280,100,44)+M(80,108):E('🍪',170,60,34,20)+E('🍪',230,36,34,-20)+E('😡',200,108,44)+E('😭',266,108,44)+E('💨',290,50,26)+M(80,108);
+ else if(id==='wabi')s=ok?E('🤝',216,86,70)+E('🏺',284,118,34)+M(90,108):ng?E('🏺',190,112,26,50)+E('🏺',228,122,22,-70)+E('👀',208,76,34)+E('💥',262,104,44)+M(90,108):E('🏺',200,118,28,80)+E('🧩',240,128,20)+E('💦',230,80,26)+M(90,108);
+ else if(id==='teko')s=`<path d="M${ok?'110 74L262 138':'116 130L246 104'}" stroke="#845ef7" stroke-width="8" stroke-linecap="round"/><path d="M${k==='rock'?'170 144l12-26 12 26':'208 144l12-26 12 26'}z" fill="#f59f00" stroke="#16303a" stroke-width="2.5"/>`+`<g transform="translate(${ok?18:0} ${ok?-14:0})">${E('🪨',262,102,74,ok?30:0)}</g>`+(ng?E('💤',296,46,26):'')+man(86,ng?76:108,col,ok?2:ng?1:0);
+ else if(id==='chizu')s=!k?E('🗺️',216,84,80)+M(90,108):ok?E('🏡',226,90,76)+E('☀️',288,34,34)+M(100,108):seaS()+E('🐟',210,116,34)+E('🦀',276,126,28)+E('🕊️',230,40,32)+M(80,96);
+ else if(id==='ty'){sky=ok?'#bfe3f2':'#7b929e';s=(ok?E('🌤️',280,34,40):E('🌀',270,40,58))+(k==='flood'?E('💧',150,120,34)+E('💧',200,110,44)+E('💧',260,118,40)+E('🎣',226,64,40):k==='dry'?E('🚚',220,112,60):k==='noisy'?E('📢',206,90,54)+E('❓',264,104,34)+E('❓',160,54,26):k==='stop'?E('✋',206,88,70):ok?E('🏫',216,96,76):E('🏘️',206,104,76))+M(80,108)}
+ return `<svg class="sc" viewBox="0 0 320 170" role="img" aria-label="${ok?'うまく いった 絵':ng?'大さわぎの 絵':'出来事の 絵'}"><rect width="320" height="170" fill="${sky}"/><rect y="142" width="320" height="28" fill="${gr}"/>${s}</svg>`}
+const seaS=()=>'<path d="M110 130q18-12 36 0t36 0t36 0t36 0t36 0t36 0v44H110z" fill="#4dabf7"/>';
+function mapS(hi=[]){const LAND='#c9e4b4',ln='#7fa86a';let s=`<rect width="360" height="410" fill="#bfe3f2"/><g fill="${LAND}" stroke="${ln}" stroke-width="3" stroke-linejoin="round"><path d="M262 62L278 18L344 40L348 66L308 90L280 84Z"/><path d="M246 104L282 102L288 168L282 222L296 244L272 258L238 268L206 282L186 312L160 312L150 288L92 302L68 300L76 276L150 258L186 224L190 180L232 160Z"/><path d="M84 320L134 306L146 326L118 346L88 344Z"/><path d="M24 312L62 306L72 338L58 392L30 390L22 350Z"/></g>`;
+ const L=[...Array(N).keys()].map(XY);s+=`<path d="M${L.map(p=>p.join(' ')).join('L')}Z" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M${L.map(p=>p.join(' ')).join('L')}Z" fill="none" stroke="#a8480b" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+ for(let i=0;i<N;i++){const [x,y]=L[i],t=town(i),h=hi.includes(i);if(h)s+=`<circle cx="${x}" cy="${y}" r="${t<0?17:23}" fill="#ffe066" stroke="#e8590c" stroke-width="4"/>`;
+  if(t<0)s+=`<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#16303a" stroke-width="2.5"/><text x="${x}" y="${y}" font-size="14" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#c92a2a">!</text>`;
+  else{const o=G&&G.shop[t];s+=`<circle cx="${x}" cy="${y}" r="16" fill="#fff" stroke="${o!=null?CO[G.P[o].c]:'#16303a'}" stroke-width="${o!=null?5:2.5}"/>${E(T[t][2],x,y,18)}`;const mid=t===4||t===7||t===2||!t,lx=!t?x+42:mid?x:t===5?x-22:x+20,an=mid?'middle':t===5?'end':'start',ly=t===4?y+27:!t?y+25:mid?y-28:t===3||t===1?y+18:y+1;s+=`<text x="${lx}" y="${ly}" font-size="14" font-weight="900" text-anchor="${an}" dominant-baseline="central" fill="#16303a" stroke="#fff" stroke-width="4" paint-order="stroke">${KN[t]}</text>`}}
+ if(G)G.P.forEach((p,i)=>{const same=G.P.filter(q=>q.pos===p.pos),j=same.indexOf(p),[x,y]=L[p.pos];s+=`<g transform="translate(${x+(j-(same.length-1)/2)*15} ${y-18})${i===G.w?' scale(1.25)':''}"><path d="M0 12C-12 -2 -9 -14 0 -14S12 -2 0 12Z" fill="${CO[p.c]}" stroke="#fff" stroke-width="2"/><circle cy="-4" r="3.5" fill="#fff"/></g>`});
+ return `<svg class="map" viewBox="0 0 360 410" role="img" aria-label="日本の 町を 回る すごろくの 地図">${s}</svg>`}
+const die=n=>{const P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}[n];return `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="4" y="4" width="52" height="52" rx="12" fill="#fff" stroke="#16303a" stroke-width="3"/>${P.map(([x,y])=>`<circle cx="${30+x*14}" cy="${30+y*14}" r="${n===1?8:5}" fill="${n===1?'#e03131':'#16303a'}"/>`).join('')}</svg>`};
+/* ---- 記録（この 端末だけ） ---- */
+const SK='hakobiya-save';let G=null,S={v:'set',n:2,lv:[0,2,1,1]};
+const save=()=>{try{G?localStorage.setItem(SK,JSON.stringify(G)):localStorage.removeItem(SK)}catch(e){}};let old=null;try{old=JSON.parse(localStorage.getItem(SK));if(!old||!old.P||old.ver!==1)old=null}catch(e){}
+const P=()=>G.P[G.w],cap=p=>p.truck?8:4,humans=()=>G.P.filter(p=>!p.cpu);
+const worth=p=>p.money+600*G.shop.filter(o=>o===G.P.indexOf(p)).length+(p.truck?250:0)+150*p.cr+(p.car?100*p.car.n:0);
+function start(){const n=S.n,l=[];for(let i=0;i<n;i++)l.push({c:i,n:NM[i],lv:S.lv[i]});if(n===1)l.push({c:1,n:'ロボ',lv:1,cpu:1});
+ G={ver:1,P:l.map(p=>({...p,pos:0,money:1000,cr:0,card:0,car:null,truck:0,log:[]})),t:1,w:0,shop:Array(8).fill(null),deck:[],ty:0,tyok:0};begin()}
+function draw(){if(!G.deck.length)G.deck=shuf(Object.keys(EV));return G.deck.pop()}
+function begin(){S={v:'roll'};save();render();}
+const shopPay=p=>80*G.shop.filter(o=>o===G.P.indexOf(p)).length;
+function roll(){const a=R(1,6);let b=R(1,5);if(b>=a)b++;S={v:'pick',d:[a,b]};snd('dice');render()}
+function go(n){const p=P();S={v:'move',left:n};const st=()=>{p.pos=(p.pos+1)%N;S.left--;snd('step');render();if(S.left>0)setTimeout(st,RM?0:230);else setTimeout(land,RM?0:330)};st()}
+function land(){const p=P(),t=town(p.pos);S={v:'',note:[]};const inc=shopPay(p);if(inc){p.money+=inc;S.note.push(`じぶんの 店から ${yen(inc)} 入った。`)}
+ if(t<0)return event();const o=G.shop[t];if(o!=null&&G.P[o]!==p){const f=Math.min(100,p.money);p.money-=f;G.P[o].money+=f;S.note.push(`${G.P[o].n}の 店で 買い物。${yen(f)} はらった。`)}
+ if(p.car&&p.car.t!==t)return sellStart(t);S.v='town';render()}
+/* 売る：3人の お客さんが ちがう 言い方で ねだんを 出す */
+function offers(v,a,n){const b=a*n;if(v===0){const c=Math.round(b*.85/50)*50;return[[`1はこ ${a}円で、${n}はこ ぜんぶ`,b,`${a}×${n}で ${b}円`],[`ぜんぶで ${c}円`,c,`そのまま ${c}円`],[`1はこ ${a-50}円で、${n}はこ ぜんぶ`,(a-50)*n,`${a-50}×${n}で ${(a-50)*n}円`]]}
+ if(v===1){const q=a*2,c=Math.round(b*.9/10)*10;return[[`1はこ ${q}円の、半分の ねだんで ${n}はこ`,b,`${q}÷2×${n}で ${b}円`],[`ぜんぶで ${c}円`,c,`そのまま ${c}円`],[`1はこ ${a}円の 20%引きで ${n}はこ`,Math.round(a*.8*n),`${a}×0.8×${n}で ${Math.round(a*.8*n)}円`]]}
+ const q=Math.round(a*1.25),x=q*.8*n;return[[`1はこ ${q}円の 2割引で ${n}はこ`,Math.round(x),`${q}×0.8×${n}で ${Math.round(x)}円`],[`1はこ ${a+20}円。ただし 送料 ${40*n}円は こちら持ち`,(a+20)*n-40*n,`${a+20}×${n}−${40*n}で ${(a-20)*n}円`],[`まとめて ${Math.round(b*.95/10)*10}円`,Math.round(b*.95/10)*10,`そのまま ${Math.round(b*.95/10)*10}円`]]}
+function sellStart(t){const p=P(),a=price(p.car.t,t);S={...S,v:'sell',of:shuf(offers(p.lv,a,p.car.n)),a,t};render()}
+function sell(i){const p=P(),o=S.of[i],best=Math.max(...S.of.map(x=>x[1]));p.money+=o[1];S={...S,v:'sold',i,best,gain:o[1]-100*p.car.n,car:p.car};if(o[1]===best)learn(p,'ねだんの くらべ方','いちばん 高く 売れた');p.car=null;snd('coin');render()}
+function learn(p,l,d){p.log.push([l,d])}
+function act(a){const p=P(),t=town(p.pos);if(a==='buy'){const n=Math.min(cap(p),Math.floor(p.money/100));p.money-=100*n;p.car={t,n};S.done=`${T[t][1]}を ${n}はこ つんだ！ 遠い 町ほど 高く 売れるよ。`;snd('coin')}
+ if(a==='shop'){p.money-=600;G.shop[t]=G.w;S.done=`${T[t][0]}に 店が できた！ 自分の 番ごとに 80円 入るよ。`;snd('ok')}
+ if(a==='truck'){p.money-=500;p.truck=1;S.done='トラックを 買った！ 8はこまで つめるよ。';snd('ok')}
+ if(a==='job')return event();S.v='did';if(a==='rest')S.done='町で ひと休み。';render()}
+function event(id){const p=P();id=id||draw();const o=EV[id].f(p.lv);o.c=shuf(o.c);S={...S,v:'ev',id,t:EV[id].t,k:EV[id].k,o,off:[],gs:{}};render()}
+function choose(i){S.i=i;const ot=humans().filter(p=>p!==P());if(ot.length&&S.id!=='ty'){S.v='guess';return render()}reveal()}
+function reveal(){const p=P(),c=S.o.c[S.i],ok=!!c[1];S.hit=[];for(const i in S.gs)if(!!S.gs[i]===ok){G.P[i].money+=50;S.hit.push(G.P[i].n)}
+ if(S.id==='ty'){const k=p.card;if(ok){p.cr+=3+k*2;G.tyok++}else p.cr+=k;S.kk=k;p.card=0}
+ else if(ok){p.money+=300;p.cr+=2}else{p.money=Math.max(0,p.money-100);if(p.card<3)p.card++;else S.full=1}
+ if(ok)learn(p,S.o.l,S.id==='ty'?'台風から 町を まもった':`「${S.t}」を 切りぬけた`);S.v='res';snd(ok?'ok':'ng');render()}
+function next(){if(S.id==='ty'){G.ty++;return tyNext()}G.w++;if(G.w>=G.P.length){G.w=0;G.t++}if(G.t>TURNS){G.w=0;S={v:'tyin'};G.P.forEach(p=>{if(p.car){p.money+=100*p.car.n;p.car=null}});return render()}begin()}
+function tyNext(){if(G.ty>=G.P.length){const all=G.tyok*2>=G.P.length;if(all)G.P.forEach(p=>p.money+=200);S={v:'end',all};const g=G;render();try{localStorage.removeItem(SK)}catch(e){}return}
+ G.w=G.ty;const p=P(),o=TY[G.tyo[G.ty]](p.lv);o.c=shuf(o.c);S={v:'ev',id:'ty',t:o.t,k:o.k,o,off:[],gs:{}};render()}
+/* コンピューターの 番：まとめて 1画面で 見せる */
+function cpu(){const p=P(),L=[],a=R(1,6);let b=R(1,5);if(b>=a)b++;const val=n=>{const t=town((p.pos+n)%N);return t<0?1:p.car&&p.car.t!==t?3+dist(p.car.t,t):t?2:1},n=val(a)>=val(b)?a:b;p.pos=(p.pos+n)%N;L.push(`${n} 進んだ。`);const inc=shopPay(p);if(inc){p.money+=inc;L.push(`店から ${yen(inc)}。`)}const t=town(p.pos);
+ const ev=()=>{const id=draw(),ok=Math.random()<.6;if(ok){p.money+=300;p.cr+=2;L.push(`「${EV[id].t}」を 切りぬけた！`)}else{p.money=Math.max(0,p.money-100);p.card=Math.min(3,p.card+1);L.push(`「${EV[id].t}」で 大さわぎ！ おわびカードを もらった。`)}};
+ if(t<0)ev();else{const o=G.shop[t];if(o!=null&&G.P[o]!==p){const f=Math.min(100,p.money);p.money-=f;G.P[o].money+=f;L.push(`${G.P[o].n}の 店で ${yen(f)} 使った。`)}
+  if(p.car&&p.car.t!==t){const m=price(p.car.t,t)*p.car.n;p.money+=m;L.push(`${T[p.car.t][1]}を ${yen(m)}で 売った。`);p.car=null}
+  if(G.shop[t]==null&&p.money>=1000&&G.t<5){p.money-=600;G.shop[t]=G.w;L.push(`${T[t][0]}に 店を 出した！`)}else if(t&&!p.car&&p.money>=400&&G.t<6){p.money-=400;p.car={t,n:4};L.push(`${T[t][1]}を 4はこ つんだ。`)}else ev()}
+ S={v:'cpu',L};snd('step');render()}
+/* ---- 画面 ---- */
+const bar=()=>`<div class="bar" style="--n:${G.P.length}">${G.P.map((p,i)=>`<div class="pl ${i===G.w&&S.v!=='end'&&S.v!=='tyin'?'on':''}" style="--pc:${CO[p.c]}"><b style="color:light-dark(${CO[p.c]},#fff)">${p.n}</b><span>💰${p.money.toLocaleString()}</span><br><span>💛${p.cr}　🎫${p.card}</span><br><span>${p.car?T[p.car.t][2]+'×'+p.car.n:'からっぽ'}</span></div>`).join('')}</div>`;
+const B=(a,t,s='',d='',c='')=>`<button type="button" data-a="${a}" ${d}>${t}${s?`<small>${s}</small>`:''}</button>`,GO=(a,t)=>`<button type="button" class="go wide" data-a="${a}">${t}</button>`;
+const V={
+set:()=>`${old?`<div class="pn"><h2>つづきが あるよ</h2><p>${old.t>TURNS?'さいごの 台風の 前':`${old.t}ターン目`}から 遊べます。</p>${GO('load','つづきから')}</div>`:''}
+ <div class="pn"><p>サイコロで 町を 回って、荷物を 運ぶ はこびやさん。<b>ふだんの 困りごとを、学校で 習った ことが 助けて くれる。</b></p><p>まちがえても だいじょうぶ。大さわぎに なって、<b>おわびカード</b>が もらえるよ。</p></div>
+ <h2>何人で 遊ぶ？</h2><div class="seg">${[1,2,3,4].map(n=>`<button type="button" data-a="n" data-k="${n}" aria-pressed="${S.n===n}">${n}人${n===1?'（ロボと）':''}</button>`).join('')}</div>
+ <h2>それぞれの 学年</h2>${Array.from({length:S.n},(_,i)=>`<div class="set" role="group" aria-label="${NM[i]}の 学年"><b><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="${CO[i]}"/></svg> ${NM[i]}</b><div class="seg">${LV.map((l,j)=>`<button type="button" data-a="lv" data-i="${i}" data-k="${j}" aria-pressed="${S.lv[i]===j}">${l}</button>`).join('')}</div></div>`).join('')}
+ ${GO('start','はじめる（10分くらい）')}
+ <details class="home"><summary>使い方・保護者の方へ</summary><ul><li>1台の 端末を 回して 遊びます。1人 ${TURNS}回 サイコロを ふると、さいごに 台風が 来ます。</li><li>学年は 1人ずつ 変えられます。同じ 出来事でも 中身が 変わるので、子どもと 大人が いっしょに 勝負できます。</li><li>💰は お金、💛は 町の しんよう、🎫は おわびカードです。さいごは ぜんぶ お金に なおして くらべます。</li><li>売り買いの ねだんは、ゲーム用に 決めた ものです。産地は 知られて いる 例で、ほかの 町でも 作られて います。</li><li>けが・熱中症・災害の 場面は 学習用の まとめです。本当の ときは、119番や 市町村の 知らせに したがって ください。</li><li>これは 試作です。とちゅうの 記録は この 端末の 中だけに 保存されます。どこにも 送られません。</li></ul></details>`,
+roll:()=>{const p=P();return bar()+mapS()+`<div class="pn"><span class="tag">${G.t} / ${TURNS}ターン</span><h2>${p.n}の 番</h2>${p.cpu?GO('cpu','ロボに まかせる'):`<p>${p.car?`${T[p.car.t][1]}を ${p.car.n}はこ つんで いる。<b>${T[p.car.t][0]}から 遠い 町</b>ほど 高く 売れるよ。`:'町で 品物を つもう。！の マスでは 出来事が おきるよ。'}</p>${GO('roll','🎲 サイコロを ふる')}`}</div>`},
+pick:()=>{const p=P(),to=n=>(p.pos+n)%N,nm=n=>{const t=town(to(n));if(t<0)return '！ 出来事';return T[t][0]+(p.car&&p.car.t!==t?`<br>1はこ ${price(p.car.t,t)}円くらい`:G.shop[t]!=null?`<br>${G.P[G.shop[t]].n}の 店`:t?`<br>${T[t][1]}`:'<br>人が いちばん 多い')};return bar()+mapS(S.d.map(to))+`<div class="pn"><h2>どっちの 目で 進む？</h2><div class="dice">${S.d.map(n=>`<button type="button" data-a="go" data-k="${n}" aria-label="${n}進む">${die(n)}${n}つ → ${nm(n)}</button>`).join('')}</div></div>`},
+move:()=>bar()+mapS()+`<div class="pn"><h2>あと ${S.left}マス</h2></div>`,
+sell:()=>{const c=P().car;return bar()+`<div class="pn"><span class="tag">${T[S.t][0]}</span><h2>${T[c.t][2]} ${T[c.t][1]} ${c.n}はこを 売る！</h2>${nt()}<p>3人の お客さんが 来た。だれに 売る？</p><div class="op">${S.of.map((o,i)=>B('sell',`「${o[0]}」`,'',`data-k="${i}"`)).join('')}</div></div>`},
+sold:()=>bar()+`<div class="pn"><h2>${yen(S.of[S.i][1])}で 売れた！</h2><p class="gain">もうけ ${S.gain>=0?'＋':'−'}${yen(Math.abs(S.gain))}（しいれは ${yen(100*S.car.n)}）</p><ul class="ln">${S.of.map((o,i)=>`<li>${o[2]}${i===S.i?' ← 売った':''}${o[1]===S.best?' 👑':''}</li>`).join('')}</ul><p class="msg ${S.of[S.i][1]===S.best?'ok':''}">${S.of[S.i][1]===S.best?'いちばん 高い お客さんを えらべた！':`👑の お客さんなら、あと ${yen(S.best-S.of[S.i][1])} 多かったよ。つぎは くらべて みよう。`}</p>${GO('totown','町へ')}</div>`,
+town:()=>{const p=P(),t=town(p.pos),o=G.shop[t],n=Math.min(cap(p),Math.floor(p.money/100));return bar()+mapS()+`<div class="pn"><h2>${T[t][2]} ${T[t][0]}に 着いた</h2>${nt()}<p>1つ えらぼう。</p><div class="op">${t&&!p.car?B('act',`${T[t][1]}を つむ（${n}はこ ${yen(100*n)}）`,'遠い 町へ 運ぶと 高く 売れる','data-k="buy"'+(n?'':' disabled')):''}${B('act','町の 人の 頼みごとを 聞く','うまく いくと 300円と しんよう','data-k="job"')}${o==null?B('act','店を 出す（600円）','自分の 番ごとに 80円。ほかの 人が 来ると 100円','data-k="shop"'+(p.money<600?' disabled':'')):''}${p.truck?'':B('act','トラックを 買う（500円）','8はこまで つめる','data-k="truck"'+(p.money<500?' disabled':''))}${B('act','ひと休み','','data-k="rest"')}</div></div>`},
+did:()=>bar()+mapS()+`<div class="pn"><p class="msg ok">${S.done}</p>${GO('next','つぎの 人へ')}</div>`,
+ev:()=>{const p=P();return bar()+`<div class="pn"><span class="tag">${S.k}</span><h2>${S.t}</h2>${nt()}${scene(S.id,null,CO[p.c])}<p><b>${S.o.q}</b></p><div class="op">${S.o.c.map((c,i)=>B('ch',c[0],'',`data-k="${i}"${S.off.includes(i)?' disabled':''}`)).join('')}</div>${p.card&&!S.off.length?`<button type="button" class="btn wide" data-a="hint">🎫 おわびカードで 1つ へらす（あと ${p.card}まい）</button>${S.id==='ty'?'':'<p><small>🎫は さいごの 台風まで のこすと、しんように なるよ。</small></p>'}`:''}</div>`},
+guess:()=>`${bar()}<div class="pn"><h2>みんなの 予想</h2><p>${P().n}は「${S.o.c[S.i][0]}」を えらんだ。</p><p>うまく いくと 思う？ 当たると 50円！</p>${G.P.map((p,i)=>p.cpu||i===G.w?'':`<div class="set" role="group" aria-label="${p.n}の 予想"><b>${p.n}</b><div class="seg"><button type="button" data-a="gs" data-i="${i}" data-k="1" aria-pressed="${S.gs[i]===1}">うまく いく</button><button type="button" data-a="gs" data-i="${i}" data-k="0" aria-pressed="${S.gs[i]===0}">大さわぎ</button></div></div>`).join('')}${GO('rev','けっかを 見る')}</div>`,
+res:()=>{const c=S.o.c[S.i],ok=c[1],ty=S.id==='ty',p=P();return bar()+`<div class="pn" aria-live="polite"><h2>${ok?'うまく いった！':c[2]==='stop'?'まって！':'大さわぎ！'}</h2>${scene(S.id,c[2],CO[p.c])}<p class="msg ${ok?'ok':''}">${c[3]}</p><p class="gain">${ty?`💛＋${ok?3+S.kk*2:S.kk}${S.kk?`（🎫${S.kk}まいの なかまが てつだいに 来た！）`:''}`:ok?'💰＋300円　💛＋2':'💰−100円'+(S.full?'　🎫は もう いっぱい':'　🎫 おわびカード＋1')}</p>${S.hit.length?`<p>予想が 当たった：${S.hit.join('、')}　＋50円</p>`:''}<p class="why"><b>${S.k}</b><br>${S.o.w}</p>${GO('next',ty?'つぎへ':'つぎの 人へ')}</div>`},
+cpu:()=>bar()+mapS()+`<div class="pn"><h2>ロボの 番</h2><p class="msg">${S.L.join('<br>')}</p>${GO('next','つぎの 人へ')}</div>`,
+tyin:()=>bar()+`<div class="pn"><span class="tag">さいごの 大しごと</span><h2>大きな 台風が 来る！</h2>${scene('ty',null,CO[0])}<p>ここからは <b>みんなで 町を 守る</b>。1人 1つ、役目を 引きうけよう。</p><p>半分より 多く うまく いけば、ぜんいんに 200円。のこした 🎫は、助けに 来る なかまに なるよ。うまく いくと 💛2つ分！</p><p><small>つんで いた 品物は、しいれの ねだんで 町が 買って くれた。</small></p>${GO('ty','役目を 引きうける')}</div>`,
+end:()=>{const r=G.P.map(p=>({p,w:worth(p)})).sort((a,b)=>b.w-a.w);return `<div class="pn"><h2>${S.all?'町を 守りきった！':'となり町が 助けに 来て、町は ぶじ！'}</h2>${scene('ty','ok',CO[r[0].p.c])}<p>${S.all?'お礼に ぜんいん 200円 もらった。':'こまった ときは、助けて もらって いいんだ。'}</p></div><h2>けっか</h2><ol class="rk">${r.map((x,i)=>{const n=G.shop.filter(o=>o===G.P.indexOf(x.p)).length;return `<li style="--pc:${CO[x.p.c]}"><span class="tot">${r.filter(y=>y.w>x.w).length+1}位　${x.p.n}　${yen(x.w)}</span><small>お金 ${yen(x.p.money)} ＋ 店 ${yen(600*n)}${x.p.truck?' ＋ トラック 250円':''} ＋ しんよう ${yen(150*x.p.cr)}</small></li>`}).join('')}</ol>
+ <div class="pn"><h2>きょう 助けて くれた 勉強</h2>${humans().map(p=>`<p><b>${p.n}</b></p>${p.log.length?`<ul class="ln">${[...new Map(p.log.map(l=>[l[0],l])).values()].map(l=>`<li><b>${l[0]}</b>の おかげで、${l[1]}</li>`).join('')}</ul>`:'<p>きょうは 大さわぎを たくさん 見つけた！ つぎは どれが 助けて くれるかな？</p>'}`).join('')}<p>ふだんの くらしで、これを 使えそうな ときは いつ？ 話して みよう。</p></div>${GO('again','もう一度 遊ぶ')}<div class="acts"><a class="btn" href="zentai-map.html">もっと 練習する（全体マップ）</a></div>`}};
+const nt=()=>(S.note||[]).map(x=>`<p><small>${x}</small></p>`).join('');
+function render(){const f=app.contains(document.activeElement)&&{...document.activeElement.dataset};app.innerHTML=V[S.v]()+(S.v==='set'||S.v==='roll'?`<div class="acts"><button type="button" class="btn" data-a="mute">音 ${mute?'なし':'あり'}</button><button type="button" class="btn" data-a="furi">ふりがな ${FRO?'あり':'なし'}</button>${S.v==='roll'?'<button type="button" class="btn" data-a="quit">はじめの 画面へ</button>':''}</div>`:'');
+ if(FRO)FURI(app);if(f&&f.a){const e=[...app.querySelectorAll('[data-a]')].find(e=>!e.disabled&&['a','i','k'].every(x=>e.dataset[x]===f[x]))||app.querySelector('.go,.op button:not(:disabled),.dice button');e&&e.focus({preventScroll:true})}}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const {a,k,i}=b.dataset;let top=true;
+ if(a==='n'){S.n=+k;top=false;render()}else if(a==='lv'){S.lv[i]=+k;top=false;render()}else if(a==='start')start();else if(a==='load'){G=old;if(G.t>TURNS){G.w=0;S={v:'tyin'};render()}else begin()}
+ else if(a==='roll')roll();else if(a==='go')go(+k);else if(a==='cpu')cpu();else if(a==='sell')sell(+k);else if(a==='totown'){S.note=[];S.v='town';render()}else if(a==='act')act(k);else if(a==='ch')choose(+k);
+ else if(a==='hint'){const p=P();p.card--;S.off=[pick([0,1,2].filter(x=>!S.o.c[x][1]))];top=false;render()}else if(a==='gs'){S.gs[i]=+k;top=false;render()}else if(a==='rev')reveal();else if(a==='next')next();
+ else if(a==='ty'){G.ty=0;G.tyok=0;G.tyo=shuf([0,1,2,3]);tyNext();while(S.v==='ev'&&P().cpu){S.i=Math.random()<.6?S.o.c.findIndex(c=>c[1]):0;reveal()}}
+ else if(a==='mute'){mute=!mute;top=false;render()}else if(a==='furi'){FRO=!FRO;try{localStorage.setItem('daisawagi-furi',FRO?'1':'0')}catch(e){}top=false;render()}
+ else if(a==='again'||a==='quit'){old=a==='quit'?G:null;G=null;S={v:'set',n:2,lv:[0,2,1,1]};render()}
+ if(a==='next'&&S.v==='ev'&&P().cpu){S.i=Math.random()<.6?S.o.c.findIndex(c=>c[1]):0;reveal()}
+ if(top)scrollTo(0,0)});
+</script>
+<script src="manabi-furi.js"></script>
+<script>render()</script>
+</body>
+</html>
